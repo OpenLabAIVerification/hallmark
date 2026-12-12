@@ -3248,6 +3248,365 @@ small stored proof 0.62 s, fresh H200 proof 0.63 s, full-size proof 7.88 s
 decision is renumbered 0092 → 0093 because #181 merged its Slurm decision as
 0092 first. No spend.
 
+## 2026-11-24: dense TinyLlama patches for pinned FlashProve (proposed), CPU checks
+
+Hypothesis: three small pinned patches on FlashProve `9e2bdd8` let a dense model (NE 0) at
+TinyLlama-1.1B's shape reach the verifier's standard parameter form without changing any check of a
+proof's bytes, and give the provers and the CPU tools the constants for width 2,048 and head width
+64 (#186, option 3; decision 0094, proposed). Pass criterion: `make verify-flashprove-tinyllama`
+passes on Linux and macOS: on upstream's two stored proofs and 99 altered copies, every `cp_verify`
+call of the patched build equals the unpatched build's apart from the build digest and timed fields;
+upstream's standard-form test with the dense cases passes, and fails on the unpatched build exactly
+in the cases that only the patch meets; a dense parameter file at TinyLlama's shape passes the
+patched planner, and the unpatched build refuses it. And upstream's `prover/build.sh` builds the
+patched provers with nvcc 13.2.86.
+
+Result: passed at `bf3add1` ([decision 0094](../docs/decisions/0094-flashprove-tinyllama.md),
+[evidence](evidence/flashprove-tinyllama-2026-11-24.json)). Linux (upstream `verifier/build.sh`,
+g++ 13.3, 1,605 s) and macOS (Apple clang 17, 513 s): 108 of 108 calls equal, 99 of 99 altered sets
+rejected, patched verifier source digest `33e9d53e...`. The unpatched build misses exactly the eight
+cases that only the patch meets (five dense, three `eg` at NE 0); upstream's own `eg 7` case, with
+experts, still misses `no-range-words`. The patched planner admits the TinyLlama-shaped file; the
+unpatched build answers `NO: policy-tables`. nvcc 13.2.86 on Linux without a GPU built the
+verifier, `serving_cp_commit` (1,468 s), `serving_cp_prove` (3,993 s) and both test builds, exit 0,
+every warning in a file that no patch changes; no program ran. On the patched tree, upstream's
+`integer_model` CPU suite gave 947 passed, 0 failed, and `weight_sums/tests/run_tests.sh` 24 steps
+passed (the two `make_model` steps end with SIGILL: no SHA-NI on that CPU). Not shown: any proof
+through the verifier's NE 0 branches (the 108 calls are all on MoE proofs), any commitment or proof.
+No GPU, no spend.
+
+## 2026-11-24: a fitted TinyLlama kit and the decisive CPU answer check (proposed)
+
+Hypothesis: with a fourth patch for upstream's scale tools, upstream's own route fits a kit for
+TinyLlama-1.1B-Chat (T = 64, e_res 11, `eg 7`) from a GGUF export of the pinned model, the patched
+verifier admits that kit in the standard parameter form, and upstream's integer model with it gives
+SASH's eight answer tokens on SASH's 25 prompt tokens. Pass criterion: `make
+verify-flashprove-tinyllama-answer` passes: environments made from hash-locked requirement files
+hold exactly those files; the export and every kit file but the device-dependent `maxima.json` are
+rebuilt byte for byte from pinned inputs; both planners and the provers' reader judge the kit as
+expected; the part of `cp_prove`'s set-up that needs only the kit, run on a CPU with upstream's
+code, admits it and refuses it with `kFM` one higher; upstream's scale-tool tests pass on the patched tree; the float pass agrees with
+transformers; the integer model gives `[1576, 7483, 310, 3444, 338, 3681, 29889, 2]` over a whole
+64-token window with no failed range condition and logits within the slope and correlation bounds;
+two one-bit mutations of the kit each fail; and the next entry's worst-case check passes.
+
+Result: passed at `bf3add1` on Linux x86_64 (a clone, every input downloaded, 1,870 s) and macOS
+arm64 (model files from a checked local folder, 377 s)
+([evidence](evidence/flashprove-tinyllama-answer-2026-11-24.json)). `cp_prove`'s set-up for the kit
+alone admits it (11 layer groups, one plan of attention) and refuses `kFM 15`. Retained failure:
+until `bf3add1` the kit had upstream's full-kit `kFM 15`, and every run passed with it: `cp_verify`
+does not read `kFM`, and `cp_prove`'s plan of attention refuses it at head width 64
+(2^kFM - u0 - nHM is 22,260 against nHM = 8,201 at the kit's shift 7), so the first prove job
+would have stopped at set-up. `tinyllama_plan.py` now sets `kFM` and `kFD` by that rule (14, 15);
+only the kit's line `kFM` changed, and with it `h_par` and `configuration`. Both hosts rebuilt every
+required file byte for byte; `maxima.json`, recorded only, differs in its last digits on Linux, as
+upstream expects, with the same scales. The drawn calibration rows have upstream's own
+`DRAWS_SHA256`. The float pass agrees with transformers to a relative L2 of 3.9e-6 (macOS) and
+1.3e-6 (Linux). The integer model gives SASH's eight tokens; no range condition fails at any of the
+64 positions (one value cell clamps, `vw` in layer 2 at the final EOS, 2,241 against 2,047), the
+gate's key peaks at 3,970 (limit 32,639), and its choices, peaks and margins are identical on the two
+hosts. Its logits over 2^17 follow the float logits with a slope of 0.993 to 1.005 and a correlation
+of at least 0.99908; the smallest top-1 margin is 0.77, at the full stop. The controls fail as
+required: `MF` + 1 doubles the slope with the tokens unchanged, and layer 10's `kv` + 1 lowers the
+correlation to 0.9939, below the floor of 0.998. That floor was set by hand after
+one-bit shift errors passed an earlier floor of 0.99. A one-off sweep over every layer's `kv`, `ko`
+and `kd` + 1, 66 kits, caught all 66 (4 by their tokens, the closest at 0.9963); 28 would pass a
+floor of 0.99. The margin is thin. The planner bounds the kit's proof at 14,061,196 bytes and
+126.21 bits, from placeholder proof-system lines. The calibration text's licence is left to the
+owner. No commitment, proof or GPU run; equal tokens are a smoke test, not equality of the two
+integer functions.
+
+## 2026-11-24: cp_commit's worst-case check on a CPU: eg 8 fails, eg 7 fits (proposed)
+
+Hypothesis: the TinyLlama kit passes `cp_commit`'s mandatory worst-case check, which upstream
+computes only on a GPU. Pass criterion: a CPU port of upstream's `worst_case.cuh` (the decisive row
+bounds with the GPU's rounding upwards emulated exactly) finds every site within its limit, and a
+bound from the float weights alone agrees on the gate.
+
+Result: failed at upstream's default `eg 8`; passed at `eg 7`. At `eg 8` (the kit as first fitted;
+runs at `7004750` on 2026-11-23, identical on Linux and macOS;
+[retained failures](evidence/flashprove-tinyllama-answer-2026-11-24.json)), every site fits but the gate of
+layer 21: one row of 5,632 can take a key of 47,481 against the limit of 32,639 (0.54 bits over); no
+other layer's gate key exceeds 14,631, q, k, v and up keep at least 1.2 bits, the head's margin
+0.64 bits (after the gate the tightest site), the norms' quotients 2.9 bits, and the stream, bounded
+by Frobenius norms, 3.7 bits. The float bound agrees: that row can reach a gate input of
+177.4, and in every layer the integer bound is the float one times the norm's ball radius over
+2,048, within 2e-4. In real units the bound is the row's own, so no rescaling helps, and upstream's
+remedy, `gcl 1`, needs the sigmoid table and is refused at NE 0. Upstream's other remedy is a
+coarser key (`scales/worst_case.py`), which takes a file out of the standard form
+(`no-range-words`); so `verifier.patch` admits `eg 7` at NE 0, and `fit_eg.py` refits the kit with
+`calibrate.py`'s call of `fit_scales.fit()` at `eg 7` (at `eg 8` it gives `calibrate.py`'s
+`words.json` byte for byte), which raises each layer's `kg` by one. At `eg 7` (step 7 of both runs
+at `bf3add1`, [evidence](evidence/flashprove-tinyllama-answer-2026-11-24.json)) every site fits:
+the gate of layer 21 at a key of 23,741 against 32,639 (0.45 bits to spare), no other layer above
+7,316, the float bound putting it at 22,703. Not shown: the GPU's own verdict on the check, which
+the port has not been compared with, and the GPU's guards on its matrix products. No GPU, no spend.
+
+## 2026-11-25: a table sized for TinyLlama and the first dense proof on an H100 (proposed; contributor's own run)
+
+The pods ran from 2026-11-24 22:58 to 2026-11-25 00:06 UTC.
+
+Hypothesis: with a committed table sized for TinyLlama's weight rows, the patched `cp_commit` and
+`cp_prove` make a commitment and a proof of SASH's request on an sm_90 GPU, and the patched
+`cp_verify` accepts it under caller-held values. Pass criterion: `cp_commit` ends with status 0
+after its own worst-case check; `cp_prove` writes a proof; `cp_verify` answers `YES` on the GPU host
+and, through upstream's `check_proof.py` with the caller's commitment ID, range, end token, claim
+and build digest, on a CPU host; the unpatched verifier refuses the same files; at least the six
+altered copies of decision 0093 each end `NO:` with status 1.
+
+Authority: no owner-approved budget. The contributor ran it on the contributor's own RunPod account, at
+the contributor's cost and with no owner-set cap (#184 asks for an
+owner-approved budget). Spend USD 1.61, by the fall of the account's balance, on two pods of one H100
+SXM at USD 4.39 an hour (271 s, USD 0.33; 1,043 s, USD 1.27). Only public files went to the pods.
+
+Before the run: the last review found the kit's line `table` to be the full kit's
+(`11 32 402653184 44040191 0 18`), which would have `cp_commit` encode 2^43 table entries for a
+model whose data fill a 307th of a row. That line was never run. `tinyllama_plan.py` now writes
+`table 11 24 1376256 65535 0 18` (2^35 entries) for the 10,240 rows that upstream's `layoutW()`
+counts: the full kit's 2^11 long rows and 2^18 columns, the small kits' 65,535 masks (a stored copy
+bears 1,128 batches), the least message entries that `table_derive()` admits, and a code length of
+three bits above the last coefficient index's, as in each upstream kit. These are criteria read
+off upstream's three kits (the same function gives each kit its own line); upstream records no
+rule. The answer target now runs `layoutW()` and `HfParams::from_policy()` on a CPU and refuses
+one step less (`policy-pad-place`). Only `policy.txt` changed: `KL.bin` and `layout.txt` are byte
+for byte the same.
+
+Result: passed ([evidence](evidence/flashprove-tinyllama-gpu-2026-11-25.json)). H100 SXM, driver
+595.112.07, Xeon Platinum 8470. `cp_commit`: status 0 three times, "every bounded site fits",
+34.3 to 35.0 s, the same commitment ID `5ffd1aa3…06bd`, key and leaf file each time. Its
+worst-case table agrees with the CPU port at all 156 sites that the port computes as the GPU does
+(within 0.001 bits; tightest: the gate of layer 21 with 0.458 bits, the head's margin with 0.642),
+and the port's Frobenius bound is at or above the GPU's at the stream's 46 sites, within that
+resolution. `cp_prove`: four
+proofs of r = 24, e = 32 in a window of 64, 8.41 s and (with a GPU-memory sampler beside it) 9.31
+to 9.79 s, 13,238,500 to 13,253,292 bytes. `cp_verify` on the pod: `YES` four times. On Linux
+x86_64, `scripts/flashprove_tinyllama_proof.py` on the first proof: accepted under caller-held values; unpatched
+verifier `NO: policy-tables`; eight altered copies refused (`proof-refused` four times,
+`statement-range`, `key-refused`, `entry-refused`, `model-statement`). The same script on macOS arm64 gave the same result, and both CPU targets passed again with the
+sized kit at `40186c6` on Linux and on macOS; the macOS runs were made by an AI-assisted review
+session on the contributor's laptop, not by an independent human reviewer. The pods ran the
+worker as at `bddda05`; its two later guards (`35c7dde`) have not run on a GPU.
+
+Retained failures: the verifier build refused a clone below a group-writable directory (twice;
+`chmod go-w`); pod 1's first bootstrap stopped at the package step and passed on a second run
+(cause not established); a command line of the controller's own ended with status 127 before
+anything ran and held pod 2 for about ten minutes (about USD 0.75).
+
+Not shown: anything beyond one request, one kit and two pods of one type; a benchmark (only `table` is
+sized for the model); hiding (public seed); soundness of the patched code; an enrolled commitment ID. Only Hallmark's patched verifier answers
+`YES`.
+
+## 2026-11-25: dense TinyLlama on FlashProve: three reviews, fixes and reruns (proposed; no GPU)
+
+Question: after reviews of the branch at `6f90c02` and of its fixes (Claude Mythos twice, Claude
+Fable reviewers in two rounds, one by the Codex CLI; all AI, none independent of the contributor), what in the records and the
+tooling was wrong, and do the targets still pass once it is fixed? Pass criterion: both CPU targets
+and the caller's check of the first dense proof pass on Linux and macOS at one code head, with the
+patches, the kit's files and the GPU run's files unchanged. No GPU, no paid service.
+
+Found, and what was done ([evidence](evidence/flashprove-tinyllama-followup-2026-11-25.json)):
+
+- No way to a wrong `YES` was found in the patches, by reading and by an enumeration of the
+  digest-line scan. Upstream's own text counts a model without routed experts among the forms that
+  cannot pass and marks that as read, not tested; the README now says so. The patches are unchanged.
+- `prover_setup.cpp` admitted kits that `cp_prove` refuses at its start: it did not run
+  `layer_words_fit()` or attention's column rule. Both are ported now, with two more controls in the
+  answer target; its header names the set-up rules that it still leaves out.
+- The caller's check took any `NO:` as a refusal and compared the worker's folder before copying
+  it. It now requires each altered copy's own refusal and compares the copy. Of the eight copies,
+  seven are refused by checks that read the proof, the key or the ID; the token file's copy is
+  refused on the statement's form.
+- `gpu_job.sh` took any `PROOFS` and compared no input with a pin. It now refuses a `PROOFS` that is
+  no whole number below 1,000, checks the host before it makes its work folder, and compares an
+  optional `expected.sha256`. It has run only against stand-in programs since.
+- Records: three evidence files that `4df5ab3` had removed are restored; the balance readings and
+  the Linux runs that `83b2aaa` had replaced in the GPU evidence are in the follow-up evidence,
+  with both `result.json` files of the caller's check, the pods' `inputs.sha256` and
+  `binaries.sha256`, the seed's SHA-256 and the scripts that ran on the pods. The authority
+  statement now names #184, #186's out-of-scope line, `docs/OPERATIONS.md` and
+  `research/AUTHORITY.json`. A dependency review of the two environments is added
+  ([record](evidence/flashprove-tinyllama-dependencies-2026-11-25.json)).
+
+Result: passed. At `6ba957c`, Linux x86_64: the caller's check 775 s and the patch target 1,737 s
+(108 calls equal); macOS arm64: 147 s and 500 s. The answer target passed at `8eae8f9`, after its
+judges were made stricter (the last review found that they accepted an empty worst-case result and
+trusted the helper's own flags): 1,953 s on Linux, 356 s on macOS. The GPU's worst-case table was
+compared again with that run's port: 202 sites, none differing. Both hosts give SASH's
+eight tokens, the kit byte for byte, and the four changed kits each refused for its own reason.
+Gates at `c4d0f05`: on macOS `make check` passed on Python 3.12.12, 3.13.15 and 3.14.7 (2,371 passed,
+102 skipped), with `make package-check` and `make docs` (176 pages). On Linux `make package-check`
+and `make docs` passed and `make check` ended with one or two failures on each Python
+(`test_stream_copy_retains_rejected_output[modified]`, `test_file_changed_during_read[abd]`), in
+tests that the branch does not touch and that fail on that host on `main` too. The caller's check also passed on Linux on a second proof,
+the first of the three later ones, with the same eight refusals.
+
+Retained failure: at `0aaf5e2` the answer target stopped on both hosts at the first environment. A
+check added at `f1e647c` read uv's own first line of `uv pip freeze` as a distribution, and
+had no test; `30b2b3d` and `1f42684` fix it with one.
+
+Not shown: anything on a GPU since the first run; that `cp_prove` refuses what the port now
+refuses (the refusals are upstream's code, run on a CPU); soundness of the patched code. Left
+open and listed in the README: the test gaps of the patches, the free line `fe`, the worker's
+missing time limit, and thin tests of Hallmark's own scripts.
+
+## 2026-11-26: the first dense proof's files as a download; the caller's check from it (proposed; contributor's own upload)
+
+Question: can someone who has only this branch and a download repeat the caller's check of the first
+dense proof? Pass criterion: in a clone of the branch, the README's commands as written fetch one
+archive without an account, its SHA-256 is the recorded one, and
+`scripts/flashprove_tinyllama_proof.py` passes on its files, on Linux and on macOS. No GPU, no paid
+service; no patch, kit file or script is changed.
+
+Done ([evidence](evidence/flashprove-tinyllama-proof-files-2026-11-26.json)): the first proof's
+eight public files, each compared with the SHA-256 that the pod wrote (follow-up evidence,
+`public_sha256`), were packed into one archive (17,587,571 bytes, SHA-256 `16fe65dd…0d0e`; the same
+command gave the same bytes twice) and tried from a copy on both hosts. The contributor then uploaded
+it as the release `flashprove-tinyllama-proof-2026-11-25` of the contributor's fork. It is not a
+release of this repository: `docs/OPERATIONS.md` says to stop before an upload for which no authority
+exists, and no authority record covers this one. A search of the eight files' readable strings for
+keys, addresses, paths and account names found none.
+
+Result: passed. At `dafa782`, the README's commands passed on Linux x86_64 (804 s) and on macOS
+arm64 (228 s by the script's own clock; the laptop slept during the run) on the archive as
+downloaded: `YES` from the patched verifier, `NO: policy-tables` from upstream's, the eight refusals
+as before, and the eight file hashes of the pod.
+
+Retained failures, both on Linux at upstream's verifier build, which refuses to build below a
+group-writable directory: before the upload the commands had no `umask` line and made `runs/` under
+umask 002 (42 s); after it, the session had made the folder above the clone in the same way (32 s).
+The commands now begin with `umask 022` and the README names the folders above the clone.
+
+Not shown: anything new about the proof, whose files passed the same script on 2026-11-25. The
+commitment ID is still the pod's print, not recomputed. The three later proofs are not in the
+archive. The fork's owner can remove the release; the recorded SHA-256 then still names the archive.
+
+## 2026-11-27: a capped run of dense TinyLlama, its enrollment, and the composed join in code (proposed; contributor's own runs)
+
+The paid runs were made between 2026-11-26 23:33 and 2026-11-27 02:14 UTC.
+
+Question: can the rest of #186 be built on the first dense proof: a target that proves and verifies
+under a spend cap, the caller checks that the SASH path has, and the composed demo with a
+FlashProve proof? Pass criteria: the controller refuses before any host when the planned worst case
+does not fit the cap; a paid run ends with its host deleted, the enrolled commitment ID printed
+again, and the caller's check passed here; the request's text gives its ids under the pinned
+tokenizer and chat template; the join refuses classifier proofs made for the other proof system.
+
+Authority: the contributor, to whom #186 is assigned, paid and set the cap (USD 3.00 a run). No
+owner approved a budget, a cap or the provider, RunPod, which `research/AUTHORITY.json` does not
+list. `docs/OPERATIONS.md` says to stop before a paid job for which no authority exists; #184 and
+#186's out-of-scope line stand as before.
+
+Done ([evidence](evidence/flashprove-tinyllama-capped-runs-2026-11-27.json)):
+
+- `scripts/run_flashprove_tinyllama_gpu.py` (`make e2e-flashprove-tinyllama`): enrollment, text
+  check and both verifier builds before paying; the planned worst case against the cap and two
+  balances; one host with a deadline; deletion by the controller and by a second process. With a
+  cap of one cent it refused with no host. Then four paid runs, each passed on its one attempt:
+  hosts of 294, 352, 341 and 318 s, bounds of USD 0.3588, 0.4297, 0.4159 and 0.3874, one, two, two
+  and one proofs, `cp_commit` in 35 to 44 s and `cp_prove` in 8.7 to 11.9 s, the same commitment
+  ID `5ffd1aa3…06bd` each time, and each first proof accepted here with its eight altered copies
+  refused. The first three were calls of the script as it then stood; the fourth is the target as
+  committed.
+- `scripts/flashprove_tinyllama_request.py`: passed on Linux and macOS (25 prompt ids, the response,
+  end token 2).
+- `scripts/flashprove_composed.py` and `--llm-backend flashprove` of the composed controller: the
+  FlashProve side passed on Linux on the second run's files; the join's tests pass with this
+  path's model identity and stand-in proof bytes.
+
+Result: the controller and the caller checks pass. **The composed run was not made**: the
+classifier proofs need an Apple Silicon Mac with 12 GiB of free disk and about 24 GB of memory,
+which was not at hand. The cap is not an owner's. So no box of #186 is closed by this entry alone.
+
+Findings. In one drill the provider's `terminateAfter` left a host running 332 s after it was
+made, with the end asked for at 120 s, so the controller does not rely on it. The first second
+process alone deleted a host 47 s after it was made, with its deadline at 45 s. The controller's
+first two versions read the fall of the balance too early (USD 0 and USD 0.12 against bounds of
+USD 0.36 and 0.43): the provider charges late. The first run's worst case left out the time for
+deleting the host.
+
+Review and its fixes. After the third run an AI review of the branch (a Claude subagent with no
+part in the work; not an independent human reviewer) found no way to a false pass and several to a
+host left billed: a request for a host that fails on the caller's side while the provider makes
+the host; an error of an unexpected kind, or a second interrupt, during the deletion; a deletion
+that the worst case did not bound; a second process that started after the host and gave up after
+five tries. It also found that an empty record of the host's inputs passed, that the records said
+"in every case" and "worst case" of things the code did not hold, and that the tests used a real
+balance figure. The controller of the fourth run starts the second process before the host is
+asked for and deletes by the run's name; its deletion holds signals off and survives any error
+for a bounded time; the host's records must name exactly the expected files; the records say
+what they can. The unpushed commits were rewritten so that no balance figure is in them, which
+changed their ids. A drill then killed the controller outright during the upload of a real run:
+no host was listed four seconds later. What no fix answers: both processes run on the caller's
+machine.
+
+Spend: about USD 2.19 by the bounds of the four runs (USD 1.59) and the three drills (about USD
+0.59); the balance had fallen by USD 2.17 at the last reading.
+
+Not shown: a composed run; a build of the provers by the target; another GPU type or cloud; a
+machine that sleeps or loses its network during a run; soundness of the patched code; anything of
+hiding or speed. The commitment ID is still `cp_commit`'s print, enrolled as a value.
+
+## 2026-11-27: one composed run with a FlashProve proof (proposed; contributor's Mac, no cost)
+
+Question: does `make e2e-composed LLM_BACKEND=flashprove` pass end to end, which the entry above
+left unshown? Pass criterion: the controller's own final line and result, on a supported Mac, from
+the published proof files.
+
+Done ([evidence](evidence/flashprove-tinyllama-composed-run-2026-11-27.json)), on an Apple M4 Pro
+with 24 GB, between 14:15 and 14:35 UTC:
+
+- Attempt 1, with fresh training: failed with `selected quantization pin mismatch:
+  mlp-training/seed-17/quantization.json`. Not from this branch: `make e2e` on `main` then failed
+  there in the same way with the same file hash. One field differs from the reference's file, the
+  float checkpoint's hash; the integer weights are equal.
+- Attempt 2, with the two frozen quantizations of the owner's reference records
+  (`CLASSIFIER_RUN`): the FlashProve check and three fresh classifier proofs passed, then the join
+  failed with `MemoryError: qualification storage budget`. A fault of this branch: the FlashProve
+  check wrote about 1.5 GB of builds below the composed evidence folder. Fixed by giving the check
+  its own run folder.
+- Attempt 3, after the fix: `INTEGRITY PASS: 1 FlashProve + 3 Circle classifier proofs` in 257 s.
+
+- Afterwards, the default SASH path at `3ad41ad` (the same code; only documents and records differ) with the owner's published proofs:
+  `INTEGRITY PASS: 23 SASH + 3 Circle classifier proofs`, model identity equal to the reference's.
+  `scripts/verify_reference.py` stops with an identity mismatch on `main` and on the branch alike.
+
+Result: passed once. The tests' stand-in checks had hidden the second failure; only the real run
+found it.
+
+Correction to the entry above: it named about 24 GB of memory as a need of the composed run. That
+figure was not measured. The passing run's largest process took 8.6 GB and the SASH run's 10.3 GB.
+
+Gates at `3ad41ad` (the later commits change documents and records only), run locally with uv 0.9.18: every
+`make` step of the Python jobs of `.github/workflows/check.yml`, and `make docs`. On macOS arm64
+all passed on Python 3.12, 3.13 and 3.14 (`make check`: 2,432 passed, 103 skipped). On Linux
+x86_64 all passed but `make check` on 3.12.12 (2 failed, 2,418 passed) and 3.13.15 (1 failed,
+2,419 passed), in `tests/test_manifests.py::test_file_changed_during_read[abd]` and
+`tests/test_worker.py::test_stream_copy_retains_rejected_output[modified]`, which the branch does
+not touch and which fail on `main` on that host too (the entry of 2026-11-25); on 3.14.2 it
+passed (2,420 passed, 115 skipped). GitHub's CI has not run on this branch.
+
+Not shown: fresh classifier training on this host; a second run, host or request; anything about
+the commitment ID, still an enrolled value; acceptance by the owner; an independent rerun.
+
+Correction of 2026-11-29 to the entry above (attempt 1 and the README's reading of it). The pin
+mismatch of fresh MLP training is not a difference in floats. The checkpoint's hash covers a
+record of the host (`runtime_record()` in `src/hallmark/mlp_training.py`) with
+`platform.platform()` and `sys.version`: the macOS version (15.7.1 here, 26.6.2 on the reference
+host) and the build date of uv's Python 3.12.12. `scripts/check_mlp_training.py` of `main`, run
+on this Mac with the reference's two strings in their place, gives the reference's checkpoint
+hash `060b55ad…` and the pinned `quantization.json` (`f8090161…`); with this host's strings it
+gives `a867779e…` and `1f5295e4…`, as recorded; with the platform string alone, a third hash. The
+guess about Accelerate is withdrawn
+([evidence](evidence/flashprove-tinyllama-composed-run-2026-11-27.json), `cause_found_2026_11_29`).
+Not done: a run on a host with the reference's system and Python build. `scripts/verify_reference.py`'s
+stop on `main` is documented in `docs/REFERENCE-RUN.md` (run it at its publication commit), so it
+is no finding. The two Linux test failures named above were run again on a fresh clone of `main`
+at `e2cc6d6` (Linux 6.8, ext4, Python 3.12.12): in 40 runs `test_file_changed_during_read[abd]`
+failed 28 times and `test_stream_copy_retains_rejected_output[modified]` 27 times, each with
+`DID NOT RAISE`. On that host 1,411 of 2,000 rewrites of a file with other bytes of the same size
+left its size, `st_mtime_ns` and `st_ctime_ns` equal (the timestamps step by 1 ms); on the Mac,
+none of 2,000.
+
 ## 2026-12-11: zkProbe and AI R&D automation roadmap, epic #196 and org link update
 
 Scope: add [docs/ZKPROBE.md](../docs/ZKPROBE.md) covering the proposed four-layer
