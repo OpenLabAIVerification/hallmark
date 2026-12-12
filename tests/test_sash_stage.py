@@ -6,6 +6,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+import pytest
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import stage_sash_slurm as stage
 
@@ -21,6 +23,14 @@ def test_sash_allocation_required(tmp_path):
     assert not list(tmp_path.iterdir())
 
 
+def test_sash_rejects_replaced_calibration_before_staging(tmp_path):
+    bad = tmp_path / "attn-ranges.json"
+    bad.write_bytes(b"{}")
+    with pytest.raises(ValueError, match="changed enrolled calibration"):
+        stage.prepare(tmp_path / "out", None, bad)
+    assert not (tmp_path / "out").exists()
+
+
 def test_sash_public_stage_and_device_check(tmp_path, monkeypatch):
     def acquire(url, path, pin, local):
         if path.name == "reference-manifest.json":
@@ -31,12 +41,22 @@ def test_sash_public_stage_and_device_check(tmp_path, monkeypatch):
 
     def parameters(previous, out):
         assert (previous / "proofs.tar.gz").read_bytes() == b"fixture"
+        (out / "kernel-parameters").mkdir()
+        (out / "kernel-parameters/fixed.json").write_bytes(b"fixture")
         (out / "kernel-params.tar.gz").write_bytes(b"")
         (out / "kernel-params-inventory.json").write_bytes(b"{}")
 
     monkeypatch.setattr(stage.zk, "acquire", acquire)
     monkeypatch.setattr(stage.gpu, "kernel_parameters", parameters)
-    pin = stage.prepare(tmp_path, None)
+    calibration = tmp_path / "ranges"
+    calibration.write_bytes(b"fixture")
+    fixture_sha = hashlib.sha256(calibration.read_bytes()).hexdigest()
+    monkeypatch.setattr(stage.composed_input, "case", lambda: {"calibration_sha256": fixture_sha})
+    tmp_path = tmp_path / "stage"
+    tmp_path.mkdir()
+    pin = stage.prepare(tmp_path, None, calibration)
+    assert (tmp_path / "attn-ranges.json").read_bytes() == calibration.read_bytes()
+    assert not (tmp_path / "kernel-parameters").exists()
     manifest = tmp_path / "stage.sha256"
     assert hashlib.sha256(manifest.read_bytes()).hexdigest() == pin
     files = set()

@@ -77,7 +77,8 @@ python3 -I "$p/slurm/inputs.py" model
   export PYTHONPATH=$job/source HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
   export ZK_THREADS=4 ZK_DEVICE=cpu ZK_MODEL=$job/model OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1
   venv/bin/python "$p/check_exact_gemm.py"
-  /usr/bin/time -v -o "$out/witness.time" venv/bin/python "$p/prepare_native.py" model native response-case.json
+  /usr/bin/time -v -o "$out/witness.time" venv/bin/python "$p/prepare_native.py" model native \
+    response-case.json "$stage/attn-ranges.json"
 )
 python3 -I "$p/slurm/inputs.py" job
 python3 -B benchmark.py --root "$job" --work "$job/compare"

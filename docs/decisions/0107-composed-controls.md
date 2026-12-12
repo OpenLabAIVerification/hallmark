@@ -23,3 +23,28 @@ Measure a cold local run and the positive path by stage. Keep preparation, fit, 
 ## Optional fresh SASH measurement
 
 Avoid combining old proving and new verification as if timed together. Reproduce the pinned 23-segment case on one existing H100 with CUDA 13.2 Update 2. Compare SIMD and generated CUDA constraint kernels on identical locally regenerated witnesses. This is a separate build identity. The 12.x container recipes and H200 worker remain unchanged. Adapt only scratch paths and device selection in the staged scripts. Fail on digest drift in the original inputs, an arithmetic or root mismatch, fallback, missing segments, unequal SIMD and CUDA proofs or a failed fresh Mac verification. Preserve both the small aligned check and the original worker gates. No model or witness upload. An optional caller cache supplies only the public reference archive. Use one allocation up to 24 CPUs, 192 GiB, 7,200 seconds, one CPU/CUDA comparison and no automatic retries under the campaign limit. No paid job or TEE.
+
+### Cross-platform preparation amendment
+
+The first H100 host stopped after 1,098 allocated seconds, before proving.
+The x86-64 CPU's independently fitted attention ranges failed the enrolled
+SHA-256 check. The failing file stayed in temporary storage. The differing
+coordinates and numeric cause are unknown. This is a failed attempt at
+recalibration, even if a subsequent proof with supplied ranges succeeds.
+
+For the next job, separate fitting from quantized inference. Use only the
+numeric ranges the Mac regenerated from the eight public calibration texts.
+Both staging and witness generation require the original case digest
+`000b9347aac7889340f952b15457f6a7357001ce432add95e0ba920f6d3e04fc`.
+Keep the default Mac fitting path. Compare the node's regenerated integer
+arrays with the Mac before committing to a new full build. Do not copy
+witnesses or weights between hosts. Keep all proof roster, verifier and
+arithmetic checks above. Charge the failed preparation and short comparison
+against the same allocation limit. Report preparation with supplied
+calibration separately from calibration itself.
+
+[The short comparison](../../research/evidence/sash-preparation-2026-12-12.json)
+passed. All 1,889 witness array files matched by SHA-256 across the two
+machines. This checks software reproduction with enrolled numeric ranges.
+Manifests were excluded from this file comparison. Full proving and fresh
+caller verification are separate gates.

@@ -1,0 +1,163 @@
+{
+  "authority_sha256": "6edcbaea93336d306ef2f220241893f4e2f2fcf5eae11ceaa9449ceb0a0e73e7",
+  "authorization": "Public inputs only. Owner authorized existing allocation and local Mac with ungated TinyLlama Apache-2.0 files. No redistribution.",
+  "cap_usd": 0,
+  "case_sha256": "2ca533976d119b656a987bd1750472132b22abb71eb59593b64f53413eb70075",
+  "charged_usd": 0,
+  "date": "2026-12-12",
+  "initial": {
+    "actual_calibration_sha256": null,
+    "attempt": "Fresh calibration in the Linux CPU harness after the generated CUDA build. No proof attempted.",
+    "calibration_sha256_expected": "000b9347aac7889340f952b15457f6a7357001ce432add95e0ba920f6d3e04fc",
+    "cpus": 24,
+    "elapsed_seconds": 1098,
+    "exit_code": 1,
+    "host": "NVIDIA H100 80GB HBM3, 580.196.07, 9.0, 81559 MiB",
+    "host_gib": 192,
+    "max_seconds": 4200,
+    "reason": "calibration differs from enrolled case",
+    "stage_manifest_sha256": "f711b29586d1b11e36276b665d16e4c1440e0b340d1b84224555d5fd6cb6ff6e",
+    "staged": {
+      "Makefile": "ba0a89c7eead43d7d37d3dfdeb882e3993cde17ee7dcdea61b8ca4e039d7e9de",
+      "benchmark.py": "2065e9198060ef7bfe7ab41d3b438924761cd0ebb853991a542a0ca4423adab7",
+      "generate.py": "e3db66607ed34821b8d6b223091dfacd0e7e091e631e3cc6621faa9c2a6e787d",
+      "kernel-params-inventory.json": "d4afbc2edbd16bc2b65a3f521f44a06f46374864c2a7e24811dfc184fc3f0e5c",
+      "kernel-params.tar.gz": "9d08e084b6a1ccb427fecdb93287da0c6e179f23c673e8afe81cbd8424b91216",
+      "research/probes/flashprove/slurm/cuda13-linux.lock": "63151f63b69c9e1bebddb88b401005e4f5821a45beb7ad412667803a820bed87",
+      "research/probes/sash/check_exact_gemm.py": "36c350dd6c128254d68656c61b1fb22ee06f4474682993747f88b7eeda92189a",
+      "research/probes/sash/check_response.py": "61f96f4f4a051ab29a0516535fd219bb5e27dd022bc0c8c99b21d8c6d9f38ee6",
+      "research/probes/sash/exact-gemm.patch": "fee63bfa895089e063fab5b7a03f98e3d443def158fa9b9ab4131450295da97e",
+      "research/probes/sash/kernel-guard.patch": "14479c354b930604c0e971b0decfd9d9a24d2d74b79725331a762a1dabef0b31",
+      "research/probes/sash/prepare_native.py": "821b88fea80efa0cdd9fd9459273c6a37f0835804693212e2b062b70f8a965f2",
+      "research/probes/sash/prove_response.py": "c1639a52c57563a09860872f1bc0327402b2b874dc59f141542243190d84d5e6",
+      "research/probes/sash/response-case.json": "2ca533976d119b656a987bd1750472132b22abb71eb59593b64f53413eb70075",
+      "research/probes/sash/response-plan.txt": "8898508ec4f300b7c7bfae18bc1abf6bf12b4c2863d12e601367f5931705a1d6",
+      "research/probes/sash/slurm/inputs.py": "614a983b0d550249eb8d359199415cc2deb1369e050ff5ddb291874af54894f9",
+      "research/probes/sash/slurm/run.sh": "d6c6316b87f4d3180e28e6c8012d62d804ec9bf7b7077bdc4c9441c36f4c598d",
+      "research/probes/sash/slurm/tools.lock": "feb000424828aac3783992020406797f5df3e9c5c2f928156f04f29ee2dcfd9e",
+      "scripts/run_e2e.py": "603c385aa1fffbc6581aeec23f58db7b696cde2e971c121e47cc3b483289ad7d",
+      "scripts/run_llm_e2e.py": "6f16eebb4a65b70a85ecd0ea1a51a2856b4d5f8217f5a4ab9b7d8754d8f292c9"
+    },
+    "time_sha256": "b89f7c5d88faf33dd159c592c9937266c3659b705d2e59cd6634bd9323d9cac0",
+    "tools": [
+      "nvcc: NVIDIA (R) Cuda compiler driver",
+      "Copyright (c) 2005-2026 NVIDIA Corporation",
+      "Built on Fri_May_08_10:53:34_AM_PDT_2026",
+      "Cuda compilation tools, release 13.2, V13.2.86",
+      "Build cuda_13.2.r13.2/compiler.37953736_0",
+      "cmake version 3.31.6",
+      "",
+      "CMake suite maintained and supported by Kitware (kitware.com/cmake).",
+      "rustc 1.90.0-nightly (e9182f195 2025-07-13)",
+      "cargo 1.90.0-nightly (eabb4cd92 2025-07-09)",
+      "g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+      "Copyright (C) 2025 Free Software Foundation, Inc.",
+      "This is free software; see the source for copying conditions.  There is NO",
+      "warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.",
+      "",
+      "uv 0.9.18"
+    ],
+    "witness_peak_rss_bytes": 7361187840,
+    "witness_wall_seconds": 15.57
+  },
+  "issue": 205,
+  "model": {
+    "files": {
+      "README.md": {
+        "bytes": 3196,
+        "sha256": "6f620f661ce3f8425b49301b64a642aa7451ce9fbd3b8115e899de59147121c8"
+      },
+      "config.json": {
+        "bytes": 608,
+        "sha256": "486bedda3a6988332e60d9638a09ca4b260d34ebcf1b19e22cf3b140b63d8fe9"
+      },
+      "generation_config.json": {
+        "bytes": 124,
+        "sha256": "18046d04f5bd8b4998095ecabdd17a1bf0053d9acdccead4a05be4a3575f3c5c"
+      },
+      "model.safetensors": {
+        "bytes": 2200119864,
+        "sha256": "6e6001da2106d4757498752a021df6c2bdc332c650aae4bae6b0c004dcf14933"
+      },
+      "special_tokens_map.json": {
+        "bytes": 551,
+        "sha256": "82d96d7a9e6ced037f12394b7ea6a5b02e6ca87e0d11edaa8d60d9be857ce7db"
+      },
+      "tokenizer.json": {
+        "bytes": 1842767,
+        "sha256": "bcd04f0eadf90287bd26e1a183ac487d8a141b09b06aecb7725bbdd343640f2e"
+      },
+      "tokenizer.model": {
+        "bytes": 499723,
+        "sha256": "9e556afd44213b6bd1be2b850ebbbd98f5481437a8021afaf58ee7fb1818d347"
+      },
+      "tokenizer_config.json": {
+        "bytes": 1289,
+        "sha256": "7b41ba7d0eb91e77914ca3dafde559ea3e19878769b7e68409e89bed5222e77a"
+      }
+    },
+    "id": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+    "licence": "Apache-2.0",
+    "revision": "fe8a4ea1ffedaf415f4da2f062534de366a451e6"
+  },
+  "purpose": "Measure whether the exact enrolled SASH witness can be regenerated on an H100 host. CPU-only extraction.",
+  "qualification": false,
+  "schema_id": "hallmark/sash-controls-preparation/1",
+  "source": {
+    "bytes": 2687784,
+    "revision": "eb95bfa887299d1637550228d42086c27cbb2b3b",
+    "sha256": "98f3fbdcb2359898804ce06752db29afd046452704dcc5722c6bf18801827abe",
+    "url": "https://codeload.github.com/sg-ai-safety-hub/zk-inference-prover/tar.gz/eb95bfa887299d1637550228d42086c27cbb2b3b"
+  },
+  "supplied": {
+    "arrays_compared": 1889,
+    "attempt": "Fresh x86-64 CPU extraction only. Original numeric ranges from the local Mac. Independent downloads. No witness transfer. Compare SHA-256 on all nonsummary files in each of 22 layer directories and the head.",
+    "boundary_sha256": "b3f8d87b08281630a4b411df4c369da63da35fb83128eed86edc2290ce2acf1c",
+    "calibration_sha256_expected": "000b9347aac7889340f952b15457f6a7357001ce432add95e0ba920f6d3e04fc",
+    "cpus": 8,
+    "differences": 0,
+    "elapsed_seconds": 117,
+    "exit_code": 0,
+    "generation": {
+      "answer_ids": [
+        1576,
+        7483,
+        310,
+        3444,
+        338,
+        3681,
+        29889,
+        2
+      ],
+      "calibration_reused": true,
+      "calibration_sha256": "000b9347aac7889340f952b15457f6a7357001ce432add95e0ba920f6d3e04fc",
+      "max_float_logit_difference": 2.9087066650390625e-05,
+      "passed": true,
+      "prompt": "Name the capital of France in one short sentence.",
+      "proof_produced": false,
+      "response": "The capital of France is Paris.",
+      "seconds": 51.744022220998886
+    },
+    "host": "NVIDIA H100 80GB HBM3, 580.196.07, 9.0, 81559 MiB",
+    "host_gib": 32,
+    "local_generation_sha256": "bddec6276366c78c0ff12aea09ac368f27e2e2c80a80957356fcb3d4664ffd43",
+    "max_seconds": 600,
+    "roster_sha256": "ae2eb3ee03bcff31e5ad1eaf15284b57bb6244af2c2d2cd1284f403aa05a7dfc",
+    "stage_manifest_sha256": "86212c19ee62bf26dfe5fea2d24c9062bb78e08e128c4d1f61da77ccc5813b5c",
+    "staged": {
+      "attn-ranges.json": "000b9347aac7889340f952b15457f6a7357001ce432add95e0ba920f6d3e04fc",
+      "precheck.sh": "963716a8b8e2717951322efad2f79c4bbdf8b51427d9e93323b2a160ed68a55a",
+      "research/probes/sash/check_exact_gemm.py": "36c350dd6c128254d68656c61b1fb22ee06f4474682993747f88b7eeda92189a",
+      "research/probes/sash/exact-gemm.patch": "fee63bfa895089e063fab5b7a03f98e3d443def158fa9b9ab4131450295da97e",
+      "research/probes/sash/prepare_native.py": "178c3af149e765add8387dad826fe2fbfde19c4e8604a8f9150e828dab187855",
+      "research/probes/sash/response-case.json": "2ca533976d119b656a987bd1750472132b22abb71eb59593b64f53413eb70075",
+      "research/probes/sash/slurm/inputs.py": "614a983b0d550249eb8d359199415cc2deb1369e050ff5ddb291874af54894f9",
+      "scripts/run_e2e.py": "603c385aa1fffbc6581aeec23f58db7b696cde2e971c121e47cc3b483289ad7d",
+      "scripts/run_llm_e2e.py": "6f16eebb4a65b70a85ecd0ea1a51a2856b4d5f8217f5a4ab9b7d8754d8f292c9",
+      "uv.lock": "299cbe4d0badcad36d7e8339207d4186678c9b39a569382d438a5cc551911a70"
+    },
+    "time_sha256": "3ee61ce52401ecc4219b42df84e143f536cc77c030740c0b5362a9b0166b46d5",
+    "witness_peak_rss_bytes": 12278194176,
+    "witness_wall_seconds": 56.99
+  }
+}

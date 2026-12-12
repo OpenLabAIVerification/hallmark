@@ -6,6 +6,7 @@ import os
 import tempfile
 from pathlib import Path
 
+import composed_input
 import run_llm_gpu as gpu
 import run_zkprobe as zk
 from run_llm_e2e import require
@@ -38,8 +39,12 @@ FILES = (
 )
 
 
-def prepare(out, cache):
+def prepare(out, cache, calibration):
+    expected = composed_input.case()["calibration_sha256"]
+    ranges = read_regular(calibration, 1 << 20)
+    require(hashlib.sha256(ranges).hexdigest() == expected, "changed enrolled calibration")
     stage(out, FILES)
+    write_new(out / "attn-ranges.json", ranges)
     with tempfile.TemporaryDirectory(dir=out) as name:
         work = Path(name)
         for local, filename, pin in [
@@ -56,7 +61,9 @@ def prepare(out, cache):
                 ]
                 json_new(work / "proof-inventory.json", pin["members"])
             zk.acquire(zk.RELEASE + filename, work / local, pin, cache / local if cache else None)
-        gpu.kernel_parameters(work, out)
+        gpu.kernel_parameters(work, work)
+        for name in ("kernel-params.tar.gz", "kernel-params-inventory.json"):
+            (work / name).rename(out / name)
     # Rebase the two worker paths onto a private job directory. Keep the H200 scripts unchanged.
     generator = (ROOT / SASH / "generate_kernels.py").read_text()
     require(
@@ -73,6 +80,7 @@ def prepare(out, cache):
     manifest = out / "stage.sha256"
     with manifest.open("a") as f:
         for name in (
+            "attn-ranges.json",
             "generate.py",
             "benchmark.py",
             "kernel-params.tar.gz",
@@ -84,8 +92,10 @@ def prepare(out, cache):
 
 
 if __name__ == "__main__":
+    calibration = os.getenv("SASH_CALIBRATION")
+    require(calibration, "set SASH_CALIBRATION to the enrolled Mac attn-ranges.json")
     (ROOT / "runs").mkdir(exist_ok=True)
     out = Path(tempfile.mkdtemp(dir=ROOT / "runs", prefix="sash-stage-"))
     print("Outputs:", out, flush=True)
     cache = os.getenv("ZKPROBE_INPUTS")
-    print("Manifest SHA-256", prepare(out, Path(cache) if cache else None))
+    print("Manifest SHA-256", prepare(out, Path(cache) if cache else None, Path(calibration)))
