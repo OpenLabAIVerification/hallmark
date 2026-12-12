@@ -38,6 +38,7 @@ def test_roles_and_canonical_call_boundaries():
     pair, expected, _ = case()
     call = ToolCall(name="list", arguments='["hi", "é"]')
     tool = pair.model_copy(update={"calls": (call,)})
+    assert type(tool).decode(tool.encode()) == tool
     assert tool.roles()[0] == pair.opening.prompt.encode()
     assert json.loads(tool.roles()[1]) == [pair.opening.response, [["list", call.arguments]]]
     assert json.loads(tool.state())["reply"] == json.loads(tool.roles()[1])
@@ -49,6 +50,7 @@ def test_roles_and_canonical_call_boundaries():
         change(pair, prompt="é" * 193),
         change(pair, response="x" * (ROLE_BYTES - 6)),
         pair.model_copy(update={"calls": (call,) * 5}),
+        pair.model_copy(update={"calls": {call}}),
     ]:
         with pytest.raises(HallmarkError):
             bad.roles()
@@ -100,9 +102,31 @@ def test_circuit_does_not_specialize_on_prompt_or_verdict():
 def test_enrollment_rejects_duplicate_padding_and_missing_role():
     _, _, model = case()
     a, b = model.terms
-    for terms in [(a, a, b), (b, a), (a, (0, b[1], 1)), (a, (1, 257, 2)), (a, (1, 257**3, -128))]:
+    assert TrigramReadout.decode(model.encode()) == model
+    for terms in [
+        (a, a, b),
+        (b, a),
+        {a, b},
+        (a, (True, b[1], 1)),
+        (a, (0, b[1], 1)),
+        (a, (1, 257, 2)),
+        (a, (1, 257**3, -128)),
+    ]:
         with pytest.raises(ValidationError):
             TrigramReadout.model_validate(model.model_copy(update={"terms": terms}))
+
+
+def test_same_terms_are_not_interchangeable_enrollments(tmp_path):
+    pair, expected, model = case()
+    other = model.model_copy(update={"training": b"x" * 32})
+    with pytest.raises(ValueError, match="different classifier enrollment"):
+        pc.proof_pair(
+            tmp_path / "attempt",
+            other,
+            pair,
+            expected,
+            (b"", {"classifier": model.identity().hex()}),
+        )
 
 
 def test_reviewed_lineages_and_split():

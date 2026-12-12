@@ -2,8 +2,8 @@
 #pragma once
 #include "integer.h"
 #if defined(HLY_CUDA)
+#include <cuda_runtime.h>
 #include <cublas_v2.h>
-#include <cuda_runtime_api.h>
 #elif defined(__APPLE__)
 #define ACCELERATE_NEW_LAPACK
 #include <Accelerate/Accelerate.h>

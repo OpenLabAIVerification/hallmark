@@ -31,20 +31,7 @@ for n in cublasLt cublas cudart; do ln -s "lib$n.so.13" "$lib/lib$n.so"; done
 chmod -R go-w "$cuda"
 "$cuda/nvidia/cu13/bin/nvcc" --version | tee "$out/nvcc"
 grep -q V13.2.86 "$out/nvcc"
-# Provide the C++ CUDA runtime overloads to the host compiler only for the GPU target.
-# Keep the CPU build and the frozen program sources identical on both machines.
-export HOST_CXX
-HOST_CXX=$(command -v g++)
-mkdir compiler
-cat > compiler/g++ <<'CXX'
-#!/bin/bash
-for arg in "$@"; do
-  if [[ $arg == -DHLY_CUDA ]]; then exec "$HOST_CXX" -include cuda_runtime.h "$@"; fi
-done
-exec "$HOST_CXX" "$@"
-CXX
-chmod 700 compiler/g++
-PATH=$PWD/compiler:$PATH python3 -I "$here/build.py" "$PWD/src" "$cuda/nvidia/cu13" "$cuda/bin/uv"
+python3 -I "$here/build.py" "$PWD/src" "$cuda/nvidia/cu13" "$cuda/bin/uv"
 "$cuda/bin/uv" pip freeze -p venv/bin/python > "$out/export-versions.txt"
 venv/bin/python -I "$here/export.py" model.safetensors table.bin | tee "$out/export.json"
 sha256sum --strict -c table.sha256

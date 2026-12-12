@@ -36,8 +36,10 @@ def test_sequence_has_two_ordered_markers_no_truncation_or_boolean_tokens():
 
 def test_native_is_not_a_free_threshold_or_weight_choice():
     _, _, head = hly.fixture()
+    assert LayaReadout.decode(head.encode()) == head
     for change in (
         dict(threshold=0),
+        dict(coefficients=[False, *head.coefficients[1:]]),
         dict(coefficients=(0,) * 1025),
         dict(training=b"x"),
         dict(coefficients=(1,) * 1025),

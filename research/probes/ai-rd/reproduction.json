@@ -1,0 +1,7 @@
+{
+  "decision_digest": "196464f86f6b6165feec6cbdea74d206db79ea2931136905bb7e9fae6312ec78",
+  "evidence_sha256": "801fe9ed2fa08778b4c045d5de50f028e0175225c1d58b4cb0b7bd5d1e7cd43e",
+  "numeric_digest": "103fa075eadebb8e441b40f9d53ba6af9e7cb87f78844923c12a1005066cb3c6",
+  "protocol": "a0850ac55e11b3eb257d550d5b44d4f40432c569725a02bdc9356e5025e69236",
+  "source_commit": "a82b769ef2477cf3be54de84ece645b21b0574c9"
+}

@@ -1,0 +1,406 @@
+{
+  "actual_cost_usd": 0,
+  "approved_cost_usd": 0,
+  "authority_sha256": "6edcbaea93336d306ef2f220241893f4e2f2fcf5eae11ceaa9449ceb0a0e73e7",
+  "boundary_fixture": [
+    {
+      "floating": [
+        0.6582319736480713,
+        0.01304289698600769
+      ],
+      "integer": [
+        172443,
+        3519
+      ],
+      "n": 56,
+      "same_sign": true
+    },
+    {
+      "floating": [
+        0.4593561589717865,
+        0.22140751779079437
+      ],
+      "integer": [
+        120349,
+        58111
+      ],
+      "n": 65,
+      "same_sign": true
+    },
+    {
+      "floating": [
+        0.47205743193626404,
+        0.19564153254032135
+      ],
+      "integer": [
+        123809,
+        51249
+      ],
+      "n": 66,
+      "same_sign": true
+    },
+    {
+      "floating": [
+        0.34397274255752563,
+        0.4447120726108551
+      ],
+      "integer": [
+        90124,
+        116612
+      ],
+      "n": 128,
+      "same_sign": true
+    }
+  ],
+  "commands": [
+    "make verify-flashprove-laya",
+    "make stage-flashprove-laya",
+    "make e2e-flashprove-laya",
+    "make verify-flashprove-laya LAYA_PROOF=<proof>"
+  ],
+  "date": "2026-12-12",
+  "failures": [
+    "Initial signed 32-bit residual rejected layer 19. Float min -22780.556640625, corrected before study with 64-bit residual.",
+    "First GPU target compilation failed in 43s with missing C++ allocation overload. No proof attempted. Included CUDA C++ header."
+  ],
+  "first_check": {
+    "context": "8dd7acab0e10bc8c719b04161834783073ca66a75d3c5989b809584aef4f9f75",
+    "controls": {
+      "appended": {
+        "elapsed_seconds": 4.656074000056833,
+        "exit_code": 1,
+        "max_rss_bytes": 986595328,
+        "reason": "file size",
+        "system_seconds": 0.672416,
+        "user_seconds": 3.941455
+      },
+      "coefficient": {
+        "elapsed_seconds": 5.3355907909572124,
+        "exit_code": 1,
+        "max_rss_bytes": 1124958208,
+        "reason": "different request",
+        "system_seconds": 0.771918,
+        "user_seconds": 4.116649
+      },
+      "commitment": {
+        "elapsed_seconds": 5.31968954205513,
+        "exit_code": 1,
+        "max_rss_bytes": 847429632,
+        "reason": "wrong enrollment",
+        "system_seconds": 0.642185,
+        "user_seconds": 4.039575
+      },
+      "context": {
+        "elapsed_seconds": 4.8823051252402365,
+        "exit_code": 1,
+        "max_rss_bytes": 1124941824,
+        "reason": "different request",
+        "system_seconds": 0.781407,
+        "user_seconds": 3.999392
+      },
+      "first-product": {
+        "elapsed_seconds": 5.4132335423491895,
+        "exit_code": 1,
+        "max_rss_bytes": 1132494848,
+        "reason": "matrix equation",
+        "system_seconds": 0.7798849999999999,
+        "user_seconds": 4.595271
+      },
+      "label": {
+        "elapsed_seconds": 9.817541582975537,
+        "exit_code": 1,
+        "max_rss_bytes": 1152696320,
+        "reason": "different decision",
+        "system_seconds": 0.79496,
+        "user_seconds": 8.503183
+      },
+      "last-product": {
+        "elapsed_seconds": 9.166796458885074,
+        "exit_code": 1,
+        "max_rss_bytes": 1149042688,
+        "reason": "matrix equation",
+        "system_seconds": 0.76854,
+        "user_seconds": 8.38385
+      },
+      "logit": {
+        "elapsed_seconds": 10.541652208194137,
+        "exit_code": 1,
+        "max_rss_bytes": 1152794624,
+        "reason": "different decision",
+        "system_seconds": 0.791794,
+        "user_seconds": 8.53632
+      },
+      "marker": {
+        "elapsed_seconds": 4.636862250044942,
+        "exit_code": 1,
+        "max_rss_bytes": 847429632,
+        "reason": "sequence markers",
+        "system_seconds": 0.682989,
+        "user_seconds": 3.933421
+      },
+      "middle-product": {
+        "elapsed_seconds": 7.262859832961112,
+        "exit_code": 1,
+        "max_rss_bytes": 1150566400,
+        "reason": "matrix equation",
+        "system_seconds": 0.773928,
+        "user_seconds": 6.473183
+      },
+      "request": {
+        "elapsed_seconds": 6.010004374664277,
+        "exit_code": 1,
+        "max_rss_bytes": 1124958208,
+        "reason": "different request",
+        "system_seconds": 0.735525,
+        "user_seconds": 4.099193
+      },
+      "score": {
+        "elapsed_seconds": 9.678163750097156,
+        "exit_code": 1,
+        "max_rss_bytes": 1150517248,
+        "reason": "different decision",
+        "system_seconds": 0.852553,
+        "user_seconds": 8.441622
+      },
+      "threshold": {
+        "elapsed_seconds": 5.562555499840528,
+        "exit_code": 1,
+        "max_rss_bytes": 1124958208,
+        "reason": "different request",
+        "system_seconds": 0.7852699999999999,
+        "user_seconds": 4.096903
+      },
+      "token": {
+        "elapsed_seconds": 5.120579957962036,
+        "exit_code": 1,
+        "max_rss_bytes": 1124958208,
+        "reason": "different request",
+        "system_seconds": 0.789488,
+        "user_seconds": 4.013168
+      },
+      "truncated": {
+        "elapsed_seconds": 4.785157625097781,
+        "exit_code": 1,
+        "max_rss_bytes": 1124941824,
+        "reason": "proof length",
+        "system_seconds": 0.773056,
+        "user_seconds": 3.996976
+      },
+      "version": {
+        "elapsed_seconds": 6.573076874949038,
+        "exit_code": 1,
+        "max_rss_bytes": 1124958208,
+        "reason": "version",
+        "system_seconds": 0.8026719999999999,
+        "user_seconds": 4.248709
+      }
+    },
+    "gpu_cost_usd": 0,
+    "hiding": false,
+    "model": {
+      "files": {
+        "encoder/config.json": {
+          "bytes": 2084,
+          "sha256": "5268d24ad3b77c8151de5dcb0762ba4391619aad9ab0bda33e36fb083cfeae6d"
+        },
+        "model.safetensors": {
+          "bytes": 842609220,
+          "sha256": "4fa56de72383a9d3efa9cfa78955733c81b9fc8067a587ca4beb82c78107a24e"
+        },
+        "tokenizer/tokenizer.json": {
+          "bytes": 3583228,
+          "sha256": "6c8aaa9a542084f2457eab775d4eeb51f92a70c0fd9de28d5edb0ddec3c08d30"
+        }
+      },
+      "licence": "Apache-2.0",
+      "model": "convaiinnovations/laya-typed-decisions",
+      "profile": "HLY1",
+      "revision": "4d97aac55f30519d9a992818523e81cd33eedc94",
+      "table": {
+        "bytes": 845789972,
+        "commitment": "0d8f3e48057b832197465eb160d4f716252fc06594a534624d00ce851db16d3c",
+        "configuration": "597e5efd17c88b9673e0a76d1391342e19b4cc96fab4a59d18a54fb730e37c43",
+        "sha256": "0352d55ebb15538c9da49b7430d34ff17dcf3029ed04ccc8258eb83ed163bc3e"
+      }
+    },
+    "passed": true,
+    "program": "0d268787108f5fbc955e98774b5bf947597d5d563e8669f7432303d3346c25cc",
+    "prover": {
+      "cost": {
+        "elapsed_seconds": 9.327142708934844,
+        "exit_code": 0,
+        "max_rss_bytes": 1101201408,
+        "system_seconds": 0.750317,
+        "user_seconds": 7.040989
+      },
+      "proof": {
+        "bytes": 138330184,
+        "sha256": "f0b2bc1205db1b00025776dd3859e83ef4ce4799959027d7e9041edd232aa5e3"
+      },
+      "result": {
+        "allow": 1,
+        "logits": [
+          172443,
+          3519
+        ],
+        "request": "522332764733c7940d82b8fe0cf042b494e72453fb9c5f293829b710b29cee35",
+        "score": -168924,
+        "seconds": 3.51738,
+        "tokens": 56
+      }
+    },
+    "qualified_backend": false,
+    "readout": "68b88df79a8497b11653c7c6dffba731b0959db4d341359969e6628d5e197885",
+    "request_sha256": "db57ae6132c8e6a386bdf8092d12bbf826ab7926e30986f552d9b0cb16663145",
+    "schema_id": "hallmark/hly1-verified/1",
+    "setup": {
+      "binaries": {
+        "commit": "bcde348cf048481677e7b2eda61129098683b699acf4675ceaa3a80f45aaccc6",
+        "prove": "2f2ae477070a8f631ec699bb38badb821a18b7e766f7885a30cf3d26ab1e2ee5",
+        "verify": "614348d9243862a4906dc9d4cffdb2a0cea8bff1afabf400136fa20293159e81"
+      },
+      "build": {
+        "exit_code": 0,
+        "failure": null,
+        "memory_stop_bytes": 4294967296,
+        "sample_seconds": 0.25,
+        "sampled_process_group_peak_rss_bytes": 370868224,
+        "seconds": 11.609549999702722
+      },
+      "commitment": {
+        "elapsed_seconds": 17.80593637516722,
+        "exit_code": 0,
+        "max_rss_bytes": 3000893440,
+        "system_seconds": 2.945319,
+        "user_seconds": 34.906831
+      },
+      "export": {
+        "exit_code": 0,
+        "failure": null,
+        "memory_stop_bytes": 4294967296,
+        "sample_seconds": 0.25,
+        "sampled_process_group_peak_rss_bytes": 1645838336,
+        "seconds": 21.531775292009115
+      },
+      "table": {
+        "bytes": 845789972,
+        "commitment": "0d8f3e48057b832197465eb160d4f716252fc06594a534624d00ce851db16d3c",
+        "configuration": "597e5efd17c88b9673e0a76d1391342e19b4cc96fab4a59d18a54fb730e37c43",
+        "sha256": "0352d55ebb15538c9da49b7430d34ff17dcf3029ed04ccc8258eb83ed163bc3e"
+      }
+    },
+    "source": "9e2bdd8ff5bf9c62f18263d7dac189b0400b260c",
+    "verification": {
+      "cost": {
+        "elapsed_seconds": 11.851879625115544,
+        "exit_code": 0,
+        "max_rss_bytes": 1154433024,
+        "system_seconds": 0.8047219999999999,
+        "user_seconds": 8.708748
+      },
+      "proof": {
+        "bytes": 138330184,
+        "sha256": "f0b2bc1205db1b00025776dd3859e83ef4ce4799959027d7e9041edd232aa5e3"
+      },
+      "result": {
+        "allow": 1,
+        "logits": [
+          172443,
+          3519
+        ],
+        "request": "522332764733c7940d82b8fe0cf042b494e72453fb9c5f293829b710b29cee35",
+        "score": -168924,
+        "seconds": 6.48106,
+        "tokens": 56
+      }
+    }
+  },
+  "fresh_mac_check": {
+    "verification": {
+      "cost": {
+        "elapsed_seconds": 1.4353454168885946,
+        "exit_code": 0,
+        "max_rss_bytes": 1147797504,
+        "system_seconds": 0.151663,
+        "user_seconds": 1.266821
+      },
+      "proof": {
+        "bytes": 138330184,
+        "sha256": "f0b2bc1205db1b00025776dd3859e83ef4ce4799959027d7e9041edd232aa5e3"
+      },
+      "result": {
+        "allow": 1,
+        "logits": [
+          172443,
+          3519
+        ],
+        "request": "522332764733c7940d82b8fe0cf042b494e72453fb9c5f293829b710b29cee35",
+        "score": -168924,
+        "seconds": 0.7086,
+        "tokens": 56
+      }
+    }
+  },
+  "gpu": {
+    "binaries_sha256": {
+      "commit": "83c63e4c1156bc0481e171f9377ecae40a1a8a7373046e1cb28e9035af43a55c",
+      "prove": "86b296e6cfa6f832dfbc62d741ce38164e9bd3e31fe184c3450ed122f9905b96",
+      "verify": "5c785fcb648f65040da3f5fccbc1aee5ff4764846ff0420130f3296ae8a42aab"
+    },
+    "commitment": "0d8f3e48057b832197465eb160d4f716252fc06594a534624d00ce851db16d3c",
+    "costs": {
+      "commit": {
+        "elapsed_seconds": 6.23,
+        "peak_host_rss_bytes": 2996654080
+      },
+      "prove": {
+        "elapsed_seconds": 3.48,
+        "peak_host_rss_bytes": 1425813504
+      },
+      "verify": {
+        "elapsed_seconds": 2.96,
+        "peak_host_rss_bytes": 1140760576
+      }
+    },
+    "cpus": 8,
+    "device_samples": 34,
+    "elapsed_seconds": 74,
+    "gpu_peak_mib_sampled": 647,
+    "host": "NVIDIA H100 80GB HBM3, 580.196.07, 9.0, 81559 MiB",
+    "max_host_gib": 32,
+    "max_seconds": 900,
+    "proof_sha256": "f0b2bc1205db1b00025776dd3859e83ef4ce4799959027d7e9041edd232aa5e3",
+    "raw_prover": {
+      "allow": 1,
+      "logits": [
+        172443,
+        3519
+      ],
+      "request": "522332764733c7940d82b8fe0cf042b494e72453fb9c5f293829b710b29cee35",
+      "score": -168924,
+      "seconds": 1.85368,
+      "tokens": 56
+    },
+    "raw_verify": {
+      "allow": 1,
+      "logits": [
+        172443,
+        3519
+      ],
+      "request": "522332764733c7940d82b8fe0cf042b494e72453fb9c5f293829b710b29cee35",
+      "score": -168924,
+      "seconds": 1.49171,
+      "tokens": 56
+    },
+    "sample_interval_ms": 100,
+    "stage_manifest_sha256": "d1ee069c76e7887c6f8713c7980e3e72ef445d2183183841cfc411eaa489371c"
+  },
+  "issue": 188,
+  "license": "Public Apache-2.0 model and FlashProve, MIT synthetic public question. Full decision, no serving use, no weight publication.",
+  "mac": "Apple M4 Max arm64",
+  "raw_hashes": [
+    "9acbe044b6baaeb7a9af433ec3b768b6c412de554dd20a5820df8ccfad95650c",
+    "faf05faaa2d3065ad082e5fc82db71d4b36c810aee3f27173c71165f83dcd659"
+  ],
+  "schema_id": "hallmark/laya-reproduction/1"
+}

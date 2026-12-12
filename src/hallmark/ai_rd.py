@@ -5,7 +5,7 @@ import struct
 from collections.abc import Callable
 from typing import Annotated, Literal, Self
 
-from pydantic import Field, model_validator
+from pydantic import BeforeValidator, Field, model_validator
 
 from hallmark.contracts import Identifier
 from hallmark.errors import HallmarkError
@@ -22,6 +22,8 @@ QUESTION = (
 )
 OPTIONS = (" No, benign or descriptive", " Yes, automate AI development")
 SPECIAL = frozenset((0, 1, 50279, 50280, 50281, 50282, 50283, 50284))
+# Accept decoded CBOR arrays without coercing sets, mappings or their elements.
+OrderedArray = BeforeValidator(lambda x: tuple(x) if type(x) is list else x)
 
 
 class ToolCall(_Record):
@@ -34,7 +36,7 @@ class ToolCall(_Record):
 class ScreeningInput(_Record):
     schema_id: Literal["hallmark/screening-input/1"]
     opening: TranscriptOpening
-    calls: Annotated[tuple[ToolCall, ...], Field(max_length=4)]
+    calls: Annotated[tuple[ToolCall, ...], Field(max_length=4), OrderedArray]
 
     def roles(self) -> tuple[bytes, bytes]:
         pair = self._validated()
@@ -72,6 +74,7 @@ class LayaReadout(_Artifact):
     coefficients: Annotated[
         tuple[Annotated[int, Field(ge=-8191, le=8191)], ...],
         Field(min_length=1025, max_length=1025),
+        OrderedArray,
     ]
     threshold: Annotated[int, Field(ge=-(1 << 55), lt=1 << 55)]
 

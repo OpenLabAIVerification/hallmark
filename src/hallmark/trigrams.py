@@ -4,7 +4,7 @@ from typing import Annotated, Literal, Self
 
 from pydantic import Field, model_validator
 
-from hallmark.ai_rd import ROLE_BYTES, ScreeningInput
+from hallmark.ai_rd import ROLE_BYTES, OrderedArray, ScreeningInput
 from hallmark.contracts import Int8
 from hallmark.errors import HallmarkError
 from hallmark.manifests import Digest32, _Artifact
@@ -32,8 +32,9 @@ class TrigramReadout(_Artifact):
     training: Digest32
     # (role, packed trigram, coefficient), lexicographic by role and trigram
     terms: Annotated[
-        tuple[tuple[Annotated[int, Field(ge=0, le=1)], int, Int8], ...],
+        tuple[Annotated[tuple[Annotated[int, Field(ge=0, le=1)], int, Int8], OrderedArray], ...],
         Field(min_length=2, max_length=256),
+        OrderedArray,
     ]
     threshold: Annotated[int, Field(ge=-32513, le=32513)]
 

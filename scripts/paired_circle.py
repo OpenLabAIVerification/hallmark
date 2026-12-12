@@ -148,6 +148,11 @@ def proof_pair(out, model, pair, expected, enrolled=None):
     score = model.score(pair)
     public = model.public(pair, expected, score, int(score < model.threshold))
     enrollment, evidence = enrolled or enroll(out, model, public)
+    require(
+        evidence["classifier"] == model.identity().hex()
+        and evidence["enrollment_sha256"] == digest(enrollment),
+        "different classifier enrollment",
+    )
     start = time.monotonic()
     c = circuit(model, public)
     raw = encode(c.program())

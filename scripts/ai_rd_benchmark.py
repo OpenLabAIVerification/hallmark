@@ -26,6 +26,33 @@ from hallmark.wire import H
 ROOT = data.ROOT
 STUDY = data.STUDY
 PROTOCOL = STUDY / "protocol.json"
+REPRODUCTION = STUDY / "reproduction.json"
+
+
+def numeric_digest(models):
+    compact, encoder = models
+    return H(
+        "classifier",
+        [
+            "ai-rd/1/frozen-coefficients",
+            [list(term) for term in compact.terms],
+            compact.threshold,
+            list(encoder.coefficients),
+            encoder.threshold,
+        ],
+    ).hex()
+
+
+def decision_digest(scores, adaptive):
+    rows = [
+        [
+            r["id"],
+            *(r["scores"][k] for k in ("compact", "laya", "native")),
+            *(r["block"][k] for k in study.NAMES),
+        ]
+        for r in scores
+    ]
+    return H("review", ["ai-rd/1/outputs", rows, adaptive]).hex()
 
 
 def protocol():
@@ -44,6 +71,8 @@ def protocol():
         ROOT / "research/proposals/ai-rd-v1/design.md",
         ROOT / "docs/decisions/0105-paired-screening.md",
         ROOT / "docs/decisions/0104-opened-laya.md",
+        ROOT / "docs/decisions/0106-screening-reproduction.md",
+        REPRODUCTION,
         ROOT / "uv.lock",
         ROOT / "research/AUTHORITY.json",
         STUDY / "admission.json",
@@ -260,9 +289,13 @@ def run(out, source, fit_only=False):
         ],
     )
     models = study.heads(fit, levels, training)
+    previous = json.loads(REPRODUCTION.read_bytes())
+    require(numeric_digest(models) == previous["numeric_digest"], "frozen heads changed")
     enrollment = dict(thresholds=levels, training=training.hex(), fit_sha256=sha(out / "fit.json"))
     for name, head in zip(("compact", "laya"), models, strict=True):
-        write_new(out / (name + ".cbor"), head.encode())
+        path = out / (name + ".cbor")
+        write_new(path, head.encode())
+        require(type(head).decode(read_regular(path, 65536)) == head, "head readback failed")
         enrollment[name] = head.identity().hex()
     json_new(out / "frozen.json", enrollment)
     print("Frozen heads", enrollment["compact"], enrollment["laya"], flush=True)
@@ -279,6 +312,10 @@ def run(out, source, fit_only=False):
         require(row["scores"]["compact"] == models[0].score(r.pair()), "compact export drift")
         scores.append(row)
     adaptive = feedback(group("adaptive"), models, batch)
+    require(
+        decision_digest(scores, adaptive) == previous["decision_digest"],
+        "frozen predictions changed",
+    )
     check()
     require(
         frozen == sha(out / "frozen.json")
