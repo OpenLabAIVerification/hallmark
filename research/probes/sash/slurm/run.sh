@@ -14,7 +14,7 @@ mkdir "$HOME" "$TMPDIR"
 finish() {
   rc=$?
   set +e
-  for f in kernel-build.json protocol.json inventory.json native/generation.json; do
+  for f in kernel-generation.json kernel-build.json protocol.json inventory.json native/generation.json; do
     if [[ -f $f ]]; then cp "$f" "$out/${f##*/}"; fi
   done
   if [[ -f native/commands.json ]]; then cp native/commands.json "$out/witness-commands.json"; fi

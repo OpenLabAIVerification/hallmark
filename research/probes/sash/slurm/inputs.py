@@ -45,7 +45,9 @@ def model():
 
 def job():
     witness_archive(ROOT / "native", CASE, ROOT)
-    build = json.loads(Path("kernel-build.json").read_bytes())
+    # Keep the generator's report intact. The final report also binds both binaries.
+    generated = (ROOT / "kernel-build.json").rename(ROOT / "kernel-generation.json")
+    build = json.loads(generated.read_bytes())
     build["binaries"] = {name: sha(ROOT / name) for name in ("zk-prover-simd", "zk-prover-cuda")}
     write_json(ROOT / "kernel-build.json", build)
     expected = dict(

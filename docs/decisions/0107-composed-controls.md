@@ -48,3 +48,15 @@ passed. All 1,889 witness array files matched by SHA-256 across the two
 machines. This checks software reproduction with enrolled numeric ranges.
 Manifests were excluded from this file comparison. Full proving and fresh
 caller verification are separate gates.
+
+### Packaging correction
+
+The [second job](../../research/evidence/sash-packaging-2026-12-12.json)
+stopped after 1,217 allocated seconds. Both builds and the witness succeeded,
+then exclusive creation of the final kernel report failed because the
+generator had used the same filename. No response proof was produced.
+Preserve the original generation report separately before binding both
+executables. A regression test reproduces this handoff. The local packaging
+check unpacked and rehashed all 1,917 members. All 1,889 arrays and five
+other inputs matched the job. The 23 witness manifests differed. Keep the
+same arithmetic, case and verifier checks on the next fresh build.

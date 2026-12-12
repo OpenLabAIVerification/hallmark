@@ -1,0 +1,124 @@
+{
+  "adapter_sha256": "d7a0db23d9f41ed84e79dda113f80ea72d39e2662ec78f35d0565a9b9b0a19f3",
+  "approval": "Owner requested separate verification and preserved upstream behavior. Mac only, no paid jobs.",
+  "archive_sha256": "564eaf75ba9a2d3ebefa1bc35aa45b3f4990e4be74009bf8121641c7314e1a19",
+  "authority_sha256": "6edcbaea93336d306ef2f220241893f4e2f2fcf5eae11ceaa9449ceb0a0e73e7",
+  "checkout": "47b350c",
+  "command": "make verify-flashprove with FLASHPROVE_SOURCE_ARCHIVE",
+  "cost_usd": 0,
+  "date": "2026-12-12",
+  "issue": 186,
+  "license": "Upstream FlashProve 9e2bdd8 Apache-2.0 synthetic kits, no third-party input.",
+  "purpose": "Rebuild the unmodified upstream verifier separately and repeat the original synthetic checks after extending the research backends.",
+  "raw_sha256": "004653278f05d023023eb61fcebbac6d6109c2f6c2bc8aebc348343d10955d34",
+  "result": {
+    "build": {
+      "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+      "recipe": "apple-clang",
+      "seconds": 118.54561666725203,
+      "sha256": "8a60b57d76271383409d9e9b08d9398df98aa5245897bbcbb989d394042f63d4",
+      "source_digest": "93afdaf592393a54ebd17b681d1c03295eb883f0161ff0e6ab872a3b39939595"
+    },
+    "examples": {
+      "accepted-proof": {
+        "exit_code": 0,
+        "result": [
+          "result: outcome=verified commitment_id=79a5a2bc7a469b40df73dedf40abeb740671e8ae8077738bd3743897aeb22183 range=60:64 checked_tokens=3 end_token=not_checked claim=exact-match policy=exact next_token=199 C=256 theta=256 cap=0 s=16 limits=exact request_tokens=64 leaf=0 commitment_assumed_rounds=49 record=1 work=32 least_round=128.00 least_round_without_work=96.23 build=93afdaf592393a54ebd17b681d1c03295eb883f0161ff0e6ab872a3b39939595",
+          "check_proof: verified: exact match: every checked token (tokens 61 to 63 of the request) is the model's greedy choice; the next token, 199, is the model's greedy choice; the end of the reply was not checked; commitment: 49 closeness rounds of the one-time files rest on another source than the bound within a third of the distance; the table has a record: the binding of the weights rests on the theorem on codes (ePrint 2025/2055, Theorem 4.6), taken as given; proof of work: up to 32 bits counted in 38 rounds; with it the least round has 128.00 bits, without it 96.23 bits (cp_verify's own figures, not a security level; --show-all has its caveats)"
+        ],
+        "seconds": 1.1714236252009869
+      },
+      "full-size": {
+        "exit_code": 0,
+        "result": [
+          "result: outcome=verified commitment_id=7a285919b43961861d9839530c26725accf26aa6d74e3c2afa31b9dc6bcd18fe range=23:1024 checked_tokens=1000 end_token=not_checked claim=exact-match policy=exact next_token=52599 C=256 theta=256 cap=0 s=15 limits=exact request_tokens=1024 leaf=0 commitment_assumed_rounds=86 record=1 work=32 least_round=128.00 least_round_without_work=96.23 build=93afdaf592393a54ebd17b681d1c03295eb883f0161ff0e6ab872a3b39939595",
+          "check_proof: verified: exact match: every checked token (tokens 24 to 1023 of the request) is the model's greedy choice; the next token, 52599, is the model's greedy choice; the end of the reply was not checked; commitment: 86 closeness rounds of the one-time files rest on another source than the bound within a third of the distance; the table has a record: the binding of the weights rests on the theorem on codes (ePrint 2025/2055, Theorem 4.6), taken as given; proof of work: up to 32 bits counted in 71 rounds; with it the least round has 128.00 bits, without it 96.23 bits (cp_verify's own figures, not a security level; --show-all has its caveats)"
+        ],
+        "seconds": 7.3155590002425015
+      }
+    },
+    "hiding_claim": false,
+    "host": {
+      "machine": "arm64",
+      "system": "Darwin"
+    },
+    "passed": true,
+    "qualified_backend": false,
+    "rejection_tables": [
+      {
+        "example": "accepted-proof",
+        "exit_code": 0,
+        "last_line": "10 altered sets: all rejected",
+        "seconds": 5.668784374836832,
+        "table": "altered_copies.tsv"
+      },
+      {
+        "example": "accepted-proof",
+        "exit_code": 0,
+        "last_line": "79 altered sets: all rejected",
+        "seconds": 76.99595237476751,
+        "table": "every_kind_of_item.tsv"
+      },
+      {
+        "example": "accepted-proof-clipped-gap",
+        "exit_code": 0,
+        "last_line": "10 altered sets: all rejected",
+        "seconds": 11.737821334041655,
+        "table": "altered_copies_clipped_gap.tsv"
+      }
+    ],
+    "rejections": 99,
+    "schema_id": "hallmark.flashprove-verify/1",
+    "seconds": 251.86839445820078,
+    "source": {
+      "bytes": 157799758,
+      "cuda_toolkit": "cuda-toolkit[nvcc,cublas,cccl,crt,nvvm,cudart]==13.2.2",
+      "examples": {
+        "accepted-proof": {
+          "commitment_id": "79a5a2bc7a469b40df73dedf40abeb740671e8ae8077738bd3743897aeb22183",
+          "next_token": 199,
+          "range": "60:64"
+        },
+        "full-size": {
+          "commitment_id": "7a285919b43961861d9839530c26725accf26aa6d74e3c2afa31b9dc6bcd18fe",
+          "next_token": 52599,
+          "range": "23:1024"
+        }
+      },
+      "gpu_kit": {
+        "name": "target_small_f2_roomy",
+        "range": "15:64"
+      },
+      "image": "nvidia/cuda@sha256:0e1f7b8e96fa9ec5e36d4709a38c62df7b5665977446081811c12b8234d874bf",
+      "image_tag": "13.2.1-devel-ubuntu24.04 linux/amd64",
+      "licence": "Apache-2.0",
+      "nvcc_release": "V13.2.86",
+      "rejection_tables": [
+        [
+          "accepted-proof",
+          "altered_copies.tsv",
+          10
+        ],
+        [
+          "accepted-proof",
+          "every_kind_of_item.tsv",
+          79
+        ],
+        [
+          "accepted-proof-clipped-gap",
+          "altered_copies_clipped_gap.tsv",
+          10
+        ]
+      ],
+      "revision": "9e2bdd8ff5bf9c62f18263d7dac189b0400b260c",
+      "schema_id": "hallmark.flashprove-source/1",
+      "sha256": "564eaf75ba9a2d3ebefa1bc35aa45b3f4990e4be74009bf8121641c7314e1a19",
+      "upstream": "https://github.com/anthropics/FlashProve",
+      "url": "https://codeload.github.com/anthropics/FlashProve/tar.gz/9e2bdd8ff5bf9c62f18263d7dac189b0400b260c",
+      "verifier_source_digest": "93afdaf592393a54ebd17b681d1c03295eb883f0161ff0e6ab872a3b39939595",
+      "version": "0.16.0"
+    },
+    "synthetic_weights_only": true
+  },
+  "schema_id": "hallmark/flashprove-regression/1"
+}

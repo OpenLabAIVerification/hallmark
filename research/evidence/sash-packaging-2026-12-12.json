@@ -1,0 +1,86 @@
+{
+  "allocated_seconds": 1217,
+  "authority_sha256": "6edcbaea93336d306ef2f220241893f4e2f2fcf5eae11ceaa9449ceb0a0e73e7",
+  "authorization": "Existing allocation and Mac only under owner approval. No paid service.",
+  "automatic_retries": 0,
+  "cap_usd": 0,
+  "case_sha256": "2ca533976d119b656a987bd1750472132b22abb71eb59593b64f53413eb70075",
+  "charged_usd": 0,
+  "command": "make stage-sash-controls, check manifest digest against caller, make e2e-sash-controls",
+  "commit": "66e3bb8e766bfab80b71a87996072c707b182bee",
+  "costs": {
+    "cuda-build": {
+      "peak_rss_bytes": 1864126464,
+      "seconds": 739.52
+    },
+    "simd-build": {
+      "peak_rss_bytes": 1904078848,
+      "seconds": 260.06
+    },
+    "witness": {
+      "peak_rss_bytes": 12274364416,
+      "seconds": 56.07
+    }
+  },
+  "cpus": 24,
+  "date": "2026-12-12",
+  "device": "NVIDIA H100 80GB HBM3, 580.196.07, 9.0, 81559 MiB",
+  "error": "FileExistsError writing kernel-build.json after a successful witness export. No response proof produced.",
+  "generation": {
+    "answer_ids": [
+      1576,
+      7483,
+      310,
+      3444,
+      338,
+      3681,
+      29889,
+      2
+    ],
+    "calibration_reused": true,
+    "calibration_sha256": "000b9347aac7889340f952b15457f6a7357001ce432add95e0ba920f6d3e04fc",
+    "max_float_logit_difference": 2.9087066650390625e-05,
+    "passed": true,
+    "prompt": "Name the capital of France in one short sentence.",
+    "proof_produced": false,
+    "response": "The capital of France is Paris.",
+    "seconds": 51.001770716000465
+  },
+  "gpus": 1,
+  "host_gib": 192,
+  "issue": 205,
+  "kernel_count": 77,
+  "license": "Pinned SASH source and public Apache-2.0 TinyLlama repository per response case. Local numeric ranges, no checkpoint redistribution.",
+  "limit_seconds": 4200,
+  "local_check": {
+    "Python": "3.12.12",
+    "arrays_matching": 1889,
+    "manifest_files_different": 23,
+    "manifest_sha256": "f8941cf4e3b1c7bec4b35da8b306adca1a9bca2765324295fb8931bf95c80443",
+    "original_report_preserved": true,
+    "other_files_matching": 5,
+    "proof_produced": false,
+    "unpacked_and_rehashed": 1917,
+    "worker_sha256": "ed9ed90853c1600dd4ece14c3934d4a4870ca2322c047267d3f1dd7bd9841b12"
+  },
+  "preparation_sha256": "d6df9091410be7a2ad18a1963b80a44380af70d24dd9b4f9485ad3a94b6a3676",
+  "prior_seconds": 5898,
+  "purpose": "Preserve the second SASH preparation failure and check packaging on a Mac using local witnesses and inert binary fixtures.",
+  "raw_sha256": {
+    "cuda-build.time": "53d8af0052a161407c0bdead593cfb7554e02d6cd3f1e1c030083b24d6e9844c",
+    "generation.json": "a63b31b766f829af293073795e243351b1d54c1ee96a6a43171209dcd97341d5",
+    "host": "3eca08b032300579581cc4ae10562764d9fe8e2aca151bc9290811b0c537228a",
+    "inventory.json": "d3ea79e4d365e9ff15452927cd5ff780df3ee17f13cf1c62075adac8f2fd6f0f",
+    "kernel-build.json": "93b9da8080ece234155822512780d0a86e58161b60e594e2e379e993bb194866",
+    "run.status": "886247a7d18ac2fb558c40559d2792d95e41806f6b234107d2934d683765e5f7",
+    "simd-build.time": "759ebfb1018d30f482b7a144d6847d601fd8c6d009161ac3af6b1ca6162d7a72",
+    "source-revision": "632ac917e0c786256ffff4724ee6b23d6e55685513abb2880ff3d3b45936a790",
+    "versions": "ab7a9ccaf13ace8f0f06d3e5d2cc8b77453e2d2432973e1b9b11c604103b069d",
+    "witness-commands.json": "394caa3279e03a978d5d6f416c6c0abc531ddce62c1a6d1f1e465697ec9788cc",
+    "witness.time": "544afc83d97b8cb7ca10217c6a79675bc7467d246049383342d41f9d36f33539"
+  },
+  "schema_id": "hallmark/sash-controls-packaging/1",
+  "stage_manifest_sha256": "0feaec8c3ecea0ae7c7351c40d35c8623fafb691a6060e362294091af12fd2b0",
+  "status": "failed",
+  "worker_seconds": 1194
+}

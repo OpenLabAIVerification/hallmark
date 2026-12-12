@@ -75,3 +75,41 @@ def test_sash_public_stage_and_device_check(tmp_path, monkeypatch):
             assert '"H100" in device' in text and '"H200" in device' not in text
         else:
             assert "/work/" not in text and "/persist" not in text
+
+
+def test_packaging_preserves_generated_report_and_binds_final_binaries(tmp_path):
+    probe = stage.ROOT / stage.SASH
+    case = stage.composed_input.case()
+    generated = b'{"kernel_count":77}\n'
+    (tmp_path / "kernel-build.json").write_bytes(generated)
+    binaries = ("zk-prover-cuda", "zk-prover-simd")
+    for name in (
+        *binaries,
+        "benchmark.py",
+        "check_response.py",
+        "relation.py",
+        "response-case.json",
+    ):
+        (tmp_path / name).write_bytes(name.encode())
+    native = tmp_path / "native"
+    native.mkdir()
+    for name in ("prompt_ids", "answer_ids", "input_ids", "attn-ranges"):
+        (native / f"{name}.json").write_bytes(b"[]")
+    manifest = {
+        "spec": case["spec"],
+        "ids_from": {},
+        "attn_ranges": {"sha256": case["calibration_sha256"]},
+        "files": {},
+    }
+    for name in [f"witness_B0_L{i}" for i in range(22)] + ["head_B0"]:
+        (native / name).mkdir()
+        (native / name / "manifest.json").write_text(json.dumps(manifest))
+    subprocess.run(
+        [sys.executable, "-I", probe / "slurm/inputs.py", "job"], cwd=tmp_path, check=True
+    )
+    assert (tmp_path / "kernel-generation.json").read_bytes() == generated
+    build = json.loads((tmp_path / "kernel-build.json").read_bytes())
+    inputs = json.loads((tmp_path / "protocol.json").read_bytes())["inputs"]
+    assert build == dict(kernel_count=77, binaries={k: inputs[k] for k in binaries})
+    for name, digest in inputs.items():
+        assert hashlib.sha256((tmp_path / name).read_bytes()).hexdigest() == digest
