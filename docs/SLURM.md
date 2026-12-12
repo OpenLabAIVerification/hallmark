@@ -1,6 +1,12 @@
 # Running Hallmark on Slurm with Apptainer
 
-This guide explains how to run Hallmark's GPU workloads (TinyLlama LLM prover via SASH and classifier proofs via STWO) on a generic Slurm cluster with Apptainer containers.
+The [public SASH worker](#public-sash-measurement-for-the-controls) and
+the FlashProve workers below use one existing Slurm allocation. They
+require no cloud account or Apptainer container.
+
+**Cost warning.** The older Apptainer commands `submit-llm` and
+`submit-classifier` invoke paid HF Jobs launchers. Do not use either
+command for allocation-only work or the #196 experiments.
 
 ## FlashProve without a system CUDA toolkit
 
@@ -13,19 +19,26 @@ below. No external paid service is part of this recipe.
 Run `make stage-flashprove-slurm` on the Mac. It prints a new directory and
 the digest of `stage.sha256`. Transfer only that directory to a fresh private
 work directory, check the manifest digest against the Mac, and execute there.
-Use the normal site-specific partition and feature selection with a single
-existing allocation. For example, on a cluster with an `h100` feature, for one
-of the two targets run
+Check [run authority](../research/AUTHORITY.json) and remaining cumulative
+allocation before each submission. Use one H100 with 16 CPUs and 120 GiB
+of host memory. Choose one target per job.
+
+| Target | Time limit | Work |
+| --- | --- | --- |
+| `e2e-flashprove-slurm` | 40 min | H821 dense |
+| `e2e-flashprove-readout` | 40 min | HP21 small, then dense |
+| `e2e-flashprove-paired` | 65 min | Build H821, run small then dense, rebuild for HP21 and repeat, three proofs per case |
+
+Within the allocation set `EXPECTED` to the Mac's printed digest and
+`TARGET` to the chosen target. The Makefile checks the individual files.
 
 ```sh
-sbatch --nodes=1 --gpus=1 --constraint=h100 --cpus-per-task=16 --mem=120G \
-  --time=00:40:00 --no-requeue --wrap='make e2e-flashprove-slurm'
+printf '%s  stage.sha256\n' "$EXPECTED" | sha256sum --strict -c - &&
+  make "$TARGET"
 ```
 
-The other target, `make e2e-flashprove-readout`, first proves the small kit,
-then the dense case under HP21. Check the current
-[authority](../research/AUTHORITY.json) and remaining cumulative allocation
-before each submission. The worker does not submit or retry jobs. Use a
+The paired run puts H821 in `base-small` and `base-dense`, and HP21 in
+`small-proof` and `dense-proof`. The worker does not submit or retry jobs. Use a
 fresh directory for every attempt. Keep the checkout and submitted files
 under caller control. They are the trust anchor.
 
@@ -235,91 +248,20 @@ Expected memory: ~32 GB
 
 ### 2. Classifier GPU Job
 
-Runs the classifier proof campaign with CPU and CUDA backends.
-
-```bash
-./hallmark-slurm.sh submit-classifier \
-  --partition gpu \
-  --container hallmark-cuda12.9.sif \
-  --work-dir /data/$USER/hallmark \
-  --prepared /data/$USER/prepared \
-  --native-pin abc123def456 \
-  --source-dir /data/$USER/source \
-  --build-dir /data/$USER/cpu-build
-```
-
-Required parameters:
-- `--prepared PATH`: Directory with prepared classifier inputs
-- `--native-pin PIN`: Native preparation pin (hex string)
-- `--source-dir PATH`: Source directory for classifier
-
-Optional parameters:
-- `--build-dir PATH`: Reuse CPU build from previous job
-- `--reservation NAME`: Slurm reservation
-- `--constraint VALUE`: Node constraint
-
-This job:
-- Reconstructs native witnesses
-- Builds or reuses CPU/CUDA provers
-- Runs 3 iterations × 9 cases × 2 backends = 54 proofs
-- Verifies all proofs and rejects mutations
-- Zero CPU constraint fallbacks required
-
-Generates:
-- `classifier-gpu.log`
-- `run-record.json` (job metadata)
-- `nvidia-smi-start.txt`, `nvidia-smi-end.txt`
-- `job-info.txt` (Slurm job details)
-- Per-case proof files and verification logs
-
-Expected runtime: ~1-2 hours
-Expected memory: ~180 GB
-Expected GPU memory: ~18 GB
+The historical [classifier wrapper](../slurm/sbatch-classifier-gpu.sh)
+invokes [the HF Jobs driver](../scripts/run_classifier_gpu.py) and hardcodes
+a USD 10 balance. This is not a live credit check. Do not use this wrapper
+for a measurement. See the [classifier results](PERFORMANCE.md) for the
+separately recorded CPU and GPU campaigns.
 
 ### 3. LLM GPU Job
 
-Runs the TinyLlama proving workflow with SIMD and CUDA backends.
-
-```bash
-./hallmark-slurm.sh submit-llm \
-  --partition gpu \
-  --container hallmark-cuda12.9.sif \
-  --work-dir /data/$USER/hallmark \
-  --llm-run /data/$USER/llm-e2e-xyz \
-  --credit-balance 10.00 \
-  --max-cost 5.00 \
-  --build-run /data/$USER/llm-gpu-build
-```
-
-Required parameters:
-- `--llm-run PATH`: Completed LLM e2e run directory
-- `--credit-balance N`: Credit balance in USD (for compatibility)
-
-Optional parameters:
-- `--max-cost N`: Maximum cost in USD (default: 5.00)
-- `--build-run PATH`: Reuse build from previous run
-- `--reservation NAME`: Slurm reservation
-- `--constraint VALUE`: Node constraint
-
-This job:
-- Validates enrolled witness archive
-- Builds or reuses SIMD/CUDA provers with generated kernels
-- Proves all 23 TinyLlama segments on both backends
-- Verifies grid and rejects mutations
-- Zero CPU constraint fallback required
-
-Generates:
-- `llm-gpu.log`
-- `run-record.json`
-- `nvidia-smi-start.txt`, `nvidia-smi-end.txt`
-- `job-info.txt`
-- `binary-hashes.txt` (SHA-256 of provers)
-- 23 proof files per backend
-- Full grid verification logs
-
-Expected runtime: ~2-3 hours
-Expected memory: ~210 GB
-Expected GPU memory: ~68 GB
+The historical [LLM wrapper](../slurm/sbatch-llm-gpu.sh) passes
+`--credit-balance` and `--max-cost` to
+[the HF Jobs driver](../scripts/run_llm_gpu.py). Paid runs require separate
+authority and a checked live prepaid balance in USD. Use the
+[public SASH worker](#public-sash-measurement-for-the-controls) to build
+and execute the SIMD and CUDA provers on the allocated node.
 
 ## Reading Results
 
@@ -501,7 +443,7 @@ To enable:
 | Attestation | Not supported | Optional TDX/GPU hooks |
 | Cost tracking | HF billing | Cluster accounting |
 
-The worker entry points (`scripts/run_llm_gpu.py`, `scripts/run_classifier_gpu.py`) remain the same. The Slurm path wraps them in sbatch templates with equivalent resource parameters.
+These are platform differences. The historical GPU wrappers still depend on HF Jobs. The allocation-only workers above use their own build and execution paths.
 
 ## Version Information
 
