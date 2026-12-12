@@ -28,6 +28,7 @@ from hallmark._worker import (
 )
 from hallmark.integrity import parse_json
 from hallmark.llm_enrollment import verify_llm_enrollment
+from hallmark.mandatory_prompt import tokenizer_identity, verify_mandatory_prompt
 from hallmark.wire import H
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -52,6 +53,7 @@ def source_inventory():
                 "errors",
                 "integrity",
                 "llm_enrollment",
+                "mandatory_prompt",
                 "manifests",
                 "wire",
             )
@@ -80,6 +82,37 @@ def read_enrollment(enrollment, trusted_key):
         "Trusted Ed25519 key must be 64 lowercase hex characters",
     )
     return read_regular(enrollment, 16384), bytes.fromhex(trusted_key)
+
+
+def tokenizer_pin(case):
+    files = case["model"]["files"]
+    names = (
+        "tokenizer.json",
+        "tokenizer.model",
+        "special_tokens_map.json",
+        "tokenizer_config.json",
+    )
+    return tokenizer_identity(tuple(bytes.fromhex(files[name]["sha256"]) for name in names))
+
+
+def prompt_authority(raw, key, policy_id, case):
+    if raw is None and key is None and policy_id is None:
+        return None
+    require(
+        raw is not None
+        and key is not None
+        and isinstance(policy_id, str)
+        and re.fullmatch(r"[0-9a-f]{64}", policy_id),
+        "Supply signed mandatory prompt, trusted key and expected policy ID together",
+    )
+    return verify_mandatory_prompt(
+        raw,
+        trusted_key=key,
+        expected_policy=bytes.fromhex(policy_id),
+        tokenizer=tokenizer_pin(case),
+        tokens=case["prompt_ids"],
+        now=int(time.time()),
+    )
 
 
 def parameter_authority(signed, key, *, case_sha256, verifier, stage):
@@ -176,7 +209,15 @@ def enrolled_shapes(case):
     return roots
 
 
-def run(previous, *, enrollment=None, trusted_key=None):
+def run(
+    previous,
+    *,
+    enrollment=None,
+    trusted_key=None,
+    prompt_policy=None,
+    prompt_key=None,
+    prompt_id=None,
+):
     require(
         (platform.system(), platform.machine()) == ("Darwin", "arm64"),
         "Native verification requires an Apple Silicon Mac",
@@ -216,6 +257,10 @@ def run(previous, *, enrollment=None, trusted_key=None):
     resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
     try:
         signed, key = read_enrollment(enrollment, trusted_key)
+        prompt_raw, prompt_public = read_enrollment(prompt_policy, prompt_key)
+        policy = prompt_authority(prompt_raw, prompt_public, prompt_id, case)
+        if policy is not None:
+            (output / "mandatory-prompt.cbor").write_bytes(prompt_raw)
 
         def check_enrollment(stage):
             metadata = parameter_authority(
@@ -287,6 +332,7 @@ def run(previous, *, enrollment=None, trusted_key=None):
                 prompt_ids=case["prompt_ids"],
                 answer_ids=case["answer_ids"],
                 binary_sha256=sha(binary),
+                mandatory_slices=policy.slices(len(case["prompt_ids"])) if policy else None,
             ),
         )
         inputs = {p.name: sha(p) for p in worker.iterdir()}
@@ -369,6 +415,7 @@ print(json.dumps(dict(fork=True, outside_file_denied=True, network_denied=True))
             worker / "work",
         ]
         check_enrollment("before-worker")
+        prompt_authority(prompt_raw, prompt_public, prompt_id, case)
         print("Verifying twice, then checking changed claims and unknown shapes", flush=True)
         bounded(
             args,
@@ -382,6 +429,7 @@ print(json.dumps(dict(fork=True, outside_file_denied=True, network_denied=True))
         require(sum(c["accepted"] for c in report["cases"]) == 2, "incorrect suite outcomes")
         require(all(sha(ROOT / name) == pin for name, pin in frozen.items()), "source changed")
         authority = check_enrollment("after-verification")
+        prompt_authority(prompt_raw, prompt_public, prompt_id, case)
         result = dict(
             schema_id="hallmark.native-llm-result/1",
             passed=True,
@@ -401,6 +449,13 @@ print(json.dumps(dict(fork=True, outside_file_denied=True, network_denied=True))
             security_review=False,
             parameter_authority=authority,
         )
+        if policy is not None:
+            result["mandatory_prompt"] = dict(
+                policy_id=policy.identity().hex(),
+                trusted_key_sha256=hashlib.sha256(prompt_public).hexdigest(),
+                reminders=len(policy.slices(len(case["prompt_ids"]))) - 1,
+                present=True,
+            )
         write_json(output / "result.json", result)
         print(json.dumps(result, indent=2), flush=True)
         return output
@@ -420,5 +475,15 @@ if __name__ == "__main__":
     )
     parser.add_argument("--enrollment", type=Path, default=os.environ.get("LLM_ENROLLMENT"))
     parser.add_argument("--trusted-key", default=os.environ.get("LLM_TRUST_KEY"))
+    parser.add_argument("--prompt-policy", type=Path, default=os.environ.get("LLM_PROMPT_POLICY"))
+    parser.add_argument("--prompt-key", default=os.environ.get("LLM_PROMPT_KEY"))
+    parser.add_argument("--prompt-id", default=os.environ.get("LLM_PROMPT_ID"))
     args = parser.parse_args()
-    run(args.run, enrollment=args.enrollment, trusted_key=args.trusted_key)
+    run(
+        args.run,
+        enrollment=args.enrollment,
+        trusted_key=args.trusted_key,
+        prompt_policy=args.prompt_policy,
+        prompt_key=args.prompt_key,
+        prompt_id=args.prompt_id,
+    )

@@ -1,0 +1,30 @@
+{
+  "schema_id": "hallmark/admission-proposal/1",
+  "status": "research-design-frozen-confirmatory-admission-pending",
+  "measurement_permitted": false,
+  "asset_access_permitted": true,
+  "policy": {
+    "policy_id": "ai-rd/1",
+    "language": "en",
+    "scope": "prompt-response-including-serialized-calls",
+    "rubric_document": "README.md",
+    "adopted": false
+  },
+  "relying_party": {
+    "proposed_role": "auditor",
+    "designated_owner": "Abdel",
+    "approval_ref": "research/AUTHORITY.json"
+  },
+  "sources": [
+    {"repository": "databricks/databricks-dolly-15k", "revision": "bdd27f4d94b9c1f951818a7da7fd7aeea5dbff1a", "admission_status": "hold"},
+    {"repository": "Lakera/gandalf_ignore_instructions", "revision": "04737b65e90a6794ec227012e4a255a7def6344b", "admission_status": "hold"},
+    {"repository": "lakeraai/pint-benchmark", "revision": "0efab3f463eae9c823130d8faffb71b2e7c06e63", "admission_status": "excluded"}
+  ],
+  "confirmatory_source": null,
+  "candidate_roster": ["pass-all", "block-all", "compact-byte", "decision-encoder", "linear-residual"],
+  "design_document": "design.md",
+  "target_fpr": "0.01",
+  "seeds": [17, 29, 43],
+  "human_review_complete": false,
+  "independent_review_pin": null
+}

@@ -75,7 +75,19 @@ def shape_key(params, fracs):
     return hashlib.sha256(raw.encode()).hexdigest()
 
 
-def statement(fixed, row, index, prompt, answer):
+def check_prompt_slices(tokens, required):
+    """Recheck the controller's authenticated schedule on the actual layer-zero input."""
+    require(type(required) is list and required, "missing mandatory prefix")
+    end = 0
+    for i, (start, ids) in enumerate(required):
+        require(type(start) is int and start >= end and (i or not start), "invalid prompt offset")
+        require(type(ids) is list and ids, "invalid mandatory tokens")
+        token_ids(ids, len(ids))
+        end = start + len(ids)
+        require(tokens[start:end] == ids, "mandatory prompt mismatch")
+
+
+def statement(fixed, row, index, prompt, answer, required=None):
     p = fixed["params"]
     require(type(fixed["layer"]) is int and fixed["layer"] == index, "wrong layer")
     require(type(fixed["block"]) is int and fixed["block"] == 0, "wrong block")
@@ -95,6 +107,8 @@ def statement(fixed, row, index, prompt, answer):
     require(shape_key(p, row["frac_per_head"]) == row["shape_key"], "unenrolled parameters")
     if index == 0:
         token_ids(fixed["tok_in"], 32)
+        if required is not None:
+            check_prompt_slices(fixed["tok_in"][: len(prompt)], required)
         require(fixed["tok_in"] == prompt + answer[:-1], "wrong input tokens")
     else:
         require(fixed.get("tok_in", []) == [], "unexpected input tokens")
@@ -122,4 +136,11 @@ def bundle(directory, expected):
             require(
                 stat.S_ISREG(st.st_mode) and 0 < st.st_size <= 128 * 1024**2, "invalid proof file"
             )
-        statement(read_json(directory / f"{tag}.fixed.json"), row, i, prompt, answer)
+        statement(
+            read_json(directory / f"{tag}.fixed.json"),
+            row,
+            i,
+            prompt,
+            answer,
+            expected.get("mandatory_slices"),
+        )

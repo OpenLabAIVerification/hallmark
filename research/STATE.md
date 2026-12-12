@@ -1,6 +1,17 @@
 # Research state
 
-Updated: 2026-12-11. Phase: MIT-licensed research software in a public repository (`ai-verification-observatory/hallmark`), with dedicated classifier and quantized LLM proofs, not a deployed or fully verified hybrid system. AI-assisted code and research initialization.
+Updated: 2026-12-12. Phase: MIT-licensed research software in a public repository (`ai-verification-observatory/hallmark`), with dedicated classifier and quantized LLM proofs, not a deployed or fully verified hybrid system. AI-assisted code and research initialization.
+
+## AI R&D controls, epic #196
+
+2026-12-12. [Threat model](../docs/decisions/0095-ai-rd-verification-threat-model.md)
+and [admission proposal](proposals/ai-rd-v1/README.md) define separate research
+statements. The [signed prompt check](../docs/decisions/0096-mandatory-prompt-enforcement.md)
+binds absolute token slices in the SASH native verifier. Two fresh checks of
+the public proof agreed and 38 altered cases failed
+([record](evidence/mandatory-prompt-2026-12-12.json)). The existing case exercises
+a template prefix and a newline, with no pause instruction. No policy adoption,
+obedience, hardware or service enforcement claim. The verifier identity changed.
 
 ## zkProbe and AI R&D automation controls: proposed roadmap, epic #196
 

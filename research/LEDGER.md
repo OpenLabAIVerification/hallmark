@@ -3266,3 +3266,17 @@ Validation: `make check` (lock, Ruff lint/format, mypy, 2,307 tests, `check-spec
 and assets checked). No runtime code, circuit, model, threshold, enrollment pin,
 verifier identity or historical measurement changed; no proving job, hardware
 attestation or paid compute ran.
+
+## 2026-12-12 · AI R&D statements and signed input schedule (#197, #198)
+
+Baseline `461f605`. [Decision 0095](../docs/decisions/0095-ai-rd-verification-threat-model.md)
+and [0096](../docs/decisions/0096-mandatory-prompt-enforcement.md) set the tests.
+The first documentation check encountered missing generated schema links, fixed
+before the repeat. `make check` passed (2,342 tests and 156 software conformance
+matches), as did `make docs` (180 pages). Rebuilt the native verifier on the
+Mac with fresh copies of the reference archives and a temporary Ed25519 key.
+The first preparation using hard links failed the file guard. Run
+`runs/llm-verify-abj8avdf` accepted twice, with 38 expected rejections
+([command, source hashes and individual timings](evidence/mandatory-prompt-2026-12-12.json)).
+The public case has no pause instruction. No inference re-proving, paid job or
+confirmatory evaluation. Historical evidence and the case were left intact.
