@@ -146,13 +146,19 @@ benchmark-ai-rd:
 prove-ai-rd: circle-build
 	OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1 RAYON_NUM_THREADS=4 uv run --locked --python 3.12.12 --extra guard --extra train python scripts/prove_screening.py $(if $(LAYA_MODEL),--model "$(LAYA_MODEL)") $(if $(AI_RD_RUN),--heads "$(AI_RD_RUN)")
 
-.PHONY: stage-sash-controls e2e-sash-controls
+.PHONY: stage-sash-controls e2e-sash-controls stage-sash-pause verify-sash-pause
 stage-sash-controls:
 	uv run --locked --python 3.12.12 python scripts/stage_sash_slurm.py
 
 e2e-sash-controls:
 	sha256sum --strict --quiet -c stage.sha256
 	bash research/probes/sash/slurm/run.sh
+
+stage-sash-pause:
+	uv run --locked --python 3.12.12 python scripts/sash_pause.py --stage
+
+verify-sash-pause:
+	uv run --locked --python 3.12.12 python scripts/sash_pause.py --verify "$(SASH_CALLER)" "$(SASH_RESULTS)"
 
 .PHONY: e2e-controls
 e2e-controls: circle-build

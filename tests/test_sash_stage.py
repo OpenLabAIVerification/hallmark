@@ -31,7 +31,8 @@ def test_sash_rejects_replaced_calibration_before_staging(tmp_path):
     assert not (tmp_path / "out").exists()
 
 
-def test_sash_public_stage_and_device_check(tmp_path, monkeypatch):
+@pytest.mark.parametrize("caller_case", [None, b'{"test":"separate fixture"}'])
+def test_sash_public_stage_and_device_check(tmp_path, monkeypatch, caller_case):
     def acquire(url, path, pin, local):
         if path.name == "reference-manifest.json":
             path.write_text(json.dumps({"assets": {"llm-proofs.tar.gz": {"members": {}}}}))
@@ -54,7 +55,9 @@ def test_sash_public_stage_and_device_check(tmp_path, monkeypatch):
     monkeypatch.setattr(stage.composed_input, "case", lambda: {"calibration_sha256": fixture_sha})
     tmp_path = tmp_path / "stage"
     tmp_path.mkdir()
-    pin = stage.prepare(tmp_path, None, calibration)
+    pin = stage.prepare(tmp_path, None, calibration, caller_case=caller_case)
+    case = stage.SASH / "response-case.json"
+    assert (tmp_path / case).read_bytes() == (caller_case or (stage.ROOT / case).read_bytes())
     assert (tmp_path / "attn-ranges.json").read_bytes() == calibration.read_bytes()
     assert not (tmp_path / "kernel-parameters").exists()
     manifest = tmp_path / "stage.sha256"

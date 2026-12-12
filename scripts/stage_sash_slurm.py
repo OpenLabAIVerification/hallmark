@@ -39,11 +39,14 @@ FILES = (
 )
 
 
-def prepare(out, cache, calibration):
+def prepare(out, cache, calibration, *, caller_case=None):
     expected = composed_input.case()["calibration_sha256"]
     ranges = read_regular(calibration, 1 << 20)
     require(hashlib.sha256(ranges).hexdigest() == expected, "changed enrolled calibration")
-    stage(out, FILES)
+    extra = () if caller_case is None else (SASH / "response-case.json",)
+    stage(out, [name for name in FILES if name not in extra])
+    if extra:
+        write_new(out / extra[0], caller_case)
     write_new(out / "attn-ranges.json", ranges)
     with tempfile.TemporaryDirectory(dir=out) as name:
         work = Path(name)
@@ -85,6 +88,7 @@ def prepare(out, cache, calibration):
             "benchmark.py",
             "kernel-params.tar.gz",
             "kernel-params-inventory.json",
+            *extra,
         ):
             raw = read_regular(out / name, 4 << 20)
             f.write(f"{hashlib.sha256(raw).hexdigest()}  {name}\n")

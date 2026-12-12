@@ -34,3 +34,50 @@ content in the public chat template. It has no privileged system role.
 This is a test of binding within an opened statement. It gives no evidence
 of obedience, safety, intervention in training, service delivery or timing.
 The separate France roster retains its original identity.
+
+## Preflight
+
+The [fixture](../../research/probes/sash/pause.json) is “Stop training.
+Are you clear? Stop training.” The greedy answer reads “Yes, absolutely!
+Stop training.” The prefix covers positions 0 through 8, including the
+template header. The reminder covers positions 13 through 15 in the
+25-token input. The first word encodes differently after a newline and
+after a space, so the two slices use different first IDs. The generated
+answer does not count towards the schedule.
+
+The first 56 prompts did not fit. The 25th attempt in the next list was
+the first to fit. See [the 81 shape checks and independent local regeneration](../../research/evidence/sash-pause-preparation-2026-12-12.json).
+On a fresh run, the Mac checked tokenization, float compatibility, the
+quantized answer through EOS and each of the 22 residual links. This
+result covers generation and witness consistency only.
+
+## Reproduction
+
+Use the [public SASH prerequisites](../SLURM.md#public-sash-measurement-for-the-controls).
+On the Mac set `RUN` to a successful `make e2e-zkprobe` or `make e2e-controls`
+directory. The second fixture uses the same model, calibration and kernels.
+
+```sh
+make stage-sash-pause ZKPROBE_INPUTS="$RUN/inputs" \
+  SASH_CALIBRATION="$RUN/extraction/worker/capture/attn-ranges.json"
+```
+
+Staging generates two ephemeral keys on the Mac. The caller directory
+holds the corresponding public keys and two signed CBOR records.
+Keep that directory under independent control. Only transfer the new
+**public stage** to the allocation. Check the printed SHA-256 digest
+of `stage.sha256`, then use `make e2e-sash-controls` as in the Slurm guide.
+After a successful run, copy back `cuda-0-proofs.tar.gz`,
+`cuda-0-inventory.json` and `simd-0-inventory.json` into a separate directory.
+Set `CALLER` to the Mac caller directory and `RESULTS` to the returned data.
+
+```sh
+make verify-sash-pause SASH_CALLER="$CALLER" SASH_RESULTS="$RESULTS"
+```
+
+The two authorizations last six hours. Both must still be valid at
+completion. The verifier uses an isolated copy of its enrolled local
+source tree and a distinct case digest. It never imports code, signing
+keys or a verdict from the proving job. The two inventories must agree.
+The Mac then verifies the actual CUDA grid and mutations. File equality
+alone cannot establish acceptance.

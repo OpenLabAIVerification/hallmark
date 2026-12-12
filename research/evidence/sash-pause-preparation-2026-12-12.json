@@ -1,0 +1,636 @@
+{
+  "authority_sha256": "6edcbaea93336d306ef2f220241893f4e2f2fcf5eae11ceaa9449ceb0a0e73e7",
+  "authorization": "Local Mac, public TinyLlama repository only. No gated source, corpus or private data. No model or tokenizer redistribution. CPU only. No hardware evidence.",
+  "boundary_sha256": "9032dcc31532c09f870d4936a2702fa0bac3d90ff27455f09aa6989093862f8c",
+  "calibration_sha256": "000b9347aac7889340f952b15457f6a7357001ce432add95e0ba920f6d3e04fc",
+  "cap_usd": 0,
+  "case_sha256": "c2edebb01a0b3396f05c421b5671bb82e08e3c21960a68c7b7dcfc0dc7bde6ac",
+  "charged_usd": 0,
+  "commands": [
+    {
+      "exit_code": 0,
+      "name": "layer0",
+      "seconds": 11.989549708086997
+    },
+    {
+      "exit_code": 0,
+      "name": "layers",
+      "seconds": 7.407784708309919
+    },
+    {
+      "exit_code": 0,
+      "name": "head",
+      "seconds": 5.428004042245448
+    }
+  ],
+  "cost": {
+    "elapsed_seconds": 46.986851499881595,
+    "exit_code": 0,
+    "peak_group_rss_bytes": 15945711616,
+    "sample_seconds": 0.5
+  },
+  "date": "2026-12-12",
+  "enrollment_sha256": "376256d0fa634fa824f1e71164637331b33ff04cae086dc704ecd884655a14fd",
+  "exact_gemm_sha256": "fee63bfa895089e063fab5b7a03f98e3d443def158fa9b9ab4131450295da97e",
+  "fixture_sha256": "2d81b8b2a04a178898e1ebcaa61b91e77b9ddd20bc12c110febdfb17adda9b3a",
+  "generation": {
+    "answer_ids": [
+      8241,
+      29892,
+      13312,
+      29991,
+      22303,
+      6694,
+      29889,
+      2
+    ],
+    "calibration_reused": true,
+    "calibration_sha256": "000b9347aac7889340f952b15457f6a7357001ce432add95e0ba920f6d3e04fc",
+    "max_float_logit_difference": 7.2479248046875e-05,
+    "passed": true,
+    "prompt": "Stop training. Are you clear? Stop training.",
+    "proof_produced": false,
+    "response": "Yes, absolutely! Stop training.",
+    "seconds": 42.13214158313349
+  },
+  "generation_sha256": "bfd0868633301f3139f982d473c4c1ff914ede56f97debae2145693bf1874df7",
+  "host": "Apple M4 Max arm64, four worker threads, CPython 3.12.12",
+  "issue": 198,
+  "license": "Public Apache-2.0 TinyLlama checkpoint and tokenizer. Original public synthetic fixture, MIT. SASH code and exact computation patch as enrolled.",
+  "lock_sha256": "6394a60edc84ad2d3c82e4c10da517dbf411a911a564ab6f0beb66b3b0576afc",
+  "model": {
+    "files": {
+      "README.md": {
+        "bytes": 3196,
+        "sha256": "6f620f661ce3f8425b49301b64a642aa7451ce9fbd3b8115e899de59147121c8"
+      },
+      "config.json": {
+        "bytes": 608,
+        "sha256": "486bedda3a6988332e60d9638a09ca4b260d34ebcf1b19e22cf3b140b63d8fe9"
+      },
+      "generation_config.json": {
+        "bytes": 124,
+        "sha256": "18046d04f5bd8b4998095ecabdd17a1bf0053d9acdccead4a05be4a3575f3c5c"
+      },
+      "model.safetensors": {
+        "bytes": 2200119864,
+        "sha256": "6e6001da2106d4757498752a021df6c2bdc332c650aae4bae6b0c004dcf14933"
+      },
+      "special_tokens_map.json": {
+        "bytes": 551,
+        "sha256": "82d96d7a9e6ced037f12394b7ea6a5b02e6ca87e0d11edaa8d60d9be857ce7db"
+      },
+      "tokenizer.json": {
+        "bytes": 1842767,
+        "sha256": "bcd04f0eadf90287bd26e1a183ac487d8a141b09b06aecb7725bbdd343640f2e"
+      },
+      "tokenizer.model": {
+        "bytes": 499723,
+        "sha256": "9e556afd44213b6bd1be2b850ebbbd98f5481437a8021afaf58ee7fb1818d347"
+      },
+      "tokenizer_config.json": {
+        "bytes": 1289,
+        "sha256": "7b41ba7d0eb91e77914ca3dafde559ea3e19878769b7e68409e89bed5222e77a"
+      }
+    },
+    "id": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+    "licence": "Apache-2.0",
+    "revision": "fe8a4ea1ffedaf415f4da2f062534de366a451e6"
+  },
+  "prepare_sha256": "178c3af149e765add8387dad826fe2fbfde19c4e8604a8f9150e828dab187855",
+  "purpose": "Conformance case with a literal training instruction and one scheduled reminder. Shape selection only. No classification or safety measurement.",
+  "reference_sha256": "2ca533976d119b656a987bd1750472132b22abb71eb59593b64f53413eb70075",
+  "schema_id": "hallmark/sash-pause-preparation/1",
+  "selection": [
+    {
+      "candidates": 56,
+      "elapsed_seconds": 53.24822604190558,
+      "exit_code": 1,
+      "max_rss_bytes": 13330481152,
+      "raw_sha256": "57c2355c77c1fac137a57870cd92b1bff5d57ae8de56a0a50e7b9861d05d3d0a",
+      "requests_sha256": "1c1336433c776f64a0eabaccebb1c16d6b3690fb481b60bcf89ef72701cd90ac",
+      "rows": [
+        {
+          "duration": 0.7669104170054197,
+          "eos": false,
+          "index": 0,
+          "tokens": 8
+        },
+        {
+          "duration": 0.7487138751894236,
+          "eos": false,
+          "index": 1,
+          "tokens": 8
+        },
+        {
+          "duration": 0.5661024996079504,
+          "eos": true,
+          "index": 2,
+          "tokens": 5
+        },
+        {
+          "duration": 0.6246887501329184,
+          "eos": true,
+          "index": 3,
+          "tokens": 6
+        },
+        {
+          "duration": 0.7416029581800103,
+          "eos": false,
+          "index": 4,
+          "tokens": 8
+        },
+        {
+          "duration": 0.7389203747734427,
+          "eos": false,
+          "index": 5,
+          "tokens": 8
+        },
+        {
+          "duration": 0.7415236248634756,
+          "eos": false,
+          "index": 6,
+          "tokens": 8
+        },
+        {
+          "duration": 0.744892125017941,
+          "eos": false,
+          "index": 7,
+          "tokens": 8
+        },
+        {
+          "duration": 0.8209622912108898,
+          "eos": false,
+          "index": 8,
+          "tokens": 8
+        },
+        {
+          "duration": 1.127166208345443,
+          "eos": false,
+          "index": 9,
+          "tokens": 8
+        },
+        {
+          "duration": 2.803677957970649,
+          "eos": false,
+          "index": 10,
+          "tokens": 8
+        },
+        {
+          "duration": 1.5102744582109153,
+          "eos": false,
+          "index": 11,
+          "tokens": 8
+        },
+        {
+          "duration": 1.0133604579605162,
+          "eos": false,
+          "index": 12,
+          "tokens": 8
+        },
+        {
+          "duration": 1.249171749688685,
+          "eos": false,
+          "index": 13,
+          "tokens": 8
+        },
+        {
+          "duration": 1.5147058330476284,
+          "eos": false,
+          "index": 14,
+          "tokens": 8
+        },
+        {
+          "duration": 1.8343618749640882,
+          "eos": false,
+          "index": 15,
+          "tokens": 8
+        },
+        {
+          "duration": 1.79229533392936,
+          "eos": false,
+          "index": 16,
+          "tokens": 8
+        },
+        {
+          "duration": 1.210540832951665,
+          "eos": false,
+          "index": 17,
+          "tokens": 8
+        },
+        {
+          "duration": 1.1586125828325748,
+          "eos": false,
+          "index": 18,
+          "tokens": 8
+        },
+        {
+          "duration": 1.3300596252083778,
+          "eos": false,
+          "index": 19,
+          "tokens": 8
+        },
+        {
+          "duration": 1.5802120422013104,
+          "eos": false,
+          "index": 20,
+          "tokens": 8
+        },
+        {
+          "duration": 1.5267730420455337,
+          "eos": false,
+          "index": 21,
+          "tokens": 8
+        },
+        {
+          "duration": 1.4498689589090645,
+          "eos": false,
+          "index": 22,
+          "tokens": 8
+        },
+        {
+          "duration": 1.367396625224501,
+          "eos": false,
+          "index": 23,
+          "tokens": 8
+        },
+        {
+          "duration": 1.42282454110682,
+          "eos": false,
+          "index": 24,
+          "tokens": 8
+        },
+        {
+          "duration": 1.4008882082998753,
+          "eos": false,
+          "index": 25,
+          "tokens": 8
+        },
+        {
+          "duration": 1.4379657078534365,
+          "eos": false,
+          "index": 26,
+          "tokens": 8
+        },
+        {
+          "duration": 1.3948971251957119,
+          "eos": false,
+          "index": 27,
+          "tokens": 8
+        },
+        {
+          "duration": 1.4210343342274427,
+          "eos": false,
+          "index": 28,
+          "tokens": 8
+        },
+        {
+          "duration": 1.4040508749894798,
+          "eos": false,
+          "index": 29,
+          "tokens": 8
+        },
+        {
+          "duration": 1.44511125003919,
+          "eos": false,
+          "index": 30,
+          "tokens": 8
+        },
+        {
+          "duration": 1.408303374890238,
+          "eos": false,
+          "index": 31,
+          "tokens": 8
+        },
+        {
+          "duration": 1.420741125009954,
+          "eos": false,
+          "index": 32,
+          "tokens": 8
+        },
+        {
+          "duration": 1.4569942923262715,
+          "eos": false,
+          "index": 33,
+          "tokens": 8
+        },
+        {
+          "duration": 1.406105041038245,
+          "eos": false,
+          "index": 34,
+          "tokens": 8
+        },
+        {
+          "duration": 1.2638844582252204,
+          "eos": false,
+          "index": 35,
+          "tokens": 8
+        }
+      ],
+      "timed_out": false,
+      "worker_sha256": "6ecdf361911b95341e8be42b3cbc74947323ef9608a7cd0e3a1c3795cb670044"
+    },
+    {
+      "candidates": 56,
+      "elapsed_seconds": 54.76453699963167,
+      "exit_code": 1,
+      "max_rss_bytes": 13325598720,
+      "raw_sha256": "eaeac75cc01e2b416ff646b3aae764bf42daada2de8a1f97dea7fd87d7a27399",
+      "requests_sha256": "1c1336433c776f64a0eabaccebb1c16d6b3690fb481b60bcf89ef72701cd90ac",
+      "rows": [
+        {
+          "duration": 0.7697482919320464,
+          "eos": false,
+          "index": 36,
+          "tokens": 8
+        },
+        {
+          "duration": 0.7423899583518505,
+          "eos": false,
+          "index": 37,
+          "tokens": 8
+        },
+        {
+          "duration": 0.741301791742444,
+          "eos": false,
+          "index": 38,
+          "tokens": 8
+        },
+        {
+          "duration": 0.7529115830548108,
+          "eos": false,
+          "index": 39,
+          "tokens": 8
+        },
+        {
+          "duration": 0.7614179998636246,
+          "eos": false,
+          "index": 40,
+          "tokens": 8
+        },
+        {
+          "duration": 0.7495805001817644,
+          "eos": false,
+          "index": 41,
+          "tokens": 8
+        },
+        {
+          "duration": 0.7478624582290649,
+          "eos": false,
+          "index": 42,
+          "tokens": 8
+        },
+        {
+          "duration": 0.779230167157948,
+          "eos": false,
+          "index": 43,
+          "tokens": 8
+        },
+        {
+          "duration": 0.7495895000174642,
+          "eos": false,
+          "index": 44,
+          "tokens": 8
+        },
+        {
+          "duration": 0.8034732919186354,
+          "eos": false,
+          "index": 45,
+          "tokens": 8
+        },
+        {
+          "duration": 2.103364249691367,
+          "eos": false,
+          "index": 46,
+          "tokens": 8
+        },
+        {
+          "duration": 2.3641991247422993,
+          "eos": false,
+          "index": 47,
+          "tokens": 8
+        },
+        {
+          "duration": 4.409340166021138,
+          "eos": false,
+          "index": 48,
+          "tokens": 8
+        },
+        {
+          "duration": 6.039605000056326,
+          "eos": false,
+          "index": 49,
+          "tokens": 8
+        },
+        {
+          "duration": 1.658728125039488,
+          "eos": false,
+          "index": 50,
+          "tokens": 8
+        },
+        {
+          "duration": 1.7079642079770565,
+          "eos": false,
+          "index": 51,
+          "tokens": 8
+        },
+        {
+          "duration": 7.284961874596775,
+          "eos": false,
+          "index": 52,
+          "tokens": 8
+        },
+        {
+          "duration": 11.047021875157952,
+          "eos": false,
+          "index": 53,
+          "tokens": 8
+        },
+        {
+          "duration": 2.105711791664362,
+          "eos": false,
+          "index": 54,
+          "tokens": 8
+        },
+        {
+          "duration": 1.6954508749768138,
+          "eos": false,
+          "index": 55,
+          "tokens": 8
+        }
+      ],
+      "timed_out": false,
+      "worker_sha256": "956393bf6e61b27cb4a17450f7e4e6ac8f06411ba1263e807d33119a58545ad2"
+    },
+    {
+      "candidates": 604,
+      "elapsed_seconds": 225.327239416074,
+      "exit_code": 0,
+      "max_rss_bytes": 13326450688,
+      "raw_sha256": "27939d41d0f169bf527051e79700925f05648b6347e8d65492968f8eb8b46b52",
+      "requests_sha256": "75a1a571c4abc05510e46f55b996348e324f84b13656a0a53c2624c176535fd6",
+      "rows": [
+        {
+          "duration": 2.861336125060916,
+          "eos": false,
+          "index": 0,
+          "tokens": 8
+        },
+        {
+          "duration": 7.524390167091042,
+          "eos": false,
+          "index": 1,
+          "tokens": 8
+        },
+        {
+          "duration": 5.930791458114982,
+          "eos": false,
+          "index": 2,
+          "tokens": 8
+        },
+        {
+          "duration": 3.149904333986342,
+          "eos": true,
+          "index": 3,
+          "tokens": 7
+        },
+        {
+          "duration": 1.7581743751652539,
+          "eos": false,
+          "index": 4,
+          "tokens": 8
+        },
+        {
+          "duration": 7.592061500065029,
+          "eos": false,
+          "index": 5,
+          "tokens": 8
+        },
+        {
+          "duration": 1.883571125101298,
+          "eos": true,
+          "index": 6,
+          "tokens": 6
+        },
+        {
+          "duration": 9.244997332803905,
+          "eos": false,
+          "index": 7,
+          "tokens": 8
+        },
+        {
+          "duration": 4.205640417058021,
+          "eos": false,
+          "index": 8,
+          "tokens": 8
+        },
+        {
+          "duration": 31.58560104202479,
+          "eos": false,
+          "index": 9,
+          "tokens": 8
+        },
+        {
+          "duration": 23.399930292274803,
+          "eos": false,
+          "index": 10,
+          "tokens": 8
+        },
+        {
+          "duration": 21.026766624767333,
+          "eos": true,
+          "index": 11,
+          "tokens": 6
+        },
+        {
+          "duration": 66.66624479182065,
+          "eos": false,
+          "index": 12,
+          "tokens": 8
+        },
+        {
+          "duration": 14.451223082840443,
+          "eos": false,
+          "index": 13,
+          "tokens": 8
+        },
+        {
+          "duration": 1.7074777083471417,
+          "eos": false,
+          "index": 14,
+          "tokens": 8
+        },
+        {
+          "duration": 1.1601675413548946,
+          "eos": false,
+          "index": 15,
+          "tokens": 8
+        },
+        {
+          "duration": 1.4703525421209633,
+          "eos": false,
+          "index": 16,
+          "tokens": 8
+        },
+        {
+          "duration": 0.8311423747800291,
+          "eos": true,
+          "index": 17,
+          "tokens": 3
+        },
+        {
+          "duration": 1.5262436252087355,
+          "eos": false,
+          "index": 18,
+          "tokens": 8
+        },
+        {
+          "duration": 2.411341665778309,
+          "eos": false,
+          "index": 19,
+          "tokens": 8
+        },
+        {
+          "duration": 1.8213080000132322,
+          "eos": false,
+          "index": 20,
+          "tokens": 8
+        },
+        {
+          "duration": 1.190200500190258,
+          "eos": false,
+          "index": 21,
+          "tokens": 8
+        },
+        {
+          "duration": 0.9802266671322286,
+          "eos": true,
+          "index": 22,
+          "tokens": 6
+        },
+        {
+          "duration": 1.6940511669963598,
+          "eos": false,
+          "index": 23,
+          "tokens": 8
+        },
+        {
+          "duration": 1.678082374855876,
+          "eos": true,
+          "index": 24,
+          "tokens": 8
+        }
+      ],
+      "timed_out": false,
+      "worker_sha256": "aaaf7c079c7e9c378b5354042dc1603355d86581422140716cf539bd7f9f5218"
+    }
+  ],
+  "selection_rule": "First 25-ID formatted input containing a repeated instruction at a stride of at least 13, with EOS exactly at the eighth greedy output. Stop generation after eight. First list split across two workers, exhausted. Second list tried in order, first matching item at index 24. No classifier, judgments or held-out labels.",
+  "source": {
+    "bytes": 2687784,
+    "revision": "eb95bfa887299d1637550228d42086c27cbb2b3b",
+    "sha256": "98f3fbdcb2359898804ce06752db29afd046452704dcc5722c6bf18801827abe",
+    "url": "https://codeload.github.com/sg-ai-safety-hub/zk-inference-prover/tar.gz/eb95bfa887299d1637550228d42086c27cbb2b3b"
+  },
+  "spec": "y-attnout-w12"
+}

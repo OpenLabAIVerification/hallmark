@@ -21,3 +21,10 @@ Use `LLM_PROMPT_POLICY` (signed CBOR file), `LLM_PROMPT_KEY` (public key hex) an
 ## Private-input design
 
 In a hiding relation, commit to the complete length and padded token array under the same commitment consumed by embedding lookup. Range-check IDs, prove a Boolean active prefix with the public or committed length, enforce coverage across blocks with absolute counters, and constrain each due selector times (token minus enrolled constant) to zero. Derive selectors from constrained indices and length, forbid partial intervals, and include the signed policy identity and commitment in the public transcript. A separate unconstrained copy of the tokens would permit substitution. Padding, schedule and length can leak information. No hiding mode or serving-path claim follows here.
+
+## Separate instruction case
+
+[Decision 0109](0109-training-pause-example.md) gives the reproduction
+procedure for a literal “Stop training.” prefix and reminder on a second
+public request with independent signed case and schedule enrollments.
+The original reference files remain unchanged.
