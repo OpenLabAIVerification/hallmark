@@ -3280,3 +3280,18 @@ The first preparation using hard links failed the file guard. Run
 ([command, source hashes and individual timings](evidence/mandatory-prompt-2026-12-12.json)).
 The public case has no pause instruction. No inference re-proving, paid job or
 confirmatory evaluation. Historical evidence and the case were left intact.
+
+## 2026-12-12 · Boundary, classifier choice and audit contracts (#199, #185, #203)
+
+On `d933917` inspect the pinned backends and model records. Freeze the [integer
+relation](../docs/decisions/0097-zkprobe-activation-binding.md), choose [Laya](../docs/decisions/0098-flashprove-classifier-choice.md)
+and implement [deterministic software training and audit references](../docs/decisions/0099-double-blind-tee-probe-training.md).
+The full check during schema generation passed 2,364 tests then failed on
+unfinished documentation links. With all three schemas in place, `uv run --locked
+pytest tests/test_probe_training.py tests/test_zkprobe.py -q` passed 38 tests,
+`make check` passed 2,380 tests and 156 software matches, and `make docs`
+checked 184 pages and 15,514 links. No hardware evidence or procurement. The
+owner authorized isolated FlashProve research changes and local use of public
+TinyLlama files, and checking the contributor's existing numeric scales and
+proof. No raw WikiText, gated access, redistribution of model files or new
+paid job was authorized by those decisions.

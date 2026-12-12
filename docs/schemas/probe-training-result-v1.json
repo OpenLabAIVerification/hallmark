@@ -1,0 +1,94 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "activations": {
+      "maxLength": 64,
+      "minLength": 64,
+      "pattern": "^[0-9a-fA-F]{64}$",
+      "title": "Activations",
+      "type": "string"
+    },
+    "challenge_count": {
+      "maximum": 65536,
+      "minimum": 0,
+      "title": "Challenge Count",
+      "type": "integer"
+    },
+    "challenge_misses": {
+      "maximum": 65536,
+      "minimum": 0,
+      "title": "Challenge Misses",
+      "type": "integer"
+    },
+    "fn": {
+      "maximum": 65536,
+      "minimum": 0,
+      "title": "Fn",
+      "type": "integer"
+    },
+    "fp": {
+      "maximum": 65536,
+      "minimum": 0,
+      "title": "Fp",
+      "type": "integer"
+    },
+    "hardware_claim": {
+      "const": "not-accepted",
+      "title": "Hardware Claim",
+      "type": "string"
+    },
+    "plan": {
+      "maxLength": 64,
+      "minLength": 64,
+      "pattern": "^[0-9a-fA-F]{64}$",
+      "title": "Plan",
+      "type": "string"
+    },
+    "probe": {
+      "maxLength": 64,
+      "minLength": 64,
+      "pattern": "^[0-9a-fA-F]{64}$",
+      "title": "Probe",
+      "type": "string"
+    },
+    "schema_id": {
+      "const": "hallmark/probe-training-result/1",
+      "title": "Schema Id",
+      "type": "string"
+    },
+    "threshold": {
+      "exclusiveMaximum": 33554432,
+      "minimum": -33554432,
+      "title": "Threshold",
+      "type": "integer"
+    },
+    "tn": {
+      "maximum": 65536,
+      "minimum": 0,
+      "title": "Tn",
+      "type": "integer"
+    },
+    "tp": {
+      "maximum": 65536,
+      "minimum": 0,
+      "title": "Tp",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "schema_id",
+    "plan",
+    "activations",
+    "probe",
+    "threshold",
+    "tp",
+    "fp",
+    "tn",
+    "fn",
+    "challenge_count",
+    "challenge_misses",
+    "hardware_claim"
+  ],
+  "title": "TrainingResult",
+  "type": "object"
+}

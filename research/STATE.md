@@ -13,6 +13,14 @@ the public proof agreed and 38 altered cases failed
 a template prefix and a newline, with no pause instruction. No policy adoption,
 obedience, hardware or service enforcement claim. The verifier identity changed.
 
+[Decision 0097](../docs/decisions/0097-zkprobe-activation-binding.md) specifies
+the signed linear probe on the producer and consumer's common SASH root.
+[0098](../docs/decisions/0098-flashprove-classifier-choice.md) selects the Laya
+encoder for a separately versioned FlashProve extension.
+[0099](../docs/decisions/0099-double-blind-tee-probe-training.md) adds deterministic
+software training, calibration and output bindings. No genuine TEE evidence has
+been checked. Hardware acceptance remains unavailable.
+
 ## zkProbe and AI R&D automation controls: proposed roadmap, epic #196
 
 2026-12-11. The repository moved to `ai-verification-observatory/hallmark` (Pages at `ai-verification-observatory.github.io/hallmark/`), and active links, badges, site config and workbench URLs were updated while preserving immutable historical evidence and pinned spec-check records.
