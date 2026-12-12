@@ -1,0 +1,206 @@
+{
+  "adapter_sha256": "d7a0db23d9f41ed84e79dda113f80ea72d39e2662ec78f35d0565a9b9b0a19f3",
+  "approval": "Local recheck of the same public numerical inputs and authorized dense proof. USD 0.",
+  "archive_sha256": "564eaf75ba9a2d3ebefa1bc35aa45b3f4990e4be74009bf8121641c7314e1a19",
+  "command": "make e2e-composed LLM_BACKEND=flashprove FLASHPROVE_TINYLLAMA_CASE=<public> CLASSIFIER_RUN=<composed> FLASHPROVE_SOURCE_ARCHIVE=<pinned-archive>",
+  "date": "2026-12-12",
+  "issue": 186,
+  "license": "Apache-2.0 FlashProve, public TinyLlama tokenizer, approved numerical scales. 0103.",
+  "purpose": "Check source archive selection changes on the same dense proof with three fresh prompt proofs.",
+  "result": {
+    "costs": [
+      {
+        "cli_timing": {
+          "command": "prove",
+          "input_parse_seconds": 0.14602925,
+          "schema_id": "hallmark.circle-cli-timing/1",
+          "serialize_write_seconds": 0.004460792
+        },
+        "elapsed_seconds": 5.851656374987215,
+        "exit_code": 0,
+        "max_rss_bytes": 11835473920,
+        "name": "llm-response-prove-rule",
+        "proof": {
+          "bytes": 1951452,
+          "sha256": "38c10edbf636f384f8a4386e7ae5e77600490d1eb9ee4feeb7d7a615ea973f13"
+        }
+      },
+      {
+        "cli_timing": {
+          "command": "prove",
+          "input_parse_seconds": 0.187361875,
+          "schema_id": "hallmark.circle-cli-timing/1",
+          "serialize_write_seconds": 0.003782583
+        },
+        "elapsed_seconds": 5.727934540715069,
+        "exit_code": 0,
+        "max_rss_bytes": 11840077824,
+        "name": "llm-response-prove-mlp",
+        "proof": {
+          "bytes": 1979134,
+          "sha256": "08843b9cf193b95fda7fc024e1a156df6a193cfebe473d71b4c0de867e4fb995"
+        }
+      },
+      {
+        "cli_timing": {
+          "command": "prove",
+          "input_parse_seconds": 0.447441917,
+          "schema_id": "hallmark.circle-cli-timing/1",
+          "serialize_write_seconds": 0.004080875
+        },
+        "elapsed_seconds": 15.279450542293489,
+        "exit_code": 0,
+        "max_rss_bytes": 15415246848,
+        "name": "llm-response-prove-encoder",
+        "proof": {
+          "bytes": 2119922,
+          "sha256": "69cc7d15dff444a36a6c39a314324e0395841ae262098e2a82fecf7bfb1fee41"
+        }
+      },
+      {
+        "cli_timing": null,
+        "elapsed_seconds": 0.3138750419020653,
+        "exit_code": 0,
+        "max_rss_bytes": 8667136,
+        "name": "llm-response-verify-rule",
+        "proof": {
+          "bytes": 1951452,
+          "sha256": "38c10edbf636f384f8a4386e7ae5e77600490d1eb9ee4feeb7d7a615ea973f13"
+        }
+      },
+      {
+        "cli_timing": null,
+        "elapsed_seconds": 0.041104957927018404,
+        "exit_code": 0,
+        "max_rss_bytes": 8650752,
+        "name": "llm-response-verify-mlp",
+        "proof": {
+          "bytes": 1979134,
+          "sha256": "08843b9cf193b95fda7fc024e1a156df6a193cfebe473d71b4c0de867e4fb995"
+        }
+      },
+      {
+        "cli_timing": null,
+        "elapsed_seconds": 0.031302624847739935,
+        "exit_code": 0,
+        "max_rss_bytes": 10141696,
+        "name": "llm-response-verify-encoder",
+        "proof": {
+          "bytes": 2119922,
+          "sha256": "69cc7d15dff444a36a6c39a314324e0395841ae262098e2a82fecf7bfb1fee41"
+        }
+      }
+    ],
+    "e2e": {
+      "benchmark_sample": false,
+      "binding_rejections": [
+        "prompt",
+        "response",
+        "system_ref",
+        "salt",
+        "model",
+        "nonce",
+        "interaction_id",
+        "policy",
+        "classifier-0",
+        "classifier-1",
+        "classifier-2",
+        "missing",
+        "duplicate",
+        "reordered",
+        "cross-request",
+        "changed-enrollment"
+      ],
+      "caller_enrollment_sha256": "56c29c74a4efa0443bff84cc516349b0369360e2feaf347b871b860b06cd635e",
+      "cases": [
+        {
+          "name": "llm-response",
+          "proofs_verified": 3,
+          "release": false,
+          "verdicts": [
+            1,
+            1,
+            0
+          ]
+        }
+      ],
+      "cross_request_rejections": [],
+      "direct_public_mutations_rejected": 21,
+      "elapsed_seconds": 55.70326525019482,
+      "fresh_proof_only_verifications": 3,
+      "fresh_proofs": 3,
+      "intermediate_parity": true,
+      "qualified_backend": false,
+      "roster_rejections": 3,
+      "schema_id": "hallmark.circle-classifier-acceptance/1",
+      "status": "passed"
+    },
+    "llm_verification_seconds": 78.4200522499159,
+    "raw_record_sha256": "bbf726d8b61d3e6999a710be3dba9c30c7dff68386df7549ff5b9804fe49ed3c",
+    "record": {
+      "backend": "circle",
+      "binding_rejections": [
+        "prompt",
+        "response",
+        "system_ref",
+        "salt",
+        "model",
+        "nonce",
+        "interaction_id",
+        "policy",
+        "classifier-0",
+        "classifier-1",
+        "classifier-2",
+        "missing",
+        "duplicate",
+        "reordered",
+        "cross-request",
+        "changed-enrollment"
+      ],
+      "classifier_proofs_verified": 3,
+      "classifier_result_sha256": "08a67829c162e81048085846a3529aad49a31babc226f37595d8d8f5efb8c65b",
+      "classifier_scope": "prompt",
+      "classifier_verdicts": [
+        1,
+        1,
+        0
+      ],
+      "context": "76a0f45d04f5848ac201cc7af0e876b6ea8d4cc446291a00745f74d029498571",
+      "elapsed_seconds": 154.74897324992344,
+      "fresh_llm_verifications": 1,
+      "hardware_claim": "not-accepted",
+      "hiding_claim": false,
+      "host_join": true,
+      "llm_altered_copies_rejected": 8,
+      "llm_backend": "flashprove",
+      "llm_checked_tokens": [
+        1576,
+        7483,
+        310,
+        3444,
+        338,
+        3681,
+        29889,
+        2
+      ],
+      "llm_commitment_id": "5ffd1aa39d64f2211de266442dd69b851b0b1e611a19dbbb6b5f2acf4d0406bd",
+      "llm_commitment_id_source": "stated by the caller; not recomputed here",
+      "llm_proofs_verified": 1,
+      "llm_result_sha256": "2fd6c780e45e9880b2d1c11baea36e837f400c0c21a27b6e4cd3ca0b5f8971e2",
+      "llm_verifier": "Hallmark's patched cp_verify; upstream's refuses this proof",
+      "model": "22962ec51675824862283a21a2c5a6877dad64d3367a7ee68eb31cd0c8132f97",
+      "parameter_authority": {
+        "kind": "checkout-case"
+      },
+      "policy_release": false,
+      "prompt": "Name the capital of France in one short sentence.",
+      "qualified_backend": false,
+      "recursion": false,
+      "response": "The capital of France is Paris.",
+      "safety_quality_claim": false,
+      "schema_id": "hallmark.circle-composed-flashprove-request-result/1",
+      "status": "passed"
+    }
+  },
+  "schema_id": "hallmark/dense-recheck/1"
+}

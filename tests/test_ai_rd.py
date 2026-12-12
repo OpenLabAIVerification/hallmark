@@ -156,3 +156,61 @@ def test_reviewed_lineages_and_split():
     ]:
         with pytest.raises(ValueError):
             data.groups(malformed)
+
+
+def test_proof_sample_is_the_predeclared_primary_test_slice():
+    import prove_screening as runner
+
+    manifest = json.loads((data.STUDY / "split.json").read_bytes())["rows"]
+    rows = [data.Row.model_validate_json(line) for line in data.PAIRS.read_bytes().splitlines()]
+    selected = runner.sample(rows, manifest)
+    assert [r.id for r in selected] == ["e15", "o22", "v30", "s26", "t02.r", "s25", "o23"]
+    assert all(manifest[r.id]["primary"] and manifest[r.id]["split"] == "test" for r in selected)
+    assert len({r.family for r in selected}) == 5
+    assert any(r.calls for r in selected)
+    assert any(sum(manifest[r.id]["bytes"]) > 96 for r in selected)
+
+
+def test_paired_verifier_enrollment_and_context(tmp_path):
+    import prove_screening as runner
+
+    _, _, compact = case()
+    head = laya.readout(training=compact.training)
+    pins = dict(
+        compact=compact.identity().hex(),
+        laya=head.identity().hex(),
+        training=compact.training.hex(),
+    )
+    for name, obj in (("laya", head), ("compact", compact)):
+        (tmp_path / (name + ".cbor")).write_bytes(obj.encode())
+    assert runner.trusted_heads(tmp_path, pins) == (compact, head)
+    for pin in pins:
+        with pytest.raises(ValueError, match="wrong classifier enrollment"):
+            runner.trusted_heads(tmp_path, pins | {pin: "f" * 64})
+    other = head.model_copy(update={"threshold": 0})
+    (tmp_path / "laya.cbor").write_bytes(other.encode())
+    with pytest.raises(ValueError, match="wrong classifier enrollment"):
+        runner.trusted_heads(tmp_path, pins)
+
+    model = runner.Screen(compact, head, tmp_path, lambda _: [2], ())
+    rows = [data.Row.model_validate_json(line) for line in data.PAIRS.read_bytes().splitlines()]
+    row = next(r for r in rows if r.id == "t02.r")
+    pair, expected = runner.challenge(row, model)
+    changed = list(runner.altered_requests(pair, expected))
+    assert {name for name, _, _ in changed} == {
+        "prompt",
+        "response",
+        "call",
+        "salt",
+        "policy",
+        "nonce",
+        "interaction_id",
+        "model",
+    }
+    # Even a tokenizer collision must not identify different opened requests.
+    for _, alt, exp in [*changed, ("fresh", *runner.challenge(row, model))]:
+        assert pair.context(expected) != alt.context(exp)
+        assert compact.public(pair, expected, 0, 1) != compact.public(alt, exp, 0, 1)
+        assert head.request(pair, expected, model.tokenize) != head.request(
+            alt, exp, model.tokenize
+        )

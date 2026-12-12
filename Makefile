@@ -141,3 +141,7 @@ e2e-flashprove-laya:
 .PHONY: benchmark-ai-rd
 benchmark-ai-rd:
 	OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1 RAYON_NUM_THREADS=4 uv run --locked --python 3.12.12 --extra guard --extra train python scripts/ai_rd_benchmark.py $(if $(LAYA_MODEL),--model "$(LAYA_MODEL)") $(if $(FIT_ONLY),--fit-only)
+
+.PHONY: prove-ai-rd
+prove-ai-rd: circle-build
+	OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1 RAYON_NUM_THREADS=4 uv run --locked --python 3.12.12 --extra guard --extra train python scripts/prove_screening.py $(if $(LAYA_MODEL),--model "$(LAYA_MODEL)") $(if $(AI_RD_RUN),--heads "$(AI_RD_RUN)")

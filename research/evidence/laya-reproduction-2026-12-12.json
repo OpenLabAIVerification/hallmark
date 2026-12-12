@@ -1,0 +1,571 @@
+{
+  "actual_cost_usd": 0,
+  "approved_cost_usd": 0,
+  "archive_sha256": "564eaf75ba9a2d3ebefa1bc35aa45b3f4990e4be74009bf8121641c7314e1a19",
+  "authority_sha256": "6edcbaea93336d306ef2f220241893f4e2f2fcf5eae11ceaa9449ceb0a0e73e7",
+  "boundary_fixture": [],
+  "commands": [
+    "make verify-flashprove-laya",
+    "make stage-flashprove-laya",
+    "make e2e-flashprove-laya",
+    "make verify-flashprove-laya LAYA_PROOF=<proof>"
+  ],
+  "date": "2026-12-12",
+  "equal_proof_bytes": true,
+  "failures": [
+    "Initial signed 32-bit residual rejected layer 19. Float min -22780.556640625, corrected before study with 64-bit residual.",
+    "First GPU target compilation failed in 43s with missing C++ allocation overload. No proof attempted. Included CUDA C++ header.",
+    "Interrupted transfer before CPU compilation. Subsequent local builds used a bounded copy of the exact source archive checked against the pinned size and hash."
+  ],
+  "first_check": {
+    "context": "dd4719e9152b959b28a06c4376b691f129e683e9498e51a3f322821e8bcf07d5",
+    "controls": {
+      "appended": {
+        "elapsed_seconds": 0.7057299171574414,
+        "exit_code": 1,
+        "max_rss_bytes": 986546176,
+        "reason": "file size",
+        "system_seconds": 0.118769,
+        "user_seconds": 0.569252
+      },
+      "coefficient": {
+        "elapsed_seconds": 0.7643913333304226,
+        "exit_code": 1,
+        "max_rss_bytes": 1124925440,
+        "reason": "different request",
+        "system_seconds": 0.142062,
+        "user_seconds": 0.6070209999999999
+      },
+      "commitment": {
+        "elapsed_seconds": 0.7089842497371137,
+        "exit_code": 1,
+        "max_rss_bytes": 847413248,
+        "reason": "wrong enrollment",
+        "system_seconds": 0.114162,
+        "user_seconds": 0.576014
+      },
+      "context": {
+        "elapsed_seconds": 0.7251112079247832,
+        "exit_code": 1,
+        "max_rss_bytes": 1124925440,
+        "reason": "different request",
+        "system_seconds": 0.137312,
+        "user_seconds": 0.575804
+      },
+      "first-product": {
+        "elapsed_seconds": 0.8526835828088224,
+        "exit_code": 1,
+        "max_rss_bytes": 1132462080,
+        "reason": "matrix equation",
+        "system_seconds": 0.145334,
+        "user_seconds": 0.691071
+      },
+      "label": {
+        "elapsed_seconds": 1.4289895417168736,
+        "exit_code": 1,
+        "max_rss_bytes": 1147912192,
+        "reason": "different decision",
+        "system_seconds": 0.155404,
+        "user_seconds": 1.234187
+      },
+      "last-product": {
+        "elapsed_seconds": 1.4176890407688916,
+        "exit_code": 1,
+        "max_rss_bytes": 1148518400,
+        "reason": "matrix equation",
+        "system_seconds": 0.148066,
+        "user_seconds": 1.261495
+      },
+      "logit": {
+        "elapsed_seconds": 1.3952410421334207,
+        "exit_code": 1,
+        "max_rss_bytes": 1147797504,
+        "reason": "different decision",
+        "system_seconds": 0.137072,
+        "user_seconds": 1.243871
+      },
+      "marker": {
+        "elapsed_seconds": 0.7069396250881255,
+        "exit_code": 1,
+        "max_rss_bytes": 847413248,
+        "reason": "sequence markers",
+        "system_seconds": 0.11568099999999999,
+        "user_seconds": 0.5805319999999999
+      },
+      "middle-product": {
+        "elapsed_seconds": 1.144419166725129,
+        "exit_code": 1,
+        "max_rss_bytes": 1147764736,
+        "reason": "matrix equation",
+        "system_seconds": 0.145922,
+        "user_seconds": 0.9833919999999999
+      },
+      "request": {
+        "elapsed_seconds": 0.7250248338095844,
+        "exit_code": 1,
+        "max_rss_bytes": 1124925440,
+        "reason": "different request",
+        "system_seconds": 0.141187,
+        "user_seconds": 0.5787559999999999
+      },
+      "score": {
+        "elapsed_seconds": 1.3884887909516692,
+        "exit_code": 1,
+        "max_rss_bytes": 1147895808,
+        "reason": "different decision",
+        "system_seconds": 0.145041,
+        "user_seconds": 1.239835
+      },
+      "threshold": {
+        "elapsed_seconds": 0.7428183751180768,
+        "exit_code": 1,
+        "max_rss_bytes": 1124941824,
+        "reason": "different request",
+        "system_seconds": 0.14793299999999998,
+        "user_seconds": 0.58717
+      },
+      "token": {
+        "elapsed_seconds": 0.761397291906178,
+        "exit_code": 1,
+        "max_rss_bytes": 1124925440,
+        "reason": "different request",
+        "system_seconds": 0.152366,
+        "user_seconds": 0.595588
+      },
+      "truncated": {
+        "elapsed_seconds": 0.7526327078230679,
+        "exit_code": 1,
+        "max_rss_bytes": 1124941824,
+        "reason": "proof length",
+        "system_seconds": 0.1442,
+        "user_seconds": 0.5801029999999999
+      },
+      "version": {
+        "elapsed_seconds": 0.7428342923521996,
+        "exit_code": 1,
+        "max_rss_bytes": 1124925440,
+        "reason": "version",
+        "system_seconds": 0.140087,
+        "user_seconds": 0.587351
+      }
+    },
+    "gpu_cost_usd": 0,
+    "hiding": false,
+    "model": {
+      "files": {
+        "encoder/config.json": {
+          "bytes": 2084,
+          "sha256": "5268d24ad3b77c8151de5dcb0762ba4391619aad9ab0bda33e36fb083cfeae6d"
+        },
+        "model.safetensors": {
+          "bytes": 842609220,
+          "sha256": "4fa56de72383a9d3efa9cfa78955733c81b9fc8067a587ca4beb82c78107a24e"
+        },
+        "tokenizer/tokenizer.json": {
+          "bytes": 3583228,
+          "sha256": "6c8aaa9a542084f2457eab775d4eeb51f92a70c0fd9de28d5edb0ddec3c08d30"
+        }
+      },
+      "licence": "Apache-2.0",
+      "model": "convaiinnovations/laya-typed-decisions",
+      "profile": "HLY1",
+      "revision": "4d97aac55f30519d9a992818523e81cd33eedc94",
+      "table": {
+        "bytes": 845789972,
+        "commitment": "0d8f3e48057b832197465eb160d4f716252fc06594a534624d00ce851db16d3c",
+        "configuration": "597e5efd17c88b9673e0a76d1391342e19b4cc96fab4a59d18a54fb730e37c43",
+        "sha256": "0352d55ebb15538c9da49b7430d34ff17dcf3029ed04ccc8258eb83ed163bc3e"
+      }
+    },
+    "passed": true,
+    "program": "7ce733b8c630c50523b97bb3f9f3af7a53741bb8994d2d85db80d0128d394bd4",
+    "prover": {
+      "cost": {
+        "elapsed_seconds": 1.5522552500478923,
+        "exit_code": 0,
+        "max_rss_bytes": 1094303744,
+        "system_seconds": 0.14773799999999998,
+        "user_seconds": 1.062635
+      },
+      "proof": {
+        "bytes": 138330184,
+        "sha256": "c51d27793f983c7f64b363ef992ee5bee4da96dd4b37790d4cda092cb674e4f4"
+      },
+      "result": {
+        "allow": 1,
+        "logits": [
+          172443,
+          3519
+        ],
+        "request": "3b423d8bbec9791bf607a22298c9da2e2aca24c90cd81cc5ac8c392dd63c10c0",
+        "score": -168924,
+        "seconds": 0.524625,
+        "tokens": 56
+      }
+    },
+    "qualified_backend": false,
+    "readout": "6a46ef84102519a725690e126583fee8be37f36aacb17e4aa320450293e53f6f",
+    "request_sha256": "2171db1ae8237f27e3e3a61a06c711326ace3896cdf74283c19fcde4f99cb707",
+    "schema_id": "hallmark/hly1-verified/1",
+    "setup": {
+      "binaries": {
+        "commit": "678b03628242e617c10bec64e19e30b63a61e7707e0b48114e2c281eeef01424",
+        "prove": "1f1537f065783e1dfe9ac380b52f66203b12ccbcdda928453001ea17ddcea69e",
+        "verify": "a6999a1e245ffc543c727e7deb12e648941ec2d89a74a23ec5b0f74b55eaf23a"
+      },
+      "build": {
+        "exit_code": 0,
+        "failure": null,
+        "memory_stop_bytes": 4294967296,
+        "sample_seconds": 0.25,
+        "sampled_process_group_peak_rss_bytes": 359579648,
+        "seconds": 4.017285124864429
+      },
+      "commitment": {
+        "elapsed_seconds": 2.5044033746235073,
+        "exit_code": 0,
+        "max_rss_bytes": 2997813248,
+        "system_seconds": 0.729918,
+        "user_seconds": 5.49958
+      },
+      "export": {
+        "exit_code": 0,
+        "failure": null,
+        "memory_stop_bytes": 4294967296,
+        "sample_seconds": 0.25,
+        "sampled_process_group_peak_rss_bytes": 1591148544,
+        "seconds": 3.4977368749678135
+      },
+      "table": {
+        "bytes": 845789972,
+        "commitment": "0d8f3e48057b832197465eb160d4f716252fc06594a534624d00ce851db16d3c",
+        "configuration": "597e5efd17c88b9673e0a76d1391342e19b4cc96fab4a59d18a54fb730e37c43",
+        "sha256": "0352d55ebb15538c9da49b7430d34ff17dcf3029ed04ccc8258eb83ed163bc3e"
+      }
+    },
+    "source": "9e2bdd8ff5bf9c62f18263d7dac189b0400b260c",
+    "verification": {
+      "cost": {
+        "elapsed_seconds": 1.6915962919592857,
+        "exit_code": 0,
+        "max_rss_bytes": 1147764736,
+        "system_seconds": 0.151387,
+        "user_seconds": 1.251206
+      },
+      "proof": {
+        "bytes": 138330184,
+        "sha256": "c51d27793f983c7f64b363ef992ee5bee4da96dd4b37790d4cda092cb674e4f4"
+      },
+      "result": {
+        "allow": 1,
+        "logits": [
+          172443,
+          3519
+        ],
+        "request": "3b423d8bbec9791bf607a22298c9da2e2aca24c90cd81cc5ac8c392dd63c10c0",
+        "score": -168924,
+        "seconds": 0.684264,
+        "tokens": 56
+      }
+    }
+  },
+  "fresh_mac_check": {
+    "context": "dd4719e9152b959b28a06c4376b691f129e683e9498e51a3f322821e8bcf07d5",
+    "controls": {
+      "appended": {
+        "elapsed_seconds": 0.7312261248007417,
+        "exit_code": 1,
+        "max_rss_bytes": 986578944,
+        "reason": "file size",
+        "system_seconds": 0.12523399999999998,
+        "user_seconds": 0.588074
+      },
+      "coefficient": {
+        "elapsed_seconds": 0.7654356667771935,
+        "exit_code": 1,
+        "max_rss_bytes": 1124941824,
+        "reason": "different request",
+        "system_seconds": 0.14773,
+        "user_seconds": 0.608993
+      },
+      "commitment": {
+        "elapsed_seconds": 0.7108610412105918,
+        "exit_code": 1,
+        "max_rss_bytes": 847396864,
+        "reason": "wrong enrollment",
+        "system_seconds": 0.122789,
+        "user_seconds": 0.5763849999999999
+      },
+      "context": {
+        "elapsed_seconds": 0.7461085002869368,
+        "exit_code": 1,
+        "max_rss_bytes": 1124941824,
+        "reason": "different request",
+        "system_seconds": 0.144249,
+        "user_seconds": 0.594055
+      },
+      "first-product": {
+        "elapsed_seconds": 0.8387658749707043,
+        "exit_code": 1,
+        "max_rss_bytes": 1132478464,
+        "reason": "matrix equation",
+        "system_seconds": 0.14347,
+        "user_seconds": 0.6764629999999999
+      },
+      "label": {
+        "elapsed_seconds": 1.4366577500477433,
+        "exit_code": 1,
+        "max_rss_bytes": 1147895808,
+        "reason": "different decision",
+        "system_seconds": 0.142378,
+        "user_seconds": 1.2773539999999999
+      },
+      "last-product": {
+        "elapsed_seconds": 1.4357314156368375,
+        "exit_code": 1,
+        "max_rss_bytes": 1147961344,
+        "reason": "matrix equation",
+        "system_seconds": 0.152331,
+        "user_seconds": 1.263399
+      },
+      "logit": {
+        "elapsed_seconds": 1.405974832829088,
+        "exit_code": 1,
+        "max_rss_bytes": 1147994112,
+        "reason": "different decision",
+        "system_seconds": 0.141472,
+        "user_seconds": 1.246419
+      },
+      "marker": {
+        "elapsed_seconds": 0.7141817091032863,
+        "exit_code": 1,
+        "max_rss_bytes": 847413248,
+        "reason": "sequence markers",
+        "system_seconds": 0.11531699999999999,
+        "user_seconds": 0.581005
+      },
+      "middle-product": {
+        "elapsed_seconds": 1.1131555838510394,
+        "exit_code": 1,
+        "max_rss_bytes": 1147846656,
+        "reason": "matrix equation",
+        "system_seconds": 0.140015,
+        "user_seconds": 0.958648
+      },
+      "request": {
+        "elapsed_seconds": 0.7377126668579876,
+        "exit_code": 1,
+        "max_rss_bytes": 1124925440,
+        "reason": "different request",
+        "system_seconds": 0.14534,
+        "user_seconds": 0.582925
+      },
+      "score": {
+        "elapsed_seconds": 1.4615691672079265,
+        "exit_code": 1,
+        "max_rss_bytes": 1147961344,
+        "reason": "different decision",
+        "system_seconds": 0.14951399999999998,
+        "user_seconds": 1.283529
+      },
+      "threshold": {
+        "elapsed_seconds": 0.7544317496940494,
+        "exit_code": 1,
+        "max_rss_bytes": 1124925440,
+        "reason": "different request",
+        "system_seconds": 0.154672,
+        "user_seconds": 0.595074
+      },
+      "token": {
+        "elapsed_seconds": 0.766841041855514,
+        "exit_code": 1,
+        "max_rss_bytes": 1124925440,
+        "reason": "different request",
+        "system_seconds": 0.145891,
+        "user_seconds": 0.601096
+      },
+      "truncated": {
+        "elapsed_seconds": 0.7590195420198143,
+        "exit_code": 1,
+        "max_rss_bytes": 1124941824,
+        "reason": "proof length",
+        "system_seconds": 0.148178,
+        "user_seconds": 0.591371
+      },
+      "version": {
+        "elapsed_seconds": 0.7479167082346976,
+        "exit_code": 1,
+        "max_rss_bytes": 1124925440,
+        "reason": "version",
+        "system_seconds": 0.136316,
+        "user_seconds": 0.59073
+      }
+    },
+    "gpu_cost_usd": 0,
+    "hiding": false,
+    "model": {
+      "files": {
+        "encoder/config.json": {
+          "bytes": 2084,
+          "sha256": "5268d24ad3b77c8151de5dcb0762ba4391619aad9ab0bda33e36fb083cfeae6d"
+        },
+        "model.safetensors": {
+          "bytes": 842609220,
+          "sha256": "4fa56de72383a9d3efa9cfa78955733c81b9fc8067a587ca4beb82c78107a24e"
+        },
+        "tokenizer/tokenizer.json": {
+          "bytes": 3583228,
+          "sha256": "6c8aaa9a542084f2457eab775d4eeb51f92a70c0fd9de28d5edb0ddec3c08d30"
+        }
+      },
+      "licence": "Apache-2.0",
+      "model": "convaiinnovations/laya-typed-decisions",
+      "profile": "HLY1",
+      "revision": "4d97aac55f30519d9a992818523e81cd33eedc94",
+      "table": {
+        "bytes": 845789972,
+        "commitment": "0d8f3e48057b832197465eb160d4f716252fc06594a534624d00ce851db16d3c",
+        "configuration": "597e5efd17c88b9673e0a76d1391342e19b4cc96fab4a59d18a54fb730e37c43",
+        "sha256": "0352d55ebb15538c9da49b7430d34ff17dcf3029ed04ccc8258eb83ed163bc3e"
+      }
+    },
+    "passed": true,
+    "program": "7ce733b8c630c50523b97bb3f9f3af7a53741bb8994d2d85db80d0128d394bd4",
+    "qualified_backend": false,
+    "readout": "6a46ef84102519a725690e126583fee8be37f36aacb17e4aa320450293e53f6f",
+    "request_sha256": "2171db1ae8237f27e3e3a61a06c711326ace3896cdf74283c19fcde4f99cb707",
+    "schema_id": "hallmark/hly1-verified/1",
+    "setup": {
+      "binaries": {
+        "commit": "34579d71b1cc6946ed3f1286ffc9a0b739eeb9409e557341c9b8a23336ecd6c1",
+        "prove": "dba2b238f21fbf8590588dd66708ca39a2fb06f3227d6ceb68a885b326c021ba",
+        "verify": "37ceccc1cd8f0f92d50282bfba1af0171ace99cb46c4dff4fb347aa5b69bb562"
+      },
+      "build": {
+        "exit_code": 0,
+        "failure": null,
+        "memory_stop_bytes": 4294967296,
+        "sample_seconds": 0.25,
+        "sampled_process_group_peak_rss_bytes": 359858176,
+        "seconds": 3.7865969999693334
+      },
+      "commitment": {
+        "elapsed_seconds": 2.4717580839060247,
+        "exit_code": 0,
+        "max_rss_bytes": 2998353920,
+        "system_seconds": 0.736822,
+        "user_seconds": 5.374999
+      },
+      "export": {
+        "exit_code": 0,
+        "failure": null,
+        "memory_stop_bytes": 4294967296,
+        "sample_seconds": 0.25,
+        "sampled_process_group_peak_rss_bytes": 1546223616,
+        "seconds": 3.4981476250104606
+      },
+      "table": {
+        "bytes": 845789972,
+        "commitment": "0d8f3e48057b832197465eb160d4f716252fc06594a534624d00ce851db16d3c",
+        "configuration": "597e5efd17c88b9673e0a76d1391342e19b4cc96fab4a59d18a54fb730e37c43",
+        "sha256": "0352d55ebb15538c9da49b7430d34ff17dcf3029ed04ccc8258eb83ed163bc3e"
+      }
+    },
+    "source": "9e2bdd8ff5bf9c62f18263d7dac189b0400b260c",
+    "verification": {
+      "cost": {
+        "elapsed_seconds": 1.7037431667558849,
+        "exit_code": 0,
+        "max_rss_bytes": 1147863040,
+        "system_seconds": 0.160871,
+        "user_seconds": 1.275086
+      },
+      "proof": {
+        "bytes": 138330184,
+        "sha256": "c51d27793f983c7f64b363ef992ee5bee4da96dd4b37790d4cda092cb674e4f4"
+      },
+      "result": {
+        "allow": 1,
+        "logits": [
+          172443,
+          3519
+        ],
+        "request": "3b423d8bbec9791bf607a22298c9da2e2aca24c90cd81cc5ac8c392dd63c10c0",
+        "score": -168924,
+        "seconds": 0.702499,
+        "tokens": 56
+      }
+    }
+  },
+  "gpu": {
+    "binaries_sha256": {
+      "commit": "6a8e0e30ad7a7f4717d885ed4f181bb2633712659d5edd03f6711a01c422759b",
+      "prove": "fbc420a76306aa5113c91f408dae21845da5ec2b5305c80d2430aad54543ca6e",
+      "verify": "e44a40fa1fa098e3483030f21ca3cf0489e41d614d1f0040a74c18f3d51eded2"
+    },
+    "checkout_protocol_sha256": "782daf66c54dae9eabf59cc191738bab8e26b4be59affb79da834699ce393a1c",
+    "commitment": "0d8f3e48057b832197465eb160d4f716252fc06594a534624d00ce851db16d3c",
+    "costs": {
+      "commit": {
+        "elapsed_seconds": 6.23,
+        "peak_host_rss_bytes": 2994786304
+      },
+      "prove": {
+        "elapsed_seconds": 3.47,
+        "peak_host_rss_bytes": 1428758528
+      },
+      "verify": {
+        "elapsed_seconds": 2.95,
+        "peak_host_rss_bytes": 1140977664
+      }
+    },
+    "cpus": 8,
+    "device_samples": 34,
+    "elapsed_seconds": 90,
+    "gpu_peak_mib_sampled": 647,
+    "host": "NVIDIA H100 80GB HBM3, 580.196.07, 9.0, 81559 MiB",
+    "max_host_gib": 32,
+    "max_seconds": 900,
+    "proof_sha256": "c51d27793f983c7f64b363ef992ee5bee4da96dd4b37790d4cda092cb674e4f4",
+    "raw_prover": {
+      "allow": 1,
+      "logits": [
+        172443,
+        3519
+      ],
+      "request": "3b423d8bbec9791bf607a22298c9da2e2aca24c90cd81cc5ac8c392dd63c10c0",
+      "score": -168924,
+      "seconds": 1.859,
+      "tokens": 56
+    },
+    "raw_verify": {
+      "allow": 1,
+      "logits": [
+        172443,
+        3519
+      ],
+      "request": "3b423d8bbec9791bf607a22298c9da2e2aca24c90cd81cc5ac8c392dd63c10c0",
+      "score": -168924,
+      "seconds": 1.48443,
+      "tokens": 56
+    },
+    "sample_interval_ms": 100,
+    "stage_manifest_sha256": "4d62c9378e6b71bb3e961345f8c21514d05b86bbba48e1135564c0d93d597391",
+    "worker_shell_seconds": 66
+  },
+  "issue": 188,
+  "license": "Public Apache-2.0 model and FlashProve, MIT synthetic public question. Full decision, no serving use, no weight publication.",
+  "mac": "Apple M4 Max arm64",
+  "raw_hashes": [
+    "4d840358ce17a9d58d51516561eed683fa868c915ccecf776616d1ca64c3dc7a",
+    "d67bf6189ad32d7b5fc33795222b03c96e94dfcd7107ae8d4cdf41dc6c941b72"
+  ],
+  "schema_id": "hallmark/laya-reproduction/1",
+  "sources": {
+    "research/probes/flashprove/laya/run.sh": "17e03a4da0cdb432eba99c391ca7e4df06ba2c1648b671317fbc7468e44e01f5",
+    "research/probes/flashprove/source.json": "e8eeb3572a32cda1297baa8b8ecf82f9f744dc7f82562d8fa74056c9c4912acf",
+    "scripts/flashprove.py": "d7a0db23d9f41ed84e79dda113f80ea72d39e2662ec78f35d0565a9b9b0a19f3",
+    "scripts/flashprove_laya.py": "f7272cee8c173a84950214eb5b44622d51d3c1a78a05c7ae57e1bb62d20dc2c4",
+    "src/hallmark/ai_rd.py": "9df5b7c9340d83fa7f68c6452f4948f7567b6a923147b369ae917798913f72ea"
+  }
+}

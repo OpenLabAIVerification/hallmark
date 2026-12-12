@@ -9,6 +9,7 @@ verifier and these files fit together, not anything about a served model.
 import argparse
 import hashlib
 import json
+import os
 import platform
 import subprocess
 import sys
@@ -27,7 +28,14 @@ PIN = json.loads((PROBE / "source.json").read_text())
 
 def source_tree(output):
     archive = output / "source.tar.gz"
-    fetch(PIN["url"], archive, PIN["sha256"], PIN["bytes"])
+    local = os.environ.get("FLASHPROVE_SOURCE_ARCHIVE")
+    if local:
+        from hallmark._worker import stream_regular
+
+        copied = stream_regular(Path(local), PIN["bytes"], destination=archive)
+        require(copied == {k: PIN[k] for k in ("bytes", "sha256")}, "wrong FlashProve archive")
+    else:
+        fetch(PIN["url"], archive, PIN["sha256"], PIN["bytes"])
     with tarfile.open(archive) as tar:
         tar.extractall(output / "src", filter="data")
     (tree,) = (output / "src").iterdir()
