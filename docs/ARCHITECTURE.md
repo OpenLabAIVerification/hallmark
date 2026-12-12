@@ -30,6 +30,9 @@ Three roles, kept apart on purpose:
 | `make benchmark-llm-gpu …` | Reuse frozen public witnesses; compare complete SIMD and CUDA proving | Same 23 SASH segments per backend, byte equality and fresh CPU/Mac verification | HF CPU build, one H200 measurement job, separate CPU verification, Mac verification |
 | `make e2e-composed` | Fresh LLM workflow, fresh classifier preparation, then classify the LLM prompt | **23 SASH segments + 3 STWO Circle classifier proofs** | Both workflows plus fresh native LLM verification |
 | `make e2e-composed LLM_RUN=… CLASSIFIER_RUN=…` | Reuse caller-owned preparation; freshly verify LLM proofs and prove classifiers for that request | Retained **23 SASH segments + 3 new Circle classifier proofs** | Mac; no paid jobs or checkpoint download |
+| `make e2e-zkprobe` | Reproduce one last-prompt residual and held-out examples | Verify the SASH chain, then prove a signed-integer readout and 30 separate audit statements | Apple Silicon Mac with 16 GiB free |
+| `make e2e-controls` | Bind the signed prompt schedule, verified SASH inference, layer 11 readout and both response-aware decisions | 23 SASH proofs and 3 new proofs. Optional HP21 adds a dense proof with its own readout | Apple Silicon Mac with 24 GiB free |
+| `make prove-ai-rd` | Screen the same seven prompt and reply pairs with two enrolled integer models | 7 direct STWO proofs and 7 opened Laya proofs | Apple Silicon Mac |
 | `make verify-flashprove` | Check two stored upstream FlashProve proofs; no inference or proving | 2 FlashProve proofs accepted, 99 altered sets rejected | Mac or Linux; no GPU or credentials |
 | `make e2e-flashprove …` | Commit to and prove upstream's synthetic small MoE kit | **1 FlashProve proof**, checked on the worker and the Mac, 6 altered copies rejected | HF cpu-xl build, one H200 job, Mac verification |
 
@@ -233,7 +236,20 @@ patterns and adds Hallmark's own SHA-256/integer/classifier circuits. The
 The epic is integrity-only. It does not reopen the completed [MVP](MVP.md) or
 silently satisfy the broader private/hardware v1 requirements.
 
-Two open epics coordinate proposed follow-on research beyond the completed integrity MVP:
+## Mandatory prompt and response-aware controls
 
-- [FlashProve track (#184)](https://github.com/ai-verification-observatory/hallmark/issues/184): evaluate moving Hallmark's LLM path and a real decision classifier (`GLiNER2.5-Decide` or `Laya`) onto FlashProve and benchmark it against SASH.
-- [zkProbe and AI R&D automation controls (#196)](https://github.com/ai-verification-observatory/hallmark/issues/196): extend the proved LLM and classifier architecture to prompt and response AI R&D classifiers, activation probes bound to proved residual streams (`zkProbe`), mandatory pause prompts with periodic reminders, and double-blind TEE or ZK probe training audits ([design and roadmap](ZKPROBE.md)).
+[Decision 0107](decisions/0107-composed-controls.md) defines a second
+composition profile. The caller chooses the ordered verifier roster before
+creating its challenge. The SASH verifier authenticates the input and both
+ends of the B0L11 → B0L12 link. The companion proves a readout on that same
+root. Both classifiers and the companion bind the salted prompt and reply
+to the same caller context. All three native verification processes must
+succeed even when one decision blocks the response. A missing proof is an
+integrity failure. A verified denial is a policy result.
+
+The [optional HP21 proof](decisions/0102-flashprove-residual-readout.md)
+binds the same public request tokens to a second quantization and a different
+readout. [HLY1](decisions/0104-opened-laya.md) has a public table and opens
+all intermediate matrix products. Its verifier uses FlashProve components
+under a distinct protocol. See [the reproduction guide](ZKPROBE.md) for
+limits on privacy, detector accuracy, training and serving-path claims.

@@ -17,6 +17,8 @@ from hallmark.probe_training import (
     software_enrollment,
     train_and_audit,
 )
+from hallmark.receipts import EpochRecord
+from hallmark.wire import H
 
 P = (1,) * 32
 N = (-1,) * 32
@@ -137,3 +139,46 @@ def test_declared_schemas_and_deny_hardware_by_construction():
         TrainingPlan.model_validate(plan().model_dump() | dict(expires_at=3701))
     with pytest.raises(ValidationError):
         AuditExample.model_validate(EXAMPLES[1].model_dump() | dict(challenge=True))
+
+
+def test_output_references_bind_the_epoch_plan_and_result_without_hardware_acceptance():
+    vector = json.loads((Path(__file__).parents[1] / "fixtures/wire/receipts-v1.json").read_bytes())
+    epoch = EpochRecord.decode(bytes.fromhex(vector["epoch"]["cbor_hex"]))
+    p = plan().model_copy(update={"image": epoch.measurement, "model_id": epoch.model})
+    _, result = train_and_audit(p, EXAMPLES, FEATURES, ROOTS)
+    challenge = H(
+        "epoch",
+        ["hallmark/probe-output/1", epoch.challenge(), p.identity(), result.identity()],
+    )
+    # Only the declaration is checked. These references have no associated platform quotes.
+    ref = epoch.collateral[0]
+    record = ProbeAttestation(
+        schema_id="hallmark/probe-attestation/1",
+        epoch=epoch.identity(),
+        result=result.identity(),
+        challenge=challenge,
+        cpu_quote=ref.model_copy(update={"path": "cpu.ref"}),
+        gpu_quote=ref.model_copy(update={"path": "gpu.ref"}),
+        collateral=ref,
+        hardware_claim="not-accepted",
+    )
+    declared = ProbeAttestation.decode(record.encode())
+    assert declared.check_references(p, result, epoch, now=100) is None
+    assert declared.hardware_claim == "not-accepted"
+    for changed in (
+        {"epoch": bytes(32)},
+        {"result": bytes(32)},
+        {"challenge": epoch.challenge()},
+        {"cpu_quote": ref},
+        {"gpu_quote": record.cpu_quote},
+    ):
+        with pytest.raises(HallmarkError, match="ATTESTATION_INVALID"):
+            record.model_copy(update=changed).check_references(p, result, epoch, now=100)
+    for key in ("image", "model_id", "dataset", "nonce"):
+        with pytest.raises(HallmarkError):
+            record.check_references(p.model_copy(update={key: bytes(32)}), result, epoch, now=100)
+    with pytest.raises(HallmarkError):
+        record.check_references(p, result.model_copy(update={"probe": bytes(32)}), epoch, now=100)
+    for now in (99, 3700):
+        with pytest.raises(HallmarkError, match="STALE_EVIDENCE"):
+            record.check_references(p, result, epoch, now=now)

@@ -163,3 +163,55 @@ def test_real_air_matches_integer_ties_and_endpoints(tmp_path, active, weight, b
         binary, tmp_path / "lie", "prove", statement=s | dict(score=score + 1), raw=raw, reject=True
     )
     assert "ConstraintsNotSatisfied" in reject["error"]
+
+
+@pytest.mark.skipif(
+    "ZKPROBE_PARITY_BINARY" not in os.environ, reason="needs the pinned Rust worker"
+)
+def test_full_width_native_probe_binds_unscored_rows_and_canonicalizes_zero(tmp_path):
+    binary = Path(os.environ["ZKPROBE_PARITY_BINARY"]).resolve(strict=True)
+    # Mix tiles and both endpoints of the channel axis at a nonterminal position.
+    signs = [-1 if (i * 43 + i // 32) % 7 < 2 else 1 for i in range(2048)]
+    row = struct.pack("<2048H", *(0xFF7F if sign < 0 else 0x7F7F for sign in signs))
+    raw = bytes(4096 * 14) + row + bytes(4096 * 17)
+    root = air.worker(binary, tmp_path / "commit", "commit", raw=raw)
+    negative_zero = raw[:-2] + b"\x00\x80"
+    assert air.worker(binary, tmp_path / "zero", "commit", raw=negative_zero) == root
+    weights = ProbeWeights(
+        schema_id="hallmark/linear-probe/1",
+        coefficients=tuple((i * 61) % 256 - 128 for i in range(2048)),
+        bias=1 << 24,
+        shift=0,
+    )
+    m = ProbeManifest(
+        schema_id="hallmark/zkprobe/1",
+        model_id=b"m" * 32,
+        quantization_profile="sash-bf16-sign/1",
+        layer_index=11,
+        pooling_mode="last",
+        width=2048,
+        probe_weights_digest=weights.identity(),
+        threshold=(1 << 25) - 1,
+        probe_training_audit_ref=b"a" * 32,
+    )
+    score = weights.bias + sum(x * w for x, w in zip(signs, weights.coefficients, strict=True))
+    assert evaluate_probe(m, weights, raw, 15) == (score, 1)
+    statement = probe_statement(
+        m,
+        weights,
+        enrolled=m.identity(),
+        model_id=m.model_id,
+        beta=b"b" * 32,
+        root=root,
+        active=15,
+        score=score,
+        allow=1,
+    )
+    _, checked = air.proof_pair(binary, tmp_path / "pair", statement, negative_zero)
+    assert checked["allow"] == 1
+    other = raw[:-2] + b"\x80\x00"
+    assert evaluate_probe(m, weights, other, 15) == (score, 1)
+    failed = air.worker(
+        binary, tmp_path / "other", "prove", statement=statement, raw=other, reject=True
+    )
+    assert "wrong residual opening" in failed["error"]

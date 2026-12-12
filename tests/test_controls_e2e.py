@@ -1,7 +1,10 @@
 """Cross-layer fixtures only. Native acceptance requires make e2e-controls."""
 
+import hashlib
+import io
 import json
 import sys
+import tarfile
 import time
 from pathlib import Path
 
@@ -71,3 +74,28 @@ def test_hp21_token_alignment_is_complete():
         changed[-1] ^= 1
         with pytest.raises(ValueError, match="window mismatch"):
             runner.hp_tokens(raw, case | {k: changed})
+
+
+@pytest.mark.parametrize("alter", [False, True])
+def test_fresh_grid_requires_every_enrolled_member(tmp_path, alter):
+    supplied = tmp_path / "supplied.tar.gz"
+    with tarfile.open(supplied, "w:gz") as archive:
+        inventory = {}
+        for i in range(69):
+            name = f"proof/{i}.json"
+            inventory[name] = dict(bytes=1, sha256=hashlib.sha256(bytes([i])).hexdigest())
+            info = tarfile.TarInfo(name)
+            info.size = 1
+            archive.addfile(info, io.BytesIO(bytes([0 if i == 68 and alter else i])))
+    inputs = tmp_path / "inputs"
+    inputs.mkdir()
+    (inputs / "proof-inventory.json").write_text(json.dumps(inventory))
+    (inputs / "proofs.tar.gz").write_bytes(b"reference")
+    if alter:
+        with pytest.raises(ValueError, match="member hash mismatch"):
+            runner.fresh_archive(inputs, supplied)
+    else:
+        accepted = runner.fresh_archive(inputs, supplied)
+        assert accepted["sha256"] == hashlib.sha256(supplied.read_bytes()).hexdigest()
+        assert accepted["supplied"] is True
+    assert (inputs / "reference.tar.gz").read_bytes() == b"reference"

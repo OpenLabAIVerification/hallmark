@@ -33,11 +33,28 @@ The [separate dense backend](../docs/decisions/0103-dense-slurm-reproduction.md)
 now has an [independent reproduction](evidence/flashprove-tinyllama-reproduction-2026-12-12.json)
 on an existing H100 allocation, under an incremental USD 0 cap. The Mac checked
 the new proof and joined it to three freshly proved prompt decisions. The join
-passed and release was false. SASH stays the default. The separate HP21
-[layer extension](../docs/decisions/0102-flashprove-residual-readout.md)
-requires its own evidence.
+passed and release was false. SASH stays the default. [Decision 0102](../docs/decisions/0102-flashprove-residual-readout.md)
+adds the HP21 fixed readout inside the proof. A [paired experiment](evidence/flashprove-readout-2026-12-12.json)
+on the small and dense cases found a 3,168 byte increase in median dense
+proof size, within the variation across three trials. The unchanged and
+extended verifiers have distinct acceptance rules.
 
-## zkProbe and AI R&D automation controls: proposed roadmap, epic #196
+[Decision 0104](../docs/decisions/0104-opened-laya.md) specifies HLY1, a
+separate **opened** FlashProve protocol for a public Laya encoder.
+The [reproduction](evidence/laya-reproduction-2026-12-12.json) matched all
+138,330,184 proof bytes across H100 and Mac. Neither the checkpoint nor
+intermediate products are hidden.
+
+[Decision 0108](../docs/decisions/0108-screening-results.md) reports
+[paired screening](evidence/ai-rd-screening-2026-12-12.json) on the frozen
+synthetic split. Compact STWO detected 17/18 and adapted Laya 9/18 primary
+positives. Both blocked 2/12 negatives. **Neither met 1% test FPR.**
+[Reproduction](evidence/screening-reproduction-2026-12-12.json) matched all
+recorded decisions. Two [proof runs](evidence/screening-cost-2026-12-12.json)
+each checked seven preselected pairs under both classifiers and rejected
+29 alterations. No operational recommendation follows from this sample.
+
+## Historical roadmap for epic #196
 
 2026-12-11. The repository moved to `ai-verification-observatory/hallmark` (Pages at `ai-verification-observatory.github.io/hallmark/`), and active links, badges, site config and workbench URLs were updated while preserving immutable historical evidence and pinned spec-check records.
 

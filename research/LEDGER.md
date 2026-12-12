@@ -3690,3 +3690,51 @@ rejected all eight mutations and
 `make e2e-composed LLM_BACKEND=flashprove FLASHPROVE_TINYLLAMA_CASE=$public CLASSIFIER_RUN=$classifiers`
 passed the fresh classifier join for each proof source. The upstream control
 `make verify-flashprove-tinyllama` passed 108 compared calls.
+
+## 2026-12-12 · #201 · Fixed FlashProve readout
+
+[0102](../docs/decisions/0102-flashprove-residual-readout.md) ·
+[measurements](evidence/flashprove-readout-2026-12-12.json).
+On one existing H100, 16 CPUs and 120 GiB host allocation, the first HP21
+run succeeded in 1,097 s. Reusing the binaries failed on runtime-library
+lookup after 86 s. Rebuilding both versions from the pinned inputs and
+running `make e2e-flashprove-paired` in the [staged tree](../docs/SLURM.md)
+took 2,222 s. Three consecutive prove and Linux verify calls per case and
+profile. Three alternating direct Mac checks per first proof.
+`make verify-flashprove-readout FLASHPROVE_READOUT_CASES=$cases` checked
+both proofs against the caller's enrollment and refused 12 changes per case.
+Dense median full-process proving went from 7.68 s to 7.93 s. No speed claim.
+Same scope and numeric scales as 0103. No new calibration.
+
+## 2026-12-12 · #188 and #202 · Opened encoder and paired classifiers
+
+[0104](../docs/decisions/0104-opened-laya.md) ·
+[initial record](evidence/laya-encoder-2026-12-12.json) ·
+[repeat](evidence/laya-reproduction-2026-12-12.json).
+First 32-bit residual overflowed on layer 19. Widened it before the study.
+The first CUDA build failed after 43 s. Included the required C++ header.
+`make verify-flashprove-laya` on Mac and `make stage-flashprove-laya`
+followed by `make e2e-flashprove-laya` in a fresh allocation directory
+produced a public France proof. One H100, 8 CPUs, 32 GiB host allocation,
+900 s limit. First success 74 s, repeat 90 s.
+`make verify-flashprove-laya LAYA_PROOF=$proof` checked the fresh remote
+proof on Mac. Same bytes as the local proof on repeat, 16 alterations
+rejected on each. A source transfer interruption led to an optional
+size and digest checked local archive. The [dense join](evidence/flashprove-archive-check-2026-12-12.json)
+also passed using that archive.
+
+[0105](../docs/decisions/0105-paired-screening.md) fixed the design before
+measuring. Mac arm64, 4 threads. `make benchmark-ai-rd LAYA_MODEL=$model`
+gave [the paired comparison](evidence/ai-rd-screening-2026-12-12.json).
+After the strict tuple decoding correction in
+[0106](../docs/decisions/0106-screening-reproduction.md), a
+[second fit](evidence/screening-reproduction-2026-12-12.json) matched the
+head files, thresholds, 95 scores per system and 100 feedback attempts.
+`make prove-ai-rd AI_RD_RUN=$run LAYA_MODEL=$model` twice, keeping the
+negative token counts constant on repeat, produced [the proof measurements](evidence/screening-cost-2026-12-12.json).
+Fourteen accepts and 29 refusals per run. See
+[0108](../docs/decisions/0108-screening-results.md) for quality, errors
+and cost. Both classifiers missed the 1% FPR target. Public Apache-2.0
+checkpoint, repository synthetic data and numeric verification inputs only.
+The [existing allocation limit](AUTHORITY.json) and incremental cost were
+both USD 0. No commercial job, hardware evidence or privacy claim.

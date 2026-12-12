@@ -14,13 +14,13 @@ Cryptographic verification for LLM inference controls: proving that an enrolled 
 
 When a model operator says a safety classifier, an activation probe, or a training-pause prompt ran on an inference pass, an external auditor currently has to take their word for it. Hallmark is a research codebase under [AI Verification Observatory](https://github.com/ai-verification-observatory) testing how much of that claim can be replaced with verifiable proofs.
 
-The target use case is checking compliance with a frontier training pause and screening inference for unauthorized AI R&D automation. Right now, Hallmark is an early research prototype with working proofs for a fixed quantized LLM response, a pinned MoE zkSNARK backend, and three synthetic integer classifiers. Two open engineering tracks build from that baseline toward real decision classifiers, `zkProbe` residual-stream probes, mandatory pause prompts, and backdoor-resistant probe training for closed-weight models. Nothing here is a deployed guardrail or a proof of safety; [Limits](#limits) lists every gap.
+Hallmark tests controls for a frontier training pause and for unauthorized AI R&D automation. A [public TinyLlama example](docs/ZKPROBE.md) binds an integer activation probe to a verified residual, checks signed token positions and screens the prompt and answer. These experiments show which checks an auditor can reproduce. They do not establish detector quality, private inference or enforcement before release.
 
 ![How Hallmark works: the caller pins roots, programs and the request; SASH proves the TinyLlama answer as 23 linked segments and STWO proves three classifier verdicts; the verifier checks every proof and that both name the same request.](docs/assets/figures/overview.svg)
 
 ## What works today
 
-Hallmark runs three real proof paths and checks them against identities the caller enrolled before proving:
+The three original reference paths use identities the caller enrolled before proving. For the new controls and their evidence, see [zkProbe](docs/ZKPROBE.md).
 
 | | Dense LLM (SASH, run L1) | MoE LLM (FlashProve, small kit) | Classifiers (direct STWO, run C1) |
 |---|---|---|---|
@@ -50,7 +50,7 @@ The proof covers the disclosed `y-attnout-w12` quantization profile, not floatin
 
 Hallmark integrates Anthropic's [FlashProve](https://github.com/anthropics/FlashProve) (pinned commit `9e2bdd8`, v0.16.0, Apache-2.0, unchanged) through CLI adapters ([decision 0093](docs/decisions/0093-flashprove-backend.md)). FlashProve commits to a Mixture-of-Experts model once and proves in one hash-based zkSNARK that every checked token up to 1,024 tokens was the committed integer model's greedy choice.
 
-`make verify-flashprove` runs locally on Mac or Linux with no GPU, accepts both stored upstream proofs against caller-held values and rejects all 99 upstream altered sets. `make e2e-flashprove` commits to and proves upstream's synthetic small kit on one HF H200 and re-verifies locally. FlashProve supports MoE models only today, so dense TinyLlama stays on SASH. [FlashProve guide](docs/FLASHPROVE.md).
+`make verify-flashprove` runs locally on Mac or Linux with no GPU, accepts both stored upstream proofs against caller-held values and rejects all 99 upstream altered sets. `make e2e-flashprove` commits to and proves upstream's synthetic small kit on one HF H200 and re-verifies locally. The pinned upstream backend supports MoE models. The [dense research extension](docs/decisions/0103-dense-slurm-reproduction.md) has separate verifier and commitment identities. [FlashProve guide](docs/FLASHPROVE.md).
 
 ### Dedicated classifiers (direct STWO)
 
@@ -77,34 +77,22 @@ The classifier caller currently reruns native inference to derive expected verdi
 
 ## What we are building next
 
-Two open GitHub epics coordinate the move from fixed-case synthetic proofs to verifiable controls against unauthorized AI R&D automation. Neither epic is implemented yet.
+### zkProbe and AI R&D automation controls ([epic #196](https://github.com/ai-verification-observatory/hallmark/issues/196))
+
+On an Apple Silicon Mac, start with [the setup and run instructions](docs/ZKPROBE.md). These research targets download pinned public inputs. They require no paid jobs.
+
+| Target | What you can check |
+|---|---|
+| `make e2e-zkprobe` | [A linear readout](docs/decisions/0100-circle-residual-proof.md) of 2,048 coordinates on the verified SASH layer 11 → 12 boundary, plus [held-out readouts](docs/decisions/0101-zk-audited-probe-training.md) on software-extracted activations |
+| `make benchmark-ai-rd` | [Training and calibration](docs/decisions/0105-paired-screening.md) on a synthetic corpus with separate test groups |
+| `make prove-ai-rd` | [Proofs for two classifiers](docs/decisions/0108-screening-results.md) on the same seven prompt and response pairs, including three with tool calls |
+| `make e2e-controls` | [A caller-enrolled roster](docs/decisions/0107-composed-controls.md) with a signed token schedule, LLM proof, activation probe and both classifier verdicts |
+
+**Both classifiers missed the 1% false-positive target.** Each blocked 2 of 12 benign test groups. The compact classifier detected 17 of 18 positives and adapted Laya detected 9. This small, synthetic evaluation cannot support a deployment decision. The [enclave design](docs/decisions/0099-double-blind-tee-probe-training.md) still needs genuine hardware evidence. The [token policy](docs/decisions/0096-mandatory-prompt-enforcement.md) checks presence. The public case has a template and newline, without a pause instruction.
 
 ### FlashProve track ([epic #184](https://github.com/ai-verification-observatory/hallmark/issues/184))
 
-SASH's TinyLlama proof bundle is 737.86 MB of JSON for 8 checked tokens. FlashProve's stored 1,000-token Maverick-shaped proof is 18.78 MB and verifies in 7.88 s on an M4 Max. Epic `#184` evaluates moving Hallmark's LLM path onto FlashProve ([#186](https://github.com/ai-verification-observatory/hallmark/issues/186)), running like-for-like benchmarks against SASH ([#187](https://github.com/ai-verification-observatory/hallmark/issues/187)), and choosing and proving a real decision classifier (`GLiNER2.5-Decide` or `Laya typed decisions`, [#185](https://github.com/ai-verification-observatory/hallmark/issues/185) and [#188](https://github.com/ai-verification-observatory/hallmark/issues/188)).
-
-### zkProbe and AI R&D automation controls ([epic #196](https://github.com/ai-verification-observatory/hallmark/issues/196))
-
-Screening for unauthorized AI R&D automation or checking compliance with a frontier training pause exposes failure modes that text classifiers alone do not cover. Running and proving a second large model on every turn is expensive. Activation probes read the LLM's own hidden states for a tiny fraction of that cost, yet probes are model-specific, so an unverified closed-weight owner could backdoor the probe during training. Mandatory pause prompts cost almost nothing to check inside the verified token stream, yet presence in the prompt does not force obedience.
-
-[docs/ZKPROBE.md](docs/ZKPROBE.md) specifies four layers to study and measure together:
-
-1. Provable AI R&D classifiers covering both prompts and model responses (`V = C(R, Y)`) plus tool calls on an admitted AI R&D rubric, comparing compact STWO circuits against FlashProve decision models ([#197](https://github.com/ai-verification-observatory/hallmark/issues/197), [#202](https://github.com/ai-verification-observatory/hallmark/issues/202)).
-2. `zkProbe`, an exact integer linear or shallow-MLP activation probe proved over committed layer-`l` residual-stream activations from a proved LLM forward pass. Earlier [RFC-0003](docs/rfcs/RFC-0003-integer.md) excluded activation probes from unproved models because an operator could supply fake activations; binding the probe directly to SASH's 22 residual commitments (and later FlashProve) closes that hole ([#199](https://github.com/ai-verification-observatory/hallmark/issues/199), [#200](https://github.com/ai-verification-observatory/hallmark/issues/200), [#201](https://github.com/ai-verification-observatory/hallmark/issues/201)).
-3. Provable mandatory prompts and periodic reminders checked at enrolled token offsets (context start plus optional reminders every `K` tokens) in the verified LLM token stream, with an in-circuit design for future hidden-prompt proofs ([#198](https://github.com/ai-verification-observatory/hallmark/issues/198)).
-4. Verifiable probe training and held-out evaluation for closed-weight models so an auditor can enroll a probe commitment without seeing proprietary weights and without handing held-out prompts to the model owner. Hallmark compares two paths from recent literature: hardware-attested double-blind CPU+GPU TEEs ([#203](https://github.com/ai-verification-observatory/hallmark/issues/203), building on DeepMind 2026, Trask et al., Schnabl et al., and Beers & Toner) against purely cryptographic ZK probe training and evaluation audits ([#204](https://github.com/ai-verification-observatory/hallmark/issues/204), building on ZkAudit and Bucknall et al.). End-to-end composition and overhead benchmarking sit in [#205](https://github.com/ai-verification-observatory/hallmark/issues/205).
-
-### Open entry points for contributors
-
-These Wave 1 issues have no blockers and can start now:
-
-| Issue | Track | Focus |
-|---|---|---|
-| [#185](https://github.com/ai-verification-observatory/hallmark/issues/185) | FlashProve | Evaluate `GLiNER2.5-Decide` vs `Laya typed decisions` against FlashProve's circuit limits |
-| [#186](https://github.com/ai-verification-observatory/hallmark/issues/186) | FlashProve | Choose and implement the FlashProve LLM replacement path |
-| [#197](https://github.com/ai-verification-observatory/hallmark/issues/197) | zkProbe / AI R&D | Freeze the AI R&D automation threat model, policy rubric and trust-set map |
-| [#198](https://github.com/ai-verification-observatory/hallmark/issues/198) | zkProbe / AI R&D | Enforce enrolled mandatory prompts and periodic reminders in LLM proofs |
-| [#199](https://github.com/ai-verification-observatory/hallmark/issues/199) | zkProbe / AI R&D | Specify residual-stream commitment binding and exact integer `zkProbe` semantics |
+The [dense extension](docs/decisions/0103-dense-slurm-reproduction.md) verified TinyLlama on the same public request as SASH. [HP21](docs/decisions/0102-flashprove-residual-readout.md) adds a fixed in-circuit sum. A separate [opened encoder proof](docs/decisions/0104-opened-laya.md) uses public Laya weights and reveals all matrix products. Each has its own verifier and enrollment. SASH remains the default. See [the comparison](docs/PROVER-COMPARISON.md) for differences in arithmetic, inputs, proof sizes and timer boundaries.
 
 Read [docs/ZKPROBE.md](docs/ZKPROBE.md) and [CONTRIBUTING.md](CONTRIBUTING.md) before picking up an issue.
 
@@ -295,13 +283,13 @@ Both are MIT-licensed synthetic research models exported in Hallmark's own integ
 
 ## Limits
 
-- Fixed cases only. SASH proves one pinned TinyLlama prompt and quantization; FlashProve proves upstream's synthetic MoE kits. Another prompt, length or model needs its own preparation and enrollment.
-- Computation integrity (`S`), not serving-path gating (`S'`). A valid proof says what a classifier, probe or model computed; it does not say the operator ran it before serving or withheld a blocked answer.
-- Integrity, not privacy. SASH and STWO witnesses are public, and Hallmark does not test FlashProve's weight hiding. Caller enrollment is the trust anchor; a prover cannot authenticate its own parameters.
-- Synthetic prompt-only classifiers. Current STWO classifiers cap inputs at 96 UTF-8 bytes and never classify the model response. The frozen CNN blocks the harmless TinyLlama prompt in the composed demo; synthetic accuracy says nothing about real-world safety or AI R&D detection.
-- Prompt presence is not obedience. Enforcing a mandatory pause prompt in verified input tokens proves it was present in the forward pass, not that the model followed it.
-- Unreviewed cryptography and no hardware provenance. Neither backend has independent security qualification, and every result reports `qualified_backend: false`, `hiding_claim: false`, and `hardware_claim: "not-accepted"`.
-- Single-run measurements. GPU timings are single matched observations; proof sizes exclude enrollment and keys. Failures and raw hashes remain in the research record.
+- **Fixed cases.** The two TinyLlama proofs use one public request and different quantizations. Another prompt, length or model needs its own preparation and enrollment.
+- **Serving.** A verified block gives no assurance that an operator withheld the answer, proved every call or completed the checks before serving.
+- **Privacy.** Inputs and weights in these experiments are public. HLY1 discloses intermediate products. Caller enrollment is the trust anchor.
+- **Synthetic evaluation.** The original three STWO classifiers read at most 96 prompt bytes. The paired classifiers read up to 384 bytes per role. The encoder also has a 128-token cap. Neither evaluation establishes real-world safety.
+- **Prompt presence.** An instruction in verified input tokens gives no assurance that the model followed it.
+- **Review.** These are experimental protocols without independent security qualification or hardware provenance.
+- **Timing.** The measurements cover individual cases or small samples. Proof sizes exclude enrollment and keys. Failures and raw hashes remain in the research record.
 
 The [MVP acceptance matrix](docs/MVP.md) separates completed integrity work from the deferred private/hardware v1 roadmap.
 

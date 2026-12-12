@@ -8,6 +8,43 @@ On macOS arm64 with uv 0.9.18, CPython 3.12.12 and Rust nightly-2025-07-14, run 
 
 The [SASH companion](decisions/0100-circle-residual-proof.md) proves a signed integer linear readout of the last prompt position on the shared B0L11 → B0L12 boundary. The caller first checks the signed absolute token schedule and the native proof chain. It checks the new proof in a process with no activation file. In the [recorded run](../research/evidence/zkprobe-2026-12-12.json), the score was −481 and the threshold 378. Equality would block. All 20 negative controls failed as required. The fixture uses a template prefix and newline reminder. It contains no pause instruction. See [the signed prompt decision](decisions/0096-mandatory-prompt-enforcement.md).
 
+## Verify all controls on one request
+
+Use `make e2e-controls` on an Apple Silicon Mac with at least 24 GiB free
+on disk, the same toolchain as above, command-line build tools and Apple
+Accelerate. The default run fetches pinned public files, rebuilds the two
+classifiers from the training and calibration splits, verifies the retained
+SASH proofs and generates three new proofs. A successful run prints the
+integrity result, control bits, release recommendation, rejection counts
+and positive-path costs. Inspect `protocol.json`, `caller.json` and
+`result.json` in the printed directory. A failed run leaves a separate
+directory and no successful report.
+
+To add the dense HP21 proof and use freshly generated SASH proofs, follow
+[the Slurm guide](SLURM.md). With the job outputs already on the Mac, run
+
+```sh
+make e2e-controls SASH_GRID="$SASH_OUTPUT/cuda-0-proofs.tar.gz" \
+  FLASHPROVE_READOUT_CASES="$HP21_OUTPUT"
+```
+
+The two arguments are independent. The SASH archive must match all 69
+caller-enrolled files. A supplied HP21 directory must contain both
+`small-proof/public` and `dense-proof/public`. The small case exercises
+the verifier. Only the dense proof joins this request. A missing file,
+failed verifier or mismatched enrollment fails the run. There is no
+fallback to a smaller roster on error.
+
+Optional caches speed up repeats. Each is untrusted. Never point them at
+a directory that another process can modify during verification.
+
+| Variable | Local input |
+|---|---|
+| `ZKPROBE_INPUTS` | `inputs` from a successful residual or controls run |
+| `LAYA_MODEL` | Pinned public [encoder and tokenizer files](../research/probes/flashprove/laya/model.json), with directories preserved |
+| `AI_RD_RUN` | Successful `make benchmark-ai-rd` directory. Only two independently pinned CBOR head files are read |
+| `FLASHPROVE_SOURCE_ARCHIVE` | Exact archive from [the source pin](../research/probes/flashprove/source.json) |
+
 ## Why four layers
 
 Verifying that frontier LLM inference complies with a training pause or does not automate restricted AI R&D exposes failure modes that no single check closes on its own.
@@ -21,76 +58,106 @@ Hallmark groups these four mechanisms into one research track so their proof sta
 3. Provable mandatory prompts and periodic reminders enforced over the verified LLM token stream (`S_prompt`).
 4. Verifiable probe training and held-out evaluation for closed-weight models (`S_train`), using either hardware-attested double-blind enclaves or cryptographic ZK audits.
 
-## System flow
+## What the caller joins
 
 ```mermaid
 flowchart TD
-    subgraph Audit["Offline enrollment and probe audit"]
-        W[Committed LLM weights] --> A[Double-blind TEE or ZK probe training and eval]
-        D[Auditor confidential AI R&D prompts and labels] --> A
-        A --> E[Caller enrollment: model root, probe root, mandatory prompt tokens, classifier roots]
-    end
-    subgraph Infer["Per-request inference verification"]
-        E --> P[Mandatory prefix and periodic reminder check on proved input tokens]
-        P --> L[LLM inference proof: SASH or FlashProve]
-        L --> R[Committed layer-l residual activations]
-        R --> Z[zkProbe proof: integer probe over committed activations]
-        L --> C[External prompt and response classifier proof]
-        E --> J[Host join: check shared request and full control roster]
-        Z --> J
-        C --> J
-        J --> O[Integrity result and per-control policy verdicts]
-    end
+    E["Caller pins the roster, model, classifiers and prompt signing key"]
+    E --> X["Fresh challenge and complete opened request"]
+    E --> P["Signed prefix and reminder policy"]
+    P --> L["SASH verifier checks all 23 segments and token positions"]
+    X --> L
+    L --> R["Matching B0L11 output and B0L12 input roots"]
+    X --> Z["Circle proof of the linear readout"]
+    R --> Z
+    X --> C["Compact STWO proof on prompt and reply"]
+    X --> H["Opened Laya proof on prompt and reply"]
+    X -. "Optional second model profile" .-> F["HP21 checks the same token window and its readout"]
+    E --> J["Check enrollment, context and complete roster"]
+    L --> J
+    Z --> J
+    C --> J
+    H --> J
+    F -. "Required when enrolled" .-> J
+    J --> O["Integrity, individual decisions and release recommendation"]
 ```
 
-The diagram describes the target workflow. The current training fixture is public. The separate attestation design would require genuine joint hardware evidence before either party supplies confidential assets.
+[Decision 0107](decisions/0107-composed-controls.md) defines the host checks.
+Each signed schedule has a validity window. Only the companion and classifiers
+take the fresh challenge in their proof statements. A valid inference proof on
+the identical public input can be reused. No part of this demo authenticates a
+service log, proves when a response was released or supplies a global nonce
+registry. This fixed inference has no tool calls. The separate paired benchmark
+includes tool calls and verifies their bytes.
 
 ## Layer 1: provable AI R&D automation classifiers
 
-Hallmark's current direct-STWO classifiers prove a literal rule, a 1,033-parameter byte MLP and a 4,161-parameter contextual byte CNN on prompts of at most 96 UTF-8 bytes ([PROOFS.md](PROOFS.md), [CIRCLE-CLASSIFIERS.md](CIRCLE-CLASSIFIERS.md)). They inspect synthetic markers on prompts only; the model response is bound into the context digest rather than classified.
+The original [direct STWO classifiers](CIRCLE-CLASSIFIERS.md) take up to 96
+prompt bytes. The paired statement in [0105](decisions/0105-paired-screening.md)
+admits up to 384 UTF-8 bytes for each role. The reply includes an ordered array
+of tool calls with opaque arguments. Nothing is executed. Both classifier
+proofs bind the full roles and the same fresh caller expectation. The encoder
+also requires that its entire input fit in 128 tokens.
 
-Applying provable classifiers to AI R&D automation adds three concrete requirements:
+The [frozen synthetic study](decisions/0108-screening-results.md) missed its 1%
+false-positive target. Compact trigrams caught 17/18 positives and adapted
+Laya caught 9/18. Both flagged 2/12 benign cases. Agreement between integer and
+float decisions on 30 groups did not fix the mistakes. In the feedback exercise
+four of five positive parents had an allowed attempt against compact and three
+against adapted Laya. The examples lack independent human review.
 
-- Classify prompts, model responses (`V = C(R, Y)`) and serialized tool or code calls, rejecting any altered response even when the prompt stays fixed.
-- Define an explicit AI R&D automation taxonomy and annotation rubric (for example: autonomous experiment orchestration, distributed training setup, kernel or architecture search, covert capability evaluation and oversight evasion) paired with benign engineering boundary cases, following [EVALUATION.md](EVALUATION.md).
-- Compare compact STWO integer classifiers against larger FlashProve-proved decision models (such as `GLiNER2.5-Decide` or `Laya typed decisions`, selected in [#185](https://github.com/ai-verification-observatory/hallmark/issues/185) and implemented in [#188](https://github.com/ai-verification-observatory/hallmark/issues/188)) on the same frozen grouped split, reporting float-vs-integer accuracy gaps, TPR at fixed low FPR, proving time and proof size.
+| Check | Command |
+|---|---|
+| Recompute the fixed split, fits, thresholds and descriptive metrics | `make benchmark-ai-rd` |
+| Prove the paired sample and reject modifications with the token count held fixed | `make prove-ai-rd AI_RD_RUN=<benchmark-directory>` |
+| Verify the public Laya choice on a Mac | `make verify-flashprove-laya` |
 
-Work items: [#197](https://github.com/ai-verification-observatory/hallmark/issues/197) (threat model and rubric) and [#202](https://github.com/ai-verification-observatory/hallmark/issues/202) (prompt+response AI R&D classifiers).
+These targets select [separate research profiles](FLASHPROVE.md#isolated-research-profiles).
+The seven pairs were chosen before measuring scores, based on family, length
+and tool presence. The proof costs concern those pairs only. See [the full
+sample and controls](../research/evidence/screening-cost-2026-12-12.json).
 
 ## Layer 2: zkProbe activation probes over proved residual streams
 
 In [RFC-0003](rfcs/RFC-0003-integer.md), activation probes from an unproved model were explicitly ruled out as a non-goal because an operator running an unproved LLM can feed fabricated activation vectors to a proved probe.
 
-Hallmark's LLM inference provers change that boundary. In the SASH TinyLlama path ([LLM-PROOF.md](LLM-PROOF.md)), 23 segment proofs cover all 22 transformer layers plus the final norm and output head, joined by 22 cryptographic residual-stream commitment links. In FlashProve ([FLASHPROVE.md](FLASHPROVE.md)), an MoE transformer forward pass is proved against committed weights. When an activation probe consumes the exact residual-stream commitment already checked by the LLM proof, the operator cannot substitute synthetic activations without breaking the LLM commitment.
+The SASH verifier checks 23 TinyLlama segments and 22 residual links.
+The companion checks the exact producer and consumer root after layer 11.
+Changing a coordinate while keeping the score constant changes the opening.
+The separate HP21 profile constrains a public linear claim inside the LLM
+proof. [0097](decisions/0097-zkprobe-activation-binding.md) identifies the
+data layouts, trust boundaries and overflow bounds for each approach.
 
 ### Exact integer probe relation
 
-A `zkProbe` evaluates a fixed integer function `P` on quantized layer-`l` residual activations `h^(l)_0, ..., h^(l)_{n-1}` (or concatenated activations from an enrolled set of layers):
-
-- Linear probe: per-token dot product `s_t = w^T h^(l)_t + b` using exact signed accumulators with checked overflow envelopes and ties-to-even rescaling.
-- Shallow MLP probe (optional): one hidden affine-ReLU layer followed by a scalar output, reusing Hallmark's exact integer MLP semantics ([decision 0014](decisions/0014-integer-mlp-runtime.md)).
-- Sequence pooling: exact integer aggregation over active (non-padding) positions, supporting max pooling, fixed-denominator mean pooling or last-token readout.
-- Strict threshold verdict: `verdict = 1 if score < t else 0` (equality blocks), keeping the same convention as Hallmark's byte classifiers.
+The SASH companion takes the BF16 sign features at the last prompt position
+of a complete 32 × 2,048 opening. The integer dot product uses enrolled weights
+and bias with checked bounds, ties-to-even rescaling and a strict comparison.
+Equality blocks. The Python oracle also supports maximum and fixed-denominator
+mean pooling. The proof profile admits only the last position.
 
 ### Two integration paths
 
-1. Companion STWO probe over SASH residual commitments: a dedicated direct-STWO Circle STARK circuit opens the exact layer-`l` residual commitment emitted between SASH segments, runs the integer probe and outputs the bound verdict. This leaves SASH's CPU/CUDA prover untouched on the dense TinyLlama baseline.
-2. [FlashProve readout](decisions/0102-flashprove-residual-readout.md). The kit has no arbitrary linear equation. HP21 adds a checked read of the input to layer group 1 using the owner's authorization for an isolated extension. The SASH and HP21 residuals use different representations and probes.
-
-Work items: [#199](https://github.com/ai-verification-observatory/hallmark/issues/199) (activation-binding spec), [#200](https://github.com/ai-verification-observatory/hallmark/issues/200) (TinyLlama SASH+STWO prototype) and [#201](https://github.com/ai-verification-observatory/hallmark/issues/201) (FlashProve integration).
+1. [SASH and STWO](decisions/0100-circle-residual-proof.md) share a root and a
+   precise encoding. The caller binds the probe to the signed request and accepts
+   only the enrolled linear functional.
+2. [HP21](decisions/0102-flashprove-residual-readout.md) proves the sum at the
+   first group boundary on two FlashProve kits. It uses token 24 after two
+   layers for dense TinyLlama. It has a different precision, layer and
+   projection from the SASH example. Its expected scores are public constants.
+   Both proofs passed fresh Mac verification. Each rejected 12 changes.
 
 ## Layer 3: provable mandatory prompts and periodic reminders
 
-A frontier training pause or governance regime can require every inference pass to carry a pinned system instruction (for example, stating that a global frontier training pause is active and instructing the model to refuse or report unauthorized training activity), strengthened over long contexts by injecting a short reminder every `K` tokens.
-
-Because SASH and FlashProve already bind the complete input token sequence `x_0, ..., x_{L-1}` to the verified statement, checking mandatory prompts works in two regimes:
-
-- Opened-prompt verification (current Hallmark mode): the caller enrolls the pinned tokenizer, exact mandatory prefix token IDs at offset 0 and optional periodic reminder token IDs at stride `k * K`, signed under Hallmark's Ed25519 enrollment format. The verifier checks those slices against the proved token sequence at zero extra model FLOPs and rejects any stripped, altered or shifted prefix or reminder.
-- Hidden-prompt ZK verification (future hiding mode): when user tokens stay private inside a zero-knowledge witness, the prefix and stride equality checks move inside the proof circuit against public enrolled prompt constants so the verifier learns that the mandatory prompt and reminders ran without learning the user's tokens.
-
-Proving prompt presence is strictly weaker than proving model compliance. A fine-tuned model, a jailbreak or a prompt injection can cause the model to ignore the enrolled instruction while the inference proof remains valid. Mandatory prompts are therefore paired with `zkProbe`, external classifiers and external audits rather than treated as a standalone safeguard.
-
-Work item: [#198](https://github.com/ai-verification-observatory/hallmark/issues/198).
+[Decision 0096](decisions/0096-mandatory-prompt-enforcement.md) specifies
+the signed absolute schedule, overlap rules, token boundaries and a possible
+private-input circuit. In this experiment a fresh Ed25519 key signs the first
+six input tokens and a newline every 17 positions. One reminder is due on
+the 25-token prompt. The native SASH check and host check both verify the
+required slices. The HP21 path checks the same caller tokens against the
+entire enrolled request window. The public example carries a template and
+a newline. No training pause instruction was tested. Presence alone provides
+no evidence of obedience.
 
 ## Layer 4: verifiable probe training and double-blind auditing
 
@@ -130,8 +197,8 @@ Hallmark's [systematization paper](paper/README.md) distinguishes computation in
 |---|---|---|---|
 | External AI R&D classifier (`S_cls`) | Enrolled integer classifier and threshold produced verdict `V` on committed `(R, Y)` | Skip (when verdict is block), swap classifier/threshold, misreport verdict, replay across requests | Serving-path gating or timing (`G`, `T`), capture provenance, policy adequacy under adaptive evasion |
 | `zkProbe` (`S_probe`) | Enrolled integer probe produced verdict `V` on committed layer-`l` activations of the proved LLM pass | Activation spoofing, layer swap, probe swap, cross-request replay | Absence of probe backdoors (requires `S_train`), serving-path gating (`G`, `T`), generalization beyond evaluated shifts |
-| Mandatory prompt (`S_prompt`) | Enrolled pause prompt and periodic reminders appeared at the required token offsets in the proved input | Prompt stripping, silent prompt editing, omitted periodic reminders | Model obedience, resistance to jailbreaks or fine-tuning that ignores the instruction, serving-path gating |
-| Probe training audit (`S_train`) | Committed probe weights came from the agreed training code and achieved reported metrics on the auditor's committed dataset | Unverified owner-side probe backdooring, unlogged hyperparameter or dataset swapping | Backdoors planted in the base LLM itself outside the audited data distribution; hardware security (for TEE path) |
+| Mandatory prompt (`S_prompt`) | Enrolled prefix and periodic reminders appeared at the required token offsets in the proved input | Prompt stripping, silent prompt editing, omitted periodic reminders | Model obedience, resistance to jailbreaks or fine-tuning that ignores the instruction, serving-path gating |
+| Probe training audit (`S_train`) | Held-out readouts on committed, software-extracted activations | Changed openings, weights or scores | Correct extraction, verified fitting, privacy, hardware or absence of backdoors |
 
 No software simulation counts as genuine hardware attestation, and no research proof carries a security-level or witness-hiding claim until independently reviewed at concrete parameters.
 
@@ -152,7 +219,7 @@ These external works inform the design of Layer 4 and the mutual-privacy threat 
 
 [Epic #196](https://github.com/ai-verification-observatory/hallmark/issues/196) coordinates nine bounded sub-issues across three waves. It complements [FlashProve epic #184](https://github.com/ai-verification-observatory/hallmark/issues/184) (`#185` to `#189`) rather than duplicating it.
 
-| Wave | Issue | Scope | Blocked by |
+| Wave | Issue | Scope | Dependencies |
 |---|---|---|---|
 | 1 | [#197](https://github.com/ai-verification-observatory/hallmark/issues/197) | Threat model, AI R&D automation policy taxonomy, evaluation rubric and trust-set map | None |
 | 1 | [#198](https://github.com/ai-verification-observatory/hallmark/issues/198) | Mandatory prompt prefix and periodic reminder enforcement in LLM inference proofs | None |

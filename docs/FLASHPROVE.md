@@ -9,7 +9,7 @@ Anyone can check the proof on a CPU in seconds, without the weights.
 
 Hallmark keeps upstream commit `9e2bdd8` (v0.16.0, Apache-2.0) unchanged
 for the MoE examples in [0093](decisions/0093-flashprove-backend.md).
-Two isolated research choices have their own enrollment and verification.
+Three isolated research profiles have their own enrollment and verification.
 
 - [Dense TinyLlama](decisions/0103-dense-slurm-reproduction.md) uses the patches
   contributed in [0094](decisions/0094-flashprove-tinyllama.md). The fresh
@@ -18,7 +18,13 @@ Two isolated research choices have their own enrollment and verification.
   [Slurm worker](SLURM.md#flashprove-without-a-system-cuda-toolkit) for this epic.
   The original contributor's provider commands below document separate runs.
 - [HP21](decisions/0102-flashprove-residual-readout.md) changes the format and the
-  layer proof to constrain a fixed public residual readout.
+  layer proof to constrain a fixed public residual readout. The [paired
+  measurements](../research/evidence/flashprove-readout-2026-12-12.json)
+  cover the small and dense kits.
+- [HLY1](decisions/0104-opened-laya.md) exports the full Laya decision
+  encoder. It uses FlashProve's public table commitment, field, hashing
+  and challenge code with a separate opened product check. Its verifier
+  needs the table. The LLM verifier does not understand HLY1.
 
 [SASH](LLM-PROOF.md) remains the default. Read the
 [comparison](PROVER-COMPARISON.md) for what differs between the provers.
@@ -34,6 +40,34 @@ Two isolated research choices have their own enrollment and verification.
 | `make e2e-flashprove-tinyllama GPU_CREDIT_BALANCE_USD=… FLASHPROVE_TINYLLAMA_BUILD=… FLASHPROVE_TINYLLAMA_GGUF=…` | Proposed (decision 0094): rents one sm_90 host on RunPod, commits to and proves dense TinyLlama there under a caller-set cap of USD 3.00, deletes the host and rechecks the proof here. The cap is not owner-approved, RunPod is not a provider of `research/AUTHORITY.json`, and the provers must be built beforehand ([details](../research/probes/flashprove/tinyllama/README.md#the-capped-run)) | `RUNPOD_API_KEY`, prepaid credit, built programs, the exported model; about USD 0.40 a run; planned worst case USD 3.00, more if the host cannot be deleted |
 | `make e2e-flashprove GPU_CREDIT_BALANCE_USD=…` | Builds the prover, commits to and proves the small synthetic kit on one HF H200, rechecks the proof here | `HF_TOKEN`, prepaid HF credit; worst case USD 3.27 |
 | `make compare-provers FLASHPROVE_RUN=…` | Re-times `cp_verify` on three proofs and gathers the recorded SASH and FlashProve figures | A passed `e2e-flashprove` run; no spend |
+
+## Isolated research profiles
+
+For these experiments use the local Mac and, for new GPU measurements, an
+existing authorized allocation. The historical provider targets in the table
+above have separate authority requirements. No paid computation, access to
+gated models or raw calibration corpus is needed for the following checks.
+`FLASHPROVE_SOURCE_ARCHIVE` may point to a previously downloaded upstream
+tarball. Every run verifies size and SHA-256 and starts from a new extraction.
+
+| Mac command | What is checked |
+|---|---|
+| `make verify-flashprove-readout FLASHPROVE_READOUT_CASES=<directory>` | Both HP21 cases, separate base verifier and changed-equation tests |
+| `make verify-flashprove-laya` | Fixed public choice, locally exported table, fresh proof, independent verification and 16 mutations |
+| `make verify-flashprove-laya LAYA_PROOF=<file>` | Same enrollment and checks with proof bytes from the GPU |
+| `make benchmark-ai-rd` | Frozen paired quality study, no proofs |
+| `make prove-ai-rd AI_RD_RUN=<study>` | Fresh compact and encoder proofs on the same seven pairs and 29 refusals |
+
+The Laya targets use the model and revision in the
+[public pin](../research/probes/flashprove/laya/model.json). To avoid a new
+model download, set `LAYA_MODEL` to an existing directory with the same files
+and relative paths. `AI_RD_RUN` imports only two bounded, canonical head files
+under the [trusted enrollment](../research/probes/ai-rd/enrollment.json).
+Without that directory the proof target refits from train and calibration.
+It never imports cached binaries or scores. Keep these local. See the
+[screening decision](decisions/0108-screening-results.md) for measurements,
+the [composition](ZKPROBE.md) for the join and the
+[worker instructions](SLURM.md) for staging.
 
 ## Verify stored proofs
 

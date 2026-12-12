@@ -49,6 +49,55 @@ and an already prepared `CLASSIFIER_RUN` as in the
 `FLASHPROVE_READOUT_CASES` to that parent and run
 `make verify-flashprove-readout`. Both verification targets are CPU-only.
 
+### Public Laya decision
+
+Use `make stage-flashprove-laya` on the Mac and transfer only its new stage
+directory. The stage includes a caller-built public request, the trusted model
+pins, sources and locks. It excludes the checkpoint. As for the other workers,
+check the stage manifest against the Mac digest before running code. Use
+`make e2e-flashprove-laya` inside one existing H100 allocation with eight
+CPUs, 32 GiB host RAM and a 15 minute bound. Fetch `results/<job-id>/proof`
+and check with `make verify-flashprove-laya LAYA_PROOF=<file>` on the Mac.
+
+### Public SASH measurement for the controls
+
+This separate native worker uses the pinned CUDA 13.2 Update 2 wheels on
+Linux x86-64, a 580 driver, C++ compiler, pip, git, curl, make and GNU time.
+The 12.x Apptainer recipes below have a different build identity.
+First run [the Mac residual example](ZKPROBE.md) with `make e2e-zkprobe`
+or run `make e2e-controls`. Set `RUN` to that successful Mac run directory.
+
+```sh
+make stage-sash-controls ZKPROBE_INPUTS="$RUN/inputs" \
+  SASH_CALIBRATION="$RUN/extraction/worker/capture/attn-ranges.json"
+```
+
+Staging checks the public proof digest, extracts fixed kernel parameters
+and requires the original case digest for the Mac-fitted numeric attention
+ranges. An initial x86-64 refit failed that check. See
+[the preparation amendment](decisions/0107-composed-controls.md#cross-platform-preparation-amendment).
+The stage contains no model, witness or secret key. Transfer it separately.
+The node builds in a fresh private directory and fetches the pinned public
+TinyLlama files directly. The node checks the ranges again before inference.
+It runs an aligned synthetic example before the 23 production-sized
+segments and requires matching SIMD and CUDA proof inventories.
+
+Within one authorized H100 allocation with 24 CPUs, 192 GiB host memory,
+a 70 minute upper bound and sufficient executable temporary space, set
+`EXPECTED` to the Mac's printed digest and run
+
+```sh
+printf '%s  stage.sha256\n' "$EXPECTED" | sha256sum --strict -c - &&
+  make e2e-sash-controls
+```
+
+Check the job exit status and the full result inventory. Use only the
+`cuda-0-proofs.tar.gz` file from `results/<job-id>` as `SASH_GRID` for
+`make e2e-controls` on the Mac. It must reproduce all 69 enrolled member
+hashes, then pass the native verifier again. Neither timing logs nor job
+exit status can replace these checks. Keep raw logs, proof files and build
+products out of git. No job launcher or retry is part of these targets.
+
 ## Requirements
 
 ### Cluster Environment
