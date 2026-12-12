@@ -2,6 +2,53 @@
 
 This guide explains how to run Hallmark's GPU workloads (TinyLlama LLM prover via SASH and classifier proofs via STWO) on a generic Slurm cluster with Apptainer containers.
 
+## FlashProve without a system CUDA toolkit
+
+The [dense reproduction](decisions/0103-dense-slurm-reproduction.md) targets a
+single H100 (sm_90), x86-64 CPU with SHA instructions, 580 driver, C++17
+compiler compatible with CUDA 13.2 Update 2, GNU build tools, Python 3.12+
+and pip. It runs as an ordinary user. It does not use either CUDA 12 profile
+below. No external paid service is part of this recipe.
+
+Run `make stage-flashprove-slurm` on the Mac. It prints a new directory and
+the digest of `stage.sha256`. Transfer only that directory to a fresh private
+work directory, check the manifest digest against the Mac, and execute there.
+Use the normal site-specific partition and feature selection with a single
+existing allocation. For example, on a cluster with an `h100` feature, for one
+of the two targets run
+
+```sh
+sbatch --nodes=1 --gpus=1 --constraint=h100 --cpus-per-task=16 --mem=120G \
+  --time=00:40:00 --no-requeue --wrap='make e2e-flashprove-slurm'
+```
+
+The other target, `make e2e-flashprove-readout`, first proves the small kit,
+then the dense case under HP21. Check the current
+[authority](../research/AUTHORITY.json) and remaining cumulative allocation
+before each submission. The worker does not submit or retry jobs. Use a
+fresh directory for every attempt. Keep the checkout and submitted files
+under caller control. They are the trust anchor.
+
+The worker downloads the pinned archive, hash-locked CUDA wheels and CPU
+export environment, then the pinned public config and checkpoint on the
+node. The private temporary directory must support execution and have room
+for the compiler, the public weights and prover scratch. The job-local path
+and its ancestors must meet the upstream permission checks. Runtime
+libraries belong to the job user. Never run these binaries as another user.
+Reuse only the published numeric kit for this verification. No raw calibration
+corpus is fetched. Only public proof material, build files and logs go under
+`results/<job-id>`. Keep these local. Never transfer `isk`.
+
+Copy the public directories from the job result to the Mac. For the dense
+base set `FLASHPROVE_TINYLLAMA_CASE` to the absolute path of
+`dense-proof/public` and run `make verify-flashprove-tinyllama-proof`. For
+the host join, use that variable with `make e2e-composed LLM_BACKEND=flashprove`
+and an already prepared `CLASSIFIER_RUN` as in the
+[composed guide](COMPOSED-DEMO.md). For HP21 keep
+`small-proof/public` and `dense-proof/public` under one directory. Set
+`FLASHPROVE_READOUT_CASES` to that parent and run
+`make verify-flashprove-readout`. Both verification targets are CPU-only.
+
 ## Requirements
 
 ### Cluster Environment

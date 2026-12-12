@@ -1,6 +1,12 @@
 # zkProbe and provable controls against AI R&D automation
 
-This page describes a proposed research track, tracked in [epic #196](https://github.com/ai-verification-observatory/hallmark/issues/196). Nothing on this page is implemented or measured yet; Hallmark's working baseline remains the completed fixed-case integrity MVP ([MVP](MVP.md), [architecture](ARCHITECTURE.md)) and the pinned FlashProve backend ([decision 0093](decisions/0093-flashprove-backend.md), [FlashProve epic #184](https://github.com/ai-verification-observatory/hallmark/issues/184)).
+[Epic #196](https://github.com/ai-verification-observatory/hallmark/issues/196) studies integrity checks on fixed public inputs. The [threat model](decisions/0095-ai-rd-verification-threat-model.md) separates proof acceptance, detector quality, service coverage and release control. Only the first can be checked by the proof examples here.
+
+## Reproduce the residual proof
+
+On macOS arm64 with uv 0.9.18, CPython 3.12.12 and Rust nightly-2025-07-14, run `make e2e-zkprobe`. Allow 16 GiB free disk space. This downloads pinned public proof, source and model files and builds the verifier locally. To reuse verified downloads, set `ZKPROBE_INPUTS` to a previous run's `inputs` directory. Every asset is copied to a new run directory and checked again. The model comes only from the public TinyLlama repository. No gated files, uploads or GPU jobs.
+
+The [SASH companion](decisions/0100-circle-residual-proof.md) proves a signed integer linear readout of the last prompt position on the shared B0L11 → B0L12 boundary. The caller first checks the signed absolute token schedule and the native proof chain. It checks the new proof in a process with no activation file. In the [recorded run](../research/evidence/zkprobe-2026-12-12.json), the score was −481 and the threshold 378. Equality would block. All 20 negative controls failed as required. The fixture uses a template prefix and newline reminder. It contains no pause instruction. See [the signed prompt decision](decisions/0096-mandatory-prompt-enforcement.md).
 
 ## Why four layers
 
@@ -37,7 +43,7 @@ flowchart TD
     end
 ```
 
-Offline audit produces committed probe weights and held-out evaluation metrics without exposing model weights to the auditor or audit prompts to the model owner. Online verification checks every inference pass against those enrolled commitments. Joining the LLM proof, `zkProbe` proof, mandatory-prompt check and external classifier proof starts as a host check over shared request and commitment digests, matching Hallmark's existing [composed workflow](COMPOSED-DEMO.md).
+The diagram describes the target workflow. The current training fixture is public. The separate attestation design would require genuine joint hardware evidence before either party supplies confidential assets.
 
 ## Layer 1: provable AI R&D automation classifiers
 
@@ -69,7 +75,7 @@ A `zkProbe` evaluates a fixed integer function `P` on quantized layer-`l` residu
 ### Two integration paths
 
 1. Companion STWO probe over SASH residual commitments: a dedicated direct-STWO Circle STARK circuit opens the exact layer-`l` residual commitment emitted between SASH segments, runs the integer probe and outputs the bound verdict. This leaves SASH's CPU/CUDA prover untouched on the dense TinyLlama baseline.
-2. In-circuit FlashProve probe: once [#186](https://github.com/ai-verification-observatory/hallmark/issues/186) establishes Hallmark's FlashProve LLM path, inspect whether FlashProve (`9e2bdd8`) can express a committed-weight probe through its kit layout or needs a recorded upstream extension.
+2. [FlashProve readout](decisions/0102-flashprove-residual-readout.md). The kit has no arbitrary linear equation. HP21 adds a checked read of the input to layer group 1 using the owner's authorization for an isolated extension. The SASH and HP21 residuals use different representations and probes.
 
 Work items: [#199](https://github.com/ai-verification-observatory/hallmark/issues/199) (activation-binding spec), [#200](https://github.com/ai-verification-observatory/hallmark/issues/200) (TinyLlama SASH+STWO prototype) and [#201](https://github.com/ai-verification-observatory/hallmark/issues/201) (FlashProve integration).
 
@@ -104,6 +110,17 @@ Public research points to two concrete ways to produce a verified probe commitme
 Proving full LLM training in ZK is far beyond current budgets, yet a linear activation probe has only `O(d_model)` parameters and a convex regularized objective. Testing both bounded integer SGD proofs and convex optimality checks on TinyLlama layer activations lets Hallmark compare real ZK probe-audit costs directly against TEE double-blind enclaves.
 
 On the TEE side, Hallmark's proposed Slurm + Apptainer profiles ([SLURM.md](SLURM.md), [decision 0092](decisions/0092-slurm-apptainer-cuda12-profile.md)) already document a CUDA 12.8 profile aimed at TDX confidential VMs, providing the cluster base for future genuine-hardware experiments once an owner-authorized host is available.
+
+### What was tested
+
+| Question | [Double-blind design](decisions/0099-double-blind-tee-probe-training.md) | [Circle evaluation audit](decisions/0101-zk-audited-probe-training.md) |
+|---|---|---|
+| What runs today? | Software fit and evaluation, exact centroid weights, calibration and output enrollment. Hardware claims are rejected. | Thirty proof-only checks across three widths and the same ten test records. Ordered public confusion counts checked separately. |
+| What must the auditor trust? | With genuine quotes, the measured guest and its data flow, key services, firmware, vendors and the joint CPU/GPU channel. Today the software operator. | The statement, auditor enrollment, extraction worker, verifier, PCS and host tally. No hardware evidence is consumed. |
+| What is the cost? | At width 2,048, 14.87 ms to fit and score after extraction in software. No enclave timing. | 0.381 s proving and 0.261 s checking ten width-2,048 proofs, 14,988,392 bytes total. |
+| What is missing? | Real attestation, key release, output filtering and side-channel evaluation. | Hiding, verified fitting and an LLM proof per study activation. The authenticated inference edge covers just the separate inference case. |
+
+Shared CPU extraction took 15.49 s for 40 records after setup. Twenty were used to fit, ten to calibrate and ten to test. The full-width integer and float decisions matched on ten of ten. Both blocked one benign request out of five. Neither the 1% calibration target nor the absence of known challenge misses establishes low false-positive operation or backdoor resistance.
 
 ## Trust boundaries and claim limits
 
@@ -147,4 +164,4 @@ These external works inform the design of Layer 4 and the mutual-privacy threat 
 | 3 | [#204](https://github.com/ai-verification-observatory/hallmark/issues/204) | Cryptographic ZK-audited probe training and evaluation without TEEs | [#199](https://github.com/ai-verification-observatory/hallmark/issues/199), [#200](https://github.com/ai-verification-observatory/hallmark/issues/200) |
 | 3 | [#205](https://github.com/ai-verification-observatory/hallmark/issues/205) | Composed mandatory prompt, LLM, `zkProbe` and classifier workflow and overhead benchmark | [#198](https://github.com/ai-verification-observatory/hallmark/issues/198), [#200](https://github.com/ai-verification-observatory/hallmark/issues/200), [#202](https://github.com/ai-verification-observatory/hallmark/issues/202) |
 
-Wave 1 issues (`#197`, `#198`, `#199`) have no blockers and can start immediately. Paid GPU runs and genuine TEE hosts remain gated on owner-approved budgets in [research/AUTHORITY.json](../research/AUTHORITY.json).
+Paid GPU runs and genuine TEE hosts remain gated on owner-approved budgets in [research/AUTHORITY.json](../research/AUTHORITY.json).

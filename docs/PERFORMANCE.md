@@ -3,7 +3,22 @@
 Every timing in Hallmark comes from a named run, on a named machine, with a
 stated timer boundary. This page collects the measurements, shows how the
 timers nest, and says what was never measured. The raw records, logs and proofs
-behind each number are in [reference runs](REFERENCE-RUN.md).
+for the original baseline are in [reference runs](REFERENCE-RUN.md).
+The experiments below link their own numeric records.
+
+## Residual and prompt checks on the Mac
+
+A single public case on an Apple M4 Max, macOS 26.6.2 arm64. Times are fresh child process wall times with separate verification. Peak RSS is in bytes per process. Engine-only timing is shorter. The [SASH and companion records](../research/evidence/zkprobe-2026-12-12.json) and [standalone classifier samples](../research/evidence/flashprove-tinyllama-reproduction-2026-12-12.json) were collected separately. They test different statements.
+
+| Statement | Prove s | Verify s | Proof JSON bytes | Prove peak RSS | Verify peak RSS |
+|---|---:|---:|---:|---:|---:|
+| Existing SASH proof chain plus signed schedule | Reused proof bytes | 3.528, 3.350 | 737,858,641 | Unmeasured here | 302,858,240 |
+| Full-width Circle probe on the verified edge | 0.0382 | 0.0270 | 1,466,462 | 27,295,744 | 12,173,312 |
+| Standalone rule | 3.981 | 0.291 | 1,954,423 | 11,846,074,368 | 8,699,904 |
+| Standalone byte MLP | 3.979 | 0.031 | 1,899,772 | 11,841,028,096 | 8,454,144 |
+| Standalone contextual CNN | 9.465 | 0.025 | 2,129,472 | 23,725,834,240 | 10,010,624 |
+
+The probe adds about 0.20% to serialized SASH bytes. Reconstructing the boundary locally is separate, 0.413 s for this window after setup. The audit fixture, builds and malformed proof checks bring the complete `make e2e-zkprobe` run to 350.8 s. The [audit scaling table](decisions/0101-zk-audited-probe-training.md) reports N and width effects. No tail latency or throughput inference follows from these individual runs.
 
 ## Read a number in three questions
 

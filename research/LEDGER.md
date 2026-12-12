@@ -3654,3 +3654,39 @@ owner authorized isolated FlashProve research changes and local use of public
 TinyLlama files, and checking the contributor's existing numeric scales and
 proof. No raw WikiText, gated access, redistribution of model files or new
 paid job was authorized by those decisions.
+
+## 2026-12-12 · #200, #203, #204 · linear residual proof and software audit
+
+The unproved audit extraction and the single proved inference edge have
+separate roles. See [0100](../docs/decisions/0100-circle-residual-proof.md),
+[0101](../docs/decisions/0101-zk-audited-probe-training.md) and
+[numeric record](evidence/zkprobe-2026-12-12.json). The local run began
+under the standing Mac authority as of 544b1f1. Exact command
+`ZKPROBE_INPUTS=$cache make e2e-zkprobe`, also reproducible without the
+download cache. The fit plan fixed full width and the split before measurement.
+Two native checks agreed on all links. Twenty readout and 18 audit mutations
+failed. One false positive on five benign test cases. The signed-tie and
+endpoint suite ran with `ZKPROBE_PARITY_BINARY=$run/engine/target/release/zkprobe
+uv run --locked pytest tests/test_probe_circuit.py` and passed all 22 tests.
+No genuine attestation, audit-set inference proof or privacy claim.
+
+## 2026-12-12 · #186 · dense commitment and joined answer
+
+The owner limited execution to the existing allocation and Mac. See
+[authority](AUTHORITY.json), [0103](../docs/decisions/0103-dense-slurm-reproduction.md)
+and [raw numbers](evidence/flashprove-tinyllama-reproduction-2026-12-12.json).
+Initial SSH was unavailable. After connectivity returned, a short preflight
+checked driver, SM90, SHA instructions, private temporary space and public
+input reachability. Single H100, 16 CPUs, 120 GiB host allocation, 4,200 s
+limit, 1,070 s elapsed, USD 0. No automatic retries. Used
+`bash flashprove/slurm/run.sh` in the allowlisted staging tree. The portable
+target now places the same inputs under `research/probes` and keeps each
+case in a separate result subdirectory. Contributor #190's public controls
+and numeric scales were checked with permission. The model was independently
+downloaded on the node. No raw WikiText, gated input, private upload or paid
+provider. The enrollment ID matched before proving.
+`make verify-flashprove-tinyllama-proof FLASHPROVE_TINYLLAMA_CASE=$public`
+rejected all eight mutations and
+`make e2e-composed LLM_BACKEND=flashprove FLASHPROVE_TINYLLAMA_CASE=$public CLASSIFIER_RUN=$classifiers`
+passed the fresh classifier join for each proof source. The upstream control
+`make verify-flashprove-tinyllama` passed 108 compared calls.

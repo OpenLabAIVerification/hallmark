@@ -1,0 +1,42 @@
+{
+  "alpha": "0.05",
+  "automatic_retries": 0,
+  "bootstrap": {
+    "draws": 2000,
+    "seed": 17
+  },
+  "circle": "e2fa79673588135cdf0f7bdf693f941be1474eceee60b250a88db3e3c2b91cea",
+  "files": {
+    "docs/decisions/0104-opened-laya.md": "c833c9dd754c5ed758ef8a6644226a671c37f0ee30e6a76f1f3ebc8c25d0a40f",
+    "docs/decisions/0105-paired-screening.md": "33a05e041166260166e16a0a685e2b525a962ddb639693e4ec9b78fb811aaaed",
+    "research/AUTHORITY.json": "6edcbaea93336d306ef2f220241893f4e2f2fcf5eae11ceaa9449ceb0a0e73e7",
+    "research/probes/ai-rd/admission.json": "1528f8ffe1a67d9b9854e5b12002dbad5e52f839e557cadf6c46042b1104e635",
+    "research/probes/ai-rd/pairs.jsonl": "69569bb3a6e3f4ba1832d5a0cdbf024400369d78373323bf79f71ed2854eb4a1",
+    "research/probes/ai-rd/split.json": "357061a90dd74f2e0827721370aca0a043b5923fec51db9307ca341a0893ed77",
+    "research/probes/flashprove/laya/build.py": "576635f49b894786fd1091aeae98d7d8d2dc5fb6b06597458a50d21234218d15",
+    "research/probes/flashprove/laya/float_reference.py": "b297f8c57964c762c10fe40b6381dec81838cf8bb8390a6c16fbef32bde2ef77",
+    "research/probes/flashprove/laya/model.json": "d87bb90908a0296cc428a91bb6f8dbafdfb82a26547eae1037c19a2f43da9685",
+    "research/proposals/ai-rd-v1/README.md": "2bca501a88cd84e1bc901a6b22237e040459e21ab69029507b5e289743a844f2",
+    "research/proposals/ai-rd-v1/design.md": "0f9da9db49573a9ded37618a07ba04f37956bd9099a175f8f5376038198366a7",
+    "scripts/ai_rd_benchmark.py": "60a16043c565ee0f98f040b3f943933dc1b6beb7512c42970a5248768885c1fa",
+    "scripts/ai_rd_data.py": "b2e442c8e66314515ddd724599b34e555053a51e73ed5a3775856c7ee005c584",
+    "scripts/ai_rd_eval.py": "ccba91324d8dd3c7b8757f742b6703fd80064e85d3182923135a477198dfb90c",
+    "scripts/flashprove_laya.py": "f7272cee8c173a84950214eb5b44622d51d3c1a78a05c7ae57e1bb62d20dc2c4",
+    "src/hallmark/_worker.py": "f269c281df466663b13bdc57f298a4498f14b2675a1992312eca4f17daeb02f5",
+    "src/hallmark/data_admission.py": "2c5cafbb11ea08dbaefc4080b1411ea7bdceef3dcd7f60d92404c6a972dca24d",
+    "src/hallmark/evaluation.py": "27a30064c9445d1c868f24f247fdc7dcef4d172b37dcd39be886ca5affd7b5a4",
+    "src/hallmark/openings.py": "93a3f57e5af84cdab01306e735bad8e88d65b7779d3b4ed6ea7c31eb6387ff6a",
+    "src/hallmark/policy.py": "fde6ecd8a13a277ed6dd619e3ccbffe9b5e72a5182abdf06a3294a5bd4c4438c",
+    "src/hallmark/wire.py": "48c90a3e0205b32a2c6d142b20ace1d37578cd7221640fa85328881098402586",
+    "uv.lock": "5484416cb6b3430a886a312957b083ab02e4d6f613befd5497da3c1b715a92c8"
+  },
+  "fixture_only": true,
+  "float_lock": "6394a60edc84ad2d3c82e4c10da517dbf411a911a564ab6f0beb66b3b0576afc",
+  "fpr_target": "0.01",
+  "human_review": false,
+  "laya": "0d268787108f5fbc955e98774b5bf947597d5d563e8669f7432303d3346c25cc",
+  "max_cost_usd": 0,
+  "max_seconds": 7200,
+  "max_threads": 4,
+  "schema_id": "hallmark/screening-protocol/1"
+}

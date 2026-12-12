@@ -7,17 +7,21 @@ commits to a Mixture-of-Experts model's weights once. For each request, its GPU
 then proves that every checked token was the committed model's greedy choice.
 Anyone can check the proof on a CPU in seconds, without the weights.
 
-Hallmark drives FlashProve as a pinned external backend: upstream commit
-`9e2bdd8` (v0.16.0, Apache-2.0), unchanged, called through command-line adapters
-([decision 0093](decisions/0093-flashprove-backend.md)). FlashProve proves MoE
-models only, so Hallmark's dense TinyLlama response stays on
-[SASH](LLM-PROOF.md). [SASH and FlashProve compared](PROVER-COMPARISON.md) sets
-the two side by side. Proposed, not adopted:
-[decision 0094](decisions/0094-flashprove-tinyllama.md) adds small pinned
-patches so that the same FlashProve can take dense TinyLlama-1.1B. Ten dense proofs
-of one request, SASH's, have been made with them on rented H100 hosts, at the contributor's
-own cost and with no owner-approved budget; only the patched verifier accepts them
-([details](../research/probes/flashprove/tinyllama/README.md#the-first-dense-proof)).
+Hallmark keeps upstream commit `9e2bdd8` (v0.16.0, Apache-2.0) unchanged
+for the MoE examples in [0093](decisions/0093-flashprove-backend.md).
+Two isolated research choices have their own enrollment and verification.
+
+- [Dense TinyLlama](decisions/0103-dense-slurm-reproduction.md) uses the patches
+  contributed in [0094](decisions/0094-flashprove-tinyllama.md). The fresh
+  [H100 result](../research/evidence/flashprove-tinyllama-reproduction-2026-12-12.json)
+  used the existing allocation and a USD 0 cap. Use the
+  [Slurm worker](SLURM.md#flashprove-without-a-system-cuda-toolkit) for this epic.
+  The original contributor's provider commands below document separate runs.
+- [HP21](decisions/0102-flashprove-residual-readout.md) changes the format and the
+  layer proof to constrain a fixed public residual readout.
+
+[SASH](LLM-PROOF.md) remains the default. Read the
+[comparison](PROVER-COMPARISON.md) for what differs between the provers.
 
 | Command | What it does | Needs |
 |---|---|---|

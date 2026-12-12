@@ -111,3 +111,33 @@ check-demo:
 	uv run --locked --project apps ruff check apps
 	uv run --locked --project apps ruff format --check apps
 	uv run --locked --project apps pytest apps/tests
+
+.PHONY: e2e-zkprobe
+e2e-zkprobe:
+	uv run --locked --python 3.12.12 python scripts/run_zkprobe.py
+
+.PHONY: stage-flashprove-slurm e2e-flashprove-slurm e2e-flashprove-readout e2e-flashprove-paired verify-flashprove-readout
+stage-flashprove-slurm:
+	uv run --locked --python 3.12.12 python scripts/stage_flashprove_slurm.py
+
+e2e-flashprove-slurm: PROFILE=dense
+e2e-flashprove-readout: PROFILE=hp21
+e2e-flashprove-paired: PROFILE=paired
+e2e-flashprove-slurm e2e-flashprove-readout e2e-flashprove-paired:
+	sha256sum --strict --quiet -c stage.sha256
+	bash research/probes/flashprove/slurm/run.sh "$(PROFILE)"
+
+verify-flashprove-readout:
+	uv run --locked --python 3.12.12 python scripts/flashprove_readout.py --cases "$(FLASHPROVE_READOUT_CASES)"
+
+.PHONY: verify-flashprove-laya stage-flashprove-laya e2e-flashprove-laya
+verify-flashprove-laya stage-flashprove-laya:
+	uv run --locked --python 3.12.12 --extra guard python scripts/flashprove_laya.py $(if $(filter stage-flashprove-laya,$@),--stage) $(if $(LAYA_MODEL),--model "$(LAYA_MODEL)") $(if $(LAYA_PROOF),--proof "$(LAYA_PROOF)")
+
+e2e-flashprove-laya:
+	sha256sum --strict --quiet -c stage.sha256
+	bash research/probes/flashprove/laya/run.sh
+
+.PHONY: benchmark-ai-rd
+benchmark-ai-rd:
+	OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1 RAYON_NUM_THREADS=4 uv run --locked --python 3.12.12 --extra guard --extra train python scripts/ai_rd_benchmark.py $(if $(LAYA_MODEL),--model "$(LAYA_MODEL)") $(if $(FIT_ONLY),--fit-only)

@@ -1,0 +1,13 @@
+# 0102. A fixed linear readout in the FlashProve layer proof
+
+2026-12-12 · [#201](https://github.com/ai-verification-observatory/hallmark/issues/201) · Research only. The owner authorized separate, versioned extensions and verification on 2026-12-12. Preserve both unchanged 0093 and dense 0094. No paid compute.
+
+## Decision before proving
+
+The kit cannot add a linear claim. [0097](0097-zkprobe-activation-binding.md) identifies the first border owned by G0 and read by G1. Extend the planned reads on G1's input, keeping the existing range and chain checks. Use both the unmodified synthetic weights of `target_small_f2_roomy` and the public dense weights and numeric configuration of [0094](0094-flashprove-tinyllama.md). Run the smaller proof first. The same proof must also establish all the existing assertions about the answer.
+
+Version HP21 chooses one public diagnostic projection. Sum every signed residual coordinate at the last prompt position on entry to the second group. Width 512 uses zero-based token 15 after four layers. Width 2,048 uses token 24 after two layers. Use a bias of zero, no rounding and allow only a strictly negative sum. The two expected scores are fixed independently by the CPU integer model before the proof run. Freeze them, the coefficient rule and threshold in the new verifier and bind them into the first Fiat–Shamir query. Check the caller's exact request, ID, configuration, score and bit. This profile answers just two fixed statements. It measures the extra cost of a readout, with **no** claim of a trained R&D detector, score secrecy, weight hiding, or compatibility with SASH activations.
+
+Use one additional long table, with coefficients 1 at that token and 0 elsewhere. Give every limb of every feature the same selector. The final linear equation weights limb j by 256^j, sums over features and subtracts the enrolled scalar. Include the table in the same range-check read equations and the claim in the subproof's random batching. With five signed byte limbs the honest sum's magnitude is at most 2048 × 128 × (256^5 − 1) / 255, below 2^51 and half the Goldilocks prime. The bound assumes the upstream representation and its range guarantees. No independent audit of that argument or its error bounds is implied.
+
+Change only the opt-in proof sources, caller, conformance tests, research harness and evidence. Pass if both new proofs verify freshly on the Mac, another score, verdict, input, ID or proof fails, and new and base relations reject cross-use. Compare same-host timings, sizes and costs with the two base cases and the SASH companion. Fail closed on missing source, budget, identity or checks.

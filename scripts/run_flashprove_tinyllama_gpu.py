@@ -276,6 +276,9 @@ def stage(output, tree, build, gguf):
     for name in ("gpu_job.sh", "pod_job.sh"):
         shutil.copyfile(PROBE / name, folder / name)
     pins = {f"config/{name}": proof.KIT["files"][name] for name in proof.CONFIG}
+    pins["example.req"] = hashlib.sha256(proof.request_bytes()).hexdigest()
+    for name in ("fold.txt", "wsums.txt"):
+        pins[f"weights/{name}"] = proof.KIT["files"][name]
     pins["public-seed.bin"] = ENROLLMENT["seed"]["sha256"]
     pins[f"weights/{gguf.name}"] = proof.KIT["gguf"]["sha256"]
     (folder / "expected.sha256").write_text(

@@ -21,6 +21,22 @@ encoder for a separately versioned FlashProve extension.
 software training, calibration and output bindings. No genuine TEE evidence has
 been checked. Hardware acceptance remains unavailable.
 
+[0100](../docs/decisions/0100-circle-residual-proof.md) and
+[0101](../docs/decisions/0101-zk-audited-probe-training.md) add
+`make e2e-zkprobe`. The [Mac run](evidence/zkprobe-2026-12-12.json)
+linked the last-prompt linear readout to both freshly checked SASH edge roots.
+Twenty negative controls failed as required. Thirty additional held-out readouts
+used software extraction. They do not prove training, extraction or privacy.
+One of five benign test prompts was blocked.
+
+The [separate dense backend](../docs/decisions/0103-dense-slurm-reproduction.md)
+now has an [independent reproduction](evidence/flashprove-tinyllama-reproduction-2026-12-12.json)
+on an existing H100 allocation, under an incremental USD 0 cap. The Mac checked
+the new proof and joined it to three freshly proved prompt decisions. The join
+passed and release was false. SASH stays the default. The separate HP21
+[layer extension](../docs/decisions/0102-flashprove-residual-readout.md)
+requires its own evidence.
+
 ## zkProbe and AI R&D automation controls: proposed roadmap, epic #196
 
 2026-12-11. The repository moved to `ai-verification-observatory/hallmark` (Pages at `ai-verification-observatory.github.io/hallmark/`), and active links, badges, site config and workbench URLs were updated while preserving immutable historical evidence and pinned spec-check records.

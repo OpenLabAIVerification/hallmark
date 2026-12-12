@@ -454,6 +454,9 @@ def test_the_staged_files_are_the_callers_and_the_pins_name_them(inputs):
         "config/KL.bin",
         "config/layout.txt",
         "public-seed.bin",
+        "example.req",
+        "weights/wsums.txt",
+        "weights/fold.txt",
         "weights/" + inputs["gguf"].name,
     }
     assert all(gpu.sha(staged / name) == digest for name, digest in pins.items())
