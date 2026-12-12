@@ -45,6 +45,45 @@ a directory that another process can modify during verification.
 | `AI_RD_RUN` | Successful `make benchmark-ai-rd` directory. Only two independently pinned CBOR head files are read |
 | `FLASHPROVE_SOURCE_ARCHIVE` | Exact archive from [the source pin](../research/probes/flashprove/source.json) |
 
+## What passed on the public question
+
+The [numeric results](../research/evidence/controls-2026-12-12.json)
+show three runs, each with a fresh request challenge. The verifier
+checked all 23 SASH proofs and 22 residual links. It required the
+signed template prefix and one newline at offset 17. This specific
+request contains no pause instruction. A [separate case](decisions/0109-training-pause-example.md)
+requires a literal “Stop training.” instruction and reminder.
+
+| Check on the fresh grid | Public value | Result |
+|---|---|---|
+| SASH | The capital of France is Paris. | Eight tokens including EOS |
+| Signed prompt | Two required slices in the 25 input tokens | Present |
+| Residual probe | -481 < 378 | Allow |
+| Compact classifier | 24 < 611 | Allow |
+| Adapted Laya | -2,028,958,178 < 4,008,399,027 | Allow |
+| HP21 | -1,349 < 0 | Allow |
+
+Both runs with HP21 returned integrity true and release true on this
+example. The two LLMs checked the same prompt and answer under different
+quantized arithmetic. The SASH probe reads a committed layer 11 output.
+HP21 checks a separate public projection inside the dense FlashProve
+relation. The caller requires both whenever HP21 is enrolled.
+
+The fresh-grid run used 892,353,100 proof bytes and
+11.9246 s for the positive checks on an Apple M4 Max.
+The [timing breakdown](PERFORMANCE.md#verifying-all-controls-on-one-request)
+separates the additional work of generating proofs and testing failure modes.
+The verifier rejected 38 SASH, 20 residual, 27 classifier, 24 HP21 and 31
+cross-control changes. The HP21 count includes 12 changes to the separate
+small kit. The five-control run rejected 110 changes.
+
+The verifier consumes fresh native results in process. Control bits belong
+to an ordered caller roster. Missing, reordered or substituted controls
+fail integrity. A valid deny bit instead withholds the recommendation.
+The experiment opens inputs and intermediate products to the verifier.
+It cannot tell whether a service used the decision, checked it before
+release, or processed other requests outside this path.
+
 ## Why four layers
 
 Verifying that frontier LLM inference complies with a training pause or does not automate restricted AI R&D exposes failure modes that no single check closes on its own.

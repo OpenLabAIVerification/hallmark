@@ -3738,3 +3738,49 @@ and cost. Both classifiers missed the 1% FPR target. Public Apache-2.0
 checkpoint, repository synthetic data and numeric verification inputs only.
 The [existing allocation limit](AUTHORITY.json) and incremental cost were
 both USD 0. No commercial job, hardware evidence or privacy claim.
+
+## 2026-12-12 · One public request across the controls (#205)
+
+[0107](../docs/decisions/0107-composed-controls.md) extends the retained
+France baseline to a caller-signed schedule, SASH link, two trained
+prompt and response decisions and optional HP21. The original LLM,
+classifier reference bundle and evaluation split remain intact.
+[Inputs and raw timings](evidence/controls-2026-12-12.json) include
+source hashes, per-run authorization and challenge digests, model and
+probe pins, costs and every refusal. The public Mac caches were
+`ZKPROBE_INPUTS`, `LAYA_MODEL` and `FLASHPROVE_SOURCE_ARCHIVE`.
+All commands used the locked environment. The model and tokenizer came
+from the public repositories. No gated data, raw WikiText, uploaded
+weights, third-party compute purchases or private transcripts.
+
+1. `make e2e-controls` regenerated the SASH residual and both classifier
+   heads from public inputs on the Mac, accepted the complete roster and
+   rejected 110 changes. A separate HP21 pilot stopped before verification
+   with exit 5 because fork was denied. An isolated network-denied process
+   group permitted the verifier's child checks. A fresh pilot passed.
+2. `make e2e-controls AI_RD_RUN="$FIT" FLASHPROVE_READOUT_CASES="$PAIRED"`
+   used the reproduced screening head pins and the paired HP21 public
+   cases. It verified the retained SASH files again and rejected 140 changes.
+3. The [first H100 attempt](evidence/sash-preparation-2026-12-12.json)
+   stopped at recalibration (1,098 allocated seconds). A 117-second
+   preflight with the enrolled ranges matched 1,889 Mac arrays.
+   [The second build](evidence/sash-packaging-2026-12-12.json) stopped
+   when a report path already existed (1,217 seconds). The fix preserves
+   the original and the final binary-bound report.
+4. `make stage-sash-controls ZKPROBE_INPUTS="$RUN/inputs" SASH_CALIBRATION="$RUN/extraction/worker/capture/attn-ranges.json"`,
+   then [the digest check](../docs/SLURM.md#public-sash-measurement-for-the-controls)
+   and `make e2e-sash-controls` inside one existing H100 allocation.
+   The [paired result](evidence/sash-controls-2026-12-12.json) used
+   2,222 seconds with 24 CPUs and 192 GiB, bringing cumulative
+   use through this step to 9,337 of 21,600 seconds. Both
+   complete proof inventories matched the caller's prior public digests.
+5. `make e2e-controls AI_RD_RUN="$FIT" SASH_GRID="$GRID/cuda-0-proofs.tar.gz" FLASHPROVE_READOUT_CASES="$PAIRED"`
+   verified the new grid and freshly proved the companion and classifiers.
+   All six bits were one, integrity and the recommendation were true, and
+   140 changes failed. See [the timer boundaries](../docs/PERFORMANCE.md#verifying-all-controls-on-one-request).
+   The [authority](AUTHORITY.json) cap and incremental charge were USD 0.
+
+A separate `make verify-flashprove` from the exact cached source
+[accepted both upstream examples](evidence/flashprove-original-2026-12-12.json)
+and rejected all 99 alterations. These results do not qualify a backend,
+provide privacy or attest to release gating.

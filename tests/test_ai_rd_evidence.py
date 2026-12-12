@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import math
 from pathlib import Path
 from statistics import median
 
@@ -94,3 +95,88 @@ def test_audit_sizes_and_times_are_prefixes_of_individual_checks():
                 assert measurement[phase + "_peak_rss_bytes"] == max(
                     r[phase]["max_rss_bytes"] for r in rows
                 )
+
+
+def test_public_sash_grid_costs_match_all_enrolled_segments():
+    fresh = evidence("sash-controls")
+    pin = RESEARCH / "evidence/llm-gpu-generated-constraints-2026-10-26.json"
+    frozen = json.loads(pin.read_bytes())["proof_inventory"]
+    assert fresh["inventory"] == frozen and len(frozen) == 69
+    check_sash_commands(fresh)
+
+
+def check_sash_commands(fresh):
+    frozen = fresh["inventory"]
+    assert fresh["result"]["passed"] and fresh["result"]["proof_bytes_equal"]
+    assert {r["backend"] for r in fresh["result"]["results"]} == {"simd", "cuda"}
+    for report in fresh["result"]["results"]:
+        run = fresh["backends"][report["backend"]]
+        rows = run["rows"]
+        assert [r["tag"] for r in rows] == [f"B0L{i}" for i in range(22)] + ["head"]
+        assert run["accepted"] == len(rows) and run["verify"]["exit_code"] == 0
+        for r in rows:
+            assert r["exit_code"] == 0
+            assert r["proof_ser_bytes"] == frozen[f"proof/{r['tag']}.proof.json"]["bytes"]
+        assert sum(r["proof_ser_bytes"] for r in rows) == report["serialized_proof_bytes"]
+        assert max(r["sampled_peak_rss_bytes"] for r in rows) == report["sampled_peak_rss_bytes"]
+        assert max(r["gpu_peak_memory_mib"] for r in rows) == report["gpu_peak_memory_mib"]
+        for k in ("prove_secs", "trace_secs", "verify_secs", "seconds"):
+            assert math.isclose(sum(r[k] for r in rows), run["totals"][k])
+
+
+def check_evidence_pins(record):
+    for name, digest in record["associated_evidence_sha256"].items():
+        path = RESEARCH / f"evidence/{name}-2026-12-12.json"
+        assert hashlib.sha256(path.read_bytes()).hexdigest() == digest
+
+
+def test_controls_measurements_reconcile_with_enrollments_and_individual_costs():
+    controls = evidence("controls")
+    grid = evidence("sash-controls")
+    pins = json.loads((STUDY / "enrollment.json").read_bytes())
+    check_evidence_pins(controls)
+    base, both = controls["sash"], controls["sash_with_hp21"]
+    repeat = controls["retained_with_hp21"]
+    reports = (base, repeat, both)
+    assert len({r["caller"]["context"] for r in reports}) == 3
+    assert repeat["controls"] == both["controls"]
+    assert repeat["readout"]["files"] == both["readout"]["files"]
+    assert all(r["protocol"]["sources"] == base["protocol"]["sources"] for r in reports)
+    assert all(r["llm"]["archive"]["supplied"] is (r is both) for r in reports)
+    assert both["llm"]["archive"]["sha256"] == grid["proof_archive_sha256"]
+    assert (
+        base["llm"]["root"] == both["llm"]["root"] == evidence("zkprobe")["result"]["llm"]["root"]
+    )
+    for row, count in ((base, 110), (repeat, 140), (both, 140)):
+        assert row["caller"]["classifiers"] == [pins["compact"], pins["laya"]]
+        assert row["caller"]["probe"] == row["training_pins"]["manifest"]
+        assert row["caller"]["context"] == row["classifiers"]["context"]
+        assert (
+            row["llm"]["verification"]["mandatory_prompt"]["policy_id"] == row["caller"]["policy"]
+        )
+        assert row["integrity"] and row["release"] is all(row["controls"].values())
+        assert not any(row[k] for k in ("serving_enforced", "hiding", "hardware_claim"))
+        assert sum(row["negative_counts"].values()) == count
+        measured = row["positive"]
+        sizes = {
+            "sash": grid["backends"]["cuda"]["totals"]["proof_ser_bytes"],
+            "probe": row["probe"]["prove"]["bytes"],
+            "compact": row["classifiers"]["compact"]["proof"]["bytes"],
+            "laya": row["classifiers"]["laya"]["verification"]["proof"]["bytes"],
+        }
+        if row is not base:
+            sizes["hp21"] = row["readout"]["cases"]["dense"]["proof_bytes"]
+        stages = measured["stages"]
+        assert sizes == {name: v["proof_bytes"] for name, v in stages.items()}
+        assert sum(sizes.values()) == measured["proof_bytes"]
+        assert measured["incremental_bytes"] == measured["proof_bytes"] - sizes["sash"]
+        assert (
+            max(r["peak_rss_bytes"] for r in stages.values())
+            == measured["largest_verify_child_rss_bytes"]
+        )
+        seconds = sum(r["verify_seconds"] for r in stages.values())
+        assert math.isclose(measured["verification_seconds"], seconds)
+        assert math.isclose(
+            measured["positive_seconds_sum"],
+            seconds + measured["admission_seconds"] + measured["recheck_and_join_seconds"],
+        )

@@ -88,6 +88,8 @@ On an Apple Silicon Mac, start with [the setup and run instructions](docs/ZKPROB
 | `make prove-ai-rd` | [Proofs for two classifiers](docs/decisions/0108-screening-results.md) on the same seven prompt and response pairs, including three with tool calls |
 | `make e2e-controls` | [A caller-enrolled roster](docs/decisions/0107-composed-controls.md) with a signed token schedule, LLM proof, activation probe and both classifier verdicts |
 
+On the public France question, [the complete run](docs/ZKPROBE.md#what-passed-on-the-public-question) verified the fresh SASH grid, a signed schedule, one residual readout, two classifier decisions and the optional HP21 proof. All six controls allowed the answer. Positive checks on the Mac summed to **11.92 s** for **892,353,100 proof bytes**. The suite rejected 140 changes. [Timings and memory](docs/PERFORMANCE.md#verifying-all-controls-on-one-request) separate those checks from proving and setup. A [second prompt](docs/decisions/0109-training-pause-example.md) tests a literal training instruction.
+
 **Both classifiers missed the 1% false-positive target.** Each blocked 2 of 12 benign test groups. The compact classifier detected 17 of 18 positives and adapted Laya detected 9. This small, synthetic evaluation cannot support a deployment decision. The [enclave design](docs/decisions/0099-double-blind-tee-probe-training.md) still needs genuine hardware evidence. The [token policy](docs/decisions/0096-mandatory-prompt-enforcement.md) checks presence. The public case has a template and newline, without a pause instruction.
 
 ### FlashProve track ([epic #184](https://github.com/ai-verification-observatory/hallmark/issues/184))

@@ -60,3 +60,23 @@ executables. A regression test reproduces this handoff. The local packaging
 check unpacked and rehashed all 1,917 members. All 1,889 arrays and five
 other inputs matched the job. The 23 witness manifests differed. Keep the
 same arithmetic, case and verifier checks on the next fresh build.
+
+## Results
+
+[Fresh SASH proving](../../research/evidence/sash-controls-2026-12-12.json)
+reproduced every enrolled file on both backends. All three
+[Mac runs](../../research/evidence/controls-2026-12-12.json) accepted the
+honest roster and rejected every required change. The retained SASH run
+without HP21 rejected 110. Both HP21 runs rejected 140 each, including
+cross-request proofs, stripped tokens, changed residual bindings and
+swapped or missing controls. The HP21 pilot initially failed because its
+verifier requires subprocesses. The new verifier-specific scope permits
+fork within the network-denied process group. The pilot has no bearing
+on proof acceptance.
+
+The fresh-grid result was integrity true, six allow bits and release true.
+[Measured costs](../PERFORMANCE.md#verifying-all-controls-on-one-request)
+include 892,353,100 proof bytes and 11.9246 s of positive
+checks. The public case has no tool calls. The classifier-only sample
+contains [three proved tool calls](0108-screening-results.md).
+No private-input, serving-path, timing or hardware assurance follows.

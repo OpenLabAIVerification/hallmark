@@ -111,6 +111,15 @@ hashes, then pass the native verifier again. Neither timing logs nor job
 exit status can replace these checks. Keep raw logs, proof files and build
 products out of git. No job launcher or retry is part of these targets.
 
+### Proving the training pause example
+
+[Decision 0109](decisions/0109-training-pause-example.md#reproduction)
+gives the commands for the separate “Stop training.” case. Use the same
+allocation limits and enrolled ranges. Keep the new caller on the Mac
+and transfer only its public stage. The six-hour validity window starts
+at staging and must cover verification. The composed France example
+still requires its own 69 pinned files.
+
 ## Requirements
 
 ### Cluster Environment

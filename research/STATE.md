@@ -54,6 +54,17 @@ recorded decisions. Two [proof runs](evidence/screening-cost-2026-12-12.json)
 each checked seven preselected pairs under both classifiers and rejected
 29 alterations. No operational recommendation follows from this sample.
 
+[Decision 0107](../docs/decisions/0107-composed-controls.md) joins the
+opened controls on one caller challenge. The [new H100 run](evidence/sash-controls-2026-12-12.json)
+reproduced all 69 SASH files under SIMD and CUDA after a failed cross-host
+calibration refit and a separate packaging error. The Mac [verified the
+fresh grid](evidence/controls-2026-12-12.json) with all six controls.
+Integrity and release were true on the public France example. The suite
+rejected 140 changes. Positive checks summed to 11.9246 s.
+This says nothing about actual release timing or enforcement. The
+[unmodified FlashProve regression](evidence/flashprove-original-2026-12-12.json)
+separately accepted two synthetic cases and rejected 99 changes.
+
 ## Historical roadmap for epic #196
 
 2026-12-11. The repository moved to `ai-verification-observatory/hallmark` (Pages at `ai-verification-observatory.github.io/hallmark/`), and active links, badges, site config and workbench URLs were updated while preserving immutable historical evidence and pinned spec-check records.

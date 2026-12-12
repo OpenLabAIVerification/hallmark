@@ -6,6 +6,104 @@ timers nest, and says what was never measured. The raw records, logs and proofs
 for the original baseline are in [reference runs](REFERENCE-RUN.md).
 The experiments below link their own numeric records.
 
+## Verifying all controls on one request
+
+[Decision 0107](decisions/0107-composed-controls.md) fixes the caller rule
+for a public France question and the eight-token answer including EOS.
+The [Mac measurements](../research/evidence/controls-2026-12-12.json)
+and [new SASH measurements](../research/evidence/sash-controls-2026-12-12.json)
+use three different caller challenges. Each Mac run proved the residual
+readout and two classifier decisions again. An HP21 row requires a second
+LLM proof with its own in-circuit readout.
+
+| Mac run, Apple M4 Max | One check per proof set, s | Host checks, ms | Proof bytes | Rejections | Full controller, s |
+|---|---:|---:|---:|---:|---:|
+| Retained SASH, refit both heads | 5.4398 | 1.326 | 879,112,934 | 110 | 1004.63 |
+| Retained SASH + HP21, pinned heads | 12.0741 | 1.310 | 892,392,661 | 140 | 610.84 |
+| Fresh SASH + HP21, pinned heads | 11.9231 | 1.492 | 892,353,100 | 140 | 1040.98 |
+
+The host checks cover schedule authentication, admission and final join.
+The SASH verifier also checks the token slices. The positive sums count
+one honest check per fact, including subprocess overhead. They exclude
+builds, setup, fitting, negative cases and redundant checks. Full controller
+time includes those operations and local proving, excluding the separate
+cluster runs. Setup and load varied, so the differences between rows
+cannot isolate the cost of a single control.
+The fresh-grid Mac command peaked at 11,772,690,432 bytes of summed
+process-tree RSS sampled once a second. These samples can miss brief
+peaks, including the higher high-water mark of the extraction child
+below. Shared pages can be counted twice.
+The Mac was shared. Spot samples of the one-minute system load average
+ranged from 27.7 to 50.5. The companion and SASH verifier builds took
+363.15 s and 242.41 s in this run. Neither is included in the verification sum.
+
+### Breakdown of the fresh-grid run
+
+| Fact | Witness s | Prover s | Mac verify s | Proof bytes | Prove RSS bytes | Verify RSS bytes | Device MiB |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| SASH + signed schedule | 54.78 | 134.0228 | 3.9704 | 737,858,641 | 8,107,372,544 | 289,390,592 | 69,297 |
+| Layer 11 residual | 0.0023 inside | 0.0328 | 0.0325 | 1,482,706 | 27,262,976 | 12,500,992 | — |
+| Compact STWO | 0.1664 | 0.5219 | 0.3007 | 1,416,181 | 1,484,488,704 | 6,389,760 | — |
+| Adapted Laya HLY1 | Inside | 1.5598 | 1.7122 | 138,330,184 | 1,094,336,512 | 1,147,879,424 | — |
+| Dense HP21 | Inside | 7.7700 | 5.9073 | 13,265,388 | 3,632,115,712 | 2,962,489,344 | 74,797 |
+
+- SASH uses 23 complete CUDA segment commands, including host traces and
+  inline verification. The separate Linux witness worker used the enrolled
+  Mac calibration and peaked at 12,465,725,440 RSS bytes. The table counts only
+  serialized proofs. The transferred gzip with statements and claims
+  occupied 355,322,135 bytes. The signed schedule adds no separate proof.
+- On the Mac the readout, compact and encoder prover processes sum to
+  2.1144 s. Additional work includes 0.1664 s constructing
+  the compact witness and 0.8918 s reconstructing the residual
+  after setup. That reconstruction is inside a 98.51 s extraction worker,
+  which also processed the audit fixture and peaked at 13,800,980,480 bytes.
+  HLY1 opens the matrix products. Witness construction is included.
+- For [HP21](../research/evidence/flashprove-readout-2026-12-12.json)
+  the Mac used the first dense proof of the paired run. Its Linux prove
+  process includes witness work. One model commitment took
+  29.67 s separately. Device memory is the sampled maximum
+  for the whole case. The small kit is a negative-control prerequisite and
+  contributes no bytes to this request.
+- Host peaks are per worker. SASH Linux samples VmHWM every 250 ms and
+  device memory every 500 ms. HP21 samples the GPU every 200 ms and the
+  Mac verifier process group every 250 ms. Other Mac rows report the
+  individual child's high-water mark. No summation of worker peaks.
+  Dashes denote CPU-only operations.
+
+Relative to checking SASH in that **same** run, the two classifiers,
+residual proof and HP21 add 154,494,459 bytes and
+7.9528 s of positive verification. Laya alone accounts for
+89.5% of the extra proof bytes. The combined
+positive sum including admission and join is 11.9246 s.
+This aggregate is neither request latency nor a measured release deadline.
+
+### Reproducing the SASH inputs on an H100
+
+One x86-64 host, four Rayon threads, one 80 GB H100, driver 580.196.07,
+CUDA 13.2 Update 2. CPU ran first. Both backends used the same witnesses
+and emitted the same 69 files as the caller's reference inventory.
+The CPU and CUDA builds took 263.48 s
+and 728.46 s respectively. The generated
+constraint kernels recorded zero CPU fallback calls.
+
+| 23 segments | SIMD s | CUDA s |
+|---|---:|---:|
+| Host trace | 27.80 | 28.07 |
+| Proving sessions | 506.58 | 50.88 |
+| Of which interaction, already included | 57.60 | 34.26 |
+| Inline verification | 71.03 | 31.00 |
+| Other command time by subtraction | 18.60 | 24.07 |
+| Complete commands | 624.01 | 134.02 |
+| Separate Linux CPU grid check | 73.08 | 72.58 |
+
+The session ratio is 9.96× and the complete-command ratio is
+4.66× on this one pair. This is a new platform and build
+identity. Upstream Rust emitted warnings including passing arrays by
+value through foreign function interfaces. Matching bytes give a check
+on this case only. The [failed refit](../research/evidence/sash-preparation-2026-12-12.json)
+and [failed packaging attempt](../research/evidence/sash-packaging-2026-12-12.json)
+remain in the record. See [the reproduction procedure](SLURM.md#public-sash-measurement-for-the-controls).
+
 ## Residual and prompt checks on the Mac
 
 A single public case on an Apple M4 Max, macOS 26.6.2 arm64. Times are fresh child process wall times with separate verification. Peak RSS is in bytes per process. Engine-only timing is shorter. The [SASH and companion records](../research/evidence/zkprobe-2026-12-12.json) and [standalone classifier samples](../research/evidence/flashprove-tinyllama-reproduction-2026-12-12.json) were collected separately. They test different statements.
