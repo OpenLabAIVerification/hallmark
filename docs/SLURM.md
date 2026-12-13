@@ -257,7 +257,7 @@ Expected memory: ~32 GB
 
 ### 2. Classifier GPU Job
 
-The historical [classifier wrapper](../slurm/sbatch-classifier-gpu.sh)
+The historical [classifier wrapper](https://github.com/ai-verification-observatory/hallmark/blob/461f605e5f7ef6aefd309052df67aa17373348cf/slurm/sbatch-classifier-gpu.sh)
 invokes [the HF Jobs driver](../scripts/run_classifier_gpu.py) and hardcodes
 a USD 10 balance. This is not a live credit check. Do not use this wrapper
 for a measurement. See the [classifier results](PERFORMANCE.md) for the
@@ -265,7 +265,7 @@ separately recorded CPU and GPU campaigns.
 
 ### 3. LLM GPU Job
 
-The historical [LLM wrapper](../slurm/sbatch-llm-gpu.sh) passes
+The historical [LLM wrapper](https://github.com/ai-verification-observatory/hallmark/blob/461f605e5f7ef6aefd309052df67aa17373348cf/slurm/sbatch-llm-gpu.sh) passes
 `--credit-balance` and `--max-cost` to
 [the HF Jobs driver](../scripts/run_llm_gpu.py). Paid runs require separate
 authority and a checked live prepaid balance in USD. Use the
