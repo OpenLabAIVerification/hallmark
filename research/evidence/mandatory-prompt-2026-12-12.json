@@ -1,0 +1,445 @@
+{
+  "schema_id": "hallmark.prompt-check/1",
+  "date": "2026-12-12",
+  "baseline": "461f605e5f7ef6aefd309052df67aa17373348cf",
+  "host": {
+    "machine": "arm64",
+    "macos": "26.6.2",
+    "python": "3.12.12"
+  },
+  "scope": "public template prefix, newline reminder at input index 17, no pause instruction",
+  "command": "make verify-llm LLM_RUN=$source LLM_PROMPT_POLICY=$signed LLM_PROMPT_ID=$identity LLM_PROMPT_KEY=$trusted",
+  "input_sha256": {
+    "proofs.tar.gz": "b59ac71636fd9f654cc4d5c26b5673d97671b925345b75b58e24ca1fc52e33ab",
+    "caller.json": "a6f9498203c24c4d186554554fe5ce9b09d3fb3c6af50c89a40683745ce5be9d",
+    "source.tar.gz": "98f3fbdcb2359898804ce06752db29afd046452704dcc5722c6bf18801827abe",
+    "prompt.cbor": "3ec112e2b796198686f3ebb5ea2dbe8c7496b7d31816e04599a258e1be568786",
+    "proof-inventory.json": "a2b002f91ad30daba79e999780ab51d8fb7d46af20f947843ad64992d2880cd2",
+    "reference-manifest.json": "2ea625c25d8305d6f006f6b492cffb066e93b5d7e8d92d7da6269156c5c1e6e8"
+  },
+  "protocol": {
+    "build_seconds": 1800,
+    "cloud_cost_usd": 0,
+    "max_open_files": 4096,
+    "memory_stop_bytes": 4294967296,
+    "qualified_backend": false,
+    "schema_id": "hallmark.native-llm-verification/1",
+    "shape_root_source": "compiled-enrollment",
+    "source_dirty": true,
+    "source_files": {
+      "research/probes/sash/check_response.py": "61f96f4f4a051ab29a0516535fd219bb5e27dd022bc0c8c99b21d8c6d9f38ee6",
+      "research/probes/sash/native-verifier.patch": "96a8a38d1199939d883a29471de9cd603d0aa4ed9708d456067e63b4c5b9d666",
+      "research/probes/sash/response-case.json": "2ca533976d119b656a987bd1750472132b22abb71eb59593b64f53413eb70075",
+      "research/probes/sash/verify_response.py": "66911bf27241c2a0f49fbdab7e4dbae77d244460a3c77cc9af013b2d36846cc7",
+      "scripts/run_e2e.py": "603c385aa1fffbc6581aeec23f58db7b696cde2e971c121e47cc3b483289ad7d",
+      "scripts/run_llm_e2e.py": "6f16eebb4a65b70a85ecd0ea1a51a2856b4d5f8217f5a4ab9b7d8754d8f292c9",
+      "scripts/verify_llm.py": "c8bb1664353fa9acbf11e17e9dc8332919aae33dbd7eb4b115281809311c72cc",
+      "src/hallmark/__init__.py": "edbf1357ae9796a28ee10b746891eb738cef66f83fd9df24aedca7269ca5fea0",
+      "src/hallmark/_worker.py": "f269c281df466663b13bdc57f298a4498f14b2675a1992312eca4f17daeb02f5",
+      "src/hallmark/classifier_manifest.py": "f34c5473193899533a8a7cc8e96b695069013f09ed1e76bc6630c924d5469040",
+      "src/hallmark/contracts.py": "b525017523694a3b89a94b9ac6b6dbf0d53bda0c799fbacbcc0697319807a1de",
+      "src/hallmark/errors.py": "b49752a6b2c1d486b4ff7b71c859876caae41f7830adaa42d845e682f8d7e7b6",
+      "src/hallmark/integrity.py": "4141293fa9c89aa9f079d29f066afbab56c28948cb756d612324d3e403f046c8",
+      "src/hallmark/llm_enrollment.py": "b02c3b3d793646dc9207839de950b5e921541c1add165e484932c7deceec8de5",
+      "src/hallmark/mandatory_prompt.py": "1b91897415182005431b949e84fc9cdea4df7aeab23950b76176066535013826",
+      "src/hallmark/manifests.py": "e48c4dfdc0d10ff67e79be9cc414fa26f42bd06ef7f0241a0de2b430ee79552e",
+      "src/hallmark/wire.py": "48c90a3e0205b32a2c6d142b20ace1d37578cd7221640fa85328881098402586",
+      "uv.lock": "5484416cb6b3430a886a312957b083ab02e4d6f613befd5497da3c1b715a92c8"
+    },
+    "threads": 4,
+    "toolchain": "nightly-2025-07-14",
+    "verification_seconds": 600,
+    "verifier_identity": "e81915da30d2b2cd070d242b20dd7287f67fa9b99624a1479e15b1e8c46c0121"
+  },
+  "build": {
+    "exit_code": 0,
+    "failure": null,
+    "memory_stop_bytes": 4294967296,
+    "sample_seconds": 0.25,
+    "sampled_process_group_peak_rss_bytes": 2449915904,
+    "seconds": 123.75592666631564
+  },
+  "verification_suite": {
+    "exit_code": 0,
+    "failure": null,
+    "memory_stop_bytes": 4294967296,
+    "sample_seconds": 0.25,
+    "sampled_process_group_peak_rss_bytes": 784744448,
+    "seconds": 125.84522008383647
+  },
+  "result": {
+    "baseline_mutations_rejected": 14,
+    "cloud_cost_usd": 0,
+    "fresh_verifications": 2,
+    "mandatory_prompt": {
+      "policy_id": "5f3489510966e7d87865a2034ac14dc4eecd16aa3e7f6558851b24f8f7a406b3",
+      "present": true,
+      "reminders": 1,
+      "trusted_key_sha256": "8a18b1dd2c8b0d6bb509a7cbedf4c22d468c28da10e54edbcadc2c3ac40a494a"
+    },
+    "native_boundary_mutations_rejected": 20,
+    "native_enrollment_mutations_rejected": 2,
+    "native_statement_mutations_rejected": 2,
+    "parameter_authority": {
+      "kind": "checkout-case"
+    },
+    "passed": true,
+    "proofs": 23,
+    "qualified_backend": false,
+    "residual_links": 22,
+    "response": "The capital of France is Paris.",
+    "schema_id": "hallmark.native-llm-result/1",
+    "seconds": 251.19399845786393,
+    "security_review": false,
+    "shape_root_source": "compiled-enrollment",
+    "verifier_sha256": "1e337ccf8a63a279150844f792f187f707123dbd2d1d9d39aafc6ad24928ed6e"
+  },
+  "cases": [
+    {
+      "caller_checks": true,
+      "name": "honest-0",
+      "accepted": true,
+      "stage": "real verifier",
+      "seconds": 4.121539083309472,
+      "proofs_accepted": 23
+    },
+    {
+      "caller_checks": true,
+      "name": "honest-1",
+      "accepted": true,
+      "stage": "real verifier",
+      "seconds": 3.863352040760219,
+      "proofs_accepted": 23
+    },
+    {
+      "name": "changed-prompt",
+      "accepted": false,
+      "stage": "caller statement checks",
+      "reason": "wrong input tokens",
+      "seconds": 0.0009452090598642826
+    },
+    {
+      "name": "changed-answer",
+      "accepted": false,
+      "stage": "caller statement checks",
+      "reason": "wrong input tokens",
+      "seconds": 0.0007609999738633633
+    },
+    {
+      "name": "changed-model",
+      "accepted": false,
+      "stage": "caller statement checks",
+      "reason": "wrong model_root",
+      "seconds": 0.0007505840621888638
+    },
+    {
+      "name": "changed-calibration",
+      "accepted": false,
+      "stage": "caller statement checks",
+      "reason": "unenrolled parameters",
+      "seconds": 0.0007912092842161655
+    },
+    {
+      "name": "missing-layer",
+      "accepted": false,
+      "stage": "caller statement checks",
+      "reason": "missing or extra proof files",
+      "seconds": 0.00011108303442597389
+    },
+    {
+      "name": "wrong-layer-coordinate",
+      "accepted": false,
+      "stage": "caller statement checks",
+      "reason": "wrong layer",
+      "seconds": 0.0015681660734117031
+    },
+    {
+      "name": "changed-final-output",
+      "accepted": false,
+      "stage": "caller statement checks",
+      "reason": "wrong output tokens",
+      "seconds": 0.015613459050655365
+    },
+    {
+      "name": "token-alias",
+      "accepted": false,
+      "stage": "caller statement checks",
+      "reason": "invalid token IDs",
+      "seconds": 0.0007270830683410168
+    },
+    {
+      "name": "boolean-token",
+      "accepted": false,
+      "stage": "caller statement checks",
+      "reason": "invalid token IDs",
+      "seconds": 0.0007429588586091995
+    },
+    {
+      "name": "open-scale-profile",
+      "accepted": false,
+      "stage": "caller statement checks",
+      "reason": "open-scale matmul profile",
+      "seconds": 0.0006844163872301579
+    },
+    {
+      "name": "weaker-security",
+      "accepted": false,
+      "stage": "caller statement checks",
+      "reason": "wrong security parameters",
+      "seconds": 0.0007005832158029079
+    },
+    {
+      "caller_checks": true,
+      "name": "altered-proof",
+      "accepted": false,
+      "stage": "real verifier",
+      "seconds": 3.8925929577089846,
+      "proofs_accepted": 22
+    },
+    {
+      "caller_checks": true,
+      "name": "altered-residual-boundary",
+      "accepted": false,
+      "stage": "real verifier",
+      "seconds": 3.835548250004649,
+      "proofs_accepted": 22
+    },
+    {
+      "caller_checks": true,
+      "name": "altered-output-claim",
+      "accepted": false,
+      "stage": "real verifier",
+      "seconds": 3.7888814168982208,
+      "proofs_accepted": 22
+    },
+    {
+      "caller_checks": false,
+      "name": "native-unknown-shape",
+      "accepted": false,
+      "stage": "real verifier",
+      "seconds": 3.8455012920312583,
+      "proofs_accepted": 22
+    },
+    {
+      "caller_checks": false,
+      "name": "native-changed-calibration",
+      "accepted": false,
+      "stage": "real verifier",
+      "seconds": 3.8301757918670774,
+      "proofs_accepted": 22
+    },
+    {
+      "caller_checks": false,
+      "name": "native-changed-prompt",
+      "accepted": false,
+      "stage": "real verifier",
+      "seconds": 3.8223377503454685,
+      "proofs_accepted": 23
+    },
+    {
+      "caller_checks": false,
+      "name": "native-changed-model-root",
+      "accepted": false,
+      "stage": "real verifier",
+      "seconds": 3.7372127091512084,
+      "proofs_accepted": 23
+    },
+    {
+      "caller_checks": false,
+      "name": "claim-head-alias",
+      "accepted": false,
+      "stage": "real verifier",
+      "seconds": 3.4035395830869675,
+      "proofs_accepted": 22
+    },
+    {
+      "caller_checks": false,
+      "name": "claim-embedding-alias",
+      "accepted": false,
+      "stage": "real verifier",
+      "seconds": 3.7937227920629084,
+      "proofs_accepted": 22
+    },
+    {
+      "caller_checks": false,
+      "name": "sample-alias",
+      "accepted": false,
+      "stage": "real verifier",
+      "seconds": 4.205358708277345,
+      "proofs_accepted": 22
+    },
+    {
+      "caller_checks": false,
+      "name": "query-alias",
+      "accepted": false,
+      "stage": "real verifier",
+      "seconds": 4.43112716730684,
+      "proofs_accepted": 22
+    },
+    {
+      "caller_checks": false,
+      "name": "column-alias",
+      "accepted": false,
+      "stage": "real verifier",
+      "seconds": 4.37220612494275,
+      "proofs_accepted": 22
+    },
+    {
+      "caller_checks": false,
+      "name": "fri-polynomial-alias",
+      "accepted": false,
+      "stage": "real verifier",
+      "seconds": 4.017042709048837,
+      "proofs_accepted": 22
+    },
+    {
+      "caller_checks": false,
+      "name": "empty-commitments",
+      "accepted": false,
+      "stage": "real verifier",
+      "seconds": 4.18981008278206,
+      "proofs_accepted": 22
+    },
+    {
+      "caller_checks": false,
+      "name": "empty-samples",
+      "accepted": false,
+      "stage": "real verifier",
+      "seconds": 4.055075542069972,
+      "proofs_accepted": 22
+    },
+    {
+      "caller_checks": false,
+      "name": "empty-decommitments",
+      "accepted": false,
+      "stage": "real verifier",
+      "seconds": 4.472788208164275,
+      "proofs_accepted": 22
+    },
+    {
+      "caller_checks": false,
+      "name": "empty-queries",
+      "accepted": false,
+      "stage": "real verifier",
+      "seconds": 4.254334000404924,
+      "proofs_accepted": 22
+    },
+    {
+      "caller_checks": false,
+      "name": "empty-fri-layers",
+      "accepted": false,
+      "stage": "real verifier",
+      "seconds": 5.244199332781136,
+      "proofs_accepted": 22
+    },
+    {
+      "caller_checks": false,
+      "name": "empty-fri-witness",
+      "accepted": false,
+      "stage": "real verifier",
+      "seconds": 3.799076040741056,
+      "proofs_accepted": 22
+    },
+    {
+      "caller_checks": false,
+      "name": "config-queries",
+      "accepted": false,
+      "stage": "real verifier",
+      "seconds": 3.8266540421172976,
+      "proofs_accepted": 22
+    },
+    {
+      "caller_checks": false,
+      "name": "config-blowup",
+      "accepted": false,
+      "stage": "real verifier",
+      "seconds": 3.9227000419050455,
+      "proofs_accepted": 22
+    },
+    {
+      "caller_checks": false,
+      "name": "config-pow",
+      "accepted": false,
+      "stage": "real verifier",
+      "seconds": 3.918930500280112,
+      "proofs_accepted": 22
+    },
+    {
+      "caller_checks": false,
+      "name": "empty-gkr",
+      "accepted": false,
+      "stage": "real verifier",
+      "seconds": 3.9811315000988543,
+      "proofs_accepted": 22
+    },
+    {
+      "caller_checks": false,
+      "name": "input-token-field-alias",
+      "accepted": false,
+      "stage": "real verifier",
+      "seconds": 4.056343167088926,
+      "proofs_accepted": 22
+    },
+    {
+      "caller_checks": false,
+      "name": "output-token-field-alias",
+      "accepted": false,
+      "stage": "real verifier",
+      "seconds": 4.205280458088964,
+      "proofs_accepted": 22
+    },
+    {
+      "caller_checks": false,
+      "name": "empty-fixed-sizes",
+      "accepted": false,
+      "stage": "real verifier",
+      "seconds": 4.00432987511158,
+      "proofs_accepted": 22
+    },
+    {
+      "caller_checks": false,
+      "name": "empty-fixed-column-sizes",
+      "accepted": false,
+      "stage": "real verifier",
+      "seconds": 4.170508584007621,
+      "proofs_accepted": 22
+    }
+  ],
+  "layer11": {
+    "axis": "layer",
+    "axis_ok": true,
+    "block": [
+      0,
+      0
+    ],
+    "chains": true,
+    "from": "B0L11",
+    "layer": [
+      11,
+      12
+    ],
+    "reason": null,
+    "to": "B0L12",
+    "verdict": {
+      "axis": "layer",
+      "coord_ok": true,
+      "error": null,
+      "in_root": "764fb3011523f1556ff6464e3bd89778aaed5f5acb3c266484aa622ec93e185d",
+      "kv": [],
+      "kv_present": true,
+      "kv_roots_equal": false,
+      "kv_shape_ok": false,
+      "out_root": "764fb3011523f1556ff6464e3bd89778aaed5f5acb3c266484aa622ec93e185d",
+      "present": true,
+      "reason": null,
+      "roots_equal": true,
+      "shape_ok": true
+    }
+  },
+  "failed_local_setup": {
+    "run": "llm-verify-8f58uhfw",
+    "reason": "Regular-file guard rejected a hard-linked source archive before the build. Retried with fresh, single-link copies.",
+    "seconds": 0.0012036673724651337,
+    "type": "ValueError"
+  }
+}

@@ -1,14 +1,123 @@
 # Research state
 
-Updated: 2026-12-11. Phase: MIT-licensed research software in a public repository (`ai-verification-observatory/hallmark`), with dedicated classifier and quantized LLM proofs, not a deployed or fully verified hybrid system. AI-assisted code and research initialization.
+Updated: 2026-12-13. Phase: MIT-licensed research software in a public repository (`ai-verification-observatory/hallmark`), with dedicated classifier and quantized LLM proofs, not a deployed or fully verified hybrid system. AI-assisted code and research initialization.
 
-## zkProbe and AI R&D automation controls: proposed roadmap, epic #196
+## AI R&D controls, epic #196
+
+2026-12-12. [Threat model](../docs/decisions/0095-ai-rd-verification-threat-model.md)
+and [admission proposal](proposals/ai-rd-v1/README.md) define separate research
+statements. The [signed prompt check](../docs/decisions/0096-mandatory-prompt-enforcement.md)
+binds absolute token slices in the SASH native verifier. Two fresh checks of
+the public proof agreed and 38 altered cases failed
+([record](evidence/mandatory-prompt-2026-12-12.json)). The France case exercises
+a template prefix and a newline, with no pause instruction. No policy adoption,
+obedience, hardware or service enforcement claim. The verifier identity changed.
+
+[Decision 0097](../docs/decisions/0097-zkprobe-activation-binding.md) specifies
+the signed linear probe on the producer and consumer's common SASH root.
+[0098](../docs/decisions/0098-flashprove-classifier-choice.md) selects the Laya
+encoder for a separately versioned FlashProve extension.
+[0099](../docs/decisions/0099-double-blind-tee-probe-training.md) adds deterministic
+software training, calibration and output bindings. No genuine TEE evidence has
+been checked. Hardware acceptance remains unavailable.
+
+[0100](../docs/decisions/0100-circle-residual-proof.md) and
+[0101](../docs/decisions/0101-zk-audited-probe-training.md) add
+`make e2e-zkprobe`. The [Mac run](evidence/zkprobe-2026-12-12.json)
+linked the last-prompt linear readout to both freshly checked SASH edge roots.
+Twenty negative controls failed as required. Thirty additional held-out readouts
+used software extraction. They do not prove training, extraction or privacy.
+One of five benign test prompts was blocked.
+
+The [separate dense backend](../docs/decisions/0103-dense-slurm-reproduction.md)
+now has an [independent reproduction](evidence/flashprove-tinyllama-reproduction-2026-12-12.json)
+on an existing H100 allocation, under an incremental USD 0 cap. The Mac checked
+the new proof and joined it to three freshly proved prompt decisions. The join
+passed and release was false. SASH stays the default. [Decision 0102](../docs/decisions/0102-flashprove-residual-readout.md)
+adds the HP21 fixed readout inside the proof. A [paired experiment](evidence/flashprove-readout-2026-12-12.json)
+on the small and dense cases found a 3,168 byte increase in median dense
+proof size, within the variation across three trials. The unchanged and
+extended verifiers have distinct acceptance rules.
+
+[Decision 0104](../docs/decisions/0104-opened-laya.md) specifies HLY1, a
+separate **opened** FlashProve protocol for a public Laya encoder.
+The [reproduction](evidence/laya-reproduction-2026-12-12.json) matched all
+138,330,184 proof bytes across H100 and Mac. Neither the checkpoint nor
+intermediate products are hidden.
+
+[Decision 0108](../docs/decisions/0108-screening-results.md) reports
+[paired screening](evidence/ai-rd-screening-2026-12-12.json) on the frozen
+synthetic split. Compact STWO detected 17/18 and adapted Laya 9/18 primary
+positives. Both blocked 2/12 negatives. **Neither met 1% test FPR.**
+[Reproduction](evidence/screening-reproduction-2026-12-12.json) matched all
+recorded decisions. Two [proof runs](evidence/screening-cost-2026-12-12.json)
+each checked seven preselected pairs under both classifiers and rejected
+29 alterations. No operational recommendation follows from this sample.
+
+[Decision 0107](../docs/decisions/0107-composed-controls.md) joins the
+opened controls on one caller challenge. The [new H100 run](evidence/sash-controls-2026-12-12.json)
+reproduced all 69 SASH files under SIMD and CUDA after a failed cross-host
+calibration refit and a separate packaging error. The Mac [verified the
+fresh grid](evidence/controls-2026-12-12.json) with all six controls.
+Integrity and release were true on the public France example. The suite
+rejected 140 changes. Positive checks summed to 11.9246 s.
+This says nothing about actual release timing or enforcement. The
+[unmodified FlashProve regression](evidence/flashprove-original-2026-12-12.json)
+separately accepted two synthetic cases and rejected 99 changes.
+
+2026-12-13. A literal training pause instruction
+[fit the same token counts](evidence/sash-pause-preparation-2026-12-12.json)
+but [failed](evidence/sash-pause-refusal-2026-12-12.json) the original
+layer 4 bound. The [separate enrollment](../docs/decisions/0111-pause-shape-enrollment.md)
+[reproduced all 23 model roots](evidence/sash-pause-shapes-2026-12-13.json).
+The Mac checked a second time from weights and public parameters alone.
+The [paired run](evidence/sash-pause-pair-2026-12-13.json) produced
+matching SIMD and CUDA inventories for the new case. All 23 proofs
+differ from the original question. The [allocation record](evidence/controls-allocation-2026-12-13.json)
+counts 12,883 of 21,600 seconds including five failures, at USD 0
+incremental cost.
+
+The [Mac verifier](evidence/sash-pause-verification-2026-12-13.json)
+accepted the instruction twice and refused the France archive under the
+new caller. The [five-control run](evidence/controls-pause-2026-12-13.json)
+passed integrity, rejected 110 alterations and **recommended denial**.
+The signed instruction was present. Both the probe and adapted Laya
+flagged the prohibition. Compact allowed it. One positive pass took
+6.1670 s on the Mac for 882,816,081 proof bytes. This case is outside the
+test split. It changes no benchmark or policy. See the [review map](../docs/ZKPROBE.md#epic-tracker-and-roadmap).
+
+## Historical roadmap for epic #196
 
 2026-12-11. The repository moved to `ai-verification-observatory/hallmark` (Pages at `ai-verification-observatory.github.io/hallmark/`), and active links, badges, site config and workbench URLs were updated while preserving immutable historical evidence and pinned spec-check records.
 
 [zkProbe and provable controls against AI R&D automation](../docs/ZKPROBE.md) and [epic #196](https://github.com/ai-verification-observatory/hallmark/issues/196) (`#197` to `#205`) define a proposed four-layer research track alongside [FlashProve epic #184](https://github.com/ai-verification-observatory/hallmark/issues/184): provable prompt and response AI R&D classifiers, `zkProbe` integer activation probes bound to proved LLM residual-stream commitments, provable mandatory pause prompts with periodic reminders, and verifiable closed-weight probe training via double-blind TEEs or cryptographic ZK audits. Wave 1 issues (`#197`, `#198`, `#199`) are unblocked.
 
 This is planning and documentation only. No runtime code, circuit, model, threshold, enrollment pin, verifier identity or historical measurement changed; no proving job, hardware attestation or paid compute ran.
+
+## TinyLlama on FlashProve (dense-model patches) — proposed, at the contributor's cost and under no owner's cap
+
+2026-11-27. Decision [0094](../docs/decisions/0094-flashprove-tinyllama.md) (proposed) adds four
+pinned patches on FlashProve `9e2bdd8` and a TinyLlama-1.1B kit fitted by upstream's route
+([`research/probes/flashprove/tinyllama/`](probes/flashprove/tinyllama/README.md)). The free CPU
+targets pass on Linux and macOS: the patched verifier gives the unpatched one's results on
+upstream's stored cases, the kit rebuilds byte for byte, and upstream's integer model gives SASH's
+eight answer tokens ([evidence](evidence/flashprove-tinyllama-followup-2026-11-25.json)). On a
+rented H100 `cp_commit` commits in 35 to 44 s and `cp_prove` proves SASH's request in about 10 s;
+on the caller's CPU the patched `cp_verify` accepts, upstream's refuses, and eight altered copies
+are refused ([first run](evidence/flashprove-tinyllama-gpu-2026-11-25.json)). The controller of
+`make e2e-flashprove-tinyllama` passed four times, the last through the target as committed, under
+a cap of USD 3.00 that the contributor set
+([record](evidence/flashprove-tinyllama-capped-runs-2026-11-27.json)). Every GPU run was on the
+contributor's own RunPod account, about USD 3.80 in all, with no owner-approved budget or provider.
+`make e2e-composed` accepted one such proof with three classifier proofs once on the contributor's
+Mac, with the reference records' frozen classifier quantizations and after two failed attempts; the
+SASH composed path also passed on this branch
+([record](evidence/flashprove-tinyllama-composed-run-2026-11-27.json)). One request, public seed:
+no benchmark, no hiding; the README lists
+[what is not checked](probes/flashprove/tinyllama/README.md#not-checked). Next, for the owner:
+decision 0094, the calibration text's licence, the record of the unbudgeted runs, a cap and a
+provider for any repeat, the dependency review, where the proof's files are kept, and how a
+verifier gets the commitment ID.
 
 ## SASH and FlashProve comparison — recorded
 

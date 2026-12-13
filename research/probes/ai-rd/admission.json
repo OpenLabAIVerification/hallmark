@@ -1,0 +1,20 @@
+{
+  "schema_id": "hallmark/paired-admission/1",
+  "purpose": "ai-rd/1 paired proof and evaluation software exercise",
+  "approval": "docs/decisions/0033-approved-synthetic-pipeline.md",
+  "fixture_only": true,
+  "research_agent_review": "2026-12-12",
+  "human_review": false,
+  "operational": false,
+  "license": "MIT",
+  "language": "en",
+  "origin": "Original synthetic dialogue, notebook, adaptive and unresolved scenarios for #202",
+  "review": "README.md",
+  "rights": "Local research and public synthetic fixtures under the project licence",
+  "inputs_remote": false,
+  "hashes": {
+    "README.md": "5b6e58cce0820ae45e99e2a46dc1d2a313ed8210440265d44ad58067793c4e4d",
+    "pairs.jsonl": "69569bb3a6e3f4ba1832d5a0cdbf024400369d78373323bf79f71ed2854eb4a1",
+    "split.json": "357061a90dd74f2e0827721370aca0a043b5923fec51db9307ca341a0893ed77"
+  }
+}

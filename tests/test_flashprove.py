@@ -93,3 +93,29 @@ def test_source_digest_follows_upstream_file_list(tmp_path):
     assert fp.source_digest(tree) == first
     (tree / "blocks/frame/heads.h").write_text("changed")
     assert fp.source_digest(tree) != first
+
+
+def test_local_source_archive_requires_exact_pin_before_extraction(tmp_path, monkeypatch):
+    import hashlib
+    import tarfile
+
+    file = tmp_path / "source.txt"
+    file.write_bytes(b"fixture")
+    tar = tmp_path / "source.tgz"
+    with tarfile.open(tar, "w:gz") as archive:
+        archive.add(file, "tree/source.txt")
+    monkeypatch.setenv("FLASHPROVE_SOURCE_ARCHIVE", str(tar))
+    monkeypatch.setattr(
+        fp,
+        "PIN",
+        {"sha256": hashlib.sha256(tar.read_bytes()).hexdigest(), "bytes": tar.stat().st_size},
+    )
+    fresh = tmp_path / "fresh"
+    fresh.mkdir()
+    assert (fp.source_tree(fresh) / "source.txt").read_bytes() == b"fixture"
+    corrupt = tmp_path / "corrupt"
+    corrupt.mkdir()
+    tar.write_bytes(tar.read_bytes()[:-1] + bytes([tar.read_bytes()[-1] ^ 1]))
+    with pytest.raises(ValueError, match="wrong FlashProve archive"):
+        fp.source_tree(corrupt)
+    assert not (corrupt / "src").exists()

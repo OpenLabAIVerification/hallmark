@@ -1,0 +1,157 @@
+{
+  "allocated_seconds": 12883,
+  "associated_evidence_sha256": {
+    "flashprove-readout": "69512df2d60fe7bd9792294fca102b9e4dacb8c046e023df1fa5cbaab53e57ed",
+    "flashprove-tinyllama-reproduction": "3e2292ea8c104025d4caa4dec19954da57803b3248a41aa5e5b02572b0694c4f",
+    "laya-encoder": "c1fa33bd3f8db6d6554af0642eb1fd09c03368932f96674ab018299d8472308b",
+    "laya-reproduction": "6ce5073ca7ccf2e4582dd4b3be6836a635f046a18cb20717839c4bca16c1170f",
+    "sash-controls": "8bd23a42e8cbd41bd2ccffcf1c0876f93e89a497d06f0eb1e3c5ab5e7e836b2d",
+    "sash-packaging": "ac444645eede677500f011b17d59f4c6e02f1520c9b6bbe9b6f9240efea4c325",
+    "sash-pause-pair": "2791db78f9a5aae00c37e6a187a31d13533467ca6fe0cb064dd12a7192e06985",
+    "sash-pause-refusal": "5804b2c922c39f3260a31935faded116861badc23e855a818c8543ce471733a1",
+    "sash-preparation": "d6df9091410be7a2ad18a1963b80a44380af70d24dd9b4f9485ad3a94b6a3676"
+  },
+  "authority_sha256": "6edcbaea93336d306ef2f220241893f4e2f2fcf5eae11ceaa9449ceb0a0e73e7",
+  "authorization": "Owner authorized isolated research extensions, retained unchanged backends and separate verification, and restricted execution for this epic to the local Mac and existing Slurm allocation.",
+  "automatic_retries": 0,
+  "cap_seconds": 21600,
+  "cap_usd": 0,
+  "date": "2026-12-13",
+  "failed_seconds": 3685,
+  "gpus_per_job": 1,
+  "incremental_usd": 0,
+  "issue": 196,
+  "jobs": [
+    {
+      "allocated_seconds": 1,
+      "cpus": 2,
+      "limit_seconds": 180,
+      "memory_gib": 4,
+      "purpose": "allocation smoke test",
+      "source": null,
+      "state": "COMPLETED"
+    },
+    {
+      "allocated_seconds": 1070,
+      "cpus": 16,
+      "limit_seconds": 4200,
+      "memory_gib": 120,
+      "purpose": "dense TinyLlama",
+      "source": "flashprove-tinyllama-reproduction",
+      "state": "COMPLETED"
+    },
+    {
+      "allocated_seconds": 1097,
+      "cpus": 16,
+      "limit_seconds": 2400,
+      "memory_gib": 120,
+      "purpose": "HP21 small and dense",
+      "source": "flashprove-readout",
+      "state": "COMPLETED"
+    },
+    {
+      "allocated_seconds": 86,
+      "cpus": 16,
+      "limit_seconds": 900,
+      "memory_gib": 120,
+      "purpose": "paired preflight, runtime library lookup failed",
+      "source": "flashprove-readout",
+      "state": "FAILED"
+    },
+    {
+      "allocated_seconds": 2222,
+      "cpus": 16,
+      "limit_seconds": 3900,
+      "memory_gib": 120,
+      "purpose": "paired base and HP21",
+      "source": "flashprove-readout",
+      "state": "COMPLETED"
+    },
+    {
+      "allocated_seconds": 43,
+      "cpus": 8,
+      "limit_seconds": 900,
+      "memory_gib": 32,
+      "purpose": "Laya CUDA headers failed",
+      "source": "laya-encoder",
+      "state": "FAILED"
+    },
+    {
+      "allocated_seconds": 74,
+      "cpus": 8,
+      "limit_seconds": 900,
+      "memory_gib": 32,
+      "purpose": "Laya decision",
+      "source": "laya-encoder",
+      "state": "COMPLETED"
+    },
+    {
+      "allocated_seconds": 90,
+      "cpus": 8,
+      "limit_seconds": 900,
+      "memory_gib": 32,
+      "purpose": "Laya decision reproduction",
+      "source": "laya-reproduction",
+      "state": "COMPLETED"
+    },
+    {
+      "allocated_seconds": 1098,
+      "cpus": 24,
+      "limit_seconds": 4200,
+      "memory_gib": 192,
+      "purpose": "SASH calibration mismatch",
+      "source": "sash-preparation",
+      "state": "FAILED"
+    },
+    {
+      "allocated_seconds": 117,
+      "cpus": 8,
+      "limit_seconds": 600,
+      "memory_gib": 32,
+      "purpose": "SASH enrolled calibration preflight",
+      "source": "sash-preparation",
+      "state": "COMPLETED"
+    },
+    {
+      "allocated_seconds": 1217,
+      "cpus": 24,
+      "limit_seconds": 4200,
+      "memory_gib": 192,
+      "purpose": "SASH output path collision",
+      "source": "sash-packaging",
+      "state": "FAILED"
+    },
+    {
+      "allocated_seconds": 2222,
+      "cpus": 24,
+      "limit_seconds": 4200,
+      "memory_gib": 192,
+      "purpose": "SASH reference grid",
+      "source": "sash-controls",
+      "state": "COMPLETED"
+    },
+    {
+      "allocated_seconds": 1241,
+      "cpus": 24,
+      "limit_seconds": 4200,
+      "memory_gib": 192,
+      "purpose": "SASH request-specific bound rejection",
+      "source": "sash-pause-refusal",
+      "state": "FAILED"
+    },
+    {
+      "allocated_seconds": 2305,
+      "cpus": 24,
+      "limit_seconds": 4200,
+      "memory_gib": 192,
+      "purpose": "SASH independent instruction",
+      "source": "sash-pause-pair",
+      "state": "COMPLETED"
+    }
+  ],
+  "license": "Scheduler totals for this campaign only. Public input provenance and licences in the linked research records.",
+  "max_concurrent": 1,
+  "purpose": "Reconcile all runs including failures against the elapsed allocation cap. One H100 per job. No concurrent requests in this campaign. No independent hardware attestation.",
+  "schema_id": "hallmark/controls-allocation/1",
+  "source": "Slurm sacct per allocation, elapsed seconds rounded by the scheduler. Excludes queue time, Mac work and unrelated jobs. Counts the full reservation while building and running CPU code."
+}

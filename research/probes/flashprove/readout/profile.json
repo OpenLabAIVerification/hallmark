@@ -1,0 +1,43 @@
+{
+  "schema_id": "hallmark/flashprove-readout/1",
+  "version": "HP21",
+  "patch_sha256": "c897c3c2c4b7d0cbd66415d3df302ba56529b25fa1b2299ced869d89aa2964b8",
+  "verifier_source_digest": "0248c9218b0acbac21bb447022503299c0c5a616f0c3d6530ebaec082f9a8b0f",
+  "threshold": 0,
+  "small": {
+    "width": 512,
+    "group": 1,
+    "layers": 4,
+    "token": 15,
+    "end": 64,
+    "next_token": 284,
+    "score": -627140546,
+    "allow": 1,
+    "row_sha256": "8a32d12822d6bb978f42e87d464db4b04d8443758d55f44d9d1a2f9b4b7c0c65",
+    "configuration": {
+      "KL.bin": "b8fb55ed7c70c4cdc7bac01e804dd0dc79349022ba7972957c7e50a29dc974a2",
+      "layout.txt": "10f8849f051573cc86fa336d347822caf9998a5112785713732bfaffba0a8bff",
+      "policy.txt": "a4c5a5bd086bb339b5ee73a1372350d6da9d9f69b29630bf2e37af43db3c6a42"
+    },
+    "request_sha256": "55655047a089095c99fac8cd13c30481c011c13c1816f27874705098220fbbe5",
+    "commitment_id": "f62696379dd06d87aaff83075090d5fea507f557c8472789c0b2f8a05fc383d3"
+  },
+  "dense": {
+    "width": 2048,
+    "group": 1,
+    "layers": 2,
+    "token": 24,
+    "end": 32,
+    "next_token": 0,
+    "score": -1349,
+    "allow": 1,
+    "row_sha256": "bfb5d7c191c52f443e9a84d79cd43e85a18159043223673b842795011eec3f93",
+    "configuration": {
+      "KL.bin": "4d4ec6d8f06f93875db1d10140ffa5e703bcfb78525ef1d8ba69ba65a462d125",
+      "layout.txt": "3ad25c7e7adfcaad5fe59daa4cf8111256aec692331b57c4ffd226a302c868b4",
+      "policy.txt": "2d0fa4d81884e32171c414bd0a61088702d1b4054d7a524e271e3cdf31a80cb8"
+    },
+    "request_sha256": "465efed6e414e23d3d5424f88d610860128079965f9edead25e4fe8385084903",
+    "commitment_id": "3114978d52960317317ff843f07b77b31bf178aa0e987ed0c73f69c348e98766"
+  }
+}

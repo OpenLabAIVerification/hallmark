@@ -1,0 +1,41 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "bias": {
+      "maximum": 16777216,
+      "minimum": -16777216,
+      "title": "Bias",
+      "type": "integer"
+    },
+    "coefficients": {
+      "items": {
+        "maximum": 127,
+        "minimum": -128,
+        "type": "integer"
+      },
+      "maxItems": 2048,
+      "minItems": 32,
+      "title": "Coefficients",
+      "type": "array"
+    },
+    "schema_id": {
+      "const": "hallmark/linear-probe/1",
+      "title": "Schema Id",
+      "type": "string"
+    },
+    "shift": {
+      "maximum": 12,
+      "minimum": 0,
+      "title": "Shift",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "schema_id",
+    "coefficients",
+    "bias",
+    "shift"
+  ],
+  "title": "ProbeWeights",
+  "type": "object"
+}

@@ -1,5 +1,11 @@
 # A proved response and three Circle STARK classifier decisions
 
+For the signed prompt, activation probe and two response-aware decisions on
+this same request, see [the controls workflow](ZKPROBE.md) and
+[decision 0107](decisions/0107-composed-controls.md). The original
+`make e2e-composed` below has a different roster and reads prompt bytes only
+in its classifiers.
+
 [Download and verify the actual J1 proof collection](REFERENCE-RUN.md#j1-same-request-composition),
 including the LLM bundle, three classifier proofs, public inputs and job logs.
 
@@ -106,6 +112,26 @@ This authorization covers the LLM case and verifier sources. Classifier policy
 and preprocessing enrollment remain separate; no persistent revocation/rollback service,
 operational signer custody or independent security qualification is supplied.
 See [decision 0075](decisions/0075-signed-composed-enrollment.md).
+
+## With a FlashProve proof of the LLM answer
+
+[Decision 0103](decisions/0103-dense-slurm-reproduction.md) records the opt-in
+research path and an independent reproduction of
+[decision 0094](decisions/0094-flashprove-tinyllama.md). The
+LLM side can be one FlashProve proof of dense TinyLlama in place of SASH's 23 proofs:
+
+```sh
+make e2e-composed LLM_BACKEND=flashprove FLASHPROVE_TINYLLAMA_CASE=/path/to/public-files
+```
+
+The folder holds the eight public files of one dense proof. The controller checks the request's
+text against its token ids and the proof under the enrolled commitment ID, both afresh, and the
+three classifier proofs bind that path's model identity instead of SASH's; the host join and its
+16 changed bindings are the same. Only Hallmark's patched `cp_verify` accepts such a proof, and
+the commitment ID is an enrolled value that no CPU program recomputes. It has run end to end **once**, on
+the contributor's Mac with the two frozen classifier quantizations of the reference records
+(`CLASSIFIER_RUN`); fresh training on that Mac did not give the pinned quantization, on `main` either
+([details](../research/probes/flashprove/tinyllama/README.md#in-the-composed-demo)).
 
 ## Read the outcome
 

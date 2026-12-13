@@ -1,0 +1,26 @@
+{
+  "profile": "HLY1",
+  "model": "convaiinnovations/laya-typed-decisions",
+  "revision": "4d97aac55f30519d9a992818523e81cd33eedc94",
+  "licence": "Apache-2.0",
+  "files": {
+    "encoder/config.json": {
+      "sha256": "5268d24ad3b77c8151de5dcb0762ba4391619aad9ab0bda33e36fb083cfeae6d",
+      "bytes": 2084
+    },
+    "tokenizer/tokenizer.json": {
+      "sha256": "6c8aaa9a542084f2457eab775d4eeb51f92a70c0fd9de28d5edb0ddec3c08d30",
+      "bytes": 3583228
+    },
+    "model.safetensors": {
+      "sha256": "4fa56de72383a9d3efa9cfa78955733c81b9fc8067a587ca4beb82c78107a24e",
+      "bytes": 842609220
+    }
+  },
+  "table": {
+    "bytes": 845789972,
+    "sha256": "0352d55ebb15538c9da49b7430d34ff17dcf3029ed04ccc8258eb83ed163bc3e",
+    "configuration": "597e5efd17c88b9673e0a76d1391342e19b4cc96fab4a59d18a54fb730e37c43",
+    "commitment": "0d8f3e48057b832197465eb160d4f716252fc06594a534624d00ce851db16d3c"
+  }
+}

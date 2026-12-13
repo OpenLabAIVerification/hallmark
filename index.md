@@ -91,9 +91,14 @@ STARK** circuits prove decisions from their integer exports.
 [train and prove it yourself](docs/DEMO.md). These are research classifiers,
 not operational safety filters.
 
-## Next research tracks {#zkprobe-and-ai-rd-controls}
+## Activation probes and AI R&D controls {#zkprobe-and-ai-rd-controls}
 
-Two open epics coordinate work beyond the completed integrity MVP:
+[Run the controls together](docs/ZKPROBE.md) on the public TinyLlama example.
+The verifier checks a signed schedule of token positions, a readout of the
+model's residual stream, and two classifier decisions on the prompt and reply.
+The [FlashProve extensions](docs/FLASHPROVE.md) have separate verification
+rules for dense inference, an internal readout and an opened Laya encoder.
 
-- [FlashProve track (#184)](https://github.com/ai-verification-observatory/hallmark/issues/184): move LLM proofs and a real decision classifier (`GLiNER2.5-Decide` or `Laya`) onto FlashProve and compare against SASH.
-- [zkProbe and AI R&D automation controls (#196)](https://github.com/ai-verification-observatory/hallmark/issues/196): combine provable prompt and response classifiers, activation probes over proved residual streams (`zkProbe`), mandatory pause prompts with periodic reminders, and double-blind TEE or ZK probe training audits. [Read the design and roadmap](docs/ZKPROBE.md).
+**Proof validity and detection quality are separate results.** Both classifiers
+blocked 2 of 12 benign cases in the [held-out comparison](docs/decisions/0108-screening-results.md).
+No hardware provenance or service enforcement follows from these checks.

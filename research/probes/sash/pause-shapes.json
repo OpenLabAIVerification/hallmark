@@ -1,0 +1,2575 @@
+{
+  "B0L0": {
+    "changes": {},
+    "params": {
+      "ao_acc_hi_bits": 5,
+      "ao_acc_lo_bits": 16,
+      "ao_jo_max": -13,
+      "ao_jo_min": -15,
+      "ao_jv_max": -9,
+      "ao_jv_min": -14,
+      "ao_q_bits": 11,
+      "ao_rem_bits": 15,
+      "ao_target": 16,
+      "c": 0,
+      "chan_target": 128,
+      "deq_target": 16,
+      "diagonal_block": true,
+      "embed_per_row": 256,
+      "embed_vocab": 32000,
+      "freivalds_p": 136,
+      "gkr_attnout": true,
+      "gkr_dequant": true,
+      "gkr_freivalds": true,
+      "gkr_key_tiles": true,
+      "gkr_residual_stream": true,
+      "grid_target": 64,
+      "hd": 64,
+      "head_groups": [
+        16,
+        8,
+        8
+      ],
+      "k_bits": 11,
+      "kmax": 18,
+      "kv_boundary": true,
+      "layer_boundary": true,
+      "log_table": 26,
+      "mats": [
+        {
+          "n_in": 2048,
+          "n_out": 2048,
+          "name": "q",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 256,
+          "name": "k",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 256,
+          "name": "v",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 2048,
+          "name": "o",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 5632,
+          "name": "gate",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 5632,
+          "name": "up",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 5632,
+          "n_out": 2048,
+          "name": "down",
+          "tokens": 32,
+          "variant": "chain"
+        }
+      ],
+      "nh": 32,
+      "nmax": 511,
+      "q_bits": 12,
+      "residual_stream": {
+        "a": 32,
+        "d": 2048,
+        "dff": 5632,
+        "eps": 14120,
+        "inv_d": 14848
+      },
+      "rope": {
+        "nkv": 4,
+        "pos0": 0,
+        "rope_type": "default",
+        "theta": 4666723172467343360
+      },
+      "round": "even",
+      "rw": 16,
+      "s": 32,
+      "variant": "intexp",
+      "z_hi_bits": 7,
+      "z_lo_bits": 16,
+      "z_min": 511
+    }
+  },
+  "B0L1": {
+    "changes": {},
+    "params": {
+      "ao_acc_hi_bits": 4,
+      "ao_acc_lo_bits": 16,
+      "ao_jo_max": -13,
+      "ao_jo_min": -15,
+      "ao_jv_max": -8,
+      "ao_jv_min": -12,
+      "ao_q_bits": 11,
+      "ao_rem_bits": 14,
+      "ao_target": 16,
+      "c": 0,
+      "chan_target": 128,
+      "deq_target": 16,
+      "diagonal_block": true,
+      "freivalds_p": 136,
+      "gkr_attnout": true,
+      "gkr_dequant": true,
+      "gkr_freivalds": true,
+      "gkr_key_tiles": true,
+      "gkr_residual_stream": true,
+      "grid_target": 64,
+      "hd": 64,
+      "head_groups": [
+        16,
+        8,
+        8
+      ],
+      "k_bits": 11,
+      "kmax": 18,
+      "kv_boundary": true,
+      "layer_boundary": true,
+      "log_table": 25,
+      "mats": [
+        {
+          "n_in": 2048,
+          "n_out": 2048,
+          "name": "q",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 256,
+          "name": "k",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 256,
+          "name": "v",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 2048,
+          "name": "o",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 5632,
+          "name": "gate",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 5632,
+          "name": "up",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 5632,
+          "n_out": 2048,
+          "name": "down",
+          "tokens": 32,
+          "variant": "chain"
+        }
+      ],
+      "nh": 32,
+      "nmax": 511,
+      "q_bits": 12,
+      "residual_stream": {
+        "a": 32,
+        "d": 2048,
+        "dff": 5632,
+        "eps": 14120,
+        "inv_d": 14848
+      },
+      "rope": {
+        "nkv": 4,
+        "pos0": 0,
+        "rope_type": "default",
+        "theta": 4666723172467343360
+      },
+      "round": "even",
+      "rw": 16,
+      "s": 32,
+      "variant": "intexp",
+      "z_hi_bits": 7,
+      "z_lo_bits": 16,
+      "z_min": 511
+    }
+  },
+  "B0L10": {
+    "changes": {
+      "pre_root": "fd6b456db7addd3663a8c039a834de611072ca4dd61312502bc32c72d39e4b74",
+      "shape_key": "0eda5fdfc85d0fab53500602460a9d80215c83ca90b09e1840cc046c29b59160"
+    },
+    "params": {
+      "ao_acc_hi_bits": 4,
+      "ao_acc_lo_bits": 16,
+      "ao_jo_max": -12,
+      "ao_jo_min": -13,
+      "ao_jv_max": -6,
+      "ao_jv_min": -8,
+      "ao_q_bits": 11,
+      "ao_rem_bits": 14,
+      "ao_target": 16,
+      "c": 0,
+      "chan_target": 128,
+      "deq_target": 16,
+      "diagonal_block": true,
+      "freivalds_p": 136,
+      "gkr_attnout": true,
+      "gkr_dequant": true,
+      "gkr_freivalds": true,
+      "gkr_key_tiles": true,
+      "gkr_residual_stream": true,
+      "grid_target": 64,
+      "hd": 64,
+      "head_groups": [
+        16,
+        8,
+        8
+      ],
+      "k_bits": 11,
+      "kmax": 18,
+      "kv_boundary": true,
+      "layer_boundary": true,
+      "log_table": 21,
+      "mats": [
+        {
+          "n_in": 2048,
+          "n_out": 2048,
+          "name": "q",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 256,
+          "name": "k",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 256,
+          "name": "v",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 2048,
+          "name": "o",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 5632,
+          "name": "gate",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 5632,
+          "name": "up",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 5632,
+          "n_out": 2048,
+          "name": "down",
+          "tokens": 32,
+          "variant": "chain"
+        }
+      ],
+      "nh": 32,
+      "nmax": 511,
+      "q_bits": 12,
+      "residual_stream": {
+        "a": 32,
+        "d": 2048,
+        "dff": 5632,
+        "eps": 14120,
+        "inv_d": 14848
+      },
+      "rope": {
+        "nkv": 4,
+        "pos0": 0,
+        "rope_type": "default",
+        "theta": 4666723172467343360
+      },
+      "round": "even",
+      "rw": 16,
+      "s": 32,
+      "variant": "intexp",
+      "z_hi_bits": 7,
+      "z_lo_bits": 16,
+      "z_min": 511
+    }
+  },
+  "B0L11": {
+    "changes": {
+      "pre_root": "b470351a99b42879c36cd30df52f340b11449131e08b040406245035f73f3574",
+      "shape_key": "f9f071d4337c32bfc8553aee97cd4ef1de1493d479a28e818a9af166dd1448f9"
+    },
+    "params": {
+      "ao_acc_hi_bits": 4,
+      "ao_acc_lo_bits": 16,
+      "ao_jo_max": -11,
+      "ao_jo_min": -12,
+      "ao_jv_max": -6,
+      "ao_jv_min": -8,
+      "ao_q_bits": 11,
+      "ao_rem_bits": 14,
+      "ao_target": 16,
+      "c": 0,
+      "chan_target": 128,
+      "deq_target": 16,
+      "diagonal_block": true,
+      "freivalds_p": 136,
+      "gkr_attnout": true,
+      "gkr_dequant": true,
+      "gkr_freivalds": true,
+      "gkr_key_tiles": true,
+      "gkr_residual_stream": true,
+      "grid_target": 64,
+      "hd": 64,
+      "head_groups": [
+        16,
+        8,
+        8
+      ],
+      "k_bits": 11,
+      "kmax": 18,
+      "kv_boundary": true,
+      "layer_boundary": true,
+      "log_table": 22,
+      "mats": [
+        {
+          "n_in": 2048,
+          "n_out": 2048,
+          "name": "q",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 256,
+          "name": "k",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 256,
+          "name": "v",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 2048,
+          "name": "o",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 5632,
+          "name": "gate",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 5632,
+          "name": "up",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 5632,
+          "n_out": 2048,
+          "name": "down",
+          "tokens": 32,
+          "variant": "chain"
+        }
+      ],
+      "nh": 32,
+      "nmax": 511,
+      "q_bits": 12,
+      "residual_stream": {
+        "a": 32,
+        "d": 2048,
+        "dff": 5632,
+        "eps": 14120,
+        "inv_d": 14848
+      },
+      "rope": {
+        "nkv": 4,
+        "pos0": 0,
+        "rope_type": "default",
+        "theta": 4666723172467343360
+      },
+      "round": "even",
+      "rw": 16,
+      "s": 32,
+      "variant": "intexp",
+      "z_hi_bits": 7,
+      "z_lo_bits": 16,
+      "z_min": 511
+    }
+  },
+  "B0L12": {
+    "changes": {},
+    "params": {
+      "ao_acc_hi_bits": 4,
+      "ao_acc_lo_bits": 16,
+      "ao_jo_max": -11,
+      "ao_jo_min": -13,
+      "ao_jv_max": -6,
+      "ao_jv_min": -8,
+      "ao_q_bits": 11,
+      "ao_rem_bits": 13,
+      "ao_target": 16,
+      "c": 0,
+      "chan_target": 128,
+      "deq_target": 16,
+      "diagonal_block": true,
+      "freivalds_p": 136,
+      "gkr_attnout": true,
+      "gkr_dequant": true,
+      "gkr_freivalds": true,
+      "gkr_key_tiles": true,
+      "gkr_residual_stream": true,
+      "grid_target": 64,
+      "hd": 64,
+      "head_groups": [
+        16,
+        8,
+        8
+      ],
+      "k_bits": 11,
+      "kmax": 18,
+      "kv_boundary": true,
+      "layer_boundary": true,
+      "log_table": 21,
+      "mats": [
+        {
+          "n_in": 2048,
+          "n_out": 2048,
+          "name": "q",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 256,
+          "name": "k",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 256,
+          "name": "v",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 2048,
+          "name": "o",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 5632,
+          "name": "gate",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 5632,
+          "name": "up",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 5632,
+          "n_out": 2048,
+          "name": "down",
+          "tokens": 32,
+          "variant": "chain"
+        }
+      ],
+      "nh": 32,
+      "nmax": 511,
+      "q_bits": 12,
+      "residual_stream": {
+        "a": 32,
+        "d": 2048,
+        "dff": 5632,
+        "eps": 14120,
+        "inv_d": 14848
+      },
+      "rope": {
+        "nkv": 4,
+        "pos0": 0,
+        "rope_type": "default",
+        "theta": 4666723172467343360
+      },
+      "round": "even",
+      "rw": 16,
+      "s": 32,
+      "variant": "intexp",
+      "z_hi_bits": 7,
+      "z_lo_bits": 16,
+      "z_min": 511
+    }
+  },
+  "B0L13": {
+    "changes": {},
+    "params": {
+      "ao_acc_hi_bits": 4,
+      "ao_acc_lo_bits": 16,
+      "ao_jo_max": -11,
+      "ao_jo_min": -12,
+      "ao_jv_max": -6,
+      "ao_jv_min": -8,
+      "ao_q_bits": 11,
+      "ao_rem_bits": 14,
+      "ao_target": 16,
+      "c": 0,
+      "chan_target": 128,
+      "deq_target": 16,
+      "diagonal_block": true,
+      "freivalds_p": 136,
+      "gkr_attnout": true,
+      "gkr_dequant": true,
+      "gkr_freivalds": true,
+      "gkr_key_tiles": true,
+      "gkr_residual_stream": true,
+      "grid_target": 64,
+      "hd": 64,
+      "head_groups": [
+        16,
+        8,
+        8
+      ],
+      "k_bits": 11,
+      "kmax": 18,
+      "kv_boundary": true,
+      "layer_boundary": true,
+      "log_table": 22,
+      "mats": [
+        {
+          "n_in": 2048,
+          "n_out": 2048,
+          "name": "q",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 256,
+          "name": "k",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 256,
+          "name": "v",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 2048,
+          "name": "o",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 5632,
+          "name": "gate",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 5632,
+          "name": "up",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 5632,
+          "n_out": 2048,
+          "name": "down",
+          "tokens": 32,
+          "variant": "chain"
+        }
+      ],
+      "nh": 32,
+      "nmax": 511,
+      "q_bits": 12,
+      "residual_stream": {
+        "a": 32,
+        "d": 2048,
+        "dff": 5632,
+        "eps": 14120,
+        "inv_d": 14848
+      },
+      "rope": {
+        "nkv": 4,
+        "pos0": 0,
+        "rope_type": "default",
+        "theta": 4666723172467343360
+      },
+      "round": "even",
+      "rw": 16,
+      "s": 32,
+      "variant": "intexp",
+      "z_hi_bits": 7,
+      "z_lo_bits": 16,
+      "z_min": 511
+    }
+  },
+  "B0L14": {
+    "changes": {
+      "master_table_bits": 23
+    },
+    "params": {
+      "ao_acc_hi_bits": 4,
+      "ao_acc_lo_bits": 16,
+      "ao_jo_max": -10,
+      "ao_jo_min": -12,
+      "ao_jv_max": -6,
+      "ao_jv_min": -8,
+      "ao_q_bits": 11,
+      "ao_rem_bits": 14,
+      "ao_target": 16,
+      "c": 0,
+      "chan_target": 128,
+      "deq_target": 16,
+      "diagonal_block": true,
+      "freivalds_p": 136,
+      "gkr_attnout": true,
+      "gkr_dequant": true,
+      "gkr_freivalds": true,
+      "gkr_key_tiles": true,
+      "gkr_residual_stream": true,
+      "grid_target": 64,
+      "hd": 64,
+      "head_groups": [
+        16,
+        8,
+        8
+      ],
+      "k_bits": 11,
+      "kmax": 18,
+      "kv_boundary": true,
+      "layer_boundary": true,
+      "log_table": 22,
+      "mats": [
+        {
+          "n_in": 2048,
+          "n_out": 2048,
+          "name": "q",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 256,
+          "name": "k",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 256,
+          "name": "v",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 2048,
+          "name": "o",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 5632,
+          "name": "gate",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 5632,
+          "name": "up",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 5632,
+          "n_out": 2048,
+          "name": "down",
+          "tokens": 32,
+          "variant": "chain"
+        }
+      ],
+      "nh": 32,
+      "nmax": 511,
+      "q_bits": 12,
+      "residual_stream": {
+        "a": 32,
+        "d": 2048,
+        "dff": 5632,
+        "eps": 14120,
+        "inv_d": 14848
+      },
+      "rope": {
+        "nkv": 4,
+        "pos0": 0,
+        "rope_type": "default",
+        "theta": 4666723172467343360
+      },
+      "round": "even",
+      "rw": 16,
+      "s": 32,
+      "variant": "intexp",
+      "z_hi_bits": 7,
+      "z_lo_bits": 16,
+      "z_min": 511
+    }
+  },
+  "B0L15": {
+    "changes": {
+      "pre_root": "ed965b14b9ef5e288f975a419e895c5b70b96d77d3183a449ed6e230b8dc161f",
+      "shape_key": "baba08b038e33db6f28f6e7f6ff51d3651e5e58b5acba8c37ee331cccfe82ea5"
+    },
+    "params": {
+      "ao_acc_hi_bits": 4,
+      "ao_acc_lo_bits": 16,
+      "ao_jo_max": -10,
+      "ao_jo_min": -12,
+      "ao_jv_max": -6,
+      "ao_jv_min": -7,
+      "ao_q_bits": 11,
+      "ao_rem_bits": 14,
+      "ao_target": 16,
+      "c": 0,
+      "chan_target": 128,
+      "deq_target": 16,
+      "diagonal_block": true,
+      "freivalds_p": 136,
+      "gkr_attnout": true,
+      "gkr_dequant": true,
+      "gkr_freivalds": true,
+      "gkr_key_tiles": true,
+      "gkr_residual_stream": true,
+      "grid_target": 64,
+      "hd": 64,
+      "head_groups": [
+        16,
+        8,
+        8
+      ],
+      "k_bits": 11,
+      "kmax": 18,
+      "kv_boundary": true,
+      "layer_boundary": true,
+      "log_table": 22,
+      "mats": [
+        {
+          "n_in": 2048,
+          "n_out": 2048,
+          "name": "q",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 256,
+          "name": "k",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 256,
+          "name": "v",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 2048,
+          "name": "o",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 5632,
+          "name": "gate",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 5632,
+          "name": "up",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 5632,
+          "n_out": 2048,
+          "name": "down",
+          "tokens": 32,
+          "variant": "chain"
+        }
+      ],
+      "nh": 32,
+      "nmax": 511,
+      "q_bits": 12,
+      "residual_stream": {
+        "a": 32,
+        "d": 2048,
+        "dff": 5632,
+        "eps": 14120,
+        "inv_d": 14848
+      },
+      "rope": {
+        "nkv": 4,
+        "pos0": 0,
+        "rope_type": "default",
+        "theta": 4666723172467343360
+      },
+      "round": "even",
+      "rw": 16,
+      "s": 32,
+      "variant": "intexp",
+      "z_hi_bits": 7,
+      "z_lo_bits": 16,
+      "z_min": 511
+    }
+  },
+  "B0L16": {
+    "changes": {
+      "pre_root": "0d0e8310b69e5355337fce12ed5e8f77ddf2e965c7767045829c814faf9dbb6a",
+      "shape_key": "0d2c6edeb8923d5b902ad08da9837d5555dfb12ba78e5c46119704ef887b54f0"
+    },
+    "params": {
+      "ao_acc_hi_bits": 4,
+      "ao_acc_lo_bits": 16,
+      "ao_jo_max": -11,
+      "ao_jo_min": -13,
+      "ao_jv_max": -6,
+      "ao_jv_min": -8,
+      "ao_q_bits": 11,
+      "ao_rem_bits": 14,
+      "ao_target": 16,
+      "c": 0,
+      "chan_target": 128,
+      "deq_target": 16,
+      "diagonal_block": true,
+      "freivalds_p": 136,
+      "gkr_attnout": true,
+      "gkr_dequant": true,
+      "gkr_freivalds": true,
+      "gkr_key_tiles": true,
+      "gkr_residual_stream": true,
+      "grid_target": 64,
+      "hd": 64,
+      "head_groups": [
+        16,
+        8,
+        8
+      ],
+      "k_bits": 11,
+      "kmax": 18,
+      "kv_boundary": true,
+      "layer_boundary": true,
+      "log_table": 22,
+      "mats": [
+        {
+          "n_in": 2048,
+          "n_out": 2048,
+          "name": "q",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 256,
+          "name": "k",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 256,
+          "name": "v",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 2048,
+          "name": "o",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 5632,
+          "name": "gate",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 5632,
+          "name": "up",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 5632,
+          "n_out": 2048,
+          "name": "down",
+          "tokens": 32,
+          "variant": "chain"
+        }
+      ],
+      "nh": 32,
+      "nmax": 511,
+      "q_bits": 12,
+      "residual_stream": {
+        "a": 32,
+        "d": 2048,
+        "dff": 5632,
+        "eps": 14120,
+        "inv_d": 14848
+      },
+      "rope": {
+        "nkv": 4,
+        "pos0": 0,
+        "rope_type": "default",
+        "theta": 4666723172467343360
+      },
+      "round": "even",
+      "rw": 16,
+      "s": 32,
+      "variant": "intexp",
+      "z_hi_bits": 7,
+      "z_lo_bits": 16,
+      "z_min": 511
+    }
+  },
+  "B0L17": {
+    "changes": {
+      "log_table": 22,
+      "master_table_bits": 24,
+      "pre_root": "81e83e564b7e3a32bb103a03281fd83d29a12b0532336b0f9abd307555d83257",
+      "shape_key": "af7fc15915d71e09b2a04a835678e5c3c498517d2c3d25c3bb4f94f8cdf735d1"
+    },
+    "params": {
+      "ao_acc_hi_bits": 4,
+      "ao_acc_lo_bits": 16,
+      "ao_jo_max": -10,
+      "ao_jo_min": -12,
+      "ao_jv_max": -5,
+      "ao_jv_min": -7,
+      "ao_q_bits": 11,
+      "ao_rem_bits": 13,
+      "ao_target": 16,
+      "c": 0,
+      "chan_target": 128,
+      "deq_target": 16,
+      "diagonal_block": true,
+      "freivalds_p": 136,
+      "gkr_attnout": true,
+      "gkr_dequant": true,
+      "gkr_freivalds": true,
+      "gkr_key_tiles": true,
+      "gkr_residual_stream": true,
+      "grid_target": 64,
+      "hd": 64,
+      "head_groups": [
+        16,
+        8,
+        8
+      ],
+      "k_bits": 11,
+      "kmax": 18,
+      "kv_boundary": true,
+      "layer_boundary": true,
+      "log_table": 22,
+      "mats": [
+        {
+          "n_in": 2048,
+          "n_out": 2048,
+          "name": "q",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 256,
+          "name": "k",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 256,
+          "name": "v",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 2048,
+          "name": "o",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 5632,
+          "name": "gate",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 5632,
+          "name": "up",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 5632,
+          "n_out": 2048,
+          "name": "down",
+          "tokens": 32,
+          "variant": "chain"
+        }
+      ],
+      "nh": 32,
+      "nmax": 511,
+      "q_bits": 12,
+      "residual_stream": {
+        "a": 32,
+        "d": 2048,
+        "dff": 5632,
+        "eps": 14120,
+        "inv_d": 14848
+      },
+      "rope": {
+        "nkv": 4,
+        "pos0": 0,
+        "rope_type": "default",
+        "theta": 4666723172467343360
+      },
+      "round": "even",
+      "rw": 16,
+      "s": 32,
+      "variant": "intexp",
+      "z_hi_bits": 7,
+      "z_lo_bits": 16,
+      "z_min": 511
+    }
+  },
+  "B0L18": {
+    "changes": {
+      "master_table_bits": 23
+    },
+    "params": {
+      "ao_acc_hi_bits": 4,
+      "ao_acc_lo_bits": 16,
+      "ao_jo_max": -10,
+      "ao_jo_min": -13,
+      "ao_jv_max": -4,
+      "ao_jv_min": -7,
+      "ao_q_bits": 11,
+      "ao_rem_bits": 13,
+      "ao_target": 16,
+      "c": 0,
+      "chan_target": 128,
+      "deq_target": 16,
+      "diagonal_block": true,
+      "freivalds_p": 136,
+      "gkr_attnout": true,
+      "gkr_dequant": true,
+      "gkr_freivalds": true,
+      "gkr_key_tiles": true,
+      "gkr_residual_stream": true,
+      "grid_target": 64,
+      "hd": 64,
+      "head_groups": [
+        16,
+        8,
+        8
+      ],
+      "k_bits": 11,
+      "kmax": 18,
+      "kv_boundary": true,
+      "layer_boundary": true,
+      "log_table": 22,
+      "mats": [
+        {
+          "n_in": 2048,
+          "n_out": 2048,
+          "name": "q",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 256,
+          "name": "k",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 256,
+          "name": "v",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 2048,
+          "name": "o",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 5632,
+          "name": "gate",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 5632,
+          "name": "up",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 5632,
+          "n_out": 2048,
+          "name": "down",
+          "tokens": 32,
+          "variant": "chain"
+        }
+      ],
+      "nh": 32,
+      "nmax": 511,
+      "q_bits": 12,
+      "residual_stream": {
+        "a": 32,
+        "d": 2048,
+        "dff": 5632,
+        "eps": 14120,
+        "inv_d": 14848
+      },
+      "rope": {
+        "nkv": 4,
+        "pos0": 0,
+        "rope_type": "default",
+        "theta": 4666723172467343360
+      },
+      "round": "even",
+      "rw": 16,
+      "s": 32,
+      "variant": "intexp",
+      "z_hi_bits": 7,
+      "z_lo_bits": 16,
+      "z_min": 511
+    }
+  },
+  "B0L19": {
+    "changes": {
+      "log_table": 22,
+      "master_table_bits": 24,
+      "pre_root": "9dc0cf7c92b27536aa6fe550f4d050439f047f7cd1071f17eefe8b5f7f903212",
+      "shape_key": "015b12c2763dabd1ae8c62e63dccc7674ba3ea6896339dea4fa4518a7e89a48f"
+    },
+    "params": {
+      "ao_acc_hi_bits": 4,
+      "ao_acc_lo_bits": 16,
+      "ao_jo_max": -10,
+      "ao_jo_min": -12,
+      "ao_jv_max": -4,
+      "ao_jv_min": -7,
+      "ao_q_bits": 11,
+      "ao_rem_bits": 13,
+      "ao_target": 16,
+      "c": 0,
+      "chan_target": 128,
+      "deq_target": 16,
+      "diagonal_block": true,
+      "freivalds_p": 136,
+      "gkr_attnout": true,
+      "gkr_dequant": true,
+      "gkr_freivalds": true,
+      "gkr_key_tiles": true,
+      "gkr_residual_stream": true,
+      "grid_target": 64,
+      "hd": 64,
+      "head_groups": [
+        16,
+        8,
+        8
+      ],
+      "k_bits": 11,
+      "kmax": 18,
+      "kv_boundary": true,
+      "layer_boundary": true,
+      "log_table": 22,
+      "mats": [
+        {
+          "n_in": 2048,
+          "n_out": 2048,
+          "name": "q",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 256,
+          "name": "k",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 256,
+          "name": "v",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 2048,
+          "name": "o",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 5632,
+          "name": "gate",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 5632,
+          "name": "up",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 5632,
+          "n_out": 2048,
+          "name": "down",
+          "tokens": 32,
+          "variant": "chain"
+        }
+      ],
+      "nh": 32,
+      "nmax": 511,
+      "q_bits": 12,
+      "residual_stream": {
+        "a": 32,
+        "d": 2048,
+        "dff": 5632,
+        "eps": 14120,
+        "inv_d": 14848
+      },
+      "rope": {
+        "nkv": 4,
+        "pos0": 0,
+        "rope_type": "default",
+        "theta": 4666723172467343360
+      },
+      "round": "even",
+      "rw": 16,
+      "s": 32,
+      "variant": "intexp",
+      "z_hi_bits": 7,
+      "z_lo_bits": 16,
+      "z_min": 511
+    }
+  },
+  "B0L2": {
+    "changes": {
+      "log_table": 25,
+      "pre_root": "9db52041c5f4e017288b424249a5a604d7d2f86f99390337d2be4e52d4c5ea75",
+      "shape_key": "09b5c838c9979ec73ed7bc2247ccb7b6bdc31c20461daf071e46e86a5ebbd875"
+    },
+    "params": {
+      "ao_acc_hi_bits": 4,
+      "ao_acc_lo_bits": 16,
+      "ao_jo_max": -12,
+      "ao_jo_min": -15,
+      "ao_jv_max": -8,
+      "ao_jv_min": -11,
+      "ao_q_bits": 11,
+      "ao_rem_bits": 14,
+      "ao_target": 16,
+      "c": 0,
+      "chan_target": 128,
+      "deq_target": 16,
+      "diagonal_block": true,
+      "freivalds_p": 136,
+      "gkr_attnout": true,
+      "gkr_dequant": true,
+      "gkr_freivalds": true,
+      "gkr_key_tiles": true,
+      "gkr_residual_stream": true,
+      "grid_target": 64,
+      "hd": 64,
+      "head_groups": [
+        16,
+        8,
+        8
+      ],
+      "k_bits": 11,
+      "kmax": 18,
+      "kv_boundary": true,
+      "layer_boundary": true,
+      "log_table": 25,
+      "mats": [
+        {
+          "n_in": 2048,
+          "n_out": 2048,
+          "name": "q",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 256,
+          "name": "k",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 256,
+          "name": "v",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 2048,
+          "name": "o",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 5632,
+          "name": "gate",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 5632,
+          "name": "up",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 5632,
+          "n_out": 2048,
+          "name": "down",
+          "tokens": 32,
+          "variant": "chain"
+        }
+      ],
+      "nh": 32,
+      "nmax": 511,
+      "q_bits": 12,
+      "residual_stream": {
+        "a": 32,
+        "d": 2048,
+        "dff": 5632,
+        "eps": 14120,
+        "inv_d": 14848
+      },
+      "rope": {
+        "nkv": 4,
+        "pos0": 0,
+        "rope_type": "default",
+        "theta": 4666723172467343360
+      },
+      "round": "even",
+      "rw": 16,
+      "s": 32,
+      "variant": "intexp",
+      "z_hi_bits": 7,
+      "z_lo_bits": 16,
+      "z_min": 511
+    }
+  },
+  "B0L20": {
+    "changes": {},
+    "params": {
+      "ao_acc_hi_bits": 4,
+      "ao_acc_lo_bits": 16,
+      "ao_jo_max": -10,
+      "ao_jo_min": -12,
+      "ao_jv_max": -5,
+      "ao_jv_min": -7,
+      "ao_q_bits": 11,
+      "ao_rem_bits": 13,
+      "ao_target": 16,
+      "c": 0,
+      "chan_target": 128,
+      "deq_target": 16,
+      "diagonal_block": true,
+      "freivalds_p": 136,
+      "gkr_attnout": true,
+      "gkr_dequant": true,
+      "gkr_freivalds": true,
+      "gkr_key_tiles": true,
+      "gkr_residual_stream": true,
+      "grid_target": 64,
+      "hd": 64,
+      "head_groups": [
+        16,
+        8,
+        8
+      ],
+      "k_bits": 11,
+      "kmax": 18,
+      "kv_boundary": true,
+      "layer_boundary": true,
+      "log_table": 22,
+      "mats": [
+        {
+          "n_in": 2048,
+          "n_out": 2048,
+          "name": "q",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 256,
+          "name": "k",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 256,
+          "name": "v",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 2048,
+          "name": "o",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 5632,
+          "name": "gate",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 5632,
+          "name": "up",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 5632,
+          "n_out": 2048,
+          "name": "down",
+          "tokens": 32,
+          "variant": "chain"
+        }
+      ],
+      "nh": 32,
+      "nmax": 511,
+      "q_bits": 12,
+      "residual_stream": {
+        "a": 32,
+        "d": 2048,
+        "dff": 5632,
+        "eps": 14120,
+        "inv_d": 14848
+      },
+      "rope": {
+        "nkv": 4,
+        "pos0": 0,
+        "rope_type": "default",
+        "theta": 4666723172467343360
+      },
+      "round": "even",
+      "rw": 16,
+      "s": 32,
+      "variant": "intexp",
+      "z_hi_bits": 7,
+      "z_lo_bits": 16,
+      "z_min": 511
+    }
+  },
+  "B0L21": {
+    "changes": {},
+    "params": {
+      "ao_acc_hi_bits": 4,
+      "ao_acc_lo_bits": 16,
+      "ao_jo_max": -9,
+      "ao_jo_min": -11,
+      "ao_jv_max": -5,
+      "ao_jv_min": -7,
+      "ao_q_bits": 11,
+      "ao_rem_bits": 13,
+      "ao_target": 16,
+      "c": 0,
+      "chan_target": 128,
+      "deq_target": 16,
+      "diagonal_block": true,
+      "freivalds_p": 136,
+      "gkr_attnout": true,
+      "gkr_dequant": true,
+      "gkr_freivalds": true,
+      "gkr_key_tiles": true,
+      "gkr_residual_stream": true,
+      "grid_target": 64,
+      "hd": 64,
+      "head_groups": [
+        16,
+        8,
+        8
+      ],
+      "k_bits": 11,
+      "kmax": 18,
+      "kv_boundary": true,
+      "layer_boundary": true,
+      "log_table": 21,
+      "mats": [
+        {
+          "n_in": 2048,
+          "n_out": 2048,
+          "name": "q",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 256,
+          "name": "k",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 256,
+          "name": "v",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 2048,
+          "name": "o",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 5632,
+          "name": "gate",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 5632,
+          "name": "up",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 5632,
+          "n_out": 2048,
+          "name": "down",
+          "tokens": 32,
+          "variant": "chain"
+        }
+      ],
+      "nh": 32,
+      "nmax": 511,
+      "q_bits": 12,
+      "residual_stream": {
+        "a": 32,
+        "d": 2048,
+        "dff": 5632,
+        "eps": 14120,
+        "inv_d": 14848
+      },
+      "rope": {
+        "nkv": 4,
+        "pos0": 0,
+        "rope_type": "default",
+        "theta": 4666723172467343360
+      },
+      "round": "even",
+      "rw": 16,
+      "s": 32,
+      "variant": "intexp",
+      "z_hi_bits": 7,
+      "z_lo_bits": 16,
+      "z_min": 511
+    }
+  },
+  "B0L3": {
+    "changes": {},
+    "params": {
+      "ao_acc_hi_bits": 4,
+      "ao_acc_lo_bits": 16,
+      "ao_jo_max": -12,
+      "ao_jo_min": -15,
+      "ao_jv_max": -7,
+      "ao_jv_min": -9,
+      "ao_q_bits": 11,
+      "ao_rem_bits": 13,
+      "ao_target": 16,
+      "c": 0,
+      "chan_target": 128,
+      "deq_target": 16,
+      "diagonal_block": true,
+      "freivalds_p": 136,
+      "gkr_attnout": true,
+      "gkr_dequant": true,
+      "gkr_freivalds": true,
+      "gkr_key_tiles": true,
+      "gkr_residual_stream": true,
+      "grid_target": 64,
+      "hd": 64,
+      "head_groups": [
+        16,
+        8,
+        8
+      ],
+      "k_bits": 11,
+      "kmax": 18,
+      "kv_boundary": true,
+      "layer_boundary": true,
+      "log_table": 22,
+      "mats": [
+        {
+          "n_in": 2048,
+          "n_out": 2048,
+          "name": "q",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 256,
+          "name": "k",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 256,
+          "name": "v",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 2048,
+          "name": "o",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 5632,
+          "name": "gate",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 5632,
+          "name": "up",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 5632,
+          "n_out": 2048,
+          "name": "down",
+          "tokens": 32,
+          "variant": "chain"
+        }
+      ],
+      "nh": 32,
+      "nmax": 511,
+      "q_bits": 12,
+      "residual_stream": {
+        "a": 32,
+        "d": 2048,
+        "dff": 5632,
+        "eps": 14120,
+        "inv_d": 14848
+      },
+      "rope": {
+        "nkv": 4,
+        "pos0": 0,
+        "rope_type": "default",
+        "theta": 4666723172467343360
+      },
+      "round": "even",
+      "rw": 16,
+      "s": 32,
+      "variant": "intexp",
+      "z_hi_bits": 7,
+      "z_lo_bits": 16,
+      "z_min": 511
+    }
+  },
+  "B0L4": {
+    "changes": {
+      "pre_root": "e70bad4e9cbc4f36a188e4414a20254606125b7e2caecb24d33a195d9d50973a",
+      "shape_key": "fb8fde64bb569a01f0838ef93a26ebf3381af83c52dca844b2a66246f3c0875a"
+    },
+    "params": {
+      "ao_acc_hi_bits": 4,
+      "ao_acc_lo_bits": 16,
+      "ao_jo_max": -12,
+      "ao_jo_min": -15,
+      "ao_jv_max": -6,
+      "ao_jv_min": -8,
+      "ao_q_bits": 11,
+      "ao_rem_bits": 13,
+      "ao_target": 16,
+      "c": 0,
+      "chan_target": 128,
+      "deq_target": 16,
+      "diagonal_block": true,
+      "freivalds_p": 136,
+      "gkr_attnout": true,
+      "gkr_dequant": true,
+      "gkr_freivalds": true,
+      "gkr_key_tiles": true,
+      "gkr_residual_stream": true,
+      "grid_target": 64,
+      "hd": 64,
+      "head_groups": [
+        16,
+        8,
+        8
+      ],
+      "k_bits": 11,
+      "kmax": 18,
+      "kv_boundary": true,
+      "layer_boundary": true,
+      "log_table": 22,
+      "mats": [
+        {
+          "n_in": 2048,
+          "n_out": 2048,
+          "name": "q",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 256,
+          "name": "k",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 256,
+          "name": "v",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 2048,
+          "name": "o",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 5632,
+          "name": "gate",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 5632,
+          "name": "up",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 5632,
+          "n_out": 2048,
+          "name": "down",
+          "tokens": 32,
+          "variant": "chain"
+        }
+      ],
+      "nh": 32,
+      "nmax": 511,
+      "q_bits": 12,
+      "residual_stream": {
+        "a": 32,
+        "d": 2048,
+        "dff": 5632,
+        "eps": 14120,
+        "inv_d": 14848
+      },
+      "rope": {
+        "nkv": 4,
+        "pos0": 0,
+        "rope_type": "default",
+        "theta": 4666723172467343360
+      },
+      "round": "even",
+      "rw": 16,
+      "s": 32,
+      "variant": "intexp",
+      "z_hi_bits": 7,
+      "z_lo_bits": 16,
+      "z_min": 511
+    }
+  },
+  "B0L5": {
+    "changes": {},
+    "params": {
+      "ao_acc_hi_bits": 4,
+      "ao_acc_lo_bits": 16,
+      "ao_jo_max": -12,
+      "ao_jo_min": -14,
+      "ao_jv_max": -6,
+      "ao_jv_min": -8,
+      "ao_q_bits": 11,
+      "ao_rem_bits": 13,
+      "ao_target": 16,
+      "c": 0,
+      "chan_target": 128,
+      "deq_target": 16,
+      "diagonal_block": true,
+      "freivalds_p": 136,
+      "gkr_attnout": true,
+      "gkr_dequant": true,
+      "gkr_freivalds": true,
+      "gkr_key_tiles": true,
+      "gkr_residual_stream": true,
+      "grid_target": 64,
+      "hd": 64,
+      "head_groups": [
+        16,
+        8,
+        8
+      ],
+      "k_bits": 11,
+      "kmax": 18,
+      "kv_boundary": true,
+      "layer_boundary": true,
+      "log_table": 22,
+      "mats": [
+        {
+          "n_in": 2048,
+          "n_out": 2048,
+          "name": "q",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 256,
+          "name": "k",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 256,
+          "name": "v",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 2048,
+          "name": "o",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 5632,
+          "name": "gate",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 5632,
+          "name": "up",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 5632,
+          "n_out": 2048,
+          "name": "down",
+          "tokens": 32,
+          "variant": "chain"
+        }
+      ],
+      "nh": 32,
+      "nmax": 511,
+      "q_bits": 12,
+      "residual_stream": {
+        "a": 32,
+        "d": 2048,
+        "dff": 5632,
+        "eps": 14120,
+        "inv_d": 14848
+      },
+      "rope": {
+        "nkv": 4,
+        "pos0": 0,
+        "rope_type": "default",
+        "theta": 4666723172467343360
+      },
+      "round": "even",
+      "rw": 16,
+      "s": 32,
+      "variant": "intexp",
+      "z_hi_bits": 7,
+      "z_lo_bits": 16,
+      "z_min": 511
+    }
+  },
+  "B0L6": {
+    "changes": {
+      "pre_root": "07e5c833bd69f3578a4d266abf406b463f857c5d00b59629b4bff448267ca462",
+      "shape_key": "e095cc302df5f69466118c379f8785d868864a8351c6724a48e4fd1d64140003"
+    },
+    "params": {
+      "ao_acc_hi_bits": 4,
+      "ao_acc_lo_bits": 16,
+      "ao_jo_max": -11,
+      "ao_jo_min": -13,
+      "ao_jv_max": -6,
+      "ao_jv_min": -9,
+      "ao_q_bits": 11,
+      "ao_rem_bits": 13,
+      "ao_target": 16,
+      "c": 0,
+      "chan_target": 128,
+      "deq_target": 16,
+      "diagonal_block": true,
+      "freivalds_p": 136,
+      "gkr_attnout": true,
+      "gkr_dequant": true,
+      "gkr_freivalds": true,
+      "gkr_key_tiles": true,
+      "gkr_residual_stream": true,
+      "grid_target": 64,
+      "hd": 64,
+      "head_groups": [
+        16,
+        8,
+        8
+      ],
+      "k_bits": 11,
+      "kmax": 18,
+      "kv_boundary": true,
+      "layer_boundary": true,
+      "log_table": 22,
+      "mats": [
+        {
+          "n_in": 2048,
+          "n_out": 2048,
+          "name": "q",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 256,
+          "name": "k",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 256,
+          "name": "v",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 2048,
+          "name": "o",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 5632,
+          "name": "gate",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 5632,
+          "name": "up",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 5632,
+          "n_out": 2048,
+          "name": "down",
+          "tokens": 32,
+          "variant": "chain"
+        }
+      ],
+      "nh": 32,
+      "nmax": 511,
+      "q_bits": 12,
+      "residual_stream": {
+        "a": 32,
+        "d": 2048,
+        "dff": 5632,
+        "eps": 14120,
+        "inv_d": 14848
+      },
+      "rope": {
+        "nkv": 4,
+        "pos0": 0,
+        "rope_type": "default",
+        "theta": 4666723172467343360
+      },
+      "round": "even",
+      "rw": 16,
+      "s": 32,
+      "variant": "intexp",
+      "z_hi_bits": 7,
+      "z_lo_bits": 16,
+      "z_min": 511
+    }
+  },
+  "B0L7": {
+    "changes": {
+      "master_table_bits": 24
+    },
+    "params": {
+      "ao_acc_hi_bits": 4,
+      "ao_acc_lo_bits": 16,
+      "ao_jo_max": -11,
+      "ao_jo_min": -14,
+      "ao_jv_max": -6,
+      "ao_jv_min": -9,
+      "ao_q_bits": 11,
+      "ao_rem_bits": 13,
+      "ao_target": 16,
+      "c": 0,
+      "chan_target": 128,
+      "deq_target": 16,
+      "diagonal_block": true,
+      "freivalds_p": 136,
+      "gkr_attnout": true,
+      "gkr_dequant": true,
+      "gkr_freivalds": true,
+      "gkr_key_tiles": true,
+      "gkr_residual_stream": true,
+      "grid_target": 64,
+      "hd": 64,
+      "head_groups": [
+        16,
+        8,
+        8
+      ],
+      "k_bits": 11,
+      "kmax": 18,
+      "kv_boundary": true,
+      "layer_boundary": true,
+      "log_table": 22,
+      "mats": [
+        {
+          "n_in": 2048,
+          "n_out": 2048,
+          "name": "q",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 256,
+          "name": "k",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 256,
+          "name": "v",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 2048,
+          "name": "o",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 5632,
+          "name": "gate",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 5632,
+          "name": "up",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 5632,
+          "n_out": 2048,
+          "name": "down",
+          "tokens": 32,
+          "variant": "chain"
+        }
+      ],
+      "nh": 32,
+      "nmax": 511,
+      "q_bits": 12,
+      "residual_stream": {
+        "a": 32,
+        "d": 2048,
+        "dff": 5632,
+        "eps": 14120,
+        "inv_d": 14848
+      },
+      "rope": {
+        "nkv": 4,
+        "pos0": 0,
+        "rope_type": "default",
+        "theta": 4666723172467343360
+      },
+      "round": "even",
+      "rw": 16,
+      "s": 32,
+      "variant": "intexp",
+      "z_hi_bits": 7,
+      "z_lo_bits": 16,
+      "z_min": 511
+    }
+  },
+  "B0L8": {
+    "changes": {},
+    "params": {
+      "ao_acc_hi_bits": 4,
+      "ao_acc_lo_bits": 16,
+      "ao_jo_max": -11,
+      "ao_jo_min": -13,
+      "ao_jv_max": -6,
+      "ao_jv_min": -9,
+      "ao_q_bits": 11,
+      "ao_rem_bits": 13,
+      "ao_target": 16,
+      "c": 0,
+      "chan_target": 128,
+      "deq_target": 16,
+      "diagonal_block": true,
+      "freivalds_p": 136,
+      "gkr_attnout": true,
+      "gkr_dequant": true,
+      "gkr_freivalds": true,
+      "gkr_key_tiles": true,
+      "gkr_residual_stream": true,
+      "grid_target": 64,
+      "hd": 64,
+      "head_groups": [
+        16,
+        8,
+        8
+      ],
+      "k_bits": 11,
+      "kmax": 18,
+      "kv_boundary": true,
+      "layer_boundary": true,
+      "log_table": 23,
+      "mats": [
+        {
+          "n_in": 2048,
+          "n_out": 2048,
+          "name": "q",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 256,
+          "name": "k",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 256,
+          "name": "v",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 2048,
+          "name": "o",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 5632,
+          "name": "gate",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 5632,
+          "name": "up",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 5632,
+          "n_out": 2048,
+          "name": "down",
+          "tokens": 32,
+          "variant": "chain"
+        }
+      ],
+      "nh": 32,
+      "nmax": 511,
+      "q_bits": 12,
+      "residual_stream": {
+        "a": 32,
+        "d": 2048,
+        "dff": 5632,
+        "eps": 14120,
+        "inv_d": 14848
+      },
+      "rope": {
+        "nkv": 4,
+        "pos0": 0,
+        "rope_type": "default",
+        "theta": 4666723172467343360
+      },
+      "round": "even",
+      "rw": 16,
+      "s": 32,
+      "variant": "intexp",
+      "z_hi_bits": 7,
+      "z_lo_bits": 16,
+      "z_min": 511
+    }
+  },
+  "B0L9": {
+    "changes": {},
+    "params": {
+      "ao_acc_hi_bits": 4,
+      "ao_acc_lo_bits": 16,
+      "ao_jo_max": -11,
+      "ao_jo_min": -13,
+      "ao_jv_max": -6,
+      "ao_jv_min": -8,
+      "ao_q_bits": 11,
+      "ao_rem_bits": 13,
+      "ao_target": 16,
+      "c": 0,
+      "chan_target": 128,
+      "deq_target": 16,
+      "diagonal_block": true,
+      "freivalds_p": 136,
+      "gkr_attnout": true,
+      "gkr_dequant": true,
+      "gkr_freivalds": true,
+      "gkr_key_tiles": true,
+      "gkr_residual_stream": true,
+      "grid_target": 64,
+      "hd": 64,
+      "head_groups": [
+        16,
+        8,
+        8
+      ],
+      "k_bits": 11,
+      "kmax": 18,
+      "kv_boundary": true,
+      "layer_boundary": true,
+      "log_table": 21,
+      "mats": [
+        {
+          "n_in": 2048,
+          "n_out": 2048,
+          "name": "q",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 256,
+          "name": "k",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 256,
+          "name": "v",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 2048,
+          "name": "o",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 5632,
+          "name": "gate",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 5632,
+          "name": "up",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 5632,
+          "n_out": 2048,
+          "name": "down",
+          "tokens": 32,
+          "variant": "chain"
+        }
+      ],
+      "nh": 32,
+      "nmax": 511,
+      "q_bits": 12,
+      "residual_stream": {
+        "a": 32,
+        "d": 2048,
+        "dff": 5632,
+        "eps": 14120,
+        "inv_d": 14848
+      },
+      "rope": {
+        "nkv": 4,
+        "pos0": 0,
+        "rope_type": "default",
+        "theta": 4666723172467343360
+      },
+      "round": "even",
+      "rw": 16,
+      "s": 32,
+      "variant": "intexp",
+      "z_hi_bits": 7,
+      "z_lo_bits": 16,
+      "z_min": 511
+    }
+  },
+  "head": {
+    "changes": {},
+    "params": {
+      "ao_acc_hi_bits": 4,
+      "ao_acc_lo_bits": 16,
+      "ao_jo_max": -9,
+      "ao_jo_min": -11,
+      "ao_jv_max": -5,
+      "ao_jv_min": -7,
+      "ao_q_bits": 11,
+      "ao_rem_bits": 13,
+      "ao_target": 16,
+      "c": 0,
+      "chan_target": 128,
+      "deq_target": 501,
+      "diagonal_block": true,
+      "freivalds_p": 136,
+      "gkr_attnout": true,
+      "gkr_dequant": true,
+      "gkr_freivalds": true,
+      "gkr_key_tiles": true,
+      "gkr_residual_stream": true,
+      "grid_target": 64,
+      "hd": 64,
+      "head_groups": [
+        16,
+        8,
+        8
+      ],
+      "k_bits": 11,
+      "kmax": 18,
+      "layer_boundary": true,
+      "log_table": 21,
+      "logits_claim": true,
+      "mats": [
+        {
+          "n_in": 2048,
+          "n_out": 2048,
+          "name": "q",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 256,
+          "name": "k",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 256,
+          "name": "v",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 2048,
+          "name": "o",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 5632,
+          "name": "gate",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 5632,
+          "name": "up",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 5632,
+          "n_out": 2048,
+          "name": "down",
+          "tokens": 32,
+          "variant": "chain"
+        },
+        {
+          "n_in": 2048,
+          "n_out": 32000,
+          "name": "lm_head",
+          "tokens": 32,
+          "variant": "pow2"
+        }
+      ],
+      "nh": 32,
+      "nmax": 511,
+      "prove_argmax": true,
+      "q_bits": 12,
+      "residual_stream": {
+        "a": 32,
+        "d": 2048,
+        "dff": 0,
+        "eps": 14120,
+        "head_norm": true,
+        "inv_d": 14848
+      },
+      "round": "even",
+      "rw": 16,
+      "s": 32,
+      "variant": "intexp",
+      "z_hi_bits": 7,
+      "z_lo_bits": 16,
+      "z_min": 511
+    }
+  }
+}

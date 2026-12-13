@@ -1,5 +1,18 @@
 # Results and limitations
 
+## AI R&D controls, 2026-12-12
+
+The [controls workflow](ZKPROBE.md) verifies token positions, a SASH
+residual readout and two decisions over both sides of one public request.
+The [screening study](decisions/0108-screening-results.md) measured
+17/18 and 9/18 test positives detected, with 2/12 benign groups blocked
+by each model. Neither reached the chosen false-positive operating point.
+The [training audit](decisions/0101-zk-audited-probe-training.md) proves
+held-out linear readouts of software-extracted activations. It leaves
+extraction and training outside those proofs.
+
+## Earlier integrity results
+
 As of 2026-10-25, the [owner-selected LLM integrity MVP](MVP.md) is complete.
 The fixed TinyLlama response has a complete specialized proof, including EOS;
 `make e2e-llm` reproduces it. The original private/hardware v1 roadmap remains

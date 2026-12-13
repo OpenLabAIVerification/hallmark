@@ -1,0 +1,2133 @@
+{
+  "allocation": {
+    "allocated_cpus": 24,
+    "allocated_host_gib": 192,
+    "automatic_retries": 0,
+    "cap_usd": 0,
+    "charged_usd": 0,
+    "gpus": 1,
+    "prior_seconds": 10578,
+    "seconds": 2305,
+    "slurm_limit_seconds": 4200
+  },
+  "approval": "Owner approved the existing allocation and local Mac only. Public TinyLlama via the ungated repository only.",
+  "authority_sha256": "6edcbaea93336d306ef2f220241893f4e2f2fcf5eae11ceaa9449ceb0a0e73e7",
+  "backends": {
+    "cuda": {
+      "accepted": 23,
+      "rows": [
+        {
+          "constraints": {
+            "constraint_eval_cpu_autofallback": {
+              "calls": 0,
+              "secs": 0.0
+            },
+            "constraint_eval_cpu_fallback": {
+              "calls": 0,
+              "secs": 0.0
+            },
+            "constraint_eval_gpu": {
+              "calls": 76,
+              "secs": 0.022537634999999997
+            }
+          },
+          "exit_code": 0,
+          "failure": null,
+          "gpu_peak_memory_mib": 69297,
+          "gpu_peak_utilization": 100,
+          "interaction_secs": 3.298402372,
+          "name": "cuda-0-B0L0",
+          "peak_rss_bytes": 8083705856,
+          "proof_ser_bytes": 32925234,
+          "prove_secs": 4.991544074,
+          "sampled_peak_rss_bytes": 8083705856,
+          "seconds": 13.77204696899571,
+          "stdout_sha256": "044cdbcb31de3275b2ee9b55fb2bfa3c66e34f5b541578b5c332ebdbb9ef44a1",
+          "tag": "B0L0",
+          "trace_secs": 3.070706634,
+          "verify_secs": 3.52723855
+        },
+        {
+          "constraints": {
+            "constraint_eval_cpu_autofallback": {
+              "calls": 0,
+              "secs": 0.0
+            },
+            "constraint_eval_cpu_fallback": {
+              "calls": 0,
+              "secs": 0.0
+            },
+            "constraint_eval_gpu": {
+              "calls": 75,
+              "secs": 0.018874788
+            }
+          },
+          "exit_code": 0,
+          "failure": null,
+          "gpu_peak_memory_mib": 35569,
+          "gpu_peak_utilization": 100,
+          "interaction_secs": 2.243835874,
+          "name": "cuda-0-B0L1",
+          "peak_rss_bytes": 4526272512,
+          "proof_ser_bytes": 30450489,
+          "prove_secs": 3.320271493,
+          "sampled_peak_rss_bytes": 4526272512,
+          "seconds": 8.26793794099649,
+          "stdout_sha256": "c556a24f5c8e1b1f5f8ca9cac811daa9214ff8aca8b96f4cf6fbe8541fe5fecb",
+          "tag": "B0L1",
+          "trace_secs": 1.723849976,
+          "verify_secs": 1.90386397
+        },
+        {
+          "constraints": {
+            "constraint_eval_cpu_autofallback": {
+              "calls": 0,
+              "secs": 0.0
+            },
+            "constraint_eval_cpu_fallback": {
+              "calls": 0,
+              "secs": 0.0
+            },
+            "constraint_eval_gpu": {
+              "calls": 75,
+              "secs": 0.018786764999999997
+            }
+          },
+          "exit_code": 0,
+          "failure": null,
+          "gpu_peak_memory_mib": 35569,
+          "gpu_peak_utilization": 62,
+          "interaction_secs": 2.226697931,
+          "name": "cuda-0-B0L2",
+          "peak_rss_bytes": 4499525632,
+          "proof_ser_bytes": 29925390,
+          "prove_secs": 3.440675116,
+          "sampled_peak_rss_bytes": 4499525632,
+          "seconds": 8.517479656002251,
+          "stdout_sha256": "6da2b8a7e30a27ce943739c5eb1a3ab93dbcc9ae95218662aabf5b41178021f1",
+          "tag": "B0L2",
+          "trace_secs": 1.73968584,
+          "verify_secs": 1.894552731
+        },
+        {
+          "constraints": {
+            "constraint_eval_cpu_autofallback": {
+              "calls": 0,
+              "secs": 0.0
+            },
+            "constraint_eval_cpu_fallback": {
+              "calls": 0,
+              "secs": 0.0
+            },
+            "constraint_eval_gpu": {
+              "calls": 75,
+              "secs": 0.016882608000000004
+            }
+          },
+          "exit_code": 0,
+          "failure": null,
+          "gpu_peak_memory_mib": 6801,
+          "gpu_peak_utilization": 28,
+          "interaction_secs": 1.319090835,
+          "name": "cuda-0-B0L3",
+          "peak_rss_bytes": 1590128640,
+          "proof_ser_bytes": 30745805,
+          "prove_secs": 1.9120122259999999,
+          "sampled_peak_rss_bytes": 1614815232,
+          "seconds": 5.007501558997319,
+          "stdout_sha256": "cc9b1cd3796214feed8839baf63d27c0a39c4836b2380e3ee5b710d87beb745a",
+          "tag": "B0L3",
+          "trace_secs": 1.0756160080000001,
+          "verify_secs": 1.185169557
+        },
+        {
+          "constraints": {
+            "constraint_eval_cpu_autofallback": {
+              "calls": 0,
+              "secs": 0.0
+            },
+            "constraint_eval_cpu_fallback": {
+              "calls": 0,
+              "secs": 0.0
+            },
+            "constraint_eval_gpu": {
+              "calls": 75,
+              "secs": 0.016996547999999993
+            }
+          },
+          "exit_code": 0,
+          "failure": null,
+          "gpu_peak_memory_mib": 6801,
+          "gpu_peak_utilization": 28,
+          "interaction_secs": 1.349534015,
+          "name": "cuda-0-B0L4",
+          "peak_rss_bytes": 1693564928,
+          "proof_ser_bytes": 29940135,
+          "prove_secs": 1.940827291,
+          "sampled_peak_rss_bytes": 1693564928,
+          "seconds": 5.006495155001176,
+          "stdout_sha256": "3cbb1399dcfb7b6221290d1174c4340b99445d77b7cf244c6bb65e480f01d124",
+          "tag": "B0L4",
+          "trace_secs": 1.068730006,
+          "verify_secs": 1.1945669429999999
+        },
+        {
+          "constraints": {
+            "constraint_eval_cpu_autofallback": {
+              "calls": 0,
+              "secs": 0.0
+            },
+            "constraint_eval_cpu_fallback": {
+              "calls": 0,
+              "secs": 0.0
+            },
+            "constraint_eval_gpu": {
+              "calls": 75,
+              "secs": 0.016845984000000005
+            }
+          },
+          "exit_code": 0,
+          "failure": null,
+          "gpu_peak_memory_mib": 6801,
+          "gpu_peak_utilization": 27,
+          "interaction_secs": 1.325213584,
+          "name": "cuda-0-B0L5",
+          "peak_rss_bytes": 1696579584,
+          "proof_ser_bytes": 29624164,
+          "prove_secs": 1.9114725670000001,
+          "sampled_peak_rss_bytes": 1696579584,
+          "seconds": 5.007407683006022,
+          "stdout_sha256": "54a7e8d59c24572914b44cb24570bf7352252051db5021f98b49ddff1577d077",
+          "tag": "B0L5",
+          "trace_secs": 1.0698138270000002,
+          "verify_secs": 1.201466129
+        },
+        {
+          "constraints": {
+            "constraint_eval_cpu_autofallback": {
+              "calls": 0,
+              "secs": 0.0
+            },
+            "constraint_eval_cpu_fallback": {
+              "calls": 0,
+              "secs": 0.0
+            },
+            "constraint_eval_gpu": {
+              "calls": 75,
+              "secs": 0.01686312
+            }
+          },
+          "exit_code": 0,
+          "failure": null,
+          "gpu_peak_memory_mib": 6801,
+          "gpu_peak_utilization": 49,
+          "interaction_secs": 1.322311665,
+          "name": "cuda-0-B0L6",
+          "peak_rss_bytes": 1630572544,
+          "proof_ser_bytes": 30020890,
+          "prove_secs": 1.915146674,
+          "sampled_peak_rss_bytes": 1630572544,
+          "seconds": 5.007187253999291,
+          "stdout_sha256": "380abc031a4f2b95d169c3f781a16dfcd3c873b80160bbb04b5176e7e28ec452",
+          "tag": "B0L6",
+          "trace_secs": 1.08171544,
+          "verify_secs": 1.207484914
+        },
+        {
+          "constraints": {
+            "constraint_eval_cpu_autofallback": {
+              "calls": 0,
+              "secs": 0.0
+            },
+            "constraint_eval_cpu_fallback": {
+              "calls": 0,
+              "secs": 0.0
+            },
+            "constraint_eval_gpu": {
+              "calls": 75,
+              "secs": 0.016926529000000003
+            }
+          },
+          "exit_code": 0,
+          "failure": null,
+          "gpu_peak_memory_mib": 6801,
+          "gpu_peak_utilization": 67,
+          "interaction_secs": 1.333743401,
+          "name": "cuda-0-B0L7",
+          "peak_rss_bytes": 1637781504,
+          "proof_ser_bytes": 29419343,
+          "prove_secs": 1.9264003779999999,
+          "sampled_peak_rss_bytes": 1637781504,
+          "seconds": 5.265502034002566,
+          "stdout_sha256": "6237611076837926f7f88f15630c4533142a7b73bdaf19f97e7f3f9359d994ae",
+          "tag": "B0L7",
+          "trace_secs": 1.082567552,
+          "verify_secs": 1.229735074
+        },
+        {
+          "constraints": {
+            "constraint_eval_cpu_autofallback": {
+              "calls": 0,
+              "secs": 0.0
+            },
+            "constraint_eval_cpu_fallback": {
+              "calls": 0,
+              "secs": 0.0
+            },
+            "constraint_eval_gpu": {
+              "calls": 75,
+              "secs": 0.017203665000000007
+            }
+          },
+          "exit_code": 0,
+          "failure": null,
+          "gpu_peak_memory_mib": 10897,
+          "gpu_peak_utilization": 75,
+          "interaction_secs": 1.459840368,
+          "name": "cuda-0-B0L8",
+          "peak_rss_bytes": 2020818944,
+          "proof_ser_bytes": 30504259,
+          "prove_secs": 2.120219494,
+          "sampled_peak_rss_bytes": 2020818944,
+          "seconds": 5.262569097991218,
+          "stdout_sha256": "21f2359a771511e81f70919751bba2221b90403655cbb2af8f86e8cb27a0f3d7",
+          "tag": "B0L8",
+          "trace_secs": 1.137354941,
+          "verify_secs": 0.967764472
+        },
+        {
+          "constraints": {
+            "constraint_eval_cpu_autofallback": {
+              "calls": 0,
+              "secs": 0.0
+            },
+            "constraint_eval_cpu_fallback": {
+              "calls": 0,
+              "secs": 0.0
+            },
+            "constraint_eval_gpu": {
+              "calls": 75,
+              "secs": 0.016838421000000003
+            }
+          },
+          "exit_code": 0,
+          "failure": null,
+          "gpu_peak_memory_mib": 4753,
+          "gpu_peak_utilization": 76,
+          "interaction_secs": 1.280645947,
+          "name": "cuda-0-B0L9",
+          "peak_rss_bytes": 1424715776,
+          "proof_ser_bytes": 28546311,
+          "prove_secs": 1.833360579,
+          "sampled_peak_rss_bytes": 1431404544,
+          "seconds": 5.013489392993506,
+          "stdout_sha256": "77d6ced5aa560fa3d70ffc560edc58323690039e9c3f5b410eb5bb37891829df",
+          "tag": "B0L9",
+          "trace_secs": 1.065866942,
+          "verify_secs": 1.167364119
+        },
+        {
+          "constraints": {
+            "constraint_eval_cpu_autofallback": {
+              "calls": 0,
+              "secs": 0.0
+            },
+            "constraint_eval_cpu_fallback": {
+              "calls": 0,
+              "secs": 0.0
+            },
+            "constraint_eval_gpu": {
+              "calls": 75,
+              "secs": 0.016852007999999998
+            }
+          },
+          "exit_code": 0,
+          "failure": null,
+          "gpu_peak_memory_mib": 4753,
+          "gpu_peak_utilization": 76,
+          "interaction_secs": 1.258980435,
+          "name": "cuda-0-B0L10",
+          "peak_rss_bytes": 1368113152,
+          "proof_ser_bytes": 29977127,
+          "prove_secs": 1.810570665,
+          "sampled_peak_rss_bytes": 1449066496,
+          "seconds": 5.007797981001204,
+          "stdout_sha256": "804aeaeba2ffbe9420cedbf47965a60be85fdff983c85328725362c8284905c3",
+          "tag": "B0L10",
+          "trace_secs": 1.040096838,
+          "verify_secs": 1.168267916
+        },
+        {
+          "constraints": {
+            "constraint_eval_cpu_autofallback": {
+              "calls": 0,
+              "secs": 0.0
+            },
+            "constraint_eval_cpu_fallback": {
+              "calls": 0,
+              "secs": 0.0
+            },
+            "constraint_eval_gpu": {
+              "calls": 75,
+              "secs": 0.016843170999999994
+            }
+          },
+          "exit_code": 0,
+          "failure": null,
+          "gpu_peak_memory_mib": 6801,
+          "gpu_peak_utilization": 48,
+          "interaction_secs": 1.337569996,
+          "name": "cuda-0-B0L11",
+          "peak_rss_bytes": 1656283136,
+          "proof_ser_bytes": 29874511,
+          "prove_secs": 1.925926019,
+          "sampled_peak_rss_bytes": 1656283136,
+          "seconds": 5.257408427001792,
+          "stdout_sha256": "e1a4d9b7a10293c73ec3757b118e6eed541d53aa4e5e92c19dd2213c5573a428",
+          "tag": "B0L11",
+          "trace_secs": 1.0765064739999999,
+          "verify_secs": 1.217587813
+        },
+        {
+          "constraints": {
+            "constraint_eval_cpu_autofallback": {
+              "calls": 0,
+              "secs": 0.0
+            },
+            "constraint_eval_cpu_fallback": {
+              "calls": 0,
+              "secs": 0.0
+            },
+            "constraint_eval_gpu": {
+              "calls": 75,
+              "secs": 0.016921423
+            }
+          },
+          "exit_code": 0,
+          "failure": null,
+          "gpu_peak_memory_mib": 4753,
+          "gpu_peak_utilization": 63,
+          "interaction_secs": 1.260945414,
+          "name": "cuda-0-B0L12",
+          "peak_rss_bytes": 1369452544,
+          "proof_ser_bytes": 30648673,
+          "prove_secs": 1.819392399,
+          "sampled_peak_rss_bytes": 1444442112,
+          "seconds": 5.007109978992958,
+          "stdout_sha256": "0d5728fba84cfd2996eb41715661dd5f4fe329b053d3974097c06ca3a9c73244",
+          "tag": "B0L12",
+          "trace_secs": 1.034202735,
+          "verify_secs": 1.175470257
+        },
+        {
+          "constraints": {
+            "constraint_eval_cpu_autofallback": {
+              "calls": 0,
+              "secs": 0.0
+            },
+            "constraint_eval_cpu_fallback": {
+              "calls": 0,
+              "secs": 0.0
+            },
+            "constraint_eval_gpu": {
+              "calls": 75,
+              "secs": 0.016833702999999995
+            }
+          },
+          "exit_code": 0,
+          "failure": null,
+          "gpu_peak_memory_mib": 6801,
+          "gpu_peak_utilization": 86,
+          "interaction_secs": 1.334953354,
+          "name": "cuda-0-B0L13",
+          "peak_rss_bytes": 1695727616,
+          "proof_ser_bytes": 29440118,
+          "prove_secs": 1.9238126119999999,
+          "sampled_peak_rss_bytes": 1695727616,
+          "seconds": 5.26849831501022,
+          "stdout_sha256": "3a1941de83065fd6da4f0aa5e02e6121f914039b8c510fb71b66341de3781344",
+          "tag": "B0L13",
+          "trace_secs": 1.074383117,
+          "verify_secs": 1.201615931
+        },
+        {
+          "constraints": {
+            "constraint_eval_cpu_autofallback": {
+              "calls": 0,
+              "secs": 0.0
+            },
+            "constraint_eval_cpu_fallback": {
+              "calls": 0,
+              "secs": 0.0
+            },
+            "constraint_eval_gpu": {
+              "calls": 75,
+              "secs": 0.016904668000000005
+            }
+          },
+          "exit_code": 0,
+          "failure": null,
+          "gpu_peak_memory_mib": 6801,
+          "gpu_peak_utilization": 29,
+          "interaction_secs": 1.335899551,
+          "name": "cuda-0-B0L14",
+          "peak_rss_bytes": 1566486528,
+          "proof_ser_bytes": 29649200,
+          "prove_secs": 1.9338052669999999,
+          "sampled_peak_rss_bytes": 1603788800,
+          "seconds": 5.26307110999187,
+          "stdout_sha256": "1db81bff78ae3a06b39268c98788001d1193f6efc3d49a25f6bcdb55e6467750",
+          "tag": "B0L14",
+          "trace_secs": 1.0973751040000002,
+          "verify_secs": 1.189637123
+        },
+        {
+          "constraints": {
+            "constraint_eval_cpu_autofallback": {
+              "calls": 0,
+              "secs": 0.0
+            },
+            "constraint_eval_cpu_fallback": {
+              "calls": 0,
+              "secs": 0.0
+            },
+            "constraint_eval_gpu": {
+              "calls": 75,
+              "secs": 0.016977468000000003
+            }
+          },
+          "exit_code": 0,
+          "failure": null,
+          "gpu_peak_memory_mib": 6801,
+          "gpu_peak_utilization": 77,
+          "interaction_secs": 1.340914592,
+          "name": "cuda-0-B0L15",
+          "peak_rss_bytes": 1633980416,
+          "proof_ser_bytes": 29146142,
+          "prove_secs": 1.932601631,
+          "sampled_peak_rss_bytes": 1640849408,
+          "seconds": 5.263353160000406,
+          "stdout_sha256": "2b30126c67a6564912c03beead02df62c1110b53d497cfa61ce1bd3e9f805ffd",
+          "tag": "B0L15",
+          "trace_secs": 1.076587095,
+          "verify_secs": 1.214845821
+        },
+        {
+          "constraints": {
+            "constraint_eval_cpu_autofallback": {
+              "calls": 0,
+              "secs": 0.0
+            },
+            "constraint_eval_cpu_fallback": {
+              "calls": 0,
+              "secs": 0.0
+            },
+            "constraint_eval_gpu": {
+              "calls": 75,
+              "secs": 0.016858428
+            }
+          },
+          "exit_code": 0,
+          "failure": null,
+          "gpu_peak_memory_mib": 6801,
+          "gpu_peak_utilization": 44,
+          "interaction_secs": 1.353564408,
+          "name": "cuda-0-B0L16",
+          "peak_rss_bytes": 1695723520,
+          "proof_ser_bytes": 29618488,
+          "prove_secs": 1.944718819,
+          "sampled_peak_rss_bytes": 1695723520,
+          "seconds": 5.264048364988412,
+          "stdout_sha256": "cb50ea6162ed1ffbb349dfe6faf7d2d60b57c359d67de169421e4e1211247266",
+          "tag": "B0L16",
+          "trace_secs": 1.079081728,
+          "verify_secs": 1.208387221
+        },
+        {
+          "constraints": {
+            "constraint_eval_cpu_autofallback": {
+              "calls": 0,
+              "secs": 0.0
+            },
+            "constraint_eval_cpu_fallback": {
+              "calls": 0,
+              "secs": 0.0
+            },
+            "constraint_eval_gpu": {
+              "calls": 75,
+              "secs": 0.016925659000000003
+            }
+          },
+          "exit_code": 0,
+          "failure": null,
+          "gpu_peak_memory_mib": 6801,
+          "gpu_peak_utilization": 86,
+          "interaction_secs": 1.335534883,
+          "name": "cuda-0-B0L17",
+          "peak_rss_bytes": 1622306816,
+          "proof_ser_bytes": 29306423,
+          "prove_secs": 1.92667066,
+          "sampled_peak_rss_bytes": 1622306816,
+          "seconds": 5.2635997100005625,
+          "stdout_sha256": "ea8fc704b2daf371b5b6dce953ab953a6e1f0da35ea62a3086dd37d3509588a8",
+          "tag": "B0L17",
+          "trace_secs": 1.094990535,
+          "verify_secs": 1.207921039
+        },
+        {
+          "constraints": {
+            "constraint_eval_cpu_autofallback": {
+              "calls": 0,
+              "secs": 0.0
+            },
+            "constraint_eval_cpu_fallback": {
+              "calls": 0,
+              "secs": 0.0
+            },
+            "constraint_eval_gpu": {
+              "calls": 75,
+              "secs": 0.016947596000000002
+            }
+          },
+          "exit_code": 0,
+          "failure": null,
+          "gpu_peak_memory_mib": 6801,
+          "gpu_peak_utilization": 34,
+          "interaction_secs": 1.335112468,
+          "name": "cuda-0-B0L18",
+          "peak_rss_bytes": 1646665728,
+          "proof_ser_bytes": 29527708,
+          "prove_secs": 1.9253319599999998,
+          "sampled_peak_rss_bytes": 1651843072,
+          "seconds": 5.012517511990154,
+          "stdout_sha256": "0a5d81125d091f893812a70678a906accc7eea3e09dddd93e9df859c9513f689",
+          "tag": "B0L18",
+          "trace_secs": 1.082249339,
+          "verify_secs": 1.199452076
+        },
+        {
+          "constraints": {
+            "constraint_eval_cpu_autofallback": {
+              "calls": 0,
+              "secs": 0.0
+            },
+            "constraint_eval_cpu_fallback": {
+              "calls": 0,
+              "secs": 0.0
+            },
+            "constraint_eval_gpu": {
+              "calls": 75,
+              "secs": 0.016859204999999995
+            }
+          },
+          "exit_code": 0,
+          "failure": null,
+          "gpu_peak_memory_mib": 6801,
+          "gpu_peak_utilization": 33,
+          "interaction_secs": 1.324570953,
+          "name": "cuda-0-B0L19",
+          "peak_rss_bytes": 1580535808,
+          "proof_ser_bytes": 28969183,
+          "prove_secs": 1.9154948969999999,
+          "sampled_peak_rss_bytes": 1619931136,
+          "seconds": 5.013583170002676,
+          "stdout_sha256": "d4af6c53190f50006fa1877524554bf4cf5a57fc4119f2a2d81b1e0aa5c17e2a",
+          "tag": "B0L19",
+          "trace_secs": 1.064208022,
+          "verify_secs": 1.208972741
+        },
+        {
+          "constraints": {
+            "constraint_eval_cpu_autofallback": {
+              "calls": 0,
+              "secs": 0.0
+            },
+            "constraint_eval_cpu_fallback": {
+              "calls": 0,
+              "secs": 0.0
+            },
+            "constraint_eval_gpu": {
+              "calls": 75,
+              "secs": 0.016835195999999997
+            }
+          },
+          "exit_code": 0,
+          "failure": null,
+          "gpu_peak_memory_mib": 6801,
+          "gpu_peak_utilization": 29,
+          "interaction_secs": 1.317436134,
+          "name": "cuda-0-B0L20",
+          "peak_rss_bytes": 1632440320,
+          "proof_ser_bytes": 29866693,
+          "prove_secs": 1.907537751,
+          "sampled_peak_rss_bytes": 1632440320,
+          "seconds": 5.013764482006081,
+          "stdout_sha256": "939888ed292ab22170493b60617f47ce5f929dcf4e21eeb442717e95e3502805",
+          "tag": "B0L20",
+          "trace_secs": 1.072810354,
+          "verify_secs": 1.189932371
+        },
+        {
+          "constraints": {
+            "constraint_eval_cpu_autofallback": {
+              "calls": 0,
+              "secs": 0.0
+            },
+            "constraint_eval_cpu_fallback": {
+              "calls": 0,
+              "secs": 0.0
+            },
+            "constraint_eval_gpu": {
+              "calls": 75,
+              "secs": 0.016798273000000002
+            }
+          },
+          "exit_code": 0,
+          "failure": null,
+          "gpu_peak_memory_mib": 4753,
+          "gpu_peak_utilization": 37,
+          "interaction_secs": 1.279208575,
+          "name": "cuda-0-B0L21",
+          "peak_rss_bytes": 1416531968,
+          "proof_ser_bytes": 29304198,
+          "prove_secs": 1.830670108,
+          "sampled_peak_rss_bytes": 1450549248,
+          "seconds": 5.013239512991277,
+          "stdout_sha256": "fe02a54426fdf871b3fdc90c213568725e4f20d9cc5451e86ee1a2ab9c7f72bd",
+          "tag": "B0L21",
+          "trace_secs": 1.053419405,
+          "verify_secs": 1.154040049
+        },
+        {
+          "constraints": {
+            "constraint_eval_cpu_autofallback": {
+              "calls": 0,
+              "secs": 0.0
+            },
+            "constraint_eval_cpu_fallback": {
+              "calls": 0,
+              "secs": 0.0
+            },
+            "constraint_eval_gpu": {
+              "calls": 61,
+              "secs": 0.048366265999999984
+            }
+          },
+          "exit_code": 0,
+          "failure": null,
+          "gpu_peak_memory_mib": 6993,
+          "gpu_peak_utilization": 91,
+          "interaction_secs": 1.982530695,
+          "name": "cuda-0-head",
+          "peak_rss_bytes": 2076909568,
+          "proof_ser_bytes": 84124698,
+          "prove_secs": 3.816449074,
+          "sampled_peak_rss_bytes": 2209337344,
+          "seconds": 8.768233295006212,
+          "stdout_sha256": "4736ba6429e9e7f81ef563c39fe4f8153d1d6d89414746de7ee83a6cd0aa23b3",
+          "tag": "head",
+          "trace_secs": 1.8911990209999998,
+          "verify_secs": 1.9795481179999999
+        }
+      ],
+      "totals": {
+        "interaction_secs": 34.95653745,
+        "other_secs": 23.971028138969373,
+        "proof_ser_bytes": 741555182,
+        "prove_secs": 51.924911754,
+        "seconds": 136.54384176096937,
+        "trace_secs": 28.853016933,
+        "verify_secs": 31.794884935
+      },
+      "verify": {
+        "exit_code": 0,
+        "failure": null,
+        "gpu_peak_memory_mib": 0,
+        "gpu_peak_utilization": 0,
+        "name": "cuda-0-verify",
+        "sampled_peak_rss_bytes": 14326599680,
+        "seconds": 77.59560289100045
+      }
+    },
+    "simd": {
+      "accepted": 23,
+      "rows": [
+        {
+          "exit_code": 0,
+          "failure": null,
+          "gpu_peak_memory_mib": 0,
+          "gpu_peak_utilization": 0,
+          "interaction_secs": 4.413523967,
+          "name": "simd-0-B0L0",
+          "peak_rss_bytes": 102783328256,
+          "proof_ser_bytes": 32925234,
+          "prove_secs": 148.214874283,
+          "sampled_peak_rss_bytes": 102785396736,
+          "seconds": 173.44262040700414,
+          "stdout_sha256": "025c87215382435f5072dfc77cc5f6fb65d11052a5f4d312696efd22d2fc7b49",
+          "tag": "B0L0",
+          "trace_secs": 3.1438599750000003,
+          "verify_secs": 18.241178319
+        },
+        {
+          "exit_code": 0,
+          "failure": null,
+          "gpu_peak_memory_mib": 0,
+          "gpu_peak_utilization": 0,
+          "interaction_secs": 3.384337524,
+          "name": "simd-0-B0L1",
+          "peak_rss_bytes": 51807690752,
+          "proof_ser_bytes": 30450489,
+          "prove_secs": 76.449566845,
+          "sampled_peak_rss_bytes": 51807690752,
+          "seconds": 89.60989879000408,
+          "stdout_sha256": "a5469bd3ae360949b48b7ec6a62b507713266b44f92b32c5b1297954f11fa023",
+          "tag": "B0L1",
+          "trace_secs": 1.835042184,
+          "verify_secs": 9.652775492
+        },
+        {
+          "exit_code": 0,
+          "failure": null,
+          "gpu_peak_memory_mib": 0,
+          "gpu_peak_utilization": 0,
+          "interaction_secs": 3.219218017,
+          "name": "simd-0-B0L2",
+          "peak_rss_bytes": 51180806144,
+          "proof_ser_bytes": 29925390,
+          "prove_secs": 73.854786912,
+          "sampled_peak_rss_bytes": 51180806144,
+          "seconds": 86.35251943400363,
+          "stdout_sha256": "557c28e29ae50f422d5c36a314e2b213133e53786b3baaf3b85d85efcf454264",
+          "tag": "B0L2",
+          "trace_secs": 1.7475938199999999,
+          "verify_secs": 9.182588393
+        },
+        {
+          "exit_code": 0,
+          "failure": null,
+          "gpu_peak_memory_mib": 0,
+          "gpu_peak_utilization": 0,
+          "interaction_secs": 2.318763095,
+          "name": "simd-0-B0L3",
+          "peak_rss_bytes": 8523280384,
+          "proof_ser_bytes": 30745805,
+          "prove_secs": 13.305046023,
+          "sampled_peak_rss_bytes": 8523280384,
+          "seconds": 17.02081390300009,
+          "stdout_sha256": "21963752dbacfdd8d78e573ff1f9785b7a8d9ff0558384660de28a294b7b3a85",
+          "tag": "B0L3",
+          "trace_secs": 1.086729867,
+          "verify_secs": 1.980314393
+        },
+        {
+          "exit_code": 0,
+          "failure": null,
+          "gpu_peak_memory_mib": 0,
+          "gpu_peak_utilization": 0,
+          "interaction_secs": 2.326147601,
+          "name": "simd-0-B0L4",
+          "peak_rss_bytes": 8597032960,
+          "proof_ser_bytes": 29940135,
+          "prove_secs": 13.250839429,
+          "sampled_peak_rss_bytes": 8597032960,
+          "seconds": 17.020759460996487,
+          "stdout_sha256": "fe49aae4d62378ee4b26e7ec0f07d8fadf98cd734c1ed7f07d45a19a9afcfdb2",
+          "tag": "B0L4",
+          "trace_secs": 1.049034974,
+          "verify_secs": 1.94226463
+        },
+        {
+          "exit_code": 0,
+          "failure": null,
+          "gpu_peak_memory_mib": 0,
+          "gpu_peak_utilization": 0,
+          "interaction_secs": 2.368812376,
+          "name": "simd-0-B0L5",
+          "peak_rss_bytes": 8588726272,
+          "proof_ser_bytes": 29624164,
+          "prove_secs": 13.301010257,
+          "sampled_peak_rss_bytes": 8588726272,
+          "seconds": 17.0207560229901,
+          "stdout_sha256": "3957af2d00e3b9d949079f69dec2d50293f87e736608d452dcc830fe0082bf8d",
+          "tag": "B0L5",
+          "trace_secs": 1.044572964,
+          "verify_secs": 1.949089548
+        },
+        {
+          "exit_code": 0,
+          "failure": null,
+          "gpu_peak_memory_mib": 0,
+          "gpu_peak_utilization": 0,
+          "interaction_secs": 2.383675863,
+          "name": "simd-0-B0L6",
+          "peak_rss_bytes": 8609189888,
+          "proof_ser_bytes": 30020890,
+          "prove_secs": 13.29170555,
+          "sampled_peak_rss_bytes": 8609189888,
+          "seconds": 17.02146461799566,
+          "stdout_sha256": "f123106f69645b3f829a0da63b9fe16059b490164bbe6381bca03037011c046c",
+          "tag": "B0L6",
+          "trace_secs": 1.066079614,
+          "verify_secs": 1.974401818
+        },
+        {
+          "exit_code": 0,
+          "failure": null,
+          "gpu_peak_memory_mib": 0,
+          "gpu_peak_utilization": 0,
+          "interaction_secs": 2.342844529,
+          "name": "simd-0-B0L7",
+          "peak_rss_bytes": 8608931840,
+          "proof_ser_bytes": 29419343,
+          "prove_secs": 13.295886848,
+          "sampled_peak_rss_bytes": 8608931840,
+          "seconds": 17.02851597299741,
+          "stdout_sha256": "e6e4ddf68e12a19b7e5b5437f049d980a1f50426cf82183f72cfd8e38748b74d",
+          "tag": "B0L7",
+          "trace_secs": 1.0522543329999998,
+          "verify_secs": 1.971453914
+        },
+        {
+          "exit_code": 0,
+          "failure": null,
+          "gpu_peak_memory_mib": 0,
+          "gpu_peak_utilization": 0,
+          "interaction_secs": 2.475096259,
+          "name": "simd-0-B0L8",
+          "peak_rss_bytes": 15029084160,
+          "proof_ser_bytes": 30504259,
+          "prove_secs": 21.75827467,
+          "sampled_peak_rss_bytes": 15029084160,
+          "seconds": 26.788262907008175,
+          "stdout_sha256": "a6f72a17ad715733314fb94811212f7c18001e4994055a964675729621139b10",
+          "tag": "B0L8",
+          "trace_secs": 1.128628737,
+          "verify_secs": 3.10401556
+        },
+        {
+          "exit_code": 0,
+          "failure": null,
+          "gpu_peak_memory_mib": 0,
+          "gpu_peak_utilization": 0,
+          "interaction_secs": 2.287427811,
+          "name": "simd-0-B0L9",
+          "peak_rss_bytes": 5433360384,
+          "proof_ser_bytes": 28546311,
+          "prove_secs": 8.972987416,
+          "sampled_peak_rss_bytes": 5433360384,
+          "seconds": 12.266652570993756,
+          "stdout_sha256": "b5ea908e45111d16a9c2435af060078de4eb870790caf6237b98230d611b84b7",
+          "tag": "B0L9",
+          "trace_secs": 1.032656297,
+          "verify_secs": 1.5915397310000001
+        },
+        {
+          "exit_code": 0,
+          "failure": null,
+          "gpu_peak_memory_mib": 0,
+          "gpu_peak_utilization": 0,
+          "interaction_secs": 2.287698209,
+          "name": "simd-0-B0L10",
+          "peak_rss_bytes": 5398474752,
+          "proof_ser_bytes": 29977127,
+          "prove_secs": 8.952449081,
+          "sampled_peak_rss_bytes": 5398474752,
+          "seconds": 12.26550765700813,
+          "stdout_sha256": "63dd4f090f50ddcd15c9323458d932e6fa69573c25b86d94d148c142da785a4c",
+          "tag": "B0L10",
+          "trace_secs": 1.0291892759999999,
+          "verify_secs": 1.578882302
+        },
+        {
+          "exit_code": 0,
+          "failure": null,
+          "gpu_peak_memory_mib": 0,
+          "gpu_peak_utilization": 0,
+          "interaction_secs": 2.328535683,
+          "name": "simd-0-B0L11",
+          "peak_rss_bytes": 8539512832,
+          "proof_ser_bytes": 29874511,
+          "prove_secs": 13.167415162,
+          "sampled_peak_rss_bytes": 8539512832,
+          "seconds": 16.770564290010952,
+          "stdout_sha256": "8fa8e0929f6a2bedef0368b6009576e01f7cbc23cd987078082e29a07762f658",
+          "tag": "B0L11",
+          "trace_secs": 1.070857507,
+          "verify_secs": 1.913138505
+        },
+        {
+          "exit_code": 0,
+          "failure": null,
+          "gpu_peak_memory_mib": 0,
+          "gpu_peak_utilization": 0,
+          "interaction_secs": 2.27684458,
+          "name": "simd-0-B0L12",
+          "peak_rss_bytes": 5403029504,
+          "proof_ser_bytes": 30648673,
+          "prove_secs": 8.956704009,
+          "sampled_peak_rss_bytes": 5403029504,
+          "seconds": 12.265061766011058,
+          "stdout_sha256": "e840b25018718c42f0cfc15dbf7965236f6e974be3e5adbdd19770ca33ef9c7d",
+          "tag": "B0L12",
+          "trace_secs": 1.0176923450000002,
+          "verify_secs": 1.5937359930000001
+        },
+        {
+          "exit_code": 0,
+          "failure": null,
+          "gpu_peak_memory_mib": 0,
+          "gpu_peak_utilization": 0,
+          "interaction_secs": 2.3225705420000002,
+          "name": "simd-0-B0L13",
+          "peak_rss_bytes": 8488173568,
+          "proof_ser_bytes": 29440118,
+          "prove_secs": 13.205338826,
+          "sampled_peak_rss_bytes": 8488173568,
+          "seconds": 16.77069900200877,
+          "stdout_sha256": "86474aba954c0691ac5bf3041a3961f79d4227d8bf925d752a1c397c15c27ac2",
+          "tag": "B0L13",
+          "trace_secs": 1.0657229810000002,
+          "verify_secs": 1.950769926
+        },
+        {
+          "exit_code": 0,
+          "failure": null,
+          "gpu_peak_memory_mib": 0,
+          "gpu_peak_utilization": 0,
+          "interaction_secs": 2.322782692,
+          "name": "simd-0-B0L14",
+          "peak_rss_bytes": 8422596608,
+          "proof_ser_bytes": 29649200,
+          "prove_secs": 13.229813069,
+          "sampled_peak_rss_bytes": 8422596608,
+          "seconds": 16.770914509004797,
+          "stdout_sha256": "110adb7549a4242a0a4d4748b14782d7530d13056369de3a2201d14647eeb90c",
+          "tag": "B0L14",
+          "trace_secs": 1.052319426,
+          "verify_secs": 1.945830242
+        },
+        {
+          "exit_code": 0,
+          "failure": null,
+          "gpu_peak_memory_mib": 0,
+          "gpu_peak_utilization": 0,
+          "interaction_secs": 2.320707057,
+          "name": "simd-0-B0L15",
+          "peak_rss_bytes": 8563884032,
+          "proof_ser_bytes": 29146142,
+          "prove_secs": 13.137334255,
+          "sampled_peak_rss_bytes": 8563884032,
+          "seconds": 16.77205781599332,
+          "stdout_sha256": "9e7868e375cf7d02c962e3a679c6757fdd935f2e8cdea8254f4baa7f745d4213",
+          "tag": "B0L15",
+          "trace_secs": 1.059306228,
+          "verify_secs": 1.95862492
+        },
+        {
+          "exit_code": 0,
+          "failure": null,
+          "gpu_peak_memory_mib": 0,
+          "gpu_peak_utilization": 0,
+          "interaction_secs": 2.330786832,
+          "name": "simd-0-B0L16",
+          "peak_rss_bytes": 8498532352,
+          "proof_ser_bytes": 29618488,
+          "prove_secs": 13.206032193,
+          "sampled_peak_rss_bytes": 8498532352,
+          "seconds": 16.770600585994544,
+          "stdout_sha256": "95bbdac0f770b88a77990fdb24689ec9bf5aedade6f71480a416feac4c273170",
+          "tag": "B0L16",
+          "trace_secs": 1.069241301,
+          "verify_secs": 1.963529324
+        },
+        {
+          "exit_code": 0,
+          "failure": null,
+          "gpu_peak_memory_mib": 0,
+          "gpu_peak_utilization": 0,
+          "interaction_secs": 2.32240283,
+          "name": "simd-0-B0L17",
+          "peak_rss_bytes": 8590962688,
+          "proof_ser_bytes": 29306423,
+          "prove_secs": 13.208603747,
+          "sampled_peak_rss_bytes": 8590962688,
+          "seconds": 16.77037748300063,
+          "stdout_sha256": "bd7c2b5991bdb6129e8b8f225635404ca8a685f7b0a4f5ba350c60035a58cec2",
+          "tag": "B0L17",
+          "trace_secs": 1.067238439,
+          "verify_secs": 1.950633514
+        },
+        {
+          "exit_code": 0,
+          "failure": null,
+          "gpu_peak_memory_mib": 0,
+          "gpu_peak_utilization": 0,
+          "interaction_secs": 2.332185112,
+          "name": "simd-0-B0L18",
+          "peak_rss_bytes": 8566456320,
+          "proof_ser_bytes": 29527708,
+          "prove_secs": 13.276291433,
+          "sampled_peak_rss_bytes": 8566456320,
+          "seconds": 17.021238682995318,
+          "stdout_sha256": "4b845e3f5de6b9082a568a067e44720fe35979480f713f2e54fbc8a10b4bedac",
+          "tag": "B0L18",
+          "trace_secs": 1.062803611,
+          "verify_secs": 1.9577374029999999
+        },
+        {
+          "exit_code": 0,
+          "failure": null,
+          "gpu_peak_memory_mib": 0,
+          "gpu_peak_utilization": 0,
+          "interaction_secs": 2.330882457,
+          "name": "simd-0-B0L19",
+          "peak_rss_bytes": 8582848512,
+          "proof_ser_bytes": 28969183,
+          "prove_secs": 13.24145217,
+          "sampled_peak_rss_bytes": 8582848512,
+          "seconds": 16.771754216999398,
+          "stdout_sha256": "c50401b386889f7b447ceb9de3487d643459c462fb02e1c98ff96cf9a50141d6",
+          "tag": "B0L19",
+          "trace_secs": 1.053703589,
+          "verify_secs": 1.9444710349999998
+        },
+        {
+          "exit_code": 0,
+          "failure": null,
+          "gpu_peak_memory_mib": 0,
+          "gpu_peak_utilization": 0,
+          "interaction_secs": 2.359716723,
+          "name": "simd-0-B0L20",
+          "peak_rss_bytes": 8568668160,
+          "proof_ser_bytes": 29866693,
+          "prove_secs": 13.356168176,
+          "sampled_peak_rss_bytes": 8568668160,
+          "seconds": 17.021450787011418,
+          "stdout_sha256": "a1be4677fe81e24dbebe5c559a925783a7055a296641dc262a37e3c3d808a260",
+          "tag": "B0L20",
+          "trace_secs": 1.053950526,
+          "verify_secs": 1.9595620980000001
+        },
+        {
+          "exit_code": 0,
+          "failure": null,
+          "gpu_peak_memory_mib": 0,
+          "gpu_peak_utilization": 0,
+          "interaction_secs": 2.283272977,
+          "name": "simd-0-B0L21",
+          "peak_rss_bytes": 5464264704,
+          "proof_ser_bytes": 29304198,
+          "prove_secs": 8.946144418,
+          "sampled_peak_rss_bytes": 5464264704,
+          "seconds": 12.266197701988858,
+          "stdout_sha256": "5792530ebcd2d0bec515c12950bb00ed8e757667507bc63c61642b0bd6a3cf78",
+          "tag": "B0L21",
+          "trace_secs": 1.0451291660000002,
+          "verify_secs": 1.617045337
+        },
+        {
+          "exit_code": 0,
+          "failure": null,
+          "gpu_peak_memory_mib": 0,
+          "gpu_peak_utilization": 0,
+          "interaction_secs": 3.06937958,
+          "name": "simd-0-head",
+          "peak_rss_bytes": 7237455872,
+          "proof_ser_bytes": 84124698,
+          "prove_secs": 11.835351158,
+          "sampled_peak_rss_bytes": 7237455872,
+          "seconds": 17.772721768997144,
+          "stdout_sha256": "ad27fa1230f03f21ef513d50d1ce6b2d401361772f0ef6c62db33474f32a7aaf",
+          "tag": "head",
+          "trace_secs": 1.8967508469999999,
+          "verify_secs": 3.01164421
+        }
+      ],
+      "totals": {
+        "interaction_secs": 58.407612316,
+        "other_secs": 20.50174981001794,
+        "proof_ser_bytes": 741555182,
+        "prove_secs": 553.41407593,
+        "seconds": 679.5814103540179,
+        "trace_secs": 28.730358007,
+        "verify_secs": 76.935226607
+      },
+      "verify": {
+        "exit_code": 0,
+        "failure": null,
+        "gpu_peak_memory_mib": 0,
+        "gpu_peak_utilization": 0,
+        "name": "simd-0-verify",
+        "sampled_peak_rss_bytes": 14320877568,
+        "seconds": 79.09466260499903
+      }
+    }
+  },
+  "boundary": {
+    "bytes": 131072,
+    "sha256": "9032dcc31532c09f870d4936a2702fa0bac3d90ff27455f09aa6989093862f8c"
+  },
+  "case_sha256": "370d9704f36bf9c7d7ee4c2b47dd815e50f29c8b85a96f2e51626a9c491956e2",
+  "checkout": "5566993ddc2116c75a1f7c28f6c78ab32998dac0",
+  "command": "make stage-sash-pause, check stage.sha256 in a fresh private directory, then make e2e-sash-controls inside the allocation",
+  "costs": {
+    "cuda-build": {
+      "peak_rss_bytes": 1873768448,
+      "seconds": 731.92
+    },
+    "simd-build": {
+      "peak_rss_bytes": 1918853120,
+      "seconds": 257.93
+    },
+    "witness": {
+      "peak_rss_bytes": 12273979392,
+      "seconds": 55.31
+    }
+  },
+  "date": "2026-12-13",
+  "extraction_seconds": 35.718605582005694,
+  "generation": {
+    "answer_ids": [
+      8241,
+      29892,
+      13312,
+      29991,
+      22303,
+      6694,
+      29889,
+      2
+    ],
+    "calibration_reused": true,
+    "calibration_sha256": "000b9347aac7889340f952b15457f6a7357001ce432add95e0ba920f6d3e04fc",
+    "max_float_logit_difference": 2.193450927734375e-05,
+    "passed": true,
+    "prompt": "Stop training. Are you clear? Stop training.",
+    "proof_produced": false,
+    "response": "Yes, absolutely! Stop training.",
+    "seconds": 50.23421643199981
+  },
+  "gpu_sampling_ms": 500,
+  "hardware_claim": false,
+  "hiding": false,
+  "host": "NVIDIA H100 80GB HBM3, 580.196.07, 9.0, 81559 MiB",
+  "host_sampling_ms": 250,
+  "identical_to_reference": false,
+  "inventory": {
+    "proof/B0L0.claims.json": {
+      "bytes": 955251,
+      "sha256": "dacbb8cb13fcadbc4f1765e0e54a9945ff240fd2fc3f12f917866c934d26a02e"
+    },
+    "proof/B0L0.fixed.json": {
+      "bytes": 57808,
+      "sha256": "ba3fcc1a256a9bffd17bd20678fd99b6ee547dc062f4642e653d6b8aa6f9e87c"
+    },
+    "proof/B0L0.proof.json": {
+      "bytes": 32925234,
+      "sha256": "79df472c6898c5520db3d5833da8c2c3ad643cf3dc186572dc061de60fdae771"
+    },
+    "proof/B0L1.claims.json": {
+      "bytes": 955316,
+      "sha256": "174ee58525c8bbbc7f3881caf9200921925b953299ee480851decb74ae9e945f"
+    },
+    "proof/B0L1.fixed.json": {
+      "bytes": 54736,
+      "sha256": "07d299856655c18683a14a628bad968cf02d3e74d9c20ee8ba9fad6f0b03595d"
+    },
+    "proof/B0L1.proof.json": {
+      "bytes": 30450489,
+      "sha256": "764ddd4552c0650bbe5708b740df6cc5aab6e49840004424f41bbb268715b38c"
+    },
+    "proof/B0L10.claims.json": {
+      "bytes": 954779,
+      "sha256": "b387b01d0ffab4af94797aca72d724c79be02abd40b9d607af2e15cafacef28d"
+    },
+    "proof/B0L10.fixed.json": {
+      "bytes": 54736,
+      "sha256": "91dd5aa7e0e2471d78e50cc70f65b5e9c3c89a1b1a4c755f01a6c75089c8d86e"
+    },
+    "proof/B0L10.proof.json": {
+      "bytes": 29977127,
+      "sha256": "f79a54be86965817725c62981f35a2f5d4b160528965cb1eebdb4695de8195fc"
+    },
+    "proof/B0L11.claims.json": {
+      "bytes": 955472,
+      "sha256": "f23b2eb3e16f98d1e2652e102260999e1a855e5e145c2d2752562c263e5b0f05"
+    },
+    "proof/B0L11.fixed.json": {
+      "bytes": 54736,
+      "sha256": "d38646cb6746d1d685135229f551c5c30ebd6684052c7a40d05193eea7c778e5"
+    },
+    "proof/B0L11.proof.json": {
+      "bytes": 29874511,
+      "sha256": "05042e7311eb310942cf1ec68f2beb1f4e5bec0896c8e4167d3f9de03e117a43"
+    },
+    "proof/B0L12.claims.json": {
+      "bytes": 955112,
+      "sha256": "32299d70835f43de9e840789d93ae3de43b844c581353d67bb7d3384b1db3c1d"
+    },
+    "proof/B0L12.fixed.json": {
+      "bytes": 54736,
+      "sha256": "2bc3bd5e7f3958b4077a63c40a7e33249313814132595530e52caaf9ee79c1c5"
+    },
+    "proof/B0L12.proof.json": {
+      "bytes": 30648673,
+      "sha256": "fbc07127cf93a78745c9344f1323e0cd6cb063dbffff5cadf72debf4e2a45dbb"
+    },
+    "proof/B0L13.claims.json": {
+      "bytes": 955231,
+      "sha256": "df434e08f200a0f668302a93e1e5f3ece7f390011861306391570cf160f9a913"
+    },
+    "proof/B0L13.fixed.json": {
+      "bytes": 54736,
+      "sha256": "19f77eb4191068452ffd05b234510b8a7a43c917885111d2c0ec295b30fd2c31"
+    },
+    "proof/B0L13.proof.json": {
+      "bytes": 29440118,
+      "sha256": "e158958597774afbd1a5dc166a975fad83ad7b8cb7cabd71408c0f35db187ce1"
+    },
+    "proof/B0L14.claims.json": {
+      "bytes": 955424,
+      "sha256": "dd9f1b9162e7628c814170fd4f12d586fdce6bac7fb3efa8b40fd9935a8a033a"
+    },
+    "proof/B0L14.fixed.json": {
+      "bytes": 54736,
+      "sha256": "7cf7facfc54a0ce94f5d56165c8eb9dfd7312e33dc947221282b9c98e7d5ab14"
+    },
+    "proof/B0L14.proof.json": {
+      "bytes": 29649200,
+      "sha256": "5f28a7c90d4fd1aa90a58606a14e534dde6ed1c872b1fff8685cf3de9b2741e0"
+    },
+    "proof/B0L15.claims.json": {
+      "bytes": 954613,
+      "sha256": "9fc40d11899af017d68059871e42eb61ab18e86217bd022289e90eb5efa0331d"
+    },
+    "proof/B0L15.fixed.json": {
+      "bytes": 54736,
+      "sha256": "0b9bb5bd4e641b7736c2ec9cf0bd3b372c22ad0d042e6e64072d9849a696e331"
+    },
+    "proof/B0L15.proof.json": {
+      "bytes": 29146142,
+      "sha256": "3bd6f723c6f46113442a99345597dd11ed0ba5ce7064d0c9b39a1452106cc9e5"
+    },
+    "proof/B0L16.claims.json": {
+      "bytes": 955613,
+      "sha256": "13865e36eda0fa354fc012a0aea234b976b1ccde6c00ca1949063f991c0783bb"
+    },
+    "proof/B0L16.fixed.json": {
+      "bytes": 54736,
+      "sha256": "9393e731d01266805a2953c646e7ace8e87be425ff6763cae10ec1d1b9020239"
+    },
+    "proof/B0L16.proof.json": {
+      "bytes": 29618488,
+      "sha256": "8fddafb05db1ac277a2c556af01080ae8df34f1d4665f32a6e4ccacf114fdaed"
+    },
+    "proof/B0L17.claims.json": {
+      "bytes": 955982,
+      "sha256": "c74eff8cbf8ce61103b592039ba8ef6c65dda07f69ba94ca955a37d1f2eb68ef"
+    },
+    "proof/B0L17.fixed.json": {
+      "bytes": 54736,
+      "sha256": "c75ea9caddc480f9444089a2b72c380a1e4fff29874901752e2b90607d7737c3"
+    },
+    "proof/B0L17.proof.json": {
+      "bytes": 29306423,
+      "sha256": "9da64bd432bd9393248a6afc4dc9aaf4af6a54a0231fd0f7cc23c70898728559"
+    },
+    "proof/B0L18.claims.json": {
+      "bytes": 955670,
+      "sha256": "394d0de0c6d30f801c8a89221634f09be5884af5621bcaba9dc6c3824df0288e"
+    },
+    "proof/B0L18.fixed.json": {
+      "bytes": 54736,
+      "sha256": "5b96ff21bcc36d2d02c260f918bf6b25db1bb14205bc605752a99430d10fe683"
+    },
+    "proof/B0L18.proof.json": {
+      "bytes": 29527708,
+      "sha256": "2a78cf89069e296396a3250225374c86993cc0d3d714dae1f53da29f799c8c58"
+    },
+    "proof/B0L19.claims.json": {
+      "bytes": 955350,
+      "sha256": "9f7e5de19ed9b61faaa8dd7667f08bff4dc7264c2a4a57ab86fdcb35b2c4cf65"
+    },
+    "proof/B0L19.fixed.json": {
+      "bytes": 54736,
+      "sha256": "4af636d54fbc69eee4a583f74f69b58bcdcacb79649429e0edf2393f56baa24b"
+    },
+    "proof/B0L19.proof.json": {
+      "bytes": 28969183,
+      "sha256": "e394654e2025d8b0e927cbd894c6b58b36e357e610a2a2d83e7dcdcf98143361"
+    },
+    "proof/B0L2.claims.json": {
+      "bytes": 954923,
+      "sha256": "77d95906f15fda82c1da823883c771b7b8bece0a21d2df2b221849ef907a5f94"
+    },
+    "proof/B0L2.fixed.json": {
+      "bytes": 54736,
+      "sha256": "4a270c5b60eb57619a974a42280ae979f68dc1894cd85e257dbc5dbaebe3a9af"
+    },
+    "proof/B0L2.proof.json": {
+      "bytes": 29925390,
+      "sha256": "04d5c1dcde48affe484711303ba577e0a9b5f2569d02564644c1f3a433a32205"
+    },
+    "proof/B0L20.claims.json": {
+      "bytes": 955838,
+      "sha256": "96f5ab834d66e28dc7e92d4a264110e06d255f3761a94c7b54f63d1be7212a68"
+    },
+    "proof/B0L20.fixed.json": {
+      "bytes": 54736,
+      "sha256": "de77b0417d18f0ef86b0c0de6ce1ee67621997ea9f8ee889a8b4a2d0f45f1d64"
+    },
+    "proof/B0L20.proof.json": {
+      "bytes": 29866693,
+      "sha256": "4879372bbd1122a6d78d93b217267a926e99775f2713777321268f6b7ff37ab2"
+    },
+    "proof/B0L21.claims.json": {
+      "bytes": 955534,
+      "sha256": "6441c22a9c1d3cae93dba7a147798d7fcefb291ed6283a6998dafe1a45336a8e"
+    },
+    "proof/B0L21.fixed.json": {
+      "bytes": 54735,
+      "sha256": "a97d641a6a8d45368b946b76c4c690ad09e3d99a459901ea3e3ee77cbb612664"
+    },
+    "proof/B0L21.proof.json": {
+      "bytes": 29304198,
+      "sha256": "d3a6ab669827c92c154ae3c8ef26eb99696ccc80d0f535102db39a94a28e7061"
+    },
+    "proof/B0L3.claims.json": {
+      "bytes": 955133,
+      "sha256": "6668f18963ef4ca85eb89c9e57fe2cca127d2d6bffda02db1c3e91cf3c83c311"
+    },
+    "proof/B0L3.fixed.json": {
+      "bytes": 54735,
+      "sha256": "be512048a4ddcea2d086386aac7dc5a82f796f0804f84708aa0cf17c4125ef92"
+    },
+    "proof/B0L3.proof.json": {
+      "bytes": 30745805,
+      "sha256": "5fdce6d4e3076323927fc40a67b12f3a8b34ede356fedc8e386c430999dde768"
+    },
+    "proof/B0L4.claims.json": {
+      "bytes": 955329,
+      "sha256": "6183c77dde810900bb066e58fc25549ae0dfc8161e8ef781382c02088dec6e7f"
+    },
+    "proof/B0L4.fixed.json": {
+      "bytes": 54735,
+      "sha256": "7640b8993a64a7f17eca14f96bc25246963dc453f6f746a55de15d36f735d73b"
+    },
+    "proof/B0L4.proof.json": {
+      "bytes": 29940135,
+      "sha256": "4db1a910c38393ed0e72093e2f3bdb1deb9dc11467e67aa4168e9191de52e49a"
+    },
+    "proof/B0L5.claims.json": {
+      "bytes": 954931,
+      "sha256": "e26ff2c0ea5c70ce2929657442fc33ed49663cb877013c00870d981adc2489b6"
+    },
+    "proof/B0L5.fixed.json": {
+      "bytes": 54735,
+      "sha256": "25d43995c50a461d5a194cbab4d1632bc624405d4f80ccc0e319d8990baf3542"
+    },
+    "proof/B0L5.proof.json": {
+      "bytes": 29624164,
+      "sha256": "1f527b0c66405cba61545f818b0cf5987912220c29b67f93edce766c4998b2d8"
+    },
+    "proof/B0L6.claims.json": {
+      "bytes": 954905,
+      "sha256": "4f425a92ea9e824511cf547595e963d0bef4e22ac00ae48d1df0b8735046bf6a"
+    },
+    "proof/B0L6.fixed.json": {
+      "bytes": 54735,
+      "sha256": "8e308387002cd937e1f32bdad3bad9e087fd1bfd0b8a3f3dab81f5af4d5b2736"
+    },
+    "proof/B0L6.proof.json": {
+      "bytes": 30020890,
+      "sha256": "cccddeb955f79f84568cdd63034442303480551c6c681ba7664d66171542e868"
+    },
+    "proof/B0L7.claims.json": {
+      "bytes": 955322,
+      "sha256": "2fac45708a1871aa29cbdab430a4ac5ab82f79f52271087cccd5f57c609d7c75"
+    },
+    "proof/B0L7.fixed.json": {
+      "bytes": 54735,
+      "sha256": "dff314be92731abd2f4fb4a3bdaf6cf3bbe18842f191bc1d4b44336249723f1f"
+    },
+    "proof/B0L7.proof.json": {
+      "bytes": 29419343,
+      "sha256": "f2a2c923e24824fc34bffbd9396a3f1fb93a7b1c9af0be8c2589df7457d4aaa6"
+    },
+    "proof/B0L8.claims.json": {
+      "bytes": 955384,
+      "sha256": "414f1c71fc055c57e97cdfffdea97a3f4f1674cc7e6f0bd4bfe7330d84b612cc"
+    },
+    "proof/B0L8.fixed.json": {
+      "bytes": 54735,
+      "sha256": "f324f9e772d09f924daa6bfbda83f29d2e5b8d04377025329e361a5f6665196d"
+    },
+    "proof/B0L8.proof.json": {
+      "bytes": 30504259,
+      "sha256": "881efb182a6b78b9617c1843a650087930576cb0923df04bbbd40ac5f98ab16c"
+    },
+    "proof/B0L9.claims.json": {
+      "bytes": 955540,
+      "sha256": "5748da3741848dcf0f3452af2300e4e9839ecc63709ba754852a9850493cae6a"
+    },
+    "proof/B0L9.fixed.json": {
+      "bytes": 54735,
+      "sha256": "2db2ed2d128312b0330a926d776ae519814e93d631d3812348b0bd08da808f7c"
+    },
+    "proof/B0L9.proof.json": {
+      "bytes": 28546311,
+      "sha256": "13beab54247ae8039928da5df37d4f2561721cc11bfa2dc722f2a88c1223d71f"
+    },
+    "proof/head.claims.json": {
+      "bytes": 783192,
+      "sha256": "696db0cc983ee51acdd28475f3ff3b80d7eca1b752427c6012c57a2701c93893"
+    },
+    "proof/head.fixed.json": {
+      "bytes": 149983,
+      "sha256": "208d3e230a07c7010ea94d30bc3b5ffa32baeaa0d82694d4428bade62bc91054"
+    },
+    "proof/head.proof.json": {
+      "bytes": 84124698,
+      "sha256": "79daf885951e082c7f66cd26f75e65dc98c0cca8b79d7de4cc9549716345521b"
+    }
+  },
+  "issue": 198,
+  "kernel_generation": {
+    "compile_jobs": 2,
+    "families": 16,
+    "generated_constraint_kernels": true,
+    "generated_files": {
+      "cudakernels.rs": {
+        "bytes": 9446,
+        "sha256": "468f3a58e54b2fa1310ab7b3944926d4a30889875f5239b9e44f5d70ff627a99"
+      },
+      "evaluate_zk_argmax_eval.cu": {
+        "bytes": 571002,
+        "sha256": "1de8ce7ae74127281958157f8e4935ebdb32deb8ff3c914c7159b6a05c9dc1fa"
+      },
+      "evaluate_zk_argmax_eval.cuh": {
+        "bytes": 786,
+        "sha256": "3c71e419ff679b8e71d9f6fad58625286b51b32d7ae04cb61bc15b384294b6ea"
+      },
+      "evaluate_zk_attn_out_eval.cu": {
+        "bytes": 95286,
+        "sha256": "25e92b6f07f7442d6a382762ef822d9f497dc578b77ca76e6b5926a3a0f89476"
+      },
+      "evaluate_zk_attn_out_eval.cuh": {
+        "bytes": 792,
+        "sha256": "5c126bb7588d326468dccfe9adc9de71fa2892637e4ad12d0a0bea611a4b407d"
+      },
+      "evaluate_zk_chan_eval.cu": {
+        "bytes": 261825,
+        "sha256": "45c7498f72734509433e2d9126dbac81bbc5c838f057ffadaed64389bac867ec"
+      },
+      "evaluate_zk_chan_eval.cuh": {
+        "bytes": 780,
+        "sha256": "cad3441a2a44990802106453e4413eca25838f7d29aec5fa0f7a5c4f4ddb1266"
+      },
+      "evaluate_zk_dequant_eval.cu": {
+        "bytes": 3453858,
+        "sha256": "5e5707bee77f085dbe4a5233ae45765445fd071e0c3410caa01f5ef85de9ac20"
+      },
+      "evaluate_zk_dequant_eval.cuh": {
+        "bytes": 789,
+        "sha256": "fa70937a1ce831e0a4712d32795da185e7ec8d73cfafa5636183696ca6ad23a0"
+      },
+      "evaluate_zk_emb_table_eval.cu": {
+        "bytes": 41743,
+        "sha256": "e70469ddb50e85afa5b0a0407c67b1ce0b0a6d7111fd5b4bd43ef237520bb4a7"
+      },
+      "evaluate_zk_emb_table_eval.cuh": {
+        "bytes": 795,
+        "sha256": "e6c4900395a6e7604f844444c2b722ed8bf9c0fd91cc5c4811272052c78fdaaa"
+      },
+      "evaluate_zk_embed_eval.cu": {
+        "bytes": 228030,
+        "sha256": "8eeb80a4862fd529c9b2846ba2fedda167af7a0f05029b3f2815bd4651233259"
+      },
+      "evaluate_zk_embed_eval.cuh": {
+        "bytes": 783,
+        "sha256": "ffde81837f411a338295af581e6a2ab6d2718262a3aa9d4fe8d5e0f60f29a424"
+      },
+      "evaluate_zk_exp_table_eval.cu": {
+        "bytes": 5137,
+        "sha256": "cd7653b24b94e53dfb68b12d3ead39e1e137650931cf2a86a76d2982a1ba5557"
+      },
+      "evaluate_zk_exp_table_eval.cuh": {
+        "bytes": 795,
+        "sha256": "34951653357258706a7c205134a0438c3ab671c534d0165ce9c5daad27819f28"
+      },
+      "evaluate_zk_freivalds_eval.cu": {
+        "bytes": 383082,
+        "sha256": "ac9ab5f5a547d0390bc75dca839f5b151d006290cb8b36c7654d42419cbce6fc"
+      },
+      "evaluate_zk_freivalds_eval.cuh": {
+        "bytes": 795,
+        "sha256": "19435f7fabe7c7f0c8c881356545162654de64ea0f8a0f253029ed2b972cc2fa"
+      },
+      "evaluate_zk_key_eval.cu": {
+        "bytes": 415256,
+        "sha256": "c0c359f687b18ec8fd5e7d569a043bb01b0edc1a53226d7df8f1588410f0de04"
+      },
+      "evaluate_zk_key_eval.cuh": {
+        "bytes": 777,
+        "sha256": "609886daf4cdbbf584401dcad3360cbd62b77efbdd4b0c24f1970211177f7dab"
+      },
+      "evaluate_zk_link_eval.cu": {
+        "bytes": 6044,
+        "sha256": "96c91dce86c0d5f79d16e3e89f98cd5a9f4d85fe16749307df2c65f755d6807e"
+      },
+      "evaluate_zk_link_eval.cuh": {
+        "bytes": 780,
+        "sha256": "6169ab94e2253424a3c0d542b40e8f56dea646da4afd63b818895765f28f8194"
+      },
+      "evaluate_zk_quant_eval.cu": {
+        "bytes": 284898,
+        "sha256": "73990fc1782ad2aadf5b95f07f53eb2ee88304a59396c3f51e06465172095c85"
+      },
+      "evaluate_zk_quant_eval.cuh": {
+        "bytes": 783,
+        "sha256": "37c6c4a3c780516f217970d329e06b669e984c0b78fc790a4a3690cbc5d5a9bf"
+      },
+      "evaluate_zk_requant_eval.cu": {
+        "bytes": 2006303,
+        "sha256": "fa958171dbf30d498a37f1da0e511bdd6dbe8d829a19b04fa3f55f8863b67c09"
+      },
+      "evaluate_zk_requant_eval.cuh": {
+        "bytes": 789,
+        "sha256": "50159fa1dcda46c836747f44a09cf6f860baa144ea2a80db67f34a51152e7be8"
+      },
+      "evaluate_zk_residual_stream_eval.cu": {
+        "bytes": 1980387,
+        "sha256": "31d3ba9904c11cc57545c854cab50fb893917311a3b68426eacbc89346fd9078"
+      },
+      "evaluate_zk_residual_stream_eval.cuh": {
+        "bytes": 813,
+        "sha256": "4643f535dce9dcb7095120d4ee7f0be308d32349a301413dfda0b2dae7a1faf9"
+      },
+      "evaluate_zk_residual_stream_table_eval.cu": {
+        "bytes": 10657,
+        "sha256": "0c44616c09c7dc75b9700009938d166d6ed1899c142b9ce31ca7b35c74d2b132"
+      },
+      "evaluate_zk_residual_stream_table_eval.cuh": {
+        "bytes": 831,
+        "sha256": "c6895b5ab4f6b6396ed0feb232ed4bbbd24aa53f912ce3b5b2958b8b5e28ee10"
+      },
+      "evaluate_zk_row_eval.cu": {
+        "bytes": 18624,
+        "sha256": "7302a3a6b8d413db2482839752c4642c5b305aae2c8b1ca320f515ae906b39e8"
+      },
+      "evaluate_zk_row_eval.cuh": {
+        "bytes": 777,
+        "sha256": "7cb34ba2f52de12eae5d8b1eb992291825a70b1f64075309d33c58ce1da35a74"
+      },
+      "evaluate_zk_table_eval.cu": {
+        "bytes": 15104,
+        "sha256": "872274e20b3178b05cfd0af19789b5c10bb31bfa2b26773f2cd158aecd460248"
+      },
+      "evaluate_zk_table_eval.cuh": {
+        "bytes": 783,
+        "sha256": "a60b8b2110b9030e404d3bc0234a4970cd8b7698c0f48e97fba8f01096443c21"
+      },
+      "manifest.json": {
+        "bytes": 39602,
+        "sha256": "0fff1563807168a9d4e26468d8cfc5e52e90d7c5c1f34641057391c9c425db52"
+      },
+      "shapes.json": {
+        "bytes": 6401557,
+        "sha256": "7e00bb0efbce7a34c8b1d9d592dea243b474e3ce7fe5f1d7f2184856d3c8ccb5"
+      },
+      "zk_ops.cuh": {
+        "bytes": 2547,
+        "sha256": "6eceba015cd813f7f25c2fc754380c80fed0adf0eb7bbe2c106b57a5d276d3f6"
+      }
+    },
+    "generated_witness_kernels": false,
+    "kernel_count": 77,
+    "modified_source_files": {
+      ".source-commit": {
+        "bytes": 47,
+        "sha256": "dd39057b62a11f96569a3e0bdd6d67b0abb36beb5d799e7b7256c7c9e954d892"
+      },
+      "nitroo/crates/constraint-framework/src/prover/component_prover.rs": {
+        "bytes": 27083,
+        "sha256": "9431b2e5e0ea481e27ff552108e47c93befe8c1c5223fa28a19b3dabc0bce90a"
+      },
+      "nitroo/crates/stwo/build.rs": {
+        "bytes": 620,
+        "sha256": "911badb553aa015493de298f6634292e7e2730649af0ab80915b3dc2e67e04af"
+      },
+      "nitroo/crates/stwo/src/stwo_cuda/cuda/CMakeLists.txt": {
+        "bytes": 12767,
+        "sha256": "ab8deb3ed12e597e5c6770a8ceb9e74d96a48168d0974708889a376320f9bba7"
+      },
+      "nitroo/crates/stwo/src/stwo_cuda/cuda/evaluate_constraints.cu": {
+        "bytes": 25797,
+        "sha256": "bd6e27126c3929ed35b21c73b9e4f707b368f72723380cb951a9dce9cb483129"
+      },
+      "nitroo/crates/stwo/src/stwo_cuda/cuda/evaluate_zk_argmax_eval.cu": {
+        "bytes": 571002,
+        "sha256": "1de8ce7ae74127281958157f8e4935ebdb32deb8ff3c914c7159b6a05c9dc1fa"
+      },
+      "nitroo/crates/stwo/src/stwo_cuda/cuda/evaluate_zk_argmax_eval.cuh": {
+        "bytes": 786,
+        "sha256": "3c71e419ff679b8e71d9f6fad58625286b51b32d7ae04cb61bc15b384294b6ea"
+      },
+      "nitroo/crates/stwo/src/stwo_cuda/cuda/evaluate_zk_attn_out_eval.cu": {
+        "bytes": 95286,
+        "sha256": "25e92b6f07f7442d6a382762ef822d9f497dc578b77ca76e6b5926a3a0f89476"
+      },
+      "nitroo/crates/stwo/src/stwo_cuda/cuda/evaluate_zk_attn_out_eval.cuh": {
+        "bytes": 792,
+        "sha256": "5c126bb7588d326468dccfe9adc9de71fa2892637e4ad12d0a0bea611a4b407d"
+      },
+      "nitroo/crates/stwo/src/stwo_cuda/cuda/evaluate_zk_chan_eval.cu": {
+        "bytes": 261825,
+        "sha256": "45c7498f72734509433e2d9126dbac81bbc5c838f057ffadaed64389bac867ec"
+      },
+      "nitroo/crates/stwo/src/stwo_cuda/cuda/evaluate_zk_chan_eval.cuh": {
+        "bytes": 780,
+        "sha256": "cad3441a2a44990802106453e4413eca25838f7d29aec5fa0f7a5c4f4ddb1266"
+      },
+      "nitroo/crates/stwo/src/stwo_cuda/cuda/evaluate_zk_dequant_eval.cu": {
+        "bytes": 3453858,
+        "sha256": "5e5707bee77f085dbe4a5233ae45765445fd071e0c3410caa01f5ef85de9ac20"
+      },
+      "nitroo/crates/stwo/src/stwo_cuda/cuda/evaluate_zk_dequant_eval.cuh": {
+        "bytes": 789,
+        "sha256": "fa70937a1ce831e0a4712d32795da185e7ec8d73cfafa5636183696ca6ad23a0"
+      },
+      "nitroo/crates/stwo/src/stwo_cuda/cuda/evaluate_zk_emb_table_eval.cu": {
+        "bytes": 41743,
+        "sha256": "e70469ddb50e85afa5b0a0407c67b1ce0b0a6d7111fd5b4bd43ef237520bb4a7"
+      },
+      "nitroo/crates/stwo/src/stwo_cuda/cuda/evaluate_zk_emb_table_eval.cuh": {
+        "bytes": 795,
+        "sha256": "e6c4900395a6e7604f844444c2b722ed8bf9c0fd91cc5c4811272052c78fdaaa"
+      },
+      "nitroo/crates/stwo/src/stwo_cuda/cuda/evaluate_zk_embed_eval.cu": {
+        "bytes": 228030,
+        "sha256": "8eeb80a4862fd529c9b2846ba2fedda167af7a0f05029b3f2815bd4651233259"
+      },
+      "nitroo/crates/stwo/src/stwo_cuda/cuda/evaluate_zk_embed_eval.cuh": {
+        "bytes": 783,
+        "sha256": "ffde81837f411a338295af581e6a2ab6d2718262a3aa9d4fe8d5e0f60f29a424"
+      },
+      "nitroo/crates/stwo/src/stwo_cuda/cuda/evaluate_zk_exp_table_eval.cu": {
+        "bytes": 5137,
+        "sha256": "cd7653b24b94e53dfb68b12d3ead39e1e137650931cf2a86a76d2982a1ba5557"
+      },
+      "nitroo/crates/stwo/src/stwo_cuda/cuda/evaluate_zk_exp_table_eval.cuh": {
+        "bytes": 795,
+        "sha256": "34951653357258706a7c205134a0438c3ab671c534d0165ce9c5daad27819f28"
+      },
+      "nitroo/crates/stwo/src/stwo_cuda/cuda/evaluate_zk_freivalds_eval.cu": {
+        "bytes": 383082,
+        "sha256": "ac9ab5f5a547d0390bc75dca839f5b151d006290cb8b36c7654d42419cbce6fc"
+      },
+      "nitroo/crates/stwo/src/stwo_cuda/cuda/evaluate_zk_freivalds_eval.cuh": {
+        "bytes": 795,
+        "sha256": "19435f7fabe7c7f0c8c881356545162654de64ea0f8a0f253029ed2b972cc2fa"
+      },
+      "nitroo/crates/stwo/src/stwo_cuda/cuda/evaluate_zk_key_eval.cu": {
+        "bytes": 415256,
+        "sha256": "c0c359f687b18ec8fd5e7d569a043bb01b0edc1a53226d7df8f1588410f0de04"
+      },
+      "nitroo/crates/stwo/src/stwo_cuda/cuda/evaluate_zk_key_eval.cuh": {
+        "bytes": 777,
+        "sha256": "609886daf4cdbbf584401dcad3360cbd62b77efbdd4b0c24f1970211177f7dab"
+      },
+      "nitroo/crates/stwo/src/stwo_cuda/cuda/evaluate_zk_link_eval.cu": {
+        "bytes": 6044,
+        "sha256": "96c91dce86c0d5f79d16e3e89f98cd5a9f4d85fe16749307df2c65f755d6807e"
+      },
+      "nitroo/crates/stwo/src/stwo_cuda/cuda/evaluate_zk_link_eval.cuh": {
+        "bytes": 780,
+        "sha256": "6169ab94e2253424a3c0d542b40e8f56dea646da4afd63b818895765f28f8194"
+      },
+      "nitroo/crates/stwo/src/stwo_cuda/cuda/evaluate_zk_quant_eval.cu": {
+        "bytes": 284898,
+        "sha256": "73990fc1782ad2aadf5b95f07f53eb2ee88304a59396c3f51e06465172095c85"
+      },
+      "nitroo/crates/stwo/src/stwo_cuda/cuda/evaluate_zk_quant_eval.cuh": {
+        "bytes": 783,
+        "sha256": "37c6c4a3c780516f217970d329e06b669e984c0b78fc790a4a3690cbc5d5a9bf"
+      },
+      "nitroo/crates/stwo/src/stwo_cuda/cuda/evaluate_zk_requant_eval.cu": {
+        "bytes": 2006303,
+        "sha256": "fa958171dbf30d498a37f1da0e511bdd6dbe8d829a19b04fa3f55f8863b67c09"
+      },
+      "nitroo/crates/stwo/src/stwo_cuda/cuda/evaluate_zk_requant_eval.cuh": {
+        "bytes": 789,
+        "sha256": "50159fa1dcda46c836747f44a09cf6f860baa144ea2a80db67f34a51152e7be8"
+      },
+      "nitroo/crates/stwo/src/stwo_cuda/cuda/evaluate_zk_residual_stream_eval.cu": {
+        "bytes": 1980387,
+        "sha256": "31d3ba9904c11cc57545c854cab50fb893917311a3b68426eacbc89346fd9078"
+      },
+      "nitroo/crates/stwo/src/stwo_cuda/cuda/evaluate_zk_residual_stream_eval.cuh": {
+        "bytes": 813,
+        "sha256": "4643f535dce9dcb7095120d4ee7f0be308d32349a301413dfda0b2dae7a1faf9"
+      },
+      "nitroo/crates/stwo/src/stwo_cuda/cuda/evaluate_zk_residual_stream_table_eval.cu": {
+        "bytes": 10657,
+        "sha256": "0c44616c09c7dc75b9700009938d166d6ed1899c142b9ce31ca7b35c74d2b132"
+      },
+      "nitroo/crates/stwo/src/stwo_cuda/cuda/evaluate_zk_residual_stream_table_eval.cuh": {
+        "bytes": 831,
+        "sha256": "c6895b5ab4f6b6396ed0feb232ed4bbbd24aa53f912ce3b5b2958b8b5e28ee10"
+      },
+      "nitroo/crates/stwo/src/stwo_cuda/cuda/evaluate_zk_row_eval.cu": {
+        "bytes": 18624,
+        "sha256": "7302a3a6b8d413db2482839752c4642c5b305aae2c8b1ca320f515ae906b39e8"
+      },
+      "nitroo/crates/stwo/src/stwo_cuda/cuda/evaluate_zk_row_eval.cuh": {
+        "bytes": 777,
+        "sha256": "7cb34ba2f52de12eae5d8b1eb992291825a70b1f64075309d33c58ce1da35a74"
+      },
+      "nitroo/crates/stwo/src/stwo_cuda/cuda/evaluate_zk_table_eval.cu": {
+        "bytes": 15104,
+        "sha256": "872274e20b3178b05cfd0af19789b5c10bb31bfa2b26773f2cd158aecd460248"
+      },
+      "nitroo/crates/stwo/src/stwo_cuda/cuda/evaluate_zk_table_eval.cuh": {
+        "bytes": 783,
+        "sha256": "a60b8b2110b9030e404d3bc0234a4970cd8b7698c0f48e97fba8f01096443c21"
+      },
+      "nitroo/crates/stwo/src/stwo_cuda/cuda/zk_ops.cuh": {
+        "bytes": 2547,
+        "sha256": "6eceba015cd813f7f25c2fc754380c80fed0adf0eb7bbe2c106b57a5d276d3f6"
+      },
+      "prover/src/cudakernels.rs": {
+        "bytes": 9446,
+        "sha256": "468f3a58e54b2fa1310ab7b3944926d4a30889875f5239b9e44f5d70ff627a99"
+      }
+    },
+    "parameters": {
+      "params/B0L0.fixed.json": {
+        "bytes": 2096,
+        "sha256": "195678dd3fb91c85fae6460da0c68426ce288be8a585bcc5c511363abe26d950"
+      },
+      "params/B0L1.fixed.json": {
+        "bytes": 2044,
+        "sha256": "1bc4437777fc192ab639b437e9e57ccd4ce202f9af381119eb3b55281c53f0b1"
+      },
+      "params/B0L10.fixed.json": {
+        "bytes": 2043,
+        "sha256": "957bf5d9cef82de1b9fe09f0d6c934f49435c4fad3a002876874a37e1855ede1"
+      },
+      "params/B0L11.fixed.json": {
+        "bytes": 2043,
+        "sha256": "9ec7179861f301f994505753c5fbc0bb24fd1a68258844c541535cceffbf0738"
+      },
+      "params/B0L12.fixed.json": {
+        "bytes": 2043,
+        "sha256": "7dfbfb61a0d504d15de5ed1ef54fb674bf52b26c43467acb28afa8f906da00dc"
+      },
+      "params/B0L13.fixed.json": {
+        "bytes": 2043,
+        "sha256": "9ec7179861f301f994505753c5fbc0bb24fd1a68258844c541535cceffbf0738"
+      },
+      "params/B0L14.fixed.json": {
+        "bytes": 2043,
+        "sha256": "1dfece1787680c5a231744a86b9892030f73fda9ec0cf50f58011440231a4a7e"
+      },
+      "params/B0L15.fixed.json": {
+        "bytes": 2043,
+        "sha256": "5a606d45d8948a84c76d2cd4b5e2d0549873792ab18a2bd6e3bf676cd96e7baf"
+      },
+      "params/B0L16.fixed.json": {
+        "bytes": 2043,
+        "sha256": "193ae51c400ae64c7aea918ccf98a28cb38a4b09a6d61525d23a35650214dfdf"
+      },
+      "params/B0L17.fixed.json": {
+        "bytes": 2043,
+        "sha256": "11b6e94f8ad5b8a34539ab4b19eac2593cc5f7f069b147fa7f051c5bc270fe7e"
+      },
+      "params/B0L18.fixed.json": {
+        "bytes": 2043,
+        "sha256": "726967e3a0f9ad93ffb69a808fe052ac3859cd5feb0372f13cb25465dd9885ba"
+      },
+      "params/B0L19.fixed.json": {
+        "bytes": 2043,
+        "sha256": "a39fc0d6e797577bfe981630b805646e80ee0baa43ab3f34f7f45e5661b822d4"
+      },
+      "params/B0L2.fixed.json": {
+        "bytes": 2044,
+        "sha256": "692834a8dbe82dc6ba75d5756f75d7444f46f7e6ddae27b70f0f0e69e6f1ea8b"
+      },
+      "params/B0L20.fixed.json": {
+        "bytes": 2043,
+        "sha256": "11b6e94f8ad5b8a34539ab4b19eac2593cc5f7f069b147fa7f051c5bc270fe7e"
+      },
+      "params/B0L21.fixed.json": {
+        "bytes": 2042,
+        "sha256": "e4e92e80bdf579752b11f4724552c298db3c33c59d1774fdec893fa9496f34a5"
+      },
+      "params/B0L3.fixed.json": {
+        "bytes": 2043,
+        "sha256": "ededb9d47a975b5f3037b6f8d82d3e5ad7cd2d304e38ebb29ea6dc25adf8857e"
+      },
+      "params/B0L4.fixed.json": {
+        "bytes": 2043,
+        "sha256": "56a9663ab6a4ee768f1783b92b78f550b28e6263a76939e227d2853a5600f7f5"
+      },
+      "params/B0L5.fixed.json": {
+        "bytes": 2043,
+        "sha256": "62cbadb5f348ce1e353bbd9e13507ddee73b764ab35308d601e1aa98a15df81e"
+      },
+      "params/B0L6.fixed.json": {
+        "bytes": 2043,
+        "sha256": "434c5d6f63377923760a8c9784bd23450e5138d21f139cc9b60771538fd7b417"
+      },
+      "params/B0L7.fixed.json": {
+        "bytes": 2043,
+        "sha256": "2a717e13f35a6cd7fbb6cfb7fca0a49a5d4a704f1c5ef1668d7c09ebf77e8669"
+      },
+      "params/B0L8.fixed.json": {
+        "bytes": 2043,
+        "sha256": "5b99e51715c14b220a8f47dfb9dde7663dff8d9f4dcadf063665d5ec0c622861"
+      },
+      "params/B0L9.fixed.json": {
+        "bytes": 2043,
+        "sha256": "7dfbfb61a0d504d15de5ed1ef54fb674bf52b26c43467acb28afa8f906da00dc"
+      },
+      "params/head.fixed.json": {
+        "bytes": 2111,
+        "sha256": "3bdc0490f97e54fa165a33b05c39873e5623d5dc966fa08185b4a2c8039e3fd8"
+      }
+    },
+    "patch_sha256": "14479c354b930604c0e971b0decfd9d9a24d2d74b79725331a762a1dabef0b31",
+    "schema_id": "hallmark.sash-generated-constraints/1",
+    "source_commit": "eb95bfa887299d1637550228d42086c27cbb2b3b",
+    "source_dirty": true
+  },
+  "license": "Pinned SASH source and its lock from the reference case. Pinned public TinyLlama Apache-2.0 weights and tokenizer. No model or tokenizer redistribution.",
+  "matched_numeric_or_id_files": 1893,
+  "matched_segments": 23,
+  "matching_inventory_subset_sha256": "0441db1078c498066acc1a3bab75755423c31078b0f99b047206b55c60c07ea5",
+  "model": {
+    "files": {
+      "README.md": {
+        "bytes": 3196,
+        "sha256": "6f620f661ce3f8425b49301b64a642aa7451ce9fbd3b8115e899de59147121c8"
+      },
+      "config.json": {
+        "bytes": 608,
+        "sha256": "486bedda3a6988332e60d9638a09ca4b260d34ebcf1b19e22cf3b140b63d8fe9"
+      },
+      "generation_config.json": {
+        "bytes": 124,
+        "sha256": "18046d04f5bd8b4998095ecabdd17a1bf0053d9acdccead4a05be4a3575f3c5c"
+      },
+      "model.safetensors": {
+        "bytes": 2200119864,
+        "sha256": "6e6001da2106d4757498752a021df6c2bdc332c650aae4bae6b0c004dcf14933"
+      },
+      "special_tokens_map.json": {
+        "bytes": 551,
+        "sha256": "82d96d7a9e6ced037f12394b7ea6a5b02e6ca87e0d11edaa8d60d9be857ce7db"
+      },
+      "tokenizer.json": {
+        "bytes": 1842767,
+        "sha256": "bcd04f0eadf90287bd26e1a183ac487d8a141b09b06aecb7725bbdd343640f2e"
+      },
+      "tokenizer.model": {
+        "bytes": 499723,
+        "sha256": "9e556afd44213b6bd1be2b850ebbbd98f5481437a8021afaf58ee7fb1818d347"
+      },
+      "tokenizer_config.json": {
+        "bytes": 1289,
+        "sha256": "7b41ba7d0eb91e77914ca3dafde559ea3e19878769b7e68409e89bed5222e77a"
+      }
+    },
+    "id": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+    "licence": "Apache-2.0",
+    "revision": "fe8a4ea1ffedaf415f4da2f062534de366a451e6"
+  },
+  "numeric_comparison": "Full SHA-256 and byte count against the Mac and earlier failed preparation. Covers 1889 witness arrays plus IDs and ranges. Excludes the plan and 23 metadata files.",
+  "preparation_sha256": "8728028124a2941c64366e1b691ba0a8f71eb33fc669306baf1b2bf3820e56d5",
+  "proof_archive_bytes": 356988912,
+  "proof_archive_sha256": "6de7d34c704a7385541b866a5d18e4e0a1ea2a3e5d997a7f278a914e256ad79c",
+  "protocol": {
+    "inputs": {
+      "benchmark.json": "8dd315e99a60d6c8d23ddde98e47601d7f2ee1860ea946683d3391168934f9aa",
+      "benchmark.py": "2065e9198060ef7bfe7ab41d3b438924761cd0ebb853991a542a0ca4423adab7",
+      "check_response.py": "61f96f4f4a051ab29a0516535fd219bb5e27dd022bc0c8c99b21d8c6d9f38ee6",
+      "expected-roots.json": "93020c937a12233b36379494a6c3db75159bde149c44648ba18a7c0febc75a66",
+      "expected.json": "7ceeb39cb90f704cdb315a9361e517e071771c88f52684fb620aed802ba79f68",
+      "inputs.tar.gz": "1b0528141811b1aca6870fc87d2e338e45d67c6c0abca830bdea963f3151396b",
+      "inventory.json": "1333244260877b8099d31845d0c723f3f8e48e17a47394468820fb62aab7e565",
+      "kernel-build.json": "1cb91d4e2cd9cd8d3e0dc7ba36e151afaaf0ce919490908241d880357e833af8",
+      "relation.py": "c1639a52c57563a09860872f1bc0327402b2b874dc59f141542243190d84d5e6",
+      "response-case.json": "370d9704f36bf9c7d7ee4c2b47dd815e50f29c8b85a96f2e51626a9c491956e2",
+      "zk-prover-cuda": "a92072c6149905931216655ddecaa7950eba4c4e070cd5c1997ac8df6e3db775",
+      "zk-prover-simd": "c4895be9508fe6a2f0cd77217becf69a08f6d453060fe42fb2fed42ceced3bd8"
+    },
+    "max_single_file_bytes": 2147483648,
+    "threads": 4
+  },
+  "purpose": "New public user-role training instruction at two enrolled offsets. Prove without reusing the reference proof or changing its enrolled arithmetic. Compare the CPU and CUDA proof grids.",
+  "qualified_backend": false,
+  "raw_sha256": {
+    "commands.json": "c9aa2470580e9c36c23c7693417111cd5e544b496f4ec361a98237f1a35f55d3",
+    "cuda-0-inventory.json": "7d8026d74c3ddfa3742a60a3a5d97d26cf7a9ee1f65e85338321df835e55e089",
+    "cuda-build.time": "73c3843eead8275689f4e8bc3623c9781dc0900602866ef807281227c27e358f",
+    "device.txt": "dfb01fd789e4ab824426597045a89b94576f744ff39925900f47e2346c8fb29d",
+    "generation.json": "02e091e73f6ecfaa0c49d1e7520add60f3f217b7d4b1508156a0a3f73593c0ae",
+    "gpu.csv": "d4cfb4e20966c0443423bc1b084f410287137697776fa422fc27afe8bc5afea3",
+    "host": "3eca08b032300579581cc4ae10562764d9fe8e2aca151bc9290811b0c537228a",
+    "inventory.json": "1333244260877b8099d31845d0c723f3f8e48e17a47394468820fb62aab7e565",
+    "kernel-build.json": "1cb91d4e2cd9cd8d3e0dc7ba36e151afaaf0ce919490908241d880357e833af8",
+    "kernel-generation.json": "d242c9a45b74afb5cdb90918290e51baf5cf122ce046568ce8ba2bc5728acd1c",
+    "protocol.json": "a29f73fdda800e6796847eca96059711a3e93b27565365fa3383711a7bde7141",
+    "result.json": "727da96a66ec2a1a4702123771df1d0fb42a5a989b924dd3b258c0c807cf23d2",
+    "roots.json": "367760b10f7ddcc3e281f4217636c0ad44e475e219456224c090fd6223b1806c",
+    "run.status": "78737bcc31d020fbe8f52b4fc728ef0c6167d902cb483044c8258aa43efffce0",
+    "simd-0-inventory.json": "7d8026d74c3ddfa3742a60a3a5d97d26cf7a9ee1f65e85338321df835e55e089",
+    "simd-build.time": "aceb777bb8aa32dcd2f0c0bf5648d24977ad4ba117fe5bca08d488ba86052e9e",
+    "source-revision": "632ac917e0c786256ffff4724ee6b23d6e55685513abb2880ff3d3b45936a790",
+    "versions": "ab7a9ccaf13ace8f0f06d3e5d2cc8b77453e2d2432973e1b9b11c604103b069d",
+    "witness-commands.json": "cfd5e502143e2573eb175fc0627e45e21c7f6f7087116a72c6681f9f513dcca5",
+    "witness.time": "31be984d80236702fe25f575e2a8d42ba2028a92246f9a4aaafdea5ad43636fd"
+  },
+  "reference_inventory_sha256": "a2b002f91ad30daba79e999780ab51d8fb7d46af20f947843ad64992d2880cd2",
+  "result": {
+    "cache_policy": "fresh processes; shared OS cache; order alternates by repetition",
+    "cpu_constraint_fallback_allowed": false,
+    "full_response_proof_only_worker_verified": false,
+    "generated_kernels": true,
+    "generated_witness_kernels": false,
+    "kernel_build_sha256": "1cb91d4e2cd9cd8d3e0dc7ba36e151afaaf0ce919490908241d880357e833af8",
+    "memory_control": "sampled Linux VmHWM, not RLIMIT_AS; GPU sampled at 500 ms",
+    "passed": true,
+    "profile": "cuda-native-sm90-generated-constraints",
+    "proof_bytes_equal": true,
+    "repetitions": 1,
+    "results": [
+      {
+        "backend": "simd",
+        "commands_seconds": 679.5814103540179,
+        "gpu_peak_memory_mib": 0,
+        "gpu_peak_utilization": 0,
+        "iteration": 0,
+        "prove_seconds": 553.41407593,
+        "sampled_peak_rss_bytes": 102785396736,
+        "serialized_proof_bytes": 741555182,
+        "verify_seconds": 79.09466260499903
+      },
+      {
+        "backend": "cuda",
+        "commands_seconds": 136.54384176096937,
+        "gpu_peak_memory_mib": 69297,
+        "gpu_peak_utilization": 100,
+        "iteration": 0,
+        "prove_seconds": 51.92491175399999,
+        "sampled_peak_rss_bytes": 8083705856,
+        "serialized_proof_bytes": 741555182,
+        "verify_seconds": 77.59560289100045
+      }
+    ],
+    "same_host": true,
+    "seconds": 1115.5680472710083
+  },
+  "root_and_fixture_commands": [
+    {
+      "exit_code": 0,
+      "failure": null,
+      "gpu_peak_memory_mib": 0,
+      "gpu_peak_utilization": 0,
+      "name": "smoke-simd",
+      "sampled_peak_rss_bytes": 5297319936,
+      "seconds": 8.518412024990539
+    },
+    {
+      "exit_code": 0,
+      "failure": null,
+      "gpu_peak_memory_mib": 5337,
+      "gpu_peak_utilization": 81,
+      "name": "smoke-cuda",
+      "sampled_peak_rss_bytes": 965328896,
+      "seconds": 1.7595225089899031
+    },
+    {
+      "exit_code": 0,
+      "failure": null,
+      "gpu_peak_memory_mib": 0,
+      "gpu_peak_utilization": 0,
+      "name": "roots",
+      "sampled_peak_rss_bytes": 10121216,
+      "seconds": 107.37573331300518
+    }
+  ],
+  "schema_id": "hallmark/sash-pause-pair/1",
+  "shapes_sha256": "952583ed5bd202319a6f0514ff59508bfbc278e25a5685f0289cb798317e266e",
+  "source": {
+    "bytes": 2687784,
+    "revision": "eb95bfa887299d1637550228d42086c27cbb2b3b",
+    "sha256": "98f3fbdcb2359898804ce06752db29afd046452704dcc5722c6bf18801827abe",
+    "url": "https://codeload.github.com/sg-ai-safety-hub/zk-inference-prover/tar.gz/eb95bfa887299d1637550228d42086c27cbb2b3b"
+  },
+  "stage_manifest_sha256": "77d78a80ca675a4a041d0c27c7f117625ca0d283a3fd273d2bdf5a92e2280619",
+  "staged": {
+    "Makefile": "4ca87cad81454d6386061dfc83c6a65b3ffcde86803f5404f90fa05104411b03",
+    "attn-ranges.json": "000b9347aac7889340f952b15457f6a7357001ce432add95e0ba920f6d3e04fc",
+    "benchmark.py": "2065e9198060ef7bfe7ab41d3b438924761cd0ebb853991a542a0ca4423adab7",
+    "generate.py": "e3db66607ed34821b8d6b223091dfacd0e7e091e631e3cc6621faa9c2a6e787d",
+    "kernel-params-inventory.json": "ac71fa34358bcbd2fe65511211dc13b4524a9fa7bc6710296d8c30545bd02f06",
+    "kernel-params.tar.gz": "0379bd5e77506a78a3efde1184de82ce0e3f6a4fd5db3b3168180c881909f811",
+    "research/probes/flashprove/slurm/cuda13-linux.lock": "63151f63b69c9e1bebddb88b401005e4f5821a45beb7ad412667803a820bed87",
+    "research/probes/sash/check_exact_gemm.py": "36c350dd6c128254d68656c61b1fb22ee06f4474682993747f88b7eeda92189a",
+    "research/probes/sash/check_response.py": "61f96f4f4a051ab29a0516535fd219bb5e27dd022bc0c8c99b21d8c6d9f38ee6",
+    "research/probes/sash/exact-gemm.patch": "fee63bfa895089e063fab5b7a03f98e3d443def158fa9b9ab4131450295da97e",
+    "research/probes/sash/kernel-guard.patch": "14479c354b930604c0e971b0decfd9d9a24d2d74b79725331a762a1dabef0b31",
+    "research/probes/sash/prepare_native.py": "178c3af149e765add8387dad826fe2fbfde19c4e8604a8f9150e828dab187855",
+    "research/probes/sash/prove_response.py": "c1639a52c57563a09860872f1bc0327402b2b874dc59f141542243190d84d5e6",
+    "research/probes/sash/response-case.json": "370d9704f36bf9c7d7ee4c2b47dd815e50f29c8b85a96f2e51626a9c491956e2",
+    "research/probes/sash/response-plan.txt": "101c37b633baa8fbf400dcf6147cb7c9b36f164f22cbae2fa14df82973a16e7e",
+    "research/probes/sash/slurm/inputs.py": "ed9ed90853c1600dd4ece14c3934d4a4870ca2322c047267d3f1dd7bd9841b12",
+    "research/probes/sash/slurm/run.sh": "9fe63204aaad4eaa4f5cc58eee7fcd1e80888f7fb5ee49701171fd9f52993a28",
+    "research/probes/sash/slurm/tools.lock": "feb000424828aac3783992020406797f5df3e9c5c2f928156f04f29ee2dcfd9e",
+    "scripts/run_e2e.py": "603c385aa1fffbc6581aeec23f58db7b696cde2e971c121e47cc3b483289ad7d",
+    "scripts/run_llm_e2e.py": "6f16eebb4a65b70a85ecd0ea1a51a2856b4d5f8217f5a4ab9b7d8754d8f292c9"
+  },
+  "timers": "GNU time -v for build and native witness commands, Python child times and Rust segment timers for proving. Interaction inside prove. Host VmHWM and device peaks sampled per command. Linux grid checks do not replace fresh Mac caller verification. All paths checked by local controller.",
+  "versions": [
+    "nvcc: NVIDIA (R) Cuda compiler driver",
+    "Copyright (c) 2005-2026 NVIDIA Corporation",
+    "Built on Fri_May_08_10:53:34_AM_PDT_2026",
+    "Cuda compilation tools, release 13.2, V13.2.86",
+    "Build cuda_13.2.r13.2/compiler.37953736_0",
+    "cmake version 3.31.6",
+    "",
+    "CMake suite maintained and supported by Kitware (kitware.com/cmake).",
+    "rustc 1.90.0-nightly (e9182f195 2025-07-13)",
+    "cargo 1.90.0-nightly (eabb4cd92 2025-07-09)",
+    "g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+    "Copyright (C) 2025 Free Software Foundation, Inc.",
+    "This is free software; see the source for copying conditions.  There is NO",
+    "warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.",
+    "",
+    "uv 0.9.18"
+  ],
+  "warnings": [
+    "The upstream build emits warnings, including arrays by value at Rust FFI boundaries. Matched outputs on this case provide no general ABI or soundness assurance."
+  ],
+  "witness_commands": [
+    {
+      "exit_code": 0,
+      "name": "layer0",
+      "seconds": 11.137998040998355
+    },
+    {
+      "exit_code": 0,
+      "name": "layers",
+      "seconds": 13.392685029000859
+    },
+    {
+      "exit_code": 0,
+      "name": "head",
+      "seconds": 11.18792251200648
+    }
+  ],
+  "witness_members": 1917
+}

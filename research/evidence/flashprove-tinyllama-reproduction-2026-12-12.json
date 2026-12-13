@@ -1,0 +1,736 @@
+{
+  "authority_sha256": "6edcbaea93336d306ef2f220241893f4e2f2fcf5eae11ceaa9449ceb0a0e73e7",
+  "authorization": "Public research only. Mac and existing Slurm allocation, no paid jobs. Approval to verify existing numeric inputs. Raw calibration data excluded.",
+  "build_archive_sha256": "cb861fcbb75b5022d6c020c45401937c0f62c802bbe199cba1c0438ae9c02c69",
+  "cap_usd": 0,
+  "charged_usd": 0,
+  "cluster": {
+    "commitment_id": "5ffd1aa39d64f2211de266442dd69b851b0b1e611a19dbbb6b5f2acf4d0406bd",
+    "costs": {
+      "cp_commit": {
+        "elapsed_seconds": 30.44,
+        "peak_host_rss_bytes": 3966849024
+      },
+      "cp_prove.1": {
+        "elapsed_seconds": 7.86,
+        "peak_host_rss_bytes": 3633762304
+      },
+      "cp_verify.1": {
+        "elapsed_seconds": 11.17,
+        "peak_host_rss_bytes": 2632912896
+      }
+    },
+    "device_mib_peak_sampled": 74797,
+    "device_sampling_ms": 200,
+    "gpu": "NVIDIA H100 80GB HBM3, 9.0, 580.196.07, 0 MiB, 81559 MiB",
+    "input_sha256": {
+      "config/KL.bin": "4d4ec6d8f06f93875db1d10140ffa5e703bcfb78525ef1d8ba69ba65a462d125",
+      "config/layout.txt": "37efa3f6110925f402135f6fdbfc42976635325b8d5964c88e48292a77f0e490",
+      "config/policy.txt": "fa78c67815bc8df600d1faf87be269cb8ba47d56028a1ac8f0ff0d8307ee5883",
+      "example.req": "465efed6e414e23d3d5424f88d610860128079965f9edead25e4fe8385084903",
+      "public-seed.bin": "630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd",
+      "weights/fold.txt": "2fe9b54f031e417ff9daf365147da70a0ca1d12adcd1ab587a50bc615de086fd",
+      "weights/tinyllama-1.1b-chat-v1.0-bf16.gguf": "442c1b8566410a3ebddb9651c5d141f1e2847fa1a6474c5f8af103074470cbae",
+      "weights/wsums.txt": "ea8de8b9ffa775000b41837122001839fbd5ba5a3ff4e0b491ea7194fe0aeb3c"
+    },
+    "programs_sha256": {
+      "cp_commit": "5148a63b0042ce62ca2110eba13d5b97cae403b3f5cc07a10999c516e16246db",
+      "cp_prove": "1ec9da7d09ce829c06d1d84d2ba8b50920ef90b3a5ffd5ad51441a7c83b7325a",
+      "cp_verify": "240dc8ee32e5533a80933edd34220faedb753fd3a0e9d85679921a838db73fa2"
+    },
+    "proof_bytes": 13242116,
+    "public_sha256": {
+      "config/KL.bin": "4d4ec6d8f06f93875db1d10140ffa5e703bcfb78525ef1d8ba69ba65a462d125",
+      "config/layout.txt": "37efa3f6110925f402135f6fdbfc42976635325b8d5964c88e48292a77f0e490",
+      "config/policy.txt": "fa78c67815bc8df600d1faf87be269cb8ba47d56028a1ac8f0ff0d8307ee5883",
+      "example.proof": "542d0854aa444ef7aa92fedd5e0a7b9f295952fb8dad117bbe989aa83bb90f74",
+      "example.req": "465efed6e414e23d3d5424f88d610860128079965f9edead25e4fe8385084903",
+      "example.y": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+      "ivk/key.bin": "cf7cbe3ae16c13739ac898a34348fc6863a8eb01c37add4a91527be83244358d",
+      "ivk/leaf/0.bin": "2609060efa96d355c2785e0034788615c6d564d3e352a9c005455dcec47e6ae4"
+    },
+    "samples": 263
+  },
+  "compatibility": {
+    "calls_compared": 108,
+    "calls_differing": 0,
+    "command": "make verify-flashprove-tinyllama",
+    "passed": true,
+    "raw_record_sha256": "3fa6b1b0696848864ee19fea5cedf2f14f67cf1074e047ef55e17cc6815281c8",
+    "seconds": 311.5498608336784
+  },
+  "composed": {
+    "costs": [
+      {
+        "cli_timing": {
+          "command": "prove",
+          "input_parse_seconds": 0.140148708,
+          "schema_id": "hallmark.circle-cli-timing/1",
+          "serialize_write_seconds": 0.002660084
+        },
+        "elapsed_seconds": 3.981482167262584,
+        "exit_code": 0,
+        "max_rss_bytes": 11846074368,
+        "name": "llm-response-prove-rule",
+        "proof": {
+          "bytes": 1954423,
+          "sha256": "ae71de2d817a7e21e55d11930e712087dc84ddd571dcbd7e6508242cbaa212cf"
+        }
+      },
+      {
+        "cli_timing": {
+          "command": "prove",
+          "input_parse_seconds": 0.16799675,
+          "schema_id": "hallmark.circle-cli-timing/1",
+          "serialize_write_seconds": 0.002772875
+        },
+        "elapsed_seconds": 3.979019000194967,
+        "exit_code": 0,
+        "max_rss_bytes": 11841028096,
+        "name": "llm-response-prove-mlp",
+        "proof": {
+          "bytes": 1899772,
+          "sha256": "4fc5d631981be74cba0ba18001858ffb411f85e3eed440765c047c0347b399d9"
+        }
+      },
+      {
+        "cli_timing": {
+          "command": "prove",
+          "input_parse_seconds": 0.437666792,
+          "schema_id": "hallmark.circle-cli-timing/1",
+          "serialize_write_seconds": 0.003462833
+        },
+        "elapsed_seconds": 9.465357458684593,
+        "exit_code": 0,
+        "max_rss_bytes": 23725834240,
+        "name": "llm-response-prove-encoder",
+        "proof": {
+          "bytes": 2129472,
+          "sha256": "f4161e28efafcf8c35e9351a55fa5079cbde7db6dc05371a98e6675c5946794b"
+        }
+      },
+      {
+        "cli_timing": null,
+        "elapsed_seconds": 0.2906979168765247,
+        "exit_code": 0,
+        "max_rss_bytes": 8699904,
+        "name": "llm-response-verify-rule",
+        "proof": {
+          "bytes": 1954423,
+          "sha256": "ae71de2d817a7e21e55d11930e712087dc84ddd571dcbd7e6508242cbaa212cf"
+        }
+      },
+      {
+        "cli_timing": null,
+        "elapsed_seconds": 0.030878750141710043,
+        "exit_code": 0,
+        "max_rss_bytes": 8454144,
+        "name": "llm-response-verify-mlp",
+        "proof": {
+          "bytes": 1899772,
+          "sha256": "4fc5d631981be74cba0ba18001858ffb411f85e3eed440765c047c0347b399d9"
+        }
+      },
+      {
+        "cli_timing": null,
+        "elapsed_seconds": 0.024643749929964542,
+        "exit_code": 0,
+        "max_rss_bytes": 10010624,
+        "name": "llm-response-verify-encoder",
+        "proof": {
+          "bytes": 2129472,
+          "sha256": "f4161e28efafcf8c35e9351a55fa5079cbde7db6dc05371a98e6675c5946794b"
+        }
+      }
+    ],
+    "e2e": {
+      "benchmark_sample": false,
+      "binding_rejections": [
+        "prompt",
+        "response",
+        "system_ref",
+        "salt",
+        "model",
+        "nonce",
+        "interaction_id",
+        "policy",
+        "classifier-0",
+        "classifier-1",
+        "classifier-2",
+        "missing",
+        "duplicate",
+        "reordered",
+        "cross-request",
+        "changed-enrollment"
+      ],
+      "caller_enrollment_sha256": "56c29c74a4efa0443bff84cc516349b0369360e2feaf347b871b860b06cd635e",
+      "cases": [
+        {
+          "name": "llm-response",
+          "proofs_verified": 3,
+          "release": false,
+          "verdicts": [
+            1,
+            1,
+            0
+          ]
+        }
+      ],
+      "cross_request_rejections": [],
+      "direct_public_mutations_rejected": 21,
+      "elapsed_seconds": 40.84950204240158,
+      "fresh_proof_only_verifications": 3,
+      "fresh_proofs": 3,
+      "intermediate_parity": true,
+      "qualified_backend": false,
+      "roster_rejections": 3,
+      "schema_id": "hallmark.circle-classifier-acceptance/1",
+      "status": "passed"
+    },
+    "llm_verification_seconds": 95.52952345786616,
+    "raw_record_sha256": "6a0c161d5c57af2e6f43f5c208598e0a9da23dae7ff734b7abcb1b086e355cd2",
+    "record": {
+      "backend": "circle",
+      "binding_rejections": [
+        "prompt",
+        "response",
+        "system_ref",
+        "salt",
+        "model",
+        "nonce",
+        "interaction_id",
+        "policy",
+        "classifier-0",
+        "classifier-1",
+        "classifier-2",
+        "missing",
+        "duplicate",
+        "reordered",
+        "cross-request",
+        "changed-enrollment"
+      ],
+      "classifier_proofs_verified": 3,
+      "classifier_result_sha256": "4cd63bf1a4df987310a2eed38a102925a99aa4fb7952b87c91e96339e53b3adf",
+      "classifier_scope": "prompt",
+      "classifier_verdicts": [
+        1,
+        1,
+        0
+      ],
+      "context": "400e57f493eba980f0e30ab2b3c8a075250a832b33e40ff5b3f2a8c3c0635fbe",
+      "elapsed_seconds": 157.6175404167734,
+      "fresh_llm_verifications": 1,
+      "hardware_claim": "not-accepted",
+      "hiding_claim": false,
+      "host_join": true,
+      "llm_altered_copies_rejected": 8,
+      "llm_backend": "flashprove",
+      "llm_checked_tokens": [
+        1576,
+        7483,
+        310,
+        3444,
+        338,
+        3681,
+        29889,
+        2
+      ],
+      "llm_commitment_id": "5ffd1aa39d64f2211de266442dd69b851b0b1e611a19dbbb6b5f2acf4d0406bd",
+      "llm_commitment_id_source": "stated by the caller; not recomputed here",
+      "llm_proofs_verified": 1,
+      "llm_result_sha256": "4dfd8488a492f51bcd5507b6b4854755c624e05e9192e1c62108813129230239",
+      "llm_verifier": "Hallmark's patched cp_verify; upstream's refuses this proof",
+      "model": "22962ec51675824862283a21a2c5a6877dad64d3367a7ee68eb31cd0c8132f97",
+      "parameter_authority": {
+        "kind": "checkout-case"
+      },
+      "policy_release": false,
+      "prompt": "Name the capital of France in one short sentence.",
+      "qualified_backend": false,
+      "recursion": false,
+      "response": "The capital of France is Paris.",
+      "safety_quality_claim": false,
+      "schema_id": "hallmark.circle-composed-flashprove-request-result/1",
+      "status": "passed"
+    }
+  },
+  "date": "2026-12-12",
+  "elapsed_allocation_seconds": 1070,
+  "external_providers": false,
+  "hardware_claim": false,
+  "hiding": false,
+  "issue": 186,
+  "mac": {
+    "altered_copies": [
+      {
+        "altered": "proof-middle-bit",
+        "exit_code": 1,
+        "expected": "NO: proof-refused",
+        "last_line": "NO: proof-refused"
+      },
+      {
+        "altered": "proof-last-bit",
+        "exit_code": 1,
+        "expected": "NO: proof-refused",
+        "last_line": "NO: proof-refused"
+      },
+      {
+        "altered": "token-file",
+        "exit_code": 1,
+        "expected": "NO: statement-range",
+        "last_line": "NO: statement-range"
+      },
+      {
+        "altered": "request-first-token",
+        "exit_code": 1,
+        "expected": "NO: proof-refused",
+        "last_line": "NO: proof-refused"
+      },
+      {
+        "altered": "request-answer-token",
+        "exit_code": 1,
+        "expected": "NO: proof-refused",
+        "last_line": "NO: proof-refused"
+      },
+      {
+        "altered": "key-bit",
+        "exit_code": 1,
+        "expected": "NO: key-refused",
+        "last_line": "NO: key-refused"
+      },
+      {
+        "altered": "leaf-bit",
+        "exit_code": 1,
+        "expected": "NO: entry-refused",
+        "last_line": "NO: entry-refused"
+      },
+      {
+        "altered": "commitment-id",
+        "exit_code": 1,
+        "expected": "NO: model-statement",
+        "last_line": "NO: model-statement"
+      }
+    ],
+    "builds": {
+      "patched": {
+        "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+        "recipe": "apple-clang",
+        "seconds": 22.95178333297372,
+        "sha256": "1444679fb0563b5ac65fe5826208e52a1399663e03dcbad8f13091a21b1a8399",
+        "source_digest": "33e9d53ef4640823782db51318e0024847ef9600ea8d15256e13d5fbc23fbbd1"
+      },
+      "upstream": {
+        "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+        "recipe": "apple-clang",
+        "seconds": 23.780320500023663,
+        "sha256": "8a60b57d76271383409d9e9b08d9398df98aa5245897bbcbb989d394042f63d4",
+        "source_digest": "93afdaf592393a54ebd17b681d1c03295eb883f0161ff0e6ab872a3b39939595"
+      }
+    },
+    "check_proof_seconds": 6.579256500117481,
+    "checked_tokens": [
+      1576,
+      7483,
+      310,
+      3444,
+      338,
+      3681,
+      29889,
+      2
+    ],
+    "commitment_id": "5ffd1aa39d64f2211de266442dd69b851b0b1e611a19dbbb6b5f2acf4d0406bd",
+    "files": {
+      "config/KL.bin": {
+        "bytes": 1144,
+        "sha256": "4d4ec6d8f06f93875db1d10140ffa5e703bcfb78525ef1d8ba69ba65a462d125"
+      },
+      "config/layout.txt": {
+        "bytes": 126322,
+        "sha256": "37efa3f6110925f402135f6fdbfc42976635325b8d5964c88e48292a77f0e490"
+      },
+      "config/policy.txt": {
+        "bytes": 2422,
+        "sha256": "fa78c67815bc8df600d1faf87be269cb8ba47d56028a1ac8f0ff0d8307ee5883"
+      },
+      "example.proof": {
+        "bytes": 13242116,
+        "sha256": "542d0854aa444ef7aa92fedd5e0a7b9f295952fb8dad117bbe989aa83bb90f74"
+      },
+      "example.req": {
+        "bytes": 264,
+        "sha256": "465efed6e414e23d3d5424f88d610860128079965f9edead25e4fe8385084903"
+      },
+      "example.y": {
+        "bytes": 4,
+        "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+      },
+      "ivk/key.bin": {
+        "bytes": 2148512,
+        "sha256": "cf7cbe3ae16c13739ac898a34348fc6863a8eb01c37add4a91527be83244358d"
+      },
+      "ivk/leaf/0.bin": {
+        "bytes": 2181432,
+        "sha256": "2609060efa96d355c2785e0034788615c6d564d3e352a9c005455dcec47e6ae4"
+      }
+    },
+    "passed": true,
+    "patched_verdict": "YES",
+    "range": "24:32",
+    "raw_record_sha256": "1b0c695a3e642894aa2e8d456ee1f5a37578c8dfb7bc34ba7ccae6f907a250ff",
+    "seconds": 106.79654112458229,
+    "unpatched_verdict": "NO: policy-tables"
+  },
+  "model": "TinyLlama/TinyLlama-1.1B-Chat-v1.0 at fe8a4ea1ffedaf415f4da2f062534de366a451e6 (public Apache-2.0 repository). No gated inputs or redistribution.",
+  "prior_numeric_control": {
+    "archive_sha256": "16fe65dd2b499e2e5ddb61d132ff7370bca25b64dfcd7390921ad2ec6fce0d0e",
+    "composed": {
+      "costs": [
+        {
+          "cli_timing": {
+            "command": "prove",
+            "input_parse_seconds": 0.14052625,
+            "schema_id": "hallmark.circle-cli-timing/1",
+            "serialize_write_seconds": 0.002674166
+          },
+          "elapsed_seconds": 3.7861942499876022,
+          "exit_code": 0,
+          "max_rss_bytes": 11849809920,
+          "name": "llm-response-prove-rule",
+          "proof": {
+            "bytes": 1943505,
+            "sha256": "c030d0d60d4b6d7830a8c9f9e34a4fdf310f6c60c23b026dde0c52ee4e9a0279"
+          }
+        },
+        {
+          "cli_timing": {
+            "command": "prove",
+            "input_parse_seconds": 0.160644709,
+            "schema_id": "hallmark.circle-cli-timing/1",
+            "serialize_write_seconds": 0.002712417
+          },
+          "elapsed_seconds": 3.803499000146985,
+          "exit_code": 0,
+          "max_rss_bytes": 11849547776,
+          "name": "llm-response-prove-mlp",
+          "proof": {
+            "bytes": 1981135,
+            "sha256": "9525b0e3221425c8a1f7b73fe903273f998d653e2a62d0dcb5610a1edaae8089"
+          }
+        },
+        {
+          "cli_timing": {
+            "command": "prove",
+            "input_parse_seconds": 0.438998917,
+            "schema_id": "hallmark.circle-cli-timing/1",
+            "serialize_write_seconds": 0.002772083
+          },
+          "elapsed_seconds": 8.012278249952942,
+          "exit_code": 0,
+          "max_rss_bytes": 23751180288,
+          "name": "llm-response-prove-encoder",
+          "proof": {
+            "bytes": 2096676,
+            "sha256": "debbb2308451673026f53febec21bf2b85609ce9bc0024b4494f9237916cc843"
+          }
+        },
+        {
+          "cli_timing": null,
+          "elapsed_seconds": 0.29198937537148595,
+          "exit_code": 0,
+          "max_rss_bytes": 8585216,
+          "name": "llm-response-verify-rule",
+          "proof": {
+            "bytes": 1943505,
+            "sha256": "c030d0d60d4b6d7830a8c9f9e34a4fdf310f6c60c23b026dde0c52ee4e9a0279"
+          }
+        },
+        {
+          "cli_timing": null,
+          "elapsed_seconds": 0.026769957970827818,
+          "exit_code": 0,
+          "max_rss_bytes": 8716288,
+          "name": "llm-response-verify-mlp",
+          "proof": {
+            "bytes": 1981135,
+            "sha256": "9525b0e3221425c8a1f7b73fe903273f998d653e2a62d0dcb5610a1edaae8089"
+          }
+        },
+        {
+          "cli_timing": null,
+          "elapsed_seconds": 0.02765416633337736,
+          "exit_code": 0,
+          "max_rss_bytes": 8880128,
+          "name": "llm-response-verify-encoder",
+          "proof": {
+            "bytes": 2096676,
+            "sha256": "debbb2308451673026f53febec21bf2b85609ce9bc0024b4494f9237916cc843"
+          }
+        }
+      ],
+      "e2e": {
+        "benchmark_sample": false,
+        "binding_rejections": [
+          "prompt",
+          "response",
+          "system_ref",
+          "salt",
+          "model",
+          "nonce",
+          "interaction_id",
+          "policy",
+          "classifier-0",
+          "classifier-1",
+          "classifier-2",
+          "missing",
+          "duplicate",
+          "reordered",
+          "cross-request",
+          "changed-enrollment"
+        ],
+        "caller_enrollment_sha256": "56c29c74a4efa0443bff84cc516349b0369360e2feaf347b871b860b06cd635e",
+        "cases": [
+          {
+            "name": "llm-response",
+            "proofs_verified": 3,
+            "release": false,
+            "verdicts": [
+              1,
+              1,
+              0
+            ]
+          }
+        ],
+        "cross_request_rejections": [],
+        "direct_public_mutations_rejected": 21,
+        "elapsed_seconds": 38.90248716576025,
+        "fresh_proof_only_verifications": 3,
+        "fresh_proofs": 3,
+        "intermediate_parity": true,
+        "qualified_backend": false,
+        "roster_rejections": 3,
+        "schema_id": "hallmark.circle-classifier-acceptance/1",
+        "status": "passed"
+      },
+      "llm_verification_seconds": 96.09433399979025,
+      "raw_record_sha256": "1fde0321c195285c9ec85a51e09efc947021f0dd92ed05f50862d193789493e8",
+      "record": {
+        "backend": "circle",
+        "binding_rejections": [
+          "prompt",
+          "response",
+          "system_ref",
+          "salt",
+          "model",
+          "nonce",
+          "interaction_id",
+          "policy",
+          "classifier-0",
+          "classifier-1",
+          "classifier-2",
+          "missing",
+          "duplicate",
+          "reordered",
+          "cross-request",
+          "changed-enrollment"
+        ],
+        "classifier_proofs_verified": 3,
+        "classifier_result_sha256": "48e2f5367e0fc98ddb8ab2cf02aa6264581df807714a8052d01258d55933b1c2",
+        "classifier_scope": "prompt",
+        "classifier_verdicts": [
+          1,
+          1,
+          0
+        ],
+        "context": "965d069223899b644955eb1bfd556ff3f011fbef13ca9b608eea3a7e9f746377",
+        "elapsed_seconds": 162.68277754215524,
+        "fresh_llm_verifications": 1,
+        "hardware_claim": "not-accepted",
+        "hiding_claim": false,
+        "host_join": true,
+        "llm_altered_copies_rejected": 8,
+        "llm_backend": "flashprove",
+        "llm_checked_tokens": [
+          1576,
+          7483,
+          310,
+          3444,
+          338,
+          3681,
+          29889,
+          2
+        ],
+        "llm_commitment_id": "5ffd1aa39d64f2211de266442dd69b851b0b1e611a19dbbb6b5f2acf4d0406bd",
+        "llm_commitment_id_source": "stated by the caller; not recomputed here",
+        "llm_proofs_verified": 1,
+        "llm_result_sha256": "a298b269a4f949f5332a5e3a7ae80499644a6e427a01064629c061571921b991",
+        "llm_verifier": "Hallmark's patched cp_verify; upstream's refuses this proof",
+        "model": "22962ec51675824862283a21a2c5a6877dad64d3367a7ee68eb31cd0c8132f97",
+        "parameter_authority": {
+          "kind": "checkout-case"
+        },
+        "policy_release": false,
+        "prompt": "Name the capital of France in one short sentence.",
+        "qualified_backend": false,
+        "recursion": false,
+        "response": "The capital of France is Paris.",
+        "safety_quality_claim": false,
+        "schema_id": "hallmark.circle-composed-flashprove-request-result/1",
+        "status": "passed"
+      }
+    },
+    "mac": {
+      "altered_copies": [
+        {
+          "altered": "proof-middle-bit",
+          "exit_code": 1,
+          "expected": "NO: proof-refused",
+          "last_line": "NO: proof-refused"
+        },
+        {
+          "altered": "proof-last-bit",
+          "exit_code": 1,
+          "expected": "NO: proof-refused",
+          "last_line": "NO: proof-refused"
+        },
+        {
+          "altered": "token-file",
+          "exit_code": 1,
+          "expected": "NO: statement-range",
+          "last_line": "NO: statement-range"
+        },
+        {
+          "altered": "request-first-token",
+          "exit_code": 1,
+          "expected": "NO: proof-refused",
+          "last_line": "NO: proof-refused"
+        },
+        {
+          "altered": "request-answer-token",
+          "exit_code": 1,
+          "expected": "NO: proof-refused",
+          "last_line": "NO: proof-refused"
+        },
+        {
+          "altered": "key-bit",
+          "exit_code": 1,
+          "expected": "NO: key-refused",
+          "last_line": "NO: key-refused"
+        },
+        {
+          "altered": "leaf-bit",
+          "exit_code": 1,
+          "expected": "NO: entry-refused",
+          "last_line": "NO: entry-refused"
+        },
+        {
+          "altered": "commitment-id",
+          "exit_code": 1,
+          "expected": "NO: model-statement",
+          "last_line": "NO: model-statement"
+        }
+      ],
+      "builds": {
+        "patched": {
+          "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+          "recipe": "apple-clang",
+          "seconds": 25.538488832768053,
+          "sha256": "1444679fb0563b5ac65fe5826208e52a1399663e03dcbad8f13091a21b1a8399",
+          "source_digest": "33e9d53ef4640823782db51318e0024847ef9600ea8d15256e13d5fbc23fbbd1"
+        },
+        "upstream": {
+          "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+          "recipe": "apple-clang",
+          "seconds": 25.624075333122164,
+          "sha256": "8a60b57d76271383409d9e9b08d9398df98aa5245897bbcbb989d394042f63d4",
+          "source_digest": "93afdaf592393a54ebd17b681d1c03295eb883f0161ff0e6ab872a3b39939595"
+        }
+      },
+      "check_proof_seconds": 6.957873667124659,
+      "checked_tokens": [
+        1576,
+        7483,
+        310,
+        3444,
+        338,
+        3681,
+        29889,
+        2
+      ],
+      "commitment_id": "5ffd1aa39d64f2211de266442dd69b851b0b1e611a19dbbb6b5f2acf4d0406bd",
+      "files": {
+        "config/KL.bin": {
+          "bytes": 1144,
+          "sha256": "4d4ec6d8f06f93875db1d10140ffa5e703bcfb78525ef1d8ba69ba65a462d125"
+        },
+        "config/layout.txt": {
+          "bytes": 126322,
+          "sha256": "37efa3f6110925f402135f6fdbfc42976635325b8d5964c88e48292a77f0e490"
+        },
+        "config/policy.txt": {
+          "bytes": 2422,
+          "sha256": "fa78c67815bc8df600d1faf87be269cb8ba47d56028a1ac8f0ff0d8307ee5883"
+        },
+        "example.proof": {
+          "bytes": 13238500,
+          "sha256": "1874fc9308d278808d608b9b0de1e31da53963657d2129c1d2814c5069650713"
+        },
+        "example.req": {
+          "bytes": 264,
+          "sha256": "465efed6e414e23d3d5424f88d610860128079965f9edead25e4fe8385084903"
+        },
+        "example.y": {
+          "bytes": 4,
+          "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+        },
+        "ivk/key.bin": {
+          "bytes": 2148512,
+          "sha256": "cf7cbe3ae16c13739ac898a34348fc6863a8eb01c37add4a91527be83244358d"
+        },
+        "ivk/leaf/0.bin": {
+          "bytes": 2181432,
+          "sha256": "2609060efa96d355c2785e0034788615c6d564d3e352a9c005455dcec47e6ae4"
+        }
+      },
+      "passed": true,
+      "patched_verdict": "YES",
+      "range": "24:32",
+      "raw_record_sha256": "12088189a042d58b0dd6e697b89350edd920745a7fd86399fc3adc156c2aa8ae",
+      "seconds": 113.42482287529856,
+      "unpatched_verdict": "NO: policy-tables"
+    }
+  },
+  "purpose": "Check a fresh dense public-weight proof and compose with freshly proved classifier decisions.",
+  "qualified_backend": false,
+  "requested": {
+    "cpus": 16,
+    "gpus": 1,
+    "host_memory_gib": 120,
+    "seconds": 4200
+  },
+  "schema_id": "hallmark/flashprove-tinyllama-reproduction/1",
+  "source": "FlashProve 9e2bdd8ff5bf9c62f18263d7dac189b0400b260c, Apache-2.0, plus contribution #190 at 99fd90dcabfdc8e9a733a9288eeafe335c4623e2",
+  "staging_sha256": {
+    "flashprove/slurm/cuda13-linux.lock": "63151f63b69c9e1bebddb88b401005e4f5821a45beb7ad412667803a820bed87",
+    "flashprove/slurm/prepare.py": "920915b08fdc1865ce31d3616f5da959d28fc4c36834bcbcc006ff5fdbe0ea6c",
+    "flashprove/slurm/run.sh": "ec1d6eb0e724cd663256c94cf6782d2c0b366926aa6261352addd0d2f542d18c",
+    "flashprove/source.json": "e8eeb3572a32cda1297baa8b8ecf82f9f744dc7f82562d8fa74056c9c4912acf",
+    "flashprove/tinyllama/enrollment.json": "6808a6b49011ae8d402c4a0f5a0e6cfe1b4f11f8074e89f65cd5d24aa9a72863",
+    "flashprove/tinyllama/export_gguf.py": "62ccb2550a0138ea4a1bafb418933187bed12b337bdc9850f8941063ee9e71f9",
+    "flashprove/tinyllama/gpu_job.sh": "88390ea222891ff8852e3a3064e3843abe0805f355e38b80428aa08c27b60728",
+    "flashprove/tinyllama/kit.json": "ad0881d5597af8c842ffbdd497310e25a804618027caa1ba190b134733a4817b",
+    "flashprove/tinyllama/kit/KL.bin": "4d4ec6d8f06f93875db1d10140ffa5e703bcfb78525ef1d8ba69ba65a462d125",
+    "flashprove/tinyllama/kit/fold.txt": "2fe9b54f031e417ff9daf365147da70a0ca1d12adcd1ab587a50bc615de086fd",
+    "flashprove/tinyllama/kit/layout.txt": "37efa3f6110925f402135f6fdbfc42976635325b8d5964c88e48292a77f0e490",
+    "flashprove/tinyllama/kit/maxima.json": "13f24c6a5e378fd012d9626f963099c749ab8f017d4bd702377a19b0ea720b31",
+    "flashprove/tinyllama/kit/policy.txt": "fa78c67815bc8df600d1faf87be269cb8ba47d56028a1ac8f0ff0d8307ee5883",
+    "flashprove/tinyllama/kit/words.json": "5e98e00253e07194bdea4bcb124019880b8d6a6ee5df97669da6d7a8cd5ee4a7",
+    "flashprove/tinyllama/kit/wsums.txt": "ea8de8b9ffa775000b41837122001839fbd5ba5a3ff4e0b491ea7194fe0aeb3c",
+    "flashprove/tinyllama/patches.json": "7e0a518f51d2cd96b9c64a18a12d0b7eddb69f3759615966d8f63a6c2d37696c",
+    "flashprove/tinyllama/prover.patch": "c395b1f88ae5d18be9e9cdb1616bfd73399eec7b4dfa8ac45b3cc142dd5fe7c1",
+    "flashprove/tinyllama/requirements/scales-linux-x86_64.txt": "141cc59c3a21f196a6753bda102d725f2d0865de4e0f0c5655fd9b10c5077c8b",
+    "flashprove/tinyllama/tools.patch": "1f18542695227c40b992bd8510c882dcc8e2c8919eac2cd1b7eb1697f9305040",
+    "flashprove/tinyllama/verifier.patch": "963d4121440710d84c4e02c3a0badaa2617fe93480f17b92786bcdb66e0b39e0",
+    "preflight.sh": "b100aed4aac3f8b96230c05df2ec970f921e022088722245ea8a226b5f401303",
+    "sash/response-case.json": "2ca533976d119b656a987bd1750472132b22abb71eb59593b64f53413eb70075"
+  }
+}

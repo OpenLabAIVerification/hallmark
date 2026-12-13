@@ -1,0 +1,93 @@
+{
+  "$defs": {
+    "FileRef": {
+      "additionalProperties": false,
+      "description": "Exact bytes at a normalized relative POSIX path; parsing performs no I/O.",
+      "properties": {
+        "path": {
+          "description": "Relative POSIX path, at most 4096 UTF-8 bytes; no normalization or links.",
+          "maxLength": 4096,
+          "minLength": 1,
+          "title": "Path",
+          "type": "string"
+        },
+        "sha256": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[0-9a-fA-F]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "size": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "title": "Size",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "path",
+        "size",
+        "sha256"
+      ],
+      "title": "FileRef",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Opaque references only. No platform verifier or hardware acceptance constructor.",
+  "properties": {
+    "challenge": {
+      "maxLength": 64,
+      "minLength": 64,
+      "pattern": "^[0-9a-fA-F]{64}$",
+      "title": "Challenge",
+      "type": "string"
+    },
+    "collateral": {
+      "$ref": "#/$defs/FileRef"
+    },
+    "cpu_quote": {
+      "$ref": "#/$defs/FileRef"
+    },
+    "epoch": {
+      "maxLength": 64,
+      "minLength": 64,
+      "pattern": "^[0-9a-fA-F]{64}$",
+      "title": "Epoch",
+      "type": "string"
+    },
+    "gpu_quote": {
+      "$ref": "#/$defs/FileRef"
+    },
+    "hardware_claim": {
+      "const": "not-accepted",
+      "title": "Hardware Claim",
+      "type": "string"
+    },
+    "result": {
+      "maxLength": 64,
+      "minLength": 64,
+      "pattern": "^[0-9a-fA-F]{64}$",
+      "title": "Result",
+      "type": "string"
+    },
+    "schema_id": {
+      "const": "hallmark/probe-attestation/1",
+      "title": "Schema Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_id",
+    "epoch",
+    "result",
+    "challenge",
+    "cpu_quote",
+    "gpu_quote",
+    "collateral",
+    "hardware_claim"
+  ],
+  "title": "ProbeAttestation",
+  "type": "object"
+}

@@ -1,0 +1,107 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "dataset": {
+      "maxLength": 64,
+      "minLength": 64,
+      "pattern": "^[0-9a-fA-F]{64}$",
+      "title": "Dataset",
+      "type": "string"
+    },
+    "expires_at": {
+      "maximum": 18446744073709551615,
+      "minimum": 0,
+      "title": "Expires At",
+      "type": "integer"
+    },
+    "extractor": {
+      "maxLength": 64,
+      "minLength": 64,
+      "pattern": "^[0-9a-fA-F]{64}$",
+      "title": "Extractor",
+      "type": "string"
+    },
+    "image": {
+      "maxLength": 64,
+      "minLength": 64,
+      "pattern": "^[0-9a-fA-F]{64}$",
+      "title": "Image",
+      "type": "string"
+    },
+    "issued_at": {
+      "maximum": 18446744073709551615,
+      "minimum": 0,
+      "title": "Issued At",
+      "type": "integer"
+    },
+    "model_id": {
+      "maxLength": 64,
+      "minLength": 64,
+      "pattern": "^[0-9a-fA-F]{64}$",
+      "title": "Model Id",
+      "type": "string"
+    },
+    "nonce": {
+      "maxLength": 64,
+      "minLength": 64,
+      "pattern": "^[0-9a-fA-F]{64}$",
+      "title": "Nonce",
+      "type": "string"
+    },
+    "recipe": {
+      "const": "layer11-last-sign-centroid-rne4-fpr01/1",
+      "title": "Recipe",
+      "type": "string"
+    },
+    "recipient": {
+      "maxLength": 64,
+      "minLength": 64,
+      "pattern": "^[0-9a-fA-F]{64}$",
+      "title": "Recipient",
+      "type": "string"
+    },
+    "schema_id": {
+      "const": "hallmark/probe-training-plan/1",
+      "title": "Schema Id",
+      "type": "string"
+    },
+    "trainer": {
+      "maxLength": 64,
+      "minLength": 64,
+      "pattern": "^[0-9a-fA-F]{64}$",
+      "title": "Trainer",
+      "type": "string"
+    },
+    "verifier": {
+      "maxLength": 64,
+      "minLength": 64,
+      "pattern": "^[0-9a-fA-F]{64}$",
+      "title": "Verifier",
+      "type": "string"
+    },
+    "width": {
+      "maximum": 2048,
+      "minimum": 32,
+      "multipleOf": 32,
+      "title": "Width",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "schema_id",
+    "model_id",
+    "image",
+    "extractor",
+    "trainer",
+    "verifier",
+    "dataset",
+    "recipient",
+    "nonce",
+    "issued_at",
+    "expires_at",
+    "width",
+    "recipe"
+  ],
+  "title": "TrainingPlan",
+  "type": "object"
+}

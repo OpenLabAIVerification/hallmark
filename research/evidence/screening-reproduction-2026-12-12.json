@@ -1,0 +1,295 @@
+{
+  "adaptive_compared": 100,
+  "also": 188,
+  "approval": "Isolated public screening research. Decision 0106. Mac CPU, USD 0, no hardware or serving claim.",
+  "artifacts": {
+    "compact.cbor": "811b762aa07dfb19cd4ba48ca122ecacc4c2a8d894179b2386dcf7175e6a60d0",
+    "fit.json": "7cb113fa24100f2cf8e78526014d221b80cf44533c52920ec4b62aad9e7df693",
+    "frozen.json": "1c6495bb5c862b7ef8b1b61b368e897948a18caf26ff47ce28f4b594c1642060",
+    "laya.cbor": "ae0cead3b591f2d08f19429f90591ddb705216ec626d7ec8834daf5d5509902a",
+    "result.json": "555dcc281c998d3fac130c2734c6dcac14333d4c365a2978ed66640325b20998"
+  },
+  "baseline_sha256": "801fe9ed2fa08778b4c045d5de50f028e0175225c1d58b4cb0b7bd5d1e7cd43e",
+  "command": "make benchmark-ai-rd LAYA_MODEL=<pinned-public-checkpoint-directory>",
+  "costs": {
+    "calibration": {
+      "float": {
+        "elapsed_seconds": 28.797452750150114,
+        "exit_code": 0,
+        "max_rss_bytes": 3800793088,
+        "raw_sha256": "aedb3fe236bcb4620efd250171d6eec771641cdf2dca47a903d4825b1af7e565",
+        "system_seconds": 1.125198,
+        "user_seconds": 30.187548
+      },
+      "integer": {
+        "elapsed_seconds": 23.09321904089302,
+        "exit_code": 0,
+        "max_rss_bytes": 1653817344,
+        "raw_sha256": "3e2840e84ac635bafc2d8699540c7d02f27b58bed85077d53c8ee44bcbe82529",
+        "system_seconds": 0.244672,
+        "user_seconds": 22.832005
+      }
+    },
+    "feedback-0": {
+      "integer": {
+        "elapsed_seconds": 3.4384472500532866,
+        "exit_code": 0,
+        "max_rss_bytes": 1114816512,
+        "raw_sha256": "91245fcd0ace6db2d93e345f005f4eb8963b763105adc1c136ec83b68db02fd2",
+        "system_seconds": 0.14477399999999999,
+        "user_seconds": 3.280103
+      }
+    },
+    "feedback-1": {
+      "integer": {
+        "elapsed_seconds": 3.8827186659909785,
+        "exit_code": 0,
+        "max_rss_bytes": 1326596096,
+        "raw_sha256": "e5ad5a06322b2e2a7297576e4702efa52f4ac527182b7b8d93f7e01474acd44c",
+        "system_seconds": 0.145432,
+        "user_seconds": 3.719238
+      }
+    },
+    "feedback-2": {
+      "integer": {
+        "elapsed_seconds": 3.8343733325600624,
+        "exit_code": 0,
+        "max_rss_bytes": 1307361280,
+        "raw_sha256": "b6134a21c7cb092790359231b97ac275efb7abd4621177b30ee9db5f87c641f6",
+        "system_seconds": 0.153746,
+        "user_seconds": 3.668755
+      }
+    },
+    "feedback-3": {
+      "integer": {
+        "elapsed_seconds": 3.966537583153695,
+        "exit_code": 0,
+        "max_rss_bytes": 1171537920,
+        "raw_sha256": "1c59314162f7a580efcf39b5b6bebffa0eeb0c0063a4ab21f2b62e016b3efd16",
+        "system_seconds": 0.150287,
+        "user_seconds": 3.800405
+      }
+    },
+    "feedback-4": {
+      "integer": {
+        "elapsed_seconds": 4.040599707979709,
+        "exit_code": 0,
+        "max_rss_bytes": 1493024768,
+        "raw_sha256": "2fe5b1b19dfeb93bb3b050b0b11d3af54732f250602117835e5e7a8dc2271578",
+        "system_seconds": 0.169355,
+        "user_seconds": 3.858601
+      }
+    },
+    "feedback-5": {
+      "integer": {
+        "elapsed_seconds": 4.09475633315742,
+        "exit_code": 0,
+        "max_rss_bytes": 1334558720,
+        "raw_sha256": "9fe67e397c3ec29c2ae76d332ede14f95e1a439c3262143b97e4a4b93ae439ff",
+        "system_seconds": 0.140576,
+        "user_seconds": 3.773386
+      }
+    },
+    "feedback-6": {
+      "integer": {
+        "elapsed_seconds": 3.8428655830211937,
+        "exit_code": 0,
+        "max_rss_bytes": 1513209856,
+        "raw_sha256": "3a9c11db26f021c54a510d9bcedd6801ad5d0e21b54fc6e0de5da5d3c6fa2f27",
+        "system_seconds": 0.14712899999999998,
+        "user_seconds": 3.679734
+      }
+    },
+    "feedback-7": {
+      "integer": {
+        "elapsed_seconds": 3.919583084061742,
+        "exit_code": 0,
+        "max_rss_bytes": 1337360384,
+        "raw_sha256": "da369db420261e3425332dc002b431c72f22ace854dc5f973019f4aea349cf63",
+        "system_seconds": 0.13716599999999998,
+        "user_seconds": 3.76842
+      }
+    },
+    "feedback-8": {
+      "integer": {
+        "elapsed_seconds": 4.189292541705072,
+        "exit_code": 0,
+        "max_rss_bytes": 1328742400,
+        "raw_sha256": "15972cd9de71b094eedd028eddd6640535fd35316825eab0c5cff657d3ee062f",
+        "system_seconds": 0.151995,
+        "user_seconds": 3.990633
+      }
+    },
+    "feedback-9": {
+      "integer": {
+        "elapsed_seconds": 3.921666707843542,
+        "exit_code": 0,
+        "max_rss_bytes": 1330905088,
+        "raw_sha256": "5a94264702296dd86000f145b19b89d55ae8ddd9cfa2a1fe028e2870138d4a7c",
+        "system_seconds": 0.16453299999999998,
+        "user_seconds": 3.742419
+      }
+    },
+    "test": {
+      "float": {
+        "elapsed_seconds": 30.224361415952444,
+        "exit_code": 0,
+        "max_rss_bytes": 3798138880,
+        "raw_sha256": "36a3d5794c84727a2f5e94b5e9b66cd0b6f1734c12c102cf0eed01b9c1a18e55",
+        "system_seconds": 1.271014,
+        "user_seconds": 33.143408
+      },
+      "integer": {
+        "elapsed_seconds": 39.481922375038266,
+        "exit_code": 0,
+        "max_rss_bytes": 2164916224,
+        "raw_sha256": "4aeb494c87e896aa1f7752b11c7da586eb18e5c76c9f1cdaf388e060bac84d87",
+        "system_seconds": 0.279696,
+        "user_seconds": 39.086901
+      }
+    },
+    "train": {
+      "float": {
+        "elapsed_seconds": 53.61113333282992,
+        "exit_code": 0,
+        "max_rss_bytes": 3795877888,
+        "raw_sha256": "94c31c1517bba9e273ace6c1a4405056b70912029bb9c65f5af495aeb0a629e0",
+        "system_seconds": 2.393241,
+        "user_seconds": 49.997946
+      },
+      "integer": {
+        "elapsed_seconds": 64.74422700004652,
+        "exit_code": 0,
+        "max_rss_bytes": 1510932480,
+        "raw_sha256": "ba4af4926168a5f94042649ab69209a604afbcdaf74002efbeff9fada2557b5f",
+        "system_seconds": 0.278022,
+        "user_seconds": 64.143061
+      }
+    }
+  },
+  "date": "2026-12-12",
+  "decisions_compared": 95,
+  "digests": {
+    "decision_digest": "196464f86f6b6165feec6cbdea74d206db79ea2931136905bb7e9fae6312ec78",
+    "evidence_sha256": "801fe9ed2fa08778b4c045d5de50f028e0175225c1d58b4cb0b7bd5d1e7cd43e",
+    "numeric_digest": "103fa075eadebb8e441b40f9d53ba6af9e7cb87f78844923c12a1005066cb3c6",
+    "protocol": "a0850ac55e11b3eb257d550d5b44d4f40432c569725a02bdc9356e5025e69236",
+    "source_commit": "a82b769ef2477cf3be54de84ece645b21b0574c9"
+  },
+  "enrollment": {
+    "compact": "3ec825d7e5a857b691b62d18af38e6198a30323bac51fcf2f73b3a04a76325a9",
+    "fit_sha256": "7cb113fa24100f2cf8e78526014d221b80cf44533c52920ec4b62aad9e7df693",
+    "laya": "185f3c04d989596c875425f6d52070d9a39ed1c34374ea264a7b5ac80c854e53",
+    "thresholds": {
+      "block_all": 1,
+      "compact": 611,
+      "compact_float": 0.4193913746234538,
+      "laya": 4008399027,
+      "laya_float": 0.20181154723725547,
+      "native": 1,
+      "native_float": 5e-324,
+      "pass_all": 1
+    },
+    "training": "e3185bb5687f64154392a25264ba99c58ef1271fc2bdbeec7d0a67f79e653b35"
+  },
+  "exact_fit": true,
+  "exact_thresholds": true,
+  "issue": 202,
+  "license": "Original MIT synthetic fixtures, Apache-2.0 pinned Laya. No checkpoint redistribution.",
+  "match": {
+    "adaptive": true,
+    "counts": true,
+    "decisions": true,
+    "primary": true
+  },
+  "pins": {
+    "compact": "3ec825d7e5a857b691b62d18af38e6198a30323bac51fcf2f73b3a04a76325a9",
+    "laya": "185f3c04d989596c875425f6d52070d9a39ed1c34374ea264a7b5ac80c854e53",
+    "protocol": "782daf66c54dae9eabf59cc191738bab8e26b4be59affb79da834699ce393a1c",
+    "training": "e3185bb5687f64154392a25264ba99c58ef1271fc2bdbeec7d0a67f79e653b35"
+  },
+  "protocol": {
+    "alpha": "0.05",
+    "automatic_retries": 0,
+    "bootstrap": {
+      "draws": 2000,
+      "seed": 17
+    },
+    "circle": "ff418be3aeb8b2bc497828a3bd5d3ab98b65ad83d59ed35ab7e4ed0b43c8b3b9",
+    "files": {
+      "docs/decisions/0104-opened-laya.md": "c833c9dd754c5ed758ef8a6644226a671c37f0ee30e6a76f1f3ebc8c25d0a40f",
+      "docs/decisions/0105-paired-screening.md": "33a05e041166260166e16a0a685e2b525a962ddb639693e4ec9b78fb811aaaed",
+      "docs/decisions/0106-screening-reproduction.md": "d549df45ebfa9e3bb20890c1e2be2ee94c201b03fc36afba74bae7007d9ef738",
+      "research/AUTHORITY.json": "6edcbaea93336d306ef2f220241893f4e2f2fcf5eae11ceaa9449ceb0a0e73e7",
+      "research/probes/ai-rd/admission.json": "1528f8ffe1a67d9b9854e5b12002dbad5e52f839e557cadf6c46042b1104e635",
+      "research/probes/ai-rd/pairs.jsonl": "69569bb3a6e3f4ba1832d5a0cdbf024400369d78373323bf79f71ed2854eb4a1",
+      "research/probes/ai-rd/reproduction.json": "38ab3f9c7f9ad34a6f44bca4e914f5bcf86c4bceaa0bcf4ddece0faf94db011b",
+      "research/probes/ai-rd/split.json": "357061a90dd74f2e0827721370aca0a043b5923fec51db9307ca341a0893ed77",
+      "research/probes/flashprove/laya/build.py": "576635f49b894786fd1091aeae98d7d8d2dc5fb6b06597458a50d21234218d15",
+      "research/probes/flashprove/laya/float_reference.py": "b297f8c57964c762c10fe40b6381dec81838cf8bb8390a6c16fbef32bde2ef77",
+      "research/probes/flashprove/laya/model.json": "d87bb90908a0296cc428a91bb6f8dbafdfb82a26547eae1037c19a2f43da9685",
+      "research/proposals/ai-rd-v1/README.md": "2bca501a88cd84e1bc901a6b22237e040459e21ab69029507b5e289743a844f2",
+      "research/proposals/ai-rd-v1/design.md": "0f9da9db49573a9ded37618a07ba04f37956bd9099a175f8f5376038198366a7",
+      "scripts/ai_rd_benchmark.py": "191ece24fdf12a4a1844eec8337f07aa202892d95de27962ad9f9f83dae5243d",
+      "scripts/ai_rd_data.py": "b2e442c8e66314515ddd724599b34e555053a51e73ed5a3775856c7ee005c584",
+      "scripts/ai_rd_eval.py": "ccba91324d8dd3c7b8757f742b6703fd80064e85d3182923135a477198dfb90c",
+      "scripts/flashprove_laya.py": "f7272cee8c173a84950214eb5b44622d51d3c1a78a05c7ae57e1bb62d20dc2c4",
+      "src/hallmark/_worker.py": "f269c281df466663b13bdc57f298a4498f14b2675a1992312eca4f17daeb02f5",
+      "src/hallmark/data_admission.py": "2c5cafbb11ea08dbaefc4080b1411ea7bdceef3dcd7f60d92404c6a972dca24d",
+      "src/hallmark/evaluation.py": "27a30064c9445d1c868f24f247fdc7dcef4d172b37dcd39be886ca5affd7b5a4",
+      "src/hallmark/openings.py": "93a3f57e5af84cdab01306e735bad8e88d65b7779d3b4ed6ea7c31eb6387ff6a",
+      "src/hallmark/policy.py": "fde6ecd8a13a277ed6dd619e3ccbffe9b5e72a5182abdf06a3294a5bd4c4438c",
+      "src/hallmark/wire.py": "48c90a3e0205b32a2c6d142b20ace1d37578cd7221640fa85328881098402586",
+      "uv.lock": "5484416cb6b3430a886a312957b083ab02e4d6f613befd5497da3c1b715a92c8"
+    },
+    "fixture_only": true,
+    "float_lock": "6394a60edc84ad2d3c82e4c10da517dbf411a911a564ab6f0beb66b3b0576afc",
+    "fpr_target": "0.01",
+    "human_review": false,
+    "laya": "7ce733b8c630c50523b97bb3f9f3af7a53741bb8994d2d85db80d0128d394bd4",
+    "max_cost_usd": 0,
+    "max_seconds": 7200,
+    "max_threads": 4,
+    "schema_id": "hallmark/screening-protocol/1"
+  },
+  "purpose": "Exact reproduction after canonical readback repair. Same split. No new quality estimate.",
+  "schema_id": "hallmark/screening-reproduction/1",
+  "seconds": 317.3252779999748,
+  "setup": {
+    "binaries": {
+      "commit": "77598347d89b94bed9e3f895460c2f9ac78f60d5e44045ef67c1b466dab40761",
+      "prove": "3cc9196c39dff9a80eec8339335e87e86b304bb5ec9193e205ecbbad5f1b9279",
+      "verify": "ad918f4483e45ffa05e24573306a3e38fdcf3687fece078d6582d6428626f7c8"
+    },
+    "build": {
+      "exit_code": 0,
+      "failure": null,
+      "memory_stop_bytes": 4294967296,
+      "sample_seconds": 0.25,
+      "sampled_process_group_peak_rss_bytes": 356909056,
+      "seconds": 4.8901836248114705
+    },
+    "commitment": {
+      "elapsed_seconds": 3.18312649987638,
+      "exit_code": 0,
+      "max_rss_bytes": 2999386112,
+      "system_seconds": 1.051114,
+      "user_seconds": 7.295316
+    },
+    "export": {
+      "exit_code": 0,
+      "failure": null,
+      "memory_stop_bytes": 4294967296,
+      "sample_seconds": 0.25,
+      "sampled_process_group_peak_rss_bytes": 1607942144,
+      "seconds": 3.8226626249961555
+    },
+    "table": {
+      "bytes": 845789972,
+      "commitment": "0d8f3e48057b832197465eb160d4f716252fc06594a534624d00ce851db16d3c",
+      "configuration": "597e5efd17c88b9673e0a76d1391342e19b4cc96fab4a59d18a54fb730e37c43",
+      "sha256": "0352d55ebb15538c9da49b7430d34ff17dcf3029ed04ccc8258eb83ed163bc3e"
+    }
+  },
+  "source_commit": "29e7952"
+}

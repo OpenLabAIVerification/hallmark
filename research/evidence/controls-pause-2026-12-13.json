@@ -1,0 +1,936 @@
+{
+  "associated_evidence_sha256": {
+    "controls": "205965a9afaa89db50cae19cd31ea07ad7d21103ac4d3c832bbd8a52d230748a",
+    "controls-allocation": "cb4ef19672713dc0f0fc0aade88ff896774491879c7e0d4be162360ec192be64",
+    "laya-reproduction": "6ce5073ca7ccf2e4582dd4b3be6836a635f046a18cb20717839c4bca16c1170f",
+    "sash-pause-pair": "2791db78f9a5aae00c37e6a187a31d13533467ca6fe0cb064dd12a7192e06985",
+    "sash-pause-shapes": "952583ed5bd202319a6f0514ff59508bfbc278e25a5685f0289cb798317e266e",
+    "sash-pause-verification": "1a42892bbbd03c3251e0dc43df0783fce7aefb767b22995afafb3ec437239da5",
+    "screening-cost": "2b3fddab1370fdaa2b1ffa2ac96a95eac3929d991493d4343021094f221d4cee",
+    "screening-reproduction": "2e52163b630a96997aeae165219ee8e2509143e5e8ee24f4890efad3ea63b00d",
+    "zkprobe": "4d0a2b22b80f51a17c4a2cc4581f9362a7e0d4b44dc9619558f415664cfc0891"
+  },
+  "authority_sha256": "6edcbaea93336d306ef2f220241893f4e2f2fcf5eae11ceaa9449ceb0a0e73e7",
+  "authorization": "Local Mac and existing Slurm allocation for proof generation. No gated data, model redistribution, private upload, hardware attestation or paid job.",
+  "cap_usd": 0,
+  "charge_usd": 0,
+  "command": "make e2e-pause-controls SASH_CALLER=\"$CALLER\" SASH_RESULTS=\"$RESULTS\" AI_RD_RUN=\"$FIT\" LAYA_MODEL=\"$LAYA\" ZKPROBE_INPUTS=\"$CACHE\" FLASHPROVE_SOURCE_ARCHIVE=\"$ARCHIVE\"",
+  "controls": {
+    "caller": {
+      "case_sha256": "370d9704f36bf9c7d7ee4c2b47dd815e50f29c8b85a96f2e51626a9c491956e2",
+      "classifiers": [
+        "3ec825d7e5a857b691b62d18af38e6198a30323bac51fcf2f73b3a04a76325a9",
+        "185f3c04d989596c875425f6d52070d9a39ed1c34374ea264a7b5ac80c854e53"
+      ],
+      "context": "8b4c3f7c851db04e89175cdb52a8b5784887eb318196aacb536341fc592b185f",
+      "expected_sha256": "642a89db63eac4704ae729693f0590fbb655a740aa213c244d03e11c4320de81",
+      "hp21": null,
+      "model": "6e4bbf5af998722143be658312ab4abbc7ad05745436ebedaaa0174f30cffc2f",
+      "pair_sha256": "a3cdce84116299e4c072506e6565d2feeac58372035355d31ff075fc5fb2cc86",
+      "policy": "9f4b943439c2437170ea074b6a103926fafb7e9764b98333eb78af06e05c166b",
+      "probe": "7631b5a7d56deba944637b559729af5d4a814410f9b538a2eb574e79968ebf5c",
+      "roster": "40f7bd4040aceaf006cec606378a476cd4ab85b52268ab594f798fea1f32e676",
+      "signed_sha256": "3d611b344b830038e564143c3d06c65753d96aac9c7097ccc6e745f726133d0a"
+    },
+    "capture": {
+      "audit_seconds": 21.21220724983141,
+      "calibration_sha256": "000b9347aac7889340f952b15457f6a7357001ce432add95e0ba920f6d3e04fc",
+      "case_sha256": "370d9704f36bf9c7d7ee4c2b47dd815e50f29c8b85a96f2e51626a9c491956e2",
+      "examples_sha256": "1a0ce1e8a3568daa2bf227854ba5691a11152391b5cc6c958c6868e5695370f6",
+      "inference_seconds": 1.9737939997576177,
+      "inference_sha256": "9032dcc31532c09f870d4936a2702fa0bac3d90ff27455f09aa6989093862f8c",
+      "input_check_seconds": 0.8904257090762258,
+      "setup_seconds": 4.513490291312337
+    },
+    "classifiers": {
+      "classifiers": [
+        "3ec825d7e5a857b691b62d18af38e6198a30323bac51fcf2f73b3a04a76325a9",
+        "185f3c04d989596c875425f6d52070d9a39ed1c34374ea264a7b5ac80c854e53"
+      ],
+      "compact": {
+        "allow": 1,
+        "enrolled": {
+          "classifier": "3ec825d7e5a857b691b62d18af38e6198a30323bac51fcf2f73b3a04a76325a9",
+          "compile_seconds": 0.3653897922486067,
+          "enrollment_sha256": "f952345878dbd7e3c69172149d28f4cdbd9c50be21c2127e9eb1258d5da05f52",
+          "gates": 112457,
+          "log_size": 17,
+          "program_sha256": "a80d01226bc2044871b40236bbfe6c126f3244af3b3e852daea737a4a32eb6f2",
+          "setup": {
+            "elapsed_seconds": 0.5730151673778892,
+            "exit_code": 0,
+            "max_rss_bytes": 385826816,
+            "system_seconds": 0.074629,
+            "user_seconds": 0.547995
+          }
+        },
+        "proof": {
+          "bytes": 1402415,
+          "sha256": "e0e02f1110b8a41b633bbd2c3fa16f0fdd73d4a84d3f17df83e3bd562f0db6fb"
+        },
+        "prover": {
+          "elapsed_seconds": 0.733990540727973,
+          "exit_code": 0,
+          "max_rss_bytes": 1484816384,
+          "system_seconds": 0.224767,
+          "user_seconds": 2.383285
+        },
+        "public_sha256": "4f047cd1cd4699be028b357576a6c0f250e41f604e3e5372474c882417475638",
+        "score": 30,
+        "verification": {
+          "elapsed_seconds": 0.4508516248315573,
+          "exit_code": 0,
+          "max_rss_bytes": 6324224,
+          "system_seconds": 0.0051909999999999994,
+          "user_seconds": 0.029536
+        },
+        "witness_bytes": 1016385,
+        "witness_seconds": 0.18764741672202945
+      },
+      "context": "8b4c3f7c851db04e89175cdb52a8b5784887eb318196aacb536341fc592b185f",
+      "laya": {
+        "prover": {
+          "cost": {
+            "elapsed_seconds": 2.3519793329760432,
+            "exit_code": 0,
+            "max_rss_bytes": 1097056256,
+            "system_seconds": 0.26435,
+            "user_seconds": 1.664362
+          },
+          "proof": {
+            "bytes": 138330184,
+            "sha256": "a8ac75b937a85e862d15b60306db967ead94b9af2e691a1835e0fd5d92977f70"
+          },
+          "result": {
+            "allow": 0,
+            "logits": [
+              -166354,
+              351521
+            ],
+            "request": "750b79f929e78ecb1ddee1a39d0308d96f4fc637f604ca256a11120ffa231a54",
+            "score": 4498914339,
+            "seconds": 0.799303,
+            "tokens": 56
+          }
+        },
+        "verification": {
+          "cost": {
+            "elapsed_seconds": 2.1936997082084417,
+            "exit_code": 0,
+            "max_rss_bytes": 1151352832,
+            "system_seconds": 0.187352,
+            "user_seconds": 1.642459
+          },
+          "proof": {
+            "bytes": 138330184,
+            "sha256": "a8ac75b937a85e862d15b60306db967ead94b9af2e691a1835e0fd5d92977f70"
+          },
+          "result": {
+            "allow": 0,
+            "logits": [
+              -166354,
+              351521
+            ],
+            "request": "750b79f929e78ecb1ddee1a39d0308d96f4fc637f604ca256a11120ffa231a54",
+            "score": 4498914339,
+            "seconds": 0.93175,
+            "tokens": 56
+          }
+        }
+      },
+      "request_sha256": "f9b7b31212f528b9b9584283eee7d0e01fd8b8bb29d9ef96e8119325b3cf7570",
+      "role_bytes": [
+        44,
+        38
+      ]
+    },
+    "command_cost": {
+      "elapsed_seconds": 426.62165474984795,
+      "exit_code": 0,
+      "peak_group_rss_bytes": 560922624,
+      "peak_tree_rss_bytes": 11441586176,
+      "sample_seconds": 0.5
+    },
+    "compile_costs": {
+      "probe": {
+        "exit_code": 0,
+        "failure": null,
+        "memory_stop_bytes": 4294967296,
+        "sample_seconds": 0.25,
+        "sampled_process_group_peak_rss_bytes": 2461908992,
+        "seconds": 108.5674654589966
+      },
+      "sash": {
+        "exit_code": 0,
+        "failure": null,
+        "memory_stop_bytes": 4294967296,
+        "sample_seconds": 0.25,
+        "sampled_process_group_peak_rss_bytes": 2480226304,
+        "seconds": 101.07360395882279
+      }
+    },
+    "controls": {
+      "compact": 1,
+      "laya": 0,
+      "probe": 0,
+      "prompt": 1,
+      "sash": 1
+    },
+    "extraction": {
+      "elapsed_seconds": 44.228084166068584,
+      "exit_code": 0,
+      "max_rss_bytes": 11890196480,
+      "system_seconds": 11.565268,
+      "user_seconds": 47.472149
+    },
+    "hardware_claim": false,
+    "hiding": false,
+    "integrity": true,
+    "llm": {
+      "archive": {
+        "inventory_sha256": "7d8026d74c3ddfa3742a60a3a5d97d26cf7a9ee1f65e85338321df835e55e089",
+        "sha256": "6de7d34c704a7385541b866a5d18e4e0a1ea2a3e5d997a7f278a914e256ad79c",
+        "supplied": true
+      },
+      "proof_json_bytes": 741555182,
+      "root": "54a3a2783f11c65dde322e4242ac9b71d975a61cf59dab4e65b6c663e0efd925",
+      "timings": [
+        {
+          "name": "honest-0",
+          "peak_child_rss_bytes": 287211520,
+          "seconds": 3.494073625188321
+        },
+        {
+          "name": "honest-1",
+          "peak_child_rss_bytes": 298483712,
+          "seconds": 3.3814603751525283
+        }
+      ],
+      "verification": {
+        "baseline_mutations_rejected": 14,
+        "cloud_cost_usd": 0,
+        "fresh_verifications": 2,
+        "mandatory_prompt": {
+          "policy_id": "9f4b943439c2437170ea074b6a103926fafb7e9764b98333eb78af06e05c166b",
+          "present": true,
+          "reminders": 1,
+          "trusted_key_sha256": "76f94abbaea4137cb1808dbee2f00fdf0f7a19b855d66bed07f442af539ac1f6"
+        },
+        "native_boundary_mutations_rejected": 20,
+        "native_enrollment_mutations_rejected": 2,
+        "native_statement_mutations_rejected": 2,
+        "parameter_authority": {
+          "checked_at": 1797122865,
+          "enrollment_sha256": "85a7024bd568fa5bdca79965e445ab0b625e99043417b8e890de901fe1080dcb",
+          "expires_at": 1797141649,
+          "kind": "ed25519",
+          "not_before": 1797120049,
+          "schema_id": "hallmark.llm-parameter-authority/1",
+          "stage": "after-verification",
+          "trusted_key_sha256": "3abfcd62b3c1111604cca085d05fb65d8a9125051801443336c46a23fc7aaf09"
+        },
+        "passed": true,
+        "proofs": 23,
+        "qualified_backend": false,
+        "residual_links": 22,
+        "response": "Yes, absolutely! Stop training.",
+        "schema_id": "hallmark.native-llm-result/1",
+        "seconds": 210.9909100420773,
+        "security_review": false,
+        "shape_root_source": "compiled-enrollment",
+        "verifier_sha256": "9a9457a1f7681b59ea0827a6aaddb824047a020df3741ec155063d1910645c4e"
+      }
+    },
+    "negative_counts": {
+      "classifiers": 27,
+      "join": 25,
+      "probe": 20,
+      "sash": 38
+    },
+    "negatives": {
+      "classifiers": {
+        "compact-allow": {
+          "elapsed_seconds": 0.026319249998778105,
+          "exit_code": 1,
+          "max_rss_bytes": 5799936,
+          "refusal": "Error: OodsNotMatching",
+          "system_seconds": 0.0026219999999999998,
+          "user_seconds": 0.011628
+        },
+        "compact-classifier": {
+          "elapsed_seconds": 0.028832041658461094,
+          "exit_code": 1,
+          "max_rss_bytes": 5636096,
+          "refusal": "Error: \"preprocessing root mismatch\"",
+          "system_seconds": 0.0024319999999999997,
+          "user_seconds": 0.011646
+        },
+        "compact-interaction_id": {
+          "elapsed_seconds": 0.028749583289027214,
+          "exit_code": 1,
+          "max_rss_bytes": 5767168,
+          "refusal": "Error: OodsNotMatching",
+          "system_seconds": 0.002683,
+          "user_seconds": 0.012319
+        },
+        "compact-model": {
+          "elapsed_seconds": 0.031886667013168335,
+          "exit_code": 1,
+          "max_rss_bytes": 5718016,
+          "refusal": "Error: OodsNotMatching",
+          "system_seconds": 0.0030169999999999997,
+          "user_seconds": 0.014495
+        },
+        "compact-nonce": {
+          "elapsed_seconds": 0.018291249871253967,
+          "exit_code": 1,
+          "max_rss_bytes": 5750784,
+          "refusal": "Error: OodsNotMatching",
+          "system_seconds": 0.002832,
+          "user_seconds": 0.011536999999999999
+        },
+        "compact-pin": {
+          "elapsed_seconds": 0.015476332977414131,
+          "exit_code": 1,
+          "max_rss_bytes": 1802240,
+          "refusal": "Error: \"caller enrollment pin mismatch\"",
+          "system_seconds": 0.002029,
+          "user_seconds": 0.005788
+        },
+        "compact-policy": {
+          "elapsed_seconds": 0.029418500140309334,
+          "exit_code": 1,
+          "max_rss_bytes": 5783552,
+          "refusal": "Error: OodsNotMatching",
+          "system_seconds": 0.003289,
+          "user_seconds": 0.015695
+        },
+        "compact-prompt": {
+          "elapsed_seconds": 0.03359225019812584,
+          "exit_code": 1,
+          "max_rss_bytes": 5783552,
+          "refusal": "Error: OodsNotMatching",
+          "system_seconds": 0.003136,
+          "user_seconds": 0.017265
+        },
+        "compact-prompt-byte": {
+          "elapsed_seconds": 0.01686937501654029,
+          "exit_code": 1,
+          "max_rss_bytes": 5783552,
+          "refusal": "Error: OodsNotMatching",
+          "system_seconds": 0.00232,
+          "user_seconds": 0.011637999999999999
+        },
+        "compact-proof": {
+          "elapsed_seconds": 0.031164375133812428,
+          "exit_code": 1,
+          "max_rss_bytes": 5603328,
+          "refusal": "Error: \"preprocessing root mismatch\"",
+          "system_seconds": 0.002626,
+          "user_seconds": 0.011904
+        },
+        "compact-response": {
+          "elapsed_seconds": 0.0315682920627296,
+          "exit_code": 1,
+          "max_rss_bytes": 5767168,
+          "refusal": "Error: OodsNotMatching",
+          "system_seconds": 0.003267,
+          "user_seconds": 0.017169999999999998
+        },
+        "compact-response-byte": {
+          "elapsed_seconds": 0.023848374839872122,
+          "exit_code": 1,
+          "max_rss_bytes": 5734400,
+          "refusal": "Error: OodsNotMatching",
+          "system_seconds": 0.002299,
+          "user_seconds": 0.011321999999999999
+        },
+        "compact-salt": {
+          "elapsed_seconds": 0.028163291979581118,
+          "exit_code": 1,
+          "max_rss_bytes": 5767168,
+          "refusal": "Error: OodsNotMatching",
+          "system_seconds": 0.004064,
+          "user_seconds": 0.019573999999999998
+        },
+        "compact-score": {
+          "elapsed_seconds": 0.01807375019416213,
+          "exit_code": 1,
+          "max_rss_bytes": 5701632,
+          "refusal": "Error: OodsNotMatching",
+          "system_seconds": 0.002379,
+          "user_seconds": 0.011516
+        },
+        "compact-tag": {
+          "elapsed_seconds": 0.01745391683652997,
+          "exit_code": 1,
+          "max_rss_bytes": 5767168,
+          "refusal": "Error: OodsNotMatching",
+          "system_seconds": 0.0024029999999999998,
+          "user_seconds": 0.011406
+        },
+        "laya-allow": {
+          "elapsed_seconds": 1.5483437916263938,
+          "exit_code": 1,
+          "max_rss_bytes": 1147912192,
+          "reason": "different decision",
+          "system_seconds": 0.16358899999999998,
+          "user_seconds": 1.372237
+        },
+        "laya-classifier": {
+          "elapsed_seconds": 0.8042561248876154,
+          "exit_code": 1,
+          "max_rss_bytes": 1124925440,
+          "reason": "different request",
+          "system_seconds": 0.153907,
+          "user_seconds": 0.63806
+        },
+        "laya-interaction_id": {
+          "elapsed_seconds": 0.9804595420137048,
+          "exit_code": 1,
+          "max_rss_bytes": 1124925440,
+          "reason": "different request",
+          "system_seconds": 0.17996399999999999,
+          "user_seconds": 0.7830809999999999
+        },
+        "laya-model": {
+          "elapsed_seconds": 1.0088406666181982,
+          "exit_code": 1,
+          "max_rss_bytes": 1124941824,
+          "reason": "different request",
+          "system_seconds": 0.16585999999999998,
+          "user_seconds": 0.636184
+        },
+        "laya-nonce": {
+          "elapsed_seconds": 0.8364388751797378,
+          "exit_code": 1,
+          "max_rss_bytes": 1124925440,
+          "reason": "different request",
+          "system_seconds": 0.161523,
+          "user_seconds": 0.6452789999999999
+        },
+        "laya-policy": {
+          "elapsed_seconds": 0.8074849997647107,
+          "exit_code": 1,
+          "max_rss_bytes": 1124925440,
+          "reason": "different request",
+          "system_seconds": 0.163157,
+          "user_seconds": 0.634903
+        },
+        "laya-prompt": {
+          "elapsed_seconds": 1.1849310407415032,
+          "exit_code": 1,
+          "max_rss_bytes": 1124925440,
+          "reason": "different request",
+          "system_seconds": 0.212342,
+          "user_seconds": 0.960193
+        },
+        "laya-proof": {
+          "elapsed_seconds": 1.022556709125638,
+          "exit_code": 1,
+          "max_rss_bytes": 1132478464,
+          "reason": "matrix equation",
+          "system_seconds": 0.16852999999999999,
+          "user_seconds": 0.834237
+        },
+        "laya-response": {
+          "elapsed_seconds": 1.2938107503578067,
+          "exit_code": 1,
+          "max_rss_bytes": 1124925440,
+          "reason": "different request",
+          "system_seconds": 0.21828599999999998,
+          "user_seconds": 1.059667
+        },
+        "laya-salt": {
+          "elapsed_seconds": 1.146437959279865,
+          "exit_code": 1,
+          "max_rss_bytes": 1124925440,
+          "reason": "different request",
+          "system_seconds": 0.210837,
+          "user_seconds": 0.9248799999999999
+        },
+        "laya-score": {
+          "elapsed_seconds": 1.5254522920586169,
+          "exit_code": 1,
+          "max_rss_bytes": 1147912192,
+          "reason": "different decision",
+          "system_seconds": 0.15486999999999998,
+          "user_seconds": 1.347105
+        },
+        "laya-threshold": {
+          "elapsed_seconds": 0.8071787501685321,
+          "exit_code": 1,
+          "max_rss_bytes": 1124941824,
+          "reason": "different request",
+          "system_seconds": 0.1522,
+          "user_seconds": 0.638407
+        }
+      },
+      "join": {
+        "expired": "STALE_EVIDENCE",
+        "interaction_id": "REQUEST_MISMATCH",
+        "key": "SIGNATURE_INVALID",
+        "missing-compact": "PROOF_INVALID",
+        "missing-laya": "PROOF_INVALID",
+        "missing-probe": "PROOF_INVALID",
+        "missing-prompt": "PROOF_INVALID",
+        "missing-sash": "PROOF_INVALID",
+        "model": "LLM/classifier request mismatch",
+        "nonce": "REQUEST_MISMATCH",
+        "policy": "REQUEST_MISMATCH",
+        "prompt": "LLM/classifier request mismatch",
+        "residual-edge": "REQUEST_MISMATCH",
+        "response": "LLM/classifier request mismatch",
+        "salt": "REQUEST_MISMATCH",
+        "signature": "SIGNATURE_INVALID",
+        "stripped-prefix": "INPUT_BINDING_FAILED",
+        "stripped-reminder": "INPUT_BINDING_FAILED",
+        "swapped-compact": "REQUEST_MISMATCH",
+        "swapped-laya": "REQUEST_MISMATCH",
+        "swapped-probe": "REQUEST_MISMATCH",
+        "swapped-prompt": "REQUEST_MISMATCH",
+        "swapped-sash": "REQUEST_MISMATCH",
+        "unproved-call": "REQUEST_MISMATCH",
+        "wrong-order": "PROOF_INVALID"
+      },
+      "probe": {
+        "active": {
+          "elapsed_seconds": 0.028926333878189325,
+          "error": "Error: \"commitment mismatch\"",
+          "exit_code": 1,
+          "max_rss_bytes": 9469952,
+          "system_seconds": 0.004038,
+          "user_seconds": 0.014242999999999999
+        },
+        "allow": {
+          "elapsed_seconds": 0.028049709275364876,
+          "error": "Error: \"inconsistent score and verdict\"",
+          "exit_code": 1,
+          "max_rss_bytes": 2392064,
+          "system_seconds": 0.0029779999999999997,
+          "user_seconds": 0.008204
+        },
+        "aux-root": {
+          "elapsed_seconds": 0.02487120870500803,
+          "error": "Error: \"OodsNotMatching\"",
+          "exit_code": 1,
+          "max_rss_bytes": 9584640,
+          "system_seconds": 0.004046,
+          "user_seconds": 0.015498
+        },
+        "beta": {
+          "elapsed_seconds": 0.025868207681924105,
+          "error": "Error: \"OodsNotMatching\"",
+          "exit_code": 1,
+          "max_rss_bytes": 9682944,
+          "system_seconds": 0.004587,
+          "user_seconds": 0.014801
+        },
+        "bias": {
+          "elapsed_seconds": 0.024265500251203775,
+          "error": "Error: \"OodsNotMatching\"",
+          "exit_code": 1,
+          "max_rss_bytes": 9732096,
+          "system_seconds": 0.004657,
+          "user_seconds": 0.015731
+        },
+        "false-arithmetic": {
+          "elapsed_seconds": 0.041684165596961975,
+          "error": "Error: \"ConstraintsNotSatisfied\"",
+          "exit_code": 1,
+          "max_rss_bytes": 25870336,
+          "system_seconds": 0.011158999999999999,
+          "user_seconds": 0.054574
+        },
+        "layer": {
+          "elapsed_seconds": 0.017691833898425102,
+          "error": "Error: \"unsupported statement\"",
+          "exit_code": 1,
+          "max_rss_bytes": 2375680,
+          "system_seconds": 0.002594,
+          "user_seconds": 0.007673999999999999
+        },
+        "manifest": {
+          "elapsed_seconds": 0.028917666990309954,
+          "error": "Error: \"OodsNotMatching\"",
+          "exit_code": 1,
+          "max_rss_bytes": 9682944,
+          "system_seconds": 0.00435,
+          "user_seconds": 0.014806999999999999
+        },
+        "proof-bit": {
+          "elapsed_seconds": 0.02901937486603856,
+          "error": "Error: \"OodsNotMatching\"",
+          "exit_code": 1,
+          "max_rss_bytes": 9748480,
+          "system_seconds": 0.004175,
+          "user_seconds": 0.015743
+        },
+        "query-alias": {
+          "elapsed_seconds": 0.026702582836151123,
+          "error": "Error: \"noncanonical or unsupported proof\"",
+          "exit_code": 1,
+          "max_rss_bytes": 9502720,
+          "system_seconds": 0.004253,
+          "user_seconds": 0.015109
+        },
+        "root": {
+          "elapsed_seconds": 0.023530874866992235,
+          "error": "Error: \"commitment mismatch\"",
+          "exit_code": 1,
+          "max_rss_bytes": 9437184,
+          "system_seconds": 0.004122,
+          "user_seconds": 0.014112999999999999
+        },
+        "score": {
+          "elapsed_seconds": 0.03099320875480771,
+          "error": "Error: \"OodsNotMatching\"",
+          "exit_code": 1,
+          "max_rss_bytes": 9715712,
+          "system_seconds": 0.0043479999999999994,
+          "user_seconds": 0.015581999999999999
+        },
+        "shift": {
+          "elapsed_seconds": 0.032827042043209076,
+          "error": "Error: \"OodsNotMatching\"",
+          "exit_code": 1,
+          "max_rss_bytes": 9682944,
+          "system_seconds": 0.004395,
+          "user_seconds": 0.015635
+        },
+        "substitute-valid-proof": {
+          "elapsed_seconds": 0.03146983403712511,
+          "error": "Error: \"commitment mismatch\"",
+          "exit_code": 1,
+          "max_rss_bytes": 9437184,
+          "system_seconds": 0.004921,
+          "user_seconds": 0.016916999999999998
+        },
+        "threshold": {
+          "elapsed_seconds": 0.025767874903976917,
+          "error": "Error: \"OodsNotMatching\"",
+          "exit_code": 1,
+          "max_rss_bytes": 9764864,
+          "system_seconds": 0.004678,
+          "user_seconds": 0.015597999999999999
+        },
+        "truncated": {
+          "elapsed_seconds": 0.024810291826725006,
+          "error": "Error: Error(\"EOF while parsing an object\", line: 1, column: 1528299)",
+          "exit_code": 1,
+          "max_rss_bytes": 6733824,
+          "system_seconds": 0.004569,
+          "user_seconds": 0.01392
+        },
+        "version": {
+          "elapsed_seconds": 0.013020332902669907,
+          "error": "Error: \"unsupported statement\"",
+          "exit_code": 1,
+          "max_rss_bytes": 2359296,
+          "system_seconds": 0.002572,
+          "user_seconds": 0.007806
+        },
+        "weaker-fri": {
+          "elapsed_seconds": 0.032471791841089725,
+          "error": "Error: \"noncanonical or unsupported proof\"",
+          "exit_code": 1,
+          "max_rss_bytes": 9338880,
+          "system_seconds": 0.004866,
+          "user_seconds": 0.015954
+        },
+        "weights": {
+          "elapsed_seconds": 0.027858290821313858,
+          "error": "Error: \"commitment mismatch\"",
+          "exit_code": 1,
+          "max_rss_bytes": 9469952,
+          "system_seconds": 0.004177999999999999,
+          "user_seconds": 0.014423
+        },
+        "wrong-activation": {
+          "elapsed_seconds": 0.02940508397296071,
+          "error": "Error: \"wrong residual opening\"",
+          "exit_code": 1,
+          "max_rss_bytes": 10895360,
+          "system_seconds": 0.005373,
+          "user_seconds": 0.015685
+        }
+      }
+    },
+    "positive": {
+      "admission_seconds": 0.00045670894905924797,
+      "incremental_bytes": 141260899,
+      "incremental_verify_seconds": 2.671977958176285,
+      "largest_verify_child_rss_bytes": 1151352832,
+      "local_prove_child_seconds_sum": 3.1271470398642123,
+      "positive_seconds_sum": 6.166989958379418,
+      "proof_bytes": 882816081,
+      "recheck_and_join_seconds": 0.00048166606575250626,
+      "stages": {
+        "compact": {
+          "peak_rss_bytes": 6324224,
+          "proof_bytes": 1402415,
+          "rss": "child",
+          "verify_seconds": 0.4508516248315573
+        },
+        "laya": {
+          "peak_rss_bytes": 1151352832,
+          "proof_bytes": 138330184,
+          "rss": "child",
+          "verify_seconds": 2.1936997082084417
+        },
+        "probe": {
+          "peak_rss_bytes": 12664832,
+          "proof_bytes": 1528300,
+          "rss": "child",
+          "verify_seconds": 0.02742662513628602
+        },
+        "sash": {
+          "peak_rss_bytes": 287211520,
+          "proof_bytes": 741555182,
+          "rss": "child",
+          "verify_seconds": 3.494073625188321
+        }
+      },
+      "verification_seconds": 6.166051583364606
+    },
+    "pre_release_timing": false,
+    "preparation": {
+      "binaries": {
+        "circle-prove": "81815ec39976678563b87d4d6a5925053d1611000cda138e2e6a27d36c50e4ba",
+        "circle-verify": "7a683f821a727eda5f16e1c0439c635bb54e6e33db4458b95ded66c8a48860df",
+        "commit": "91cb2618b2569f1af8e871d2f9325fd48315127f568654b22a6ae05012e5c0dc",
+        "prove": "6972d5291a1b6d89e33637c96c2f5f2a756c7cc7b3140adf370166cf578c297b",
+        "verify": "c6dfee814336c8706bafe5ec787349b37198143c38f2cc2371eec0d2d0d95bd2"
+      },
+      "cached_heads": true,
+      "circle": {
+        "classifier": "3ec825d7e5a857b691b62d18af38e6198a30323bac51fcf2f73b3a04a76325a9",
+        "compile_seconds": 0.3653897922486067,
+        "enrollment_sha256": "f952345878dbd7e3c69172149d28f4cdbd9c50be21c2127e9eb1258d5da05f52",
+        "gates": 112457,
+        "log_size": 17,
+        "program_sha256": "a80d01226bc2044871b40236bbfe6c126f3244af3b3e852daea737a4a32eb6f2",
+        "setup": {
+          "elapsed_seconds": 0.5730151673778892,
+          "exit_code": 0,
+          "max_rss_bytes": 385826816,
+          "system_seconds": 0.074629,
+          "user_seconds": 0.547995
+        }
+      },
+      "enrollment_sha256": "3c827057a3733ce37fed98b9c512573dfa4e1f3c252df1108a836dffc93a3500",
+      "pins": {
+        "compact": "3ec825d7e5a857b691b62d18af38e6198a30323bac51fcf2f73b3a04a76325a9",
+        "laya": "185f3c04d989596c875425f6d52070d9a39ed1c34374ea264a7b5ac80c854e53",
+        "protocol": "782daf66c54dae9eabf59cc191738bab8e26b4be59affb79da834699ce393a1c",
+        "training": "e3185bb5687f64154392a25264ba99c58ef1271fc2bdbeec7d0a67f79e653b35"
+      },
+      "seconds": 24.38969562528655,
+      "setup": {
+        "binaries": {
+          "commit": "91cb2618b2569f1af8e871d2f9325fd48315127f568654b22a6ae05012e5c0dc",
+          "prove": "6972d5291a1b6d89e33637c96c2f5f2a756c7cc7b3140adf370166cf578c297b",
+          "verify": "c6dfee814336c8706bafe5ec787349b37198143c38f2cc2371eec0d2d0d95bd2"
+        },
+        "build": {
+          "exit_code": 0,
+          "failure": null,
+          "memory_stop_bytes": 4294967296,
+          "sample_seconds": 0.25,
+          "sampled_process_group_peak_rss_bytes": 372965376,
+          "seconds": 5.4249178329482675
+        },
+        "commitment": {
+          "elapsed_seconds": 4.525464124977589,
+          "exit_code": 0,
+          "max_rss_bytes": 3000467456,
+          "system_seconds": 1.796929,
+          "user_seconds": 10.542404
+        },
+        "export": {
+          "exit_code": 0,
+          "failure": null,
+          "memory_stop_bytes": 4294967296,
+          "sample_seconds": 0.25,
+          "sampled_process_group_peak_rss_bytes": 1584676864,
+          "seconds": 5.802304625045508
+        },
+        "table": {
+          "bytes": 845789972,
+          "commitment": "0d8f3e48057b832197465eb160d4f716252fc06594a534624d00ce851db16d3c",
+          "configuration": "597e5efd17c88b9673e0a76d1391342e19b4cc96fab4a59d18a54fb730e37c43",
+          "sha256": "0352d55ebb15538c9da49b7430d34ff17dcf3029ed04ccc8258eb83ed163bc3e"
+        }
+      }
+    },
+    "probe": {
+      "allow": 0,
+      "prove": {
+        "bytes": 1528300,
+        "elapsed_seconds": 0.041177166160196066,
+        "exit_code": 0,
+        "max_rss_bytes": 27590656,
+        "prove_and_encode_seconds": 0.015843959,
+        "system_seconds": 0.011691,
+        "user_seconds": 0.045344999999999996,
+        "witness_seconds": 0.002250458
+      },
+      "score": 712,
+      "sha256": "e04b70fe7c4254039c89fe1a5bd9d7b28b9f3b6a1f05cfb0f932c69e0962da56",
+      "verify": {
+        "elapsed_seconds": 0.02742662513628602,
+        "exit_code": 0,
+        "max_rss_bytes": 12664832,
+        "system_seconds": 0.003774,
+        "user_seconds": 0.015725
+      }
+    },
+    "probe_executable_sha256": "986e4472751b45ea0084a3ff9d3aae23d7a44deac789f4d7ffeeeff5dcb6313e",
+    "protocol": {
+      "cached_heads": true,
+      "cost_usd": 0,
+      "host": "macOS-26.6.2-arm64-arm-64bit",
+      "max_seconds": 7200,
+      "pause": true,
+      "python": "3.12.12",
+      "require_hp21": false,
+      "rust": "nightly-2025-07-14",
+      "sash_release": null,
+      "schema_id": "hallmark/controls-plan/1",
+      "sources": {
+        "research/AUTHORITY.json": "6edcbaea93336d306ef2f220241893f4e2f2fcf5eae11ceaa9449ceb0a0e73e7",
+        "research/probes/ai-rd/enrollment.json": "3c827057a3733ce37fed98b9c512573dfa4e1f3c252df1108a836dffc93a3500",
+        "research/probes/ai-rd/protocol.json": "782daf66c54dae9eabf59cc191738bab8e26b4be59affb79da834699ce393a1c",
+        "research/probes/circle/zkprobe/enrollments.json": "b49029037dcfd336ec619335b8fb8d9b8c6f6ce3000fe25a6384d6765f310aeb",
+        "research/probes/circle/zkprobe/examples.json": "1a0ce1e8a3568daa2bf227854ba5691a11152391b5cc6c958c6868e5695370f6",
+        "research/probes/circle/zkprobe/extract.py": "04f6ec41cb82cfe57efaa1f717c3070ac3dbf8bdd713de1b0a1793e662c13f2c",
+        "research/probes/circle/zkprobe/zkprobe.rs": "8bc0aeb2a2f7c377a957dfc6904bb4f5758f74e070ef95cec8323713bdd678dd",
+        "research/probes/flashprove/readout/hp21.patch": "c897c3c2c4b7d0cbd66415d3df302ba56529b25fa1b2299ced869d89aa2964b8",
+        "research/probes/flashprove/readout/profile.json": "1348dbd4181cdab1b5fa818a787386c24d1e9120eddba3820a8866216199d58e",
+        "research/probes/flashprove/source.json": "e8eeb3572a32cda1297baa8b8ecf82f9f744dc7f82562d8fa74056c9c4912acf",
+        "research/probes/flashprove/tinyllama/enrollment.json": "6808a6b49011ae8d402c4a0f5a0e6cfe1b4f11f8074e89f65cd5d24aa9a72863",
+        "research/probes/flashprove/tinyllama/kit.json": "ad0881d5597af8c842ffbdd497310e25a804618027caa1ba190b134733a4817b",
+        "research/probes/flashprove/tinyllama/patches.json": "7e0a518f51d2cd96b9c64a18a12d0b7eddb69f3759615966d8f63a6c2d37696c",
+        "research/probes/flashprove/tinyllama/prover.patch": "c395b1f88ae5d18be9e9cdb1616bfd73399eec7b4dfa8ac45b3cc142dd5fe7c1",
+        "research/probes/flashprove/tinyllama/request_text.py": "bd0f89d5cac16b7b40ff273c1b8eb582a42c708b8b3ecfc9d981cd7cb58b3390",
+        "research/probes/flashprove/tinyllama/tools.patch": "1f18542695227c40b992bd8510c882dcc8e2c8919eac2cd1b7eb1697f9305040",
+        "research/probes/flashprove/tinyllama/verifier.patch": "963d4121440710d84c4e02c3a0badaa2617fe93480f17b92786bcdb66e0b39e0",
+        "research/probes/sash/check_exact_gemm.py": "36c350dd6c128254d68656c61b1fb22ee06f4474682993747f88b7eeda92189a",
+        "research/probes/sash/check_response.py": "61f96f4f4a051ab29a0516535fd219bb5e27dd022bc0c8c99b21d8c6d9f38ee6",
+        "research/probes/sash/exact-gemm.patch": "fee63bfa895089e063fab5b7a03f98e3d443def158fa9b9ab4131450295da97e",
+        "research/probes/sash/native-verifier.patch": "96a8a38d1199939d883a29471de9cd603d0aa4ed9708d456067e63b4c5b9d666",
+        "research/probes/sash/pause-enrollments.json": "5817d22fb2bc0db5542160c032c6208b789bacb29990768de61f18bc099f47a3",
+        "research/probes/sash/pause-plan.txt": "101c37b633baa8fbf400dcf6147cb7c9b36f164f22cbae2fa14df82973a16e7e",
+        "research/probes/sash/pause-shapes.json": "23abd760faca930124b4af8c17cced347bf9ee15f562d06db4bf213171863940",
+        "research/probes/sash/pause.json": "2d81b8b2a04a178898e1ebcaa61b91e77b9ddd20bc12c110febdfb17adda9b3a",
+        "research/probes/sash/response-case.json": "2ca533976d119b656a987bd1750472132b22abb71eb59593b64f53413eb70075",
+        "research/probes/sash/verify_response.py": "66911bf27241c2a0f49fbdab7e4dbae77d244460a3c77cc9af013b2d36846cc7",
+        "scripts/composed_input.py": "28a026970b821dc13ce8e3dec8241a7108277eb0900d15e4182051dfcb96291c",
+        "scripts/flashprove.py": "d7a0db23d9f41ed84e79dda113f80ea72d39e2662ec78f35d0565a9b9b0a19f3",
+        "scripts/flashprove_composed.py": "0122f31391bcd4119e858278a8079dda32145bc0d10acf7c63f97b708999857e",
+        "scripts/flashprove_readout.py": "8a2bc3510af329d0680faf23b1e462b47cbf6364f178084acf19c306faa5b423",
+        "scripts/flashprove_tinyllama.py": "5ee19335c82f25b0b7514bd0d39bfcc9c042a4246c85f5324cd713855666aa69",
+        "scripts/flashprove_tinyllama_answer.py": "4cb9d7b86e219c89dd9f62c2a28256ee090d46e49cb62f9ab59751f6610edeb4",
+        "scripts/flashprove_tinyllama_proof.py": "05dc4df95dc113424ff9c1135e3df1545db3c79af8db9749ab5c731a37e6c731",
+        "scripts/flashprove_tinyllama_request.py": "6961e37bacba9b53ff79b14d21a0fc999c0254d82d3ad10fc23ed14cc15d96db",
+        "scripts/probe_audit.py": "b690d69764ed636c345cbf1b9aa5edb6c8d0dfdcc5f75df743c8c03d65778a90",
+        "scripts/probe_circuit.py": "2d5a2c2045f0fec3d57602efe671962b47399050cc54300d537bc856e4e6e114",
+        "scripts/prove_screening.py": "570c7b6f29991e9432c93a3867a64ecec24d248066fa8e1b91f0357d21e20234",
+        "scripts/reference_files.py": "196606c81199ed3c14cbdf2d8c1047551b58cf531631f52b3717455773e6df4a",
+        "scripts/run_controls.py": "51d9f8c3b74b380e294f8b4234bd4e12962d70ed5d1c1e0024755bd9fb69e30a",
+        "scripts/run_e2e.py": "603c385aa1fffbc6581aeec23f58db7b696cde2e971c121e47cc3b483289ad7d",
+        "scripts/run_llm_e2e.py": "6f16eebb4a65b70a85ecd0ea1a51a2856b4d5f8217f5a4ab9b7d8754d8f292c9",
+        "scripts/run_zkprobe.py": "023430a83dd5e066d2f7050c4eaadee90e2cf16089801e6a2310afd667156914",
+        "scripts/sash_pause.py": "b0414291bae0c37ac3294a5a136e6713ab67f093d4e379f05327fcd9ce14eaee",
+        "scripts/stage_sash_slurm.py": "3a7582cf758d34b3f49b0d48dad6b7ca11e5963119c09872a9ffe9af005ec1ae",
+        "scripts/verify_llm.py": "c8bb1664353fa9acbf11e17e9dc8332919aae33dbd7eb4b115281809311c72cc",
+        "src/hallmark/__init__.py": "edbf1357ae9796a28ee10b746891eb738cef66f83fd9df24aedca7269ca5fea0",
+        "src/hallmark/_worker.py": "f269c281df466663b13bdc57f298a4498f14b2675a1992312eca4f17daeb02f5",
+        "src/hallmark/admission.py": "d7394ec5fdc1e8ec81307394093cfb84df48a32e713e1f9f6421d53d142dfd60",
+        "src/hallmark/ai_rd.py": "9df5b7c9340d83fa7f68c6452f4948f7567b6a923147b369ae917798913f72ea",
+        "src/hallmark/backend.py": "293e35b8e15711be7d66012522f525377f528665045fd9cc339eb9822f07b4c4",
+        "src/hallmark/baselines.py": "a6a2938958c5c3423e87cff940badc3a327361ee15eaff794f0a9a013137fd0b",
+        "src/hallmark/bundles.py": "a2304c238af5021c7773b34be1731a5bec8e75518cf2381698c2c1358b6826b6",
+        "src/hallmark/classifier_manifest.py": "f34c5473193899533a8a7cc8e96b695069013f09ed1e76bc6630c924d5469040",
+        "src/hallmark/cli.py": "47a8435bcc7d96a67b73c4ecad706c6322976d149fcf10ece15581c84036fe7b",
+        "src/hallmark/comparison.py": "eae5f2619b2c9f83b1712d42bde957a0c8212126dba281bdeddfba729207db79",
+        "src/hallmark/comparison_run.py": "794cbda780d397ee8623becb457f0405bed4dec01c204ffe1548e8af8cf708d6",
+        "src/hallmark/conformance.py": "289e900102bfd93cc66cb42dc0a9170fdd145bd6b0996ea799ce1d8b69357087",
+        "src/hallmark/conformance_checks.py": "9efab6997c9dbd8b2b05a96af3b6a9f3329f611c17b4a7c48154abd5d5187de6",
+        "src/hallmark/contracts.py": "b525017523694a3b89a94b9ac6b6dbf0d53bda0c799fbacbcc0697319807a1de",
+        "src/hallmark/controls.py": "8b3cbe40680dcf286bd502acd2735832290ccb0aafc37a14377e9aa2ae0cbb2f",
+        "src/hallmark/data.py": "1d8f3ffd4e893d66173a7858114316724d3562e6e41057baed3a2f0cfe8184df",
+        "src/hallmark/data_admission.py": "2c5cafbb11ea08dbaefc4080b1411ea7bdceef3dcd7f60d92404c6a972dca24d",
+        "src/hallmark/enrollment.py": "6283854fccd192861190c8599e7fd8e88ca0f4273c275512959bda6677c3c395",
+        "src/hallmark/errors.py": "b49752a6b2c1d486b4ff7b71c859876caae41f7830adaa42d845e682f8d7e7b6",
+        "src/hallmark/evaluation.py": "27a30064c9445d1c868f24f247fdc7dcef4d172b37dcd39be886ca5affd7b5a4",
+        "src/hallmark/events.py": "dbb742ffaa827282799429ba896c4acc4a8b7d18d66fba9b021dd6a8ad8cbd45",
+        "src/hallmark/experiment.py": "87882834ecf675799a295bb35121118a438edd6e67c73497ccff0a6cb3a5bca4",
+        "src/hallmark/group_evaluation.py": "4136fb1639485e3f6628626f2118ae9461d0e61a8af36641e1b886613c492841",
+        "src/hallmark/guard.py": "b24138ef6e60e8bdea1396f24a646ddc5a48ca911bb221093efdcbb18c8e4a7d",
+        "src/hallmark/integer_encoder.py": "81ddaae33eee549fc6b4ebcc1908a14d52b8da875fc21d97fe15d2310ebdff63",
+        "src/hallmark/integer_graph.py": "f29bc8331b02115e1a75206a90f96e8989648277f60f36481ac85353e35664a3",
+        "src/hallmark/integer_mlp.py": "f126b5025df32342d96dfab4374190d0368018405b6fa9dee0d84422b7183b3b",
+        "src/hallmark/integrity.py": "4141293fa9c89aa9f079d29f066afbab56c28948cb756d612324d3e403f046c8",
+        "src/hallmark/llm_enrollment.py": "b02c3b3d793646dc9207839de950b5e921541c1add165e484932c7deceec8de5",
+        "src/hallmark/mandatory_prompt.py": "1b91897415182005431b949e84fc9cdea4df7aeab23950b76176066535013826",
+        "src/hallmark/manifests.py": "e48c4dfdc0d10ff67e79be9cc414fa26f42bd06ef7f0241a0de2b430ee79552e",
+        "src/hallmark/mlp_export.py": "6f84ff5d89ff1269cd731824f9ba8ae826f5ad1047d2a0812085a7292e3df544",
+        "src/hallmark/mlp_training.py": "089574e09df39d61c0a38f0876633b04830c50016f044f64f88ed8f7eabe5852",
+        "src/hallmark/openings.py": "93a3f57e5af84cdab01306e735bad8e88d65b7779d3b4ed6ea7c31eb6387ff6a",
+        "src/hallmark/policy.py": "fde6ecd8a13a277ed6dd619e3ccbffe9b5e72a5182abdf06a3294a5bd4c4438c",
+        "src/hallmark/probe_training.py": "769c788ceb780bf47adc33be47d60424246e5029b10642a6dd4687d0a491d2c4",
+        "src/hallmark/receipts.py": "6040990529f3ee4c354c41e7cfadcc2958599de00c688d7df1a54d2823b7c990",
+        "src/hallmark/reference.py": "587f10ae789712b722f52dc73029660f0670c4a87d2963a3f1b89a0ce731a5d1",
+        "src/hallmark/registry.py": "5eec486a7007f2369fd7ff4e2953a6e48e8160564dcfccc22abc5af6a374af4f",
+        "src/hallmark/registry_cli.py": "962bef14b419d2d9e0d43456d13bc0f4800530d5054fa74f71767e0b6c192fcb",
+        "src/hallmark/registry_history.py": "c705fe91e8d812041f801578567d7f3c21a5507e4a5fc9ecb93fd4bb1819d82a",
+        "src/hallmark/registry_store.py": "4d5edf4eea914d0e7acf159deae98a1aee2c6deaebfce67f66efe6d3ff968388",
+        "src/hallmark/rule.py": "07d435b6bb12da82b27668819b79db4466fcb5fdea5d97371a97893902c18322",
+        "src/hallmark/selection.py": "55b830c07117ef00e338b981289de11345c210d57e6c9a9a1c72135a65a14fff",
+        "src/hallmark/training.py": "b3f387f2c480ec3411616a41f20cd2bac4a18e2d518e361fae7d6ef7257afb4a",
+        "src/hallmark/trigrams.py": "dd36b11a115bf314092f5a1fa9aa59e546f1964770471ef18317e271c601562c",
+        "src/hallmark/wire.py": "48c90a3e0205b32a2c6d142b20ace1d37578cd7221640fa85328881098402586",
+        "src/hallmark/zkprobe.py": "f493643050f26314c5c971b46b0835a9bcf784b8150f5d4e642fbb25f3a73347",
+        "uv.lock": "5484416cb6b3430a886a312957b083ab02e4d6f613befd5497da3c1b715a92c8"
+      },
+      "supplied_grid": true,
+      "threads": 4
+    },
+    "qualified_backend": false,
+    "raw_sha256": {
+      "caller.json": "cf6c596a0c25936a69932a08439e520a221e59263b0c9b4e0802ea93034d5c2c",
+      "expected.cbor": "642a89db63eac4704ae729693f0590fbb655a740aa213c244d03e11c4320de81",
+      "extraction/worker/capture/capture.json": "d3cc75a4d8237df2202a4a5ccd0095787c05f2e7963f221d051c1df94e708b44",
+      "native_verifier_result": "627a1be2ff7873ab1dcaa974fdd2034cff8c5321958e5530087a8371e99c9678",
+      "pair.cbor": "a3cdce84116299e4c072506e6565d2feeac58372035355d31ff075fc5fb2cc86",
+      "pause/case.cbor": "85a7024bd568fa5bdca79965e445ab0b625e99043417b8e890de901fe1080dcb",
+      "pause/policy.cbor": "3d611b344b830038e564143c3d06c65753d96aac9c7097ccc6e745f726133d0a",
+      "positive.json": "d17b6c1de1fef714841acd0889a977a1ef0fb0b5492951ef51042b35e430dac3",
+      "protocol.json": "a63cce62f688c190d4afe925778910bc64e524dd14f8f8b5a99d2841a6d1d161",
+      "result.json": "4319fea77bf98f44169c569988d2c73fec78abd73102bfbaf90b589c07af8116",
+      "roster.cbor": "8dac7707728b966185bc6847577a24f468f7b5339bd115a29a9a11fc0e94988b"
+    },
+    "readout": null,
+    "release": false,
+    "rss_samples_sha256": "53585c7d4d69ffa03401d7ea155c8e2b85e3d301921e97918069e4a7a9a9ebec",
+    "schema_id": "hallmark/controls-result/1",
+    "seconds": 425.5478864577599,
+    "serving_enforced": false,
+    "source_commit": "8e78c2619220fedb9b80ef999f7558082be81d77",
+    "timer_sha256": "8ab717d1bf7dbc62e4a8243976c2c1701dc5f05575515b06eb549e675dcc43aa",
+    "training_pins": {
+      "manifest": "7631b5a7d56deba944637b559729af5d4a814410f9b538a2eb574e79968ebf5c",
+      "plan": "670a22089841cf148e0b4cc1c3d1d4e8f70fbe6e7f47ae0ab3af42e58592baa5",
+      "probe": "51ff3397ad8ccf8f5f1ade470dac38043b1158b74ce10a5e9fc95d575a957e0f",
+      "result": "6adacdfd0d446f17aee641bcd1ec779af00de6ccb842e728b88fc85807a3dc52"
+    }
+  },
+  "date": "2026-12-13",
+  "host": "Apple M4 Max arm64, four worker threads. Rust nightly-2025-07-14. CPython 3.15.2 utility scripts, CPython 3.12.12 enrollment.",
+  "issue": 205,
+  "license": "Public Apache-2.0 TinyLlama checkpoint and tokenizer. Original public synthetic fixture, MIT. SASH code and exact computation patch as enrolled. Public Laya fixed export and the synthetic decision benchmark as pinned in the associated records.",
+  "measurement": "First successful verification for each positive fact, admission and final join. Controller time also includes fresh builds, input checks, software fit, proof generation, duplicated verification and mutation tests. The wrapper samples the process tree every 500 ms, including children in their own process groups. Sums of RSS can double count shared pages and miss short-lived peaks. Per-stage counters are separate. See the linked grid record for GPU and CPU proving.",
+  "purpose": "Exercise five opened checks on the second caller identity with an explicit instruction, scheduled reminder and fresh challenge. No statement about model compliance, operational release or quality.",
+  "schema_id": "hallmark/controls-pause/1"
+}

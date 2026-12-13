@@ -1,0 +1,664 @@
+{
+  "actual_cost_usd": 0,
+  "approved_cost_usd": 0,
+  "assets": "Apache-2.0 FlashProve 9e2bdd8, public synthetic blocks and TinyLlama fe8a4ea1. Existing numerical artifacts authorized for checking. No raw WikiText.",
+  "authority_sha256": "6edcbaea93336d306ef2f220241893f4e2f2fcf5eae11ceaa9449ceb0a0e73e7",
+  "cpu_command": "make verify-flashprove-readout FLASHPROVE_READOUT_CASES=<result-directory>",
+  "cpu_result": {
+    "builds": {
+      "base": {
+        "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+        "recipe": "apple-clang",
+        "seconds": 20.615373458247632,
+        "sha256": "1444679fb0563b5ac65fe5826208e52a1399663e03dcbad8f13091a21b1a8399",
+        "source_digest": "33e9d53ef4640823782db51318e0024847ef9600ea8d15256e13d5fbc23fbbd1"
+      },
+      "checked": {
+        "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+        "recipe": "apple-clang",
+        "seconds": 31.53612729208544,
+        "sha256": "a53d294556c1e9aa5b47df82a814b20706c0d8d430c5ccbedb217277d44da5a6",
+        "source_digest": "0248c9218b0acbac21bb447022503299c0c5a616f0c3d6530ebaec082f9a8b0f"
+      },
+      "h821_refusal": "NO: version-unknown (policy)",
+      "wrong_score": {
+        "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+        "recipe": "apple-clang",
+        "seconds": 131.39729325007647,
+        "sha256": "4a9c3e305f139b2afd3678dc5284f0557c52a8c49d68a802f2bb43705d9a0d4d",
+        "source_digest": "611d191357b613463060850a764d78530430afd6c632e807926968d7416bae28"
+      }
+    },
+    "cases": {
+      "dense": {
+        "allow": 1,
+        "proof_bytes": 13261732,
+        "rejected": {
+          "allow": "unenrolled HP21 decision",
+          "base-verifier": "NO: version-unknown (policy)",
+          "commitment-id": "NO: model-statement",
+          "key-bit": "NO: key-refused",
+          "leaf-bit": "NO: entry-refused",
+          "proof-last-bit": "NO: proof-refused",
+          "proof-middle-bit": "NO: proof-refused",
+          "request-answer-token": "NO: proof-refused",
+          "request-first-token": "NO: proof-refused",
+          "score": "unenrolled HP21 decision",
+          "token-file": "NO: statement-range",
+          "wrong-equation": "NO: proof-refused"
+        },
+        "score": -1349,
+        "seconds": 5.2908600410446525
+      },
+      "small": {
+        "allow": 1,
+        "proof_bytes": 4156428,
+        "rejected": {
+          "allow": "unenrolled HP21 decision",
+          "base-verifier": "NO: version-unknown (policy)",
+          "commitment-id": "NO: model-statement",
+          "key-bit": "NO: key-refused",
+          "leaf-bit": "NO: entry-refused",
+          "proof-last-bit": "NO: proof-refused",
+          "proof-middle-bit": "NO: proof-refused",
+          "request-answer-token": "NO: proof-refused",
+          "request-first-token": "NO: proof-refused",
+          "score": "unenrolled HP21 decision",
+          "token-file": "NO: reply-differs",
+          "wrong-equation": "NO: proof-refused"
+        },
+        "score": -627140546,
+        "seconds": 4.077212875243276
+      }
+    },
+    "files": {
+      "dense": {
+        "config/KL.bin": "4d4ec6d8f06f93875db1d10140ffa5e703bcfb78525ef1d8ba69ba65a462d125",
+        "config/layout.txt": "3ad25c7e7adfcaad5fe59daa4cf8111256aec692331b57c4ffd226a302c868b4",
+        "config/policy.txt": "2d0fa4d81884e32171c414bd0a61088702d1b4054d7a524e271e3cdf31a80cb8",
+        "example.proof": "0fa1c90b128d018fbd82bd51b8b47c0728a585c5977ebf91b3a3d5978b61681f",
+        "example.req": "465efed6e414e23d3d5424f88d610860128079965f9edead25e4fe8385084903",
+        "example.y": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+        "ivk/key.bin": "a3bf4975c256d37b0f312ab2e28490c0886ab9947dae47b6fae813a5662c0990",
+        "ivk/leaf/0.bin": "ae6b0f16e76f89fa43f35c0609317fce2fb24ba9f177f09a7931e644377cea33"
+      },
+      "small": {
+        "config/KL.bin": "b8fb55ed7c70c4cdc7bac01e804dd0dc79349022ba7972957c7e50a29dc974a2",
+        "config/layout.txt": "10f8849f051573cc86fa336d347822caf9998a5112785713732bfaffba0a8bff",
+        "config/policy.txt": "a4c5a5bd086bb339b5ee73a1372350d6da9d9f69b29630bf2e37af43db3c6a42",
+        "example.proof": "a47c94bf2c6325f27907dcbd9287a30af7e639f217bcdb42d93403e3e80e3e99",
+        "example.req": "55655047a089095c99fac8cd13c30481c011c13c1816f27874705098220fbbe5",
+        "example.y": "871cd8edd0dbd8de891216d6409fba14bb5f0f72b880c5fcc512218b282298fb",
+        "ivk/key.bin": "2fdfccf1bb3eb576412e736914a65add6e76208542d34ff48105a75d6de20f9e",
+        "ivk/leaf/0.bin": "f154b55d0f49025ebf03ba26d1ba00732fe39510adcf659953fe100531843e1b"
+      }
+    },
+    "gpu_cost_usd": 0,
+    "hiding": false,
+    "passed": true,
+    "pins": {
+      "hp21.patch": "c897c3c2c4b7d0cbd66415d3df302ba56529b25fa1b2299ced869d89aa2964b8",
+      "profile.json": "1348dbd4181cdab1b5fa818a787386c24d1e9120eddba3820a8866216199d58e"
+    },
+    "profile": {
+      "dense": {
+        "allow": 1,
+        "commitment_id": "3114978d52960317317ff843f07b77b31bf178aa0e987ed0c73f69c348e98766",
+        "configuration": {
+          "KL.bin": "4d4ec6d8f06f93875db1d10140ffa5e703bcfb78525ef1d8ba69ba65a462d125",
+          "layout.txt": "3ad25c7e7adfcaad5fe59daa4cf8111256aec692331b57c4ffd226a302c868b4",
+          "policy.txt": "2d0fa4d81884e32171c414bd0a61088702d1b4054d7a524e271e3cdf31a80cb8"
+        },
+        "end": 32,
+        "group": 1,
+        "layers": 2,
+        "next_token": 0,
+        "request_sha256": "465efed6e414e23d3d5424f88d610860128079965f9edead25e4fe8385084903",
+        "row_sha256": "bfb5d7c191c52f443e9a84d79cd43e85a18159043223673b842795011eec3f93",
+        "score": -1349,
+        "token": 24,
+        "width": 2048
+      },
+      "patch_sha256": "c897c3c2c4b7d0cbd66415d3df302ba56529b25fa1b2299ced869d89aa2964b8",
+      "schema_id": "hallmark/flashprove-readout/1",
+      "small": {
+        "allow": 1,
+        "commitment_id": "f62696379dd06d87aaff83075090d5fea507f557c8472789c0b2f8a05fc383d3",
+        "configuration": {
+          "KL.bin": "b8fb55ed7c70c4cdc7bac01e804dd0dc79349022ba7972957c7e50a29dc974a2",
+          "layout.txt": "10f8849f051573cc86fa336d347822caf9998a5112785713732bfaffba0a8bff",
+          "policy.txt": "a4c5a5bd086bb339b5ee73a1372350d6da9d9f69b29630bf2e37af43db3c6a42"
+        },
+        "end": 64,
+        "group": 1,
+        "layers": 4,
+        "next_token": 284,
+        "request_sha256": "55655047a089095c99fac8cd13c30481c011c13c1816f27874705098220fbbe5",
+        "row_sha256": "8a32d12822d6bb978f42e87d464db4b04d8443758d55f44d9d1a2f9b4b7c0c65",
+        "score": -627140546,
+        "token": 15,
+        "width": 512
+      },
+      "threshold": 0,
+      "verifier_source_digest": "0248c9218b0acbac21bb447022503299c0c5a616f0c3d6530ebaec082f9a8b0f",
+      "version": "HP21"
+    },
+    "qualified_backend": false,
+    "schema_id": "hallmark/flashprove-readout-check/1"
+  },
+  "cpu_result_sha256": "0f9be24bf86266e925f3db44aee97d8066ef401ea73ae91e66e3c0a4403f428c",
+  "date": "2026-12-12",
+  "failures": [
+    "Wrong CPU synthetic generator corrected before proving.",
+    "Output-file refusal on the small case was reply-differs. Corrected the expected error and reran both cases.",
+    "Cached executables could not find CUDA after reduced environment restart. Status 127 before cp_commit. Rebuilt both versions in one fresh allocation."
+  ],
+  "first_run": {
+    "dense": {
+      "commitment_id": "3114978d52960317317ff843f07b77b31bf178aa0e987ed0c73f69c348e98766",
+      "costs": {
+        "cp_commit": {
+          "elapsed_seconds": 29.4,
+          "peak_host_rss_bytes": 3970592768
+        },
+        "cp_prove.1": {
+          "elapsed_seconds": 7.79,
+          "peak_host_rss_bytes": 3637317632
+        },
+        "cp_verify.1": {
+          "elapsed_seconds": 11.07,
+          "peak_host_rss_bytes": 2632384512
+        }
+      },
+      "device_mib_peak_sampled": 74797,
+      "device_sampling_ms": 200,
+      "gpu": "NVIDIA H100 80GB HBM3, 9.0, 580.196.07, 0 MiB, 81559 MiB",
+      "input_sha256": {
+        "config/KL.bin": "4d4ec6d8f06f93875db1d10140ffa5e703bcfb78525ef1d8ba69ba65a462d125",
+        "config/layout.txt": "3ad25c7e7adfcaad5fe59daa4cf8111256aec692331b57c4ffd226a302c868b4",
+        "config/policy.txt": "2d0fa4d81884e32171c414bd0a61088702d1b4054d7a524e271e3cdf31a80cb8",
+        "example.req": "465efed6e414e23d3d5424f88d610860128079965f9edead25e4fe8385084903",
+        "public-seed.bin": "630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd",
+        "weights/fold.txt": "2fe9b54f031e417ff9daf365147da70a0ca1d12adcd1ab587a50bc615de086fd",
+        "weights/tinyllama-1.1b-chat-v1.0-bf16.gguf": "442c1b8566410a3ebddb9651c5d141f1e2847fa1a6474c5f8af103074470cbae",
+        "weights/wsums.txt": "ea8de8b9ffa775000b41837122001839fbd5ba5a3ff4e0b491ea7194fe0aeb3c"
+      },
+      "programs_sha256": {
+        "cp_commit": "ef483685564dcdd114027792178533b2be37bc48f61d7a7078735bd4d0af9744",
+        "cp_prove": "ee2bdb00a96ed2853defc337d464810819b34c0af84c7fe0329cc403bb35bc01",
+        "cp_verify": "b0e561e5806e01f61feabbfc1bbc1ef80360dde03d7b608e17f574f6a5547a0e"
+      },
+      "proof_bytes": 13261732,
+      "public_sha256": {
+        "config/KL.bin": "4d4ec6d8f06f93875db1d10140ffa5e703bcfb78525ef1d8ba69ba65a462d125",
+        "config/layout.txt": "3ad25c7e7adfcaad5fe59daa4cf8111256aec692331b57c4ffd226a302c868b4",
+        "config/policy.txt": "2d0fa4d81884e32171c414bd0a61088702d1b4054d7a524e271e3cdf31a80cb8",
+        "example.proof": "0fa1c90b128d018fbd82bd51b8b47c0728a585c5977ebf91b3a3d5978b61681f",
+        "example.req": "465efed6e414e23d3d5424f88d610860128079965f9edead25e4fe8385084903",
+        "example.y": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+        "ivk/key.bin": "a3bf4975c256d37b0f312ab2e28490c0886ab9947dae47b6fae813a5662c0990",
+        "ivk/leaf/0.bin": "ae6b0f16e76f89fa43f35c0609317fce2fb24ba9f177f09a7931e644377cea33"
+      },
+      "samples": 257
+    },
+    "small": {
+      "commitment_id": "f62696379dd06d87aaff83075090d5fea507f557c8472789c0b2f8a05fc383d3",
+      "costs": {
+        "cp_commit": {
+          "elapsed_seconds": 15.87,
+          "peak_host_rss_bytes": 876077056
+        },
+        "cp_prove.1": {
+          "elapsed_seconds": 2.07,
+          "peak_host_rss_bytes": 913838080
+        },
+        "cp_verify.1": {
+          "elapsed_seconds": 1.02,
+          "peak_host_rss_bytes": 159952896
+        }
+      },
+      "device_mib_peak_sampled": 74121,
+      "device_sampling_ms": 200,
+      "gpu": "NVIDIA H100 80GB HBM3, 9.0, 580.196.07, 0 MiB, 81559 MiB",
+      "input_sha256": {
+        "config/KL.bin": "b8fb55ed7c70c4cdc7bac01e804dd0dc79349022ba7972957c7e50a29dc974a2",
+        "config/layout.txt": "10f8849f051573cc86fa336d347822caf9998a5112785713732bfaffba0a8bff",
+        "config/policy.txt": "a4c5a5bd086bb339b5ee73a1372350d6da9d9f69b29630bf2e37af43db3c6a42",
+        "example.req": "55655047a089095c99fac8cd13c30481c011c13c1816f27874705098220fbbe5",
+        "public-seed.bin": "630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd"
+      },
+      "programs_sha256": {
+        "cp_commit": "ef483685564dcdd114027792178533b2be37bc48f61d7a7078735bd4d0af9744",
+        "cp_prove": "ee2bdb00a96ed2853defc337d464810819b34c0af84c7fe0329cc403bb35bc01",
+        "cp_verify": "b0e561e5806e01f61feabbfc1bbc1ef80360dde03d7b608e17f574f6a5547a0e"
+      },
+      "proof_bytes": 4156428,
+      "public_sha256": {
+        "config/KL.bin": "b8fb55ed7c70c4cdc7bac01e804dd0dc79349022ba7972957c7e50a29dc974a2",
+        "config/layout.txt": "10f8849f051573cc86fa336d347822caf9998a5112785713732bfaffba0a8bff",
+        "config/policy.txt": "a4c5a5bd086bb339b5ee73a1372350d6da9d9f69b29630bf2e37af43db3c6a42",
+        "example.proof": "a47c94bf2c6325f27907dcbd9287a30af7e639f217bcdb42d93403e3e80e3e99",
+        "example.req": "55655047a089095c99fac8cd13c30481c011c13c1816f27874705098220fbbe5",
+        "example.y": "871cd8edd0dbd8de891216d6409fba14bb5f0f72b880c5fcc512218b282298fb",
+        "ivk/key.bin": "2fdfccf1bb3eb576412e736914a65add6e76208542d34ff48105a75d6de20f9e",
+        "ivk/leaf/0.bin": "f154b55d0f49025ebf03ba26d1ba00732fe39510adcf659953fe100531843e1b"
+      },
+      "samples": 96
+    }
+  },
+  "gpu_command": "make e2e-flashprove-paired",
+  "hiding": false,
+  "issue": 201,
+  "job_seconds": [
+    1097,
+    86,
+    2222
+  ],
+  "local_host": "Apple M4 Max arm64",
+  "paired": {
+    "dense": {
+      "base": {
+        "commitment_id": "5ffd1aa39d64f2211de266442dd69b851b0b1e611a19dbbb6b5f2acf4d0406bd",
+        "costs": {
+          "cp_commit": {
+            "elapsed_seconds": 30.0,
+            "peak_host_rss_bytes": 3969368064
+          },
+          "cp_prove.1": {
+            "elapsed_seconds": 7.63,
+            "peak_host_rss_bytes": 3632078848
+          },
+          "cp_prove.2": {
+            "elapsed_seconds": 7.68,
+            "peak_host_rss_bytes": 3635068928
+          },
+          "cp_prove.3": {
+            "elapsed_seconds": 7.85,
+            "peak_host_rss_bytes": 3630972928
+          },
+          "cp_verify.1": {
+            "elapsed_seconds": 11.05,
+            "peak_host_rss_bytes": 2631651328
+          },
+          "cp_verify.2": {
+            "elapsed_seconds": 11.15,
+            "peak_host_rss_bytes": 2634174464
+          },
+          "cp_verify.3": {
+            "elapsed_seconds": 11.02,
+            "peak_host_rss_bytes": 2633060352
+          }
+        },
+        "device_mib_peak_sampled": 74797,
+        "device_sampling_ms": 200,
+        "gpu": "NVIDIA H100 80GB HBM3, 9.0, 580.196.07, 0 MiB, 81559 MiB",
+        "input_sha256": {
+          "config/KL.bin": "4d4ec6d8f06f93875db1d10140ffa5e703bcfb78525ef1d8ba69ba65a462d125",
+          "config/layout.txt": "37efa3f6110925f402135f6fdbfc42976635325b8d5964c88e48292a77f0e490",
+          "config/policy.txt": "fa78c67815bc8df600d1faf87be269cb8ba47d56028a1ac8f0ff0d8307ee5883",
+          "example.req": "465efed6e414e23d3d5424f88d610860128079965f9edead25e4fe8385084903",
+          "public-seed.bin": "630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd",
+          "weights/fold.txt": "2fe9b54f031e417ff9daf365147da70a0ca1d12adcd1ab587a50bc615de086fd",
+          "weights/tinyllama-1.1b-chat-v1.0-bf16.gguf": "442c1b8566410a3ebddb9651c5d141f1e2847fa1a6474c5f8af103074470cbae",
+          "weights/wsums.txt": "ea8de8b9ffa775000b41837122001839fbd5ba5a3ff4e0b491ea7194fe0aeb3c"
+        },
+        "mac_direct_seconds": [
+          4.930501916911453,
+          4.980328165926039,
+          4.997235749848187
+        ],
+        "median_proof_bytes": 13245004,
+        "median_seconds": {
+          "cp_prove": 7.68,
+          "cp_verify": 11.05,
+          "mac_direct": 4.980328165926039
+        },
+        "programs_sha256": {
+          "cp_commit": "94835a5fb0f6c4a5681de2812a8bb58f89eeec09fd42d7d52d6b5044dcabaaa9",
+          "cp_prove": "5f098af42a3a4bc7651fc652a64dacf48724908829d36c2db6c73431e2186543",
+          "cp_verify": "240dc8ee32e5533a80933edd34220faedb753fd3a0e9d85679921a838db73fa2"
+        },
+        "proof_bytes": 13241956,
+        "proofs_sha256": [
+          "d5f301deb528cc095b2aa793737bb41de3588077a1fc7f82ab0a3d421e33d89b",
+          "7425774d0a47f3e05f353f67bd38756ff7265aff7d0a78d6271b46c2039d4f47",
+          "037409bb762b14be531271a7c8aef8efbd36b56419a2ff406e82538db553834f"
+        ],
+        "public_sha256": {
+          "config/KL.bin": "4d4ec6d8f06f93875db1d10140ffa5e703bcfb78525ef1d8ba69ba65a462d125",
+          "config/layout.txt": "37efa3f6110925f402135f6fdbfc42976635325b8d5964c88e48292a77f0e490",
+          "config/policy.txt": "fa78c67815bc8df600d1faf87be269cb8ba47d56028a1ac8f0ff0d8307ee5883",
+          "example.proof": "d5f301deb528cc095b2aa793737bb41de3588077a1fc7f82ab0a3d421e33d89b",
+          "example.req": "465efed6e414e23d3d5424f88d610860128079965f9edead25e4fe8385084903",
+          "example.y": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+          "ivk/key.bin": "cf7cbe3ae16c13739ac898a34348fc6863a8eb01c37add4a91527be83244358d",
+          "ivk/leaf/0.bin": "2609060efa96d355c2785e0034788615c6d564d3e352a9c005455dcec47e6ae4"
+        },
+        "samples": 447,
+        "sizes": [
+          13241956,
+          13245004,
+          13253732
+        ]
+      },
+      "change_proof_bytes": 3168,
+      "change_seconds": {
+        "cp_prove": 0.25,
+        "cp_verify": 0.05,
+        "mac_direct": -0.004586
+      },
+      "hp21": {
+        "commitment_id": "3114978d52960317317ff843f07b77b31bf178aa0e987ed0c73f69c348e98766",
+        "costs": {
+          "cp_commit": {
+            "elapsed_seconds": 29.67,
+            "peak_host_rss_bytes": 3962028032
+          },
+          "cp_prove.1": {
+            "elapsed_seconds": 7.77,
+            "peak_host_rss_bytes": 3632115712
+          },
+          "cp_prove.2": {
+            "elapsed_seconds": 7.93,
+            "peak_host_rss_bytes": 3631345664
+          },
+          "cp_prove.3": {
+            "elapsed_seconds": 7.97,
+            "peak_host_rss_bytes": 3632996352
+          },
+          "cp_verify.1": {
+            "elapsed_seconds": 11.1,
+            "peak_host_rss_bytes": 2631348224
+          },
+          "cp_verify.2": {
+            "elapsed_seconds": 11.19,
+            "peak_host_rss_bytes": 2631995392
+          },
+          "cp_verify.3": {
+            "elapsed_seconds": 11.06,
+            "peak_host_rss_bytes": 2632134656
+          }
+        },
+        "device_mib_peak_sampled": 74797,
+        "device_sampling_ms": 200,
+        "gpu": "NVIDIA H100 80GB HBM3, 9.0, 580.196.07, 0 MiB, 81559 MiB",
+        "input_sha256": {
+          "config/KL.bin": "4d4ec6d8f06f93875db1d10140ffa5e703bcfb78525ef1d8ba69ba65a462d125",
+          "config/layout.txt": "3ad25c7e7adfcaad5fe59daa4cf8111256aec692331b57c4ffd226a302c868b4",
+          "config/policy.txt": "2d0fa4d81884e32171c414bd0a61088702d1b4054d7a524e271e3cdf31a80cb8",
+          "example.req": "465efed6e414e23d3d5424f88d610860128079965f9edead25e4fe8385084903",
+          "public-seed.bin": "630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd",
+          "weights/fold.txt": "2fe9b54f031e417ff9daf365147da70a0ca1d12adcd1ab587a50bc615de086fd",
+          "weights/tinyllama-1.1b-chat-v1.0-bf16.gguf": "442c1b8566410a3ebddb9651c5d141f1e2847fa1a6474c5f8af103074470cbae",
+          "weights/wsums.txt": "ea8de8b9ffa775000b41837122001839fbd5ba5a3ff4e0b491ea7194fe0aeb3c"
+        },
+        "mac_direct_seconds": [
+          4.946577417198569,
+          4.975742166861892,
+          5.010738749988377
+        ],
+        "median_proof_bytes": 13248172,
+        "median_seconds": {
+          "cp_prove": 7.93,
+          "cp_verify": 11.1,
+          "mac_direct": 4.975742166861892
+        },
+        "programs_sha256": {
+          "cp_commit": "9a80d7ba0a7d9e336c13caa8dcbbbf6471cb8223194d7fb37654587c8c994fea",
+          "cp_prove": "c79e77b01aeec76a3d89808c99d8f5e34386f237852d6c9125735d7b3cf5ec6c",
+          "cp_verify": "b0e561e5806e01f61feabbfc1bbc1ef80360dde03d7b608e17f574f6a5547a0e"
+        },
+        "proof_bytes": 13265388,
+        "proofs_sha256": [
+          "463def979ec33da7f8dea6a70e2d4ccbede46037f1e2aed21362e856ef641a87",
+          "1d364d0b9e1f2818b747d6ed3175028b25c9db8409b27a5d479bc39ec602c2eb",
+          "b44f4aa275037106077f92c5122a3de88fa8bebd2ef819f310768d2e35676372"
+        ],
+        "public_sha256": {
+          "config/KL.bin": "4d4ec6d8f06f93875db1d10140ffa5e703bcfb78525ef1d8ba69ba65a462d125",
+          "config/layout.txt": "3ad25c7e7adfcaad5fe59daa4cf8111256aec692331b57c4ffd226a302c868b4",
+          "config/policy.txt": "2d0fa4d81884e32171c414bd0a61088702d1b4054d7a524e271e3cdf31a80cb8",
+          "example.proof": "463def979ec33da7f8dea6a70e2d4ccbede46037f1e2aed21362e856ef641a87",
+          "example.req": "465efed6e414e23d3d5424f88d610860128079965f9edead25e4fe8385084903",
+          "example.y": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+          "ivk/key.bin": "a3bf4975c256d37b0f312ab2e28490c0886ab9947dae47b6fae813a5662c0990",
+          "ivk/leaf/0.bin": "ae6b0f16e76f89fa43f35c0609317fce2fb24ba9f177f09a7931e644377cea33"
+        },
+        "samples": 447,
+        "sizes": [
+          13265388,
+          13223820,
+          13248172
+        ]
+      },
+      "reference": {
+        "allow": 1,
+        "end": 32,
+        "group": 1,
+        "layers": 2,
+        "next_token": 0,
+        "row_sha256": "bfb5d7c191c52f443e9a84d79cd43e85a18159043223673b842795011eec3f93",
+        "score": -1349,
+        "seconds": 2.9034000411629677,
+        "token": 24,
+        "width": 2048
+      }
+    },
+    "small": {
+      "base": {
+        "commitment_id": "41ac8e7543481ddc41c8e7d151473561821c7d126aca6973ef65489bfa8d5fe3",
+        "costs": {
+          "cp_commit": {
+            "elapsed_seconds": 11.08,
+            "peak_host_rss_bytes": 874258432
+          },
+          "cp_prove.1": {
+            "elapsed_seconds": 2.18,
+            "peak_host_rss_bytes": 905236480
+          },
+          "cp_prove.2": {
+            "elapsed_seconds": 2.15,
+            "peak_host_rss_bytes": 909963264
+          },
+          "cp_prove.3": {
+            "elapsed_seconds": 2.26,
+            "peak_host_rss_bytes": 907608064
+          },
+          "cp_verify.1": {
+            "elapsed_seconds": 1.01,
+            "peak_host_rss_bytes": 158089216
+          },
+          "cp_verify.2": {
+            "elapsed_seconds": 1.01,
+            "peak_host_rss_bytes": 159678464
+          },
+          "cp_verify.3": {
+            "elapsed_seconds": 1.01,
+            "peak_host_rss_bytes": 157851648
+          }
+        },
+        "device_mib_peak_sampled": 74121,
+        "device_sampling_ms": 200,
+        "gpu": "NVIDIA H100 80GB HBM3, 9.0, 580.196.07, 0 MiB, 81559 MiB",
+        "input_sha256": {
+          "config/KL.bin": "b8fb55ed7c70c4cdc7bac01e804dd0dc79349022ba7972957c7e50a29dc974a2",
+          "config/layout.txt": "a0cce649d992c6f17d1e27c68ac4b900b828ff6ef0bfe8da7c2491fed9f02225",
+          "config/policy.txt": "8d9ae1dda2e503550cafade93c54c1b8ecc8eb4b6dab3b843c72a478bb892d2f",
+          "example.req": "55655047a089095c99fac8cd13c30481c011c13c1816f27874705098220fbbe5",
+          "public-seed.bin": "630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd"
+        },
+        "mac_direct_seconds": [
+          0.6464754170738161,
+          0.6452557500451803,
+          0.6254615420475602
+        ],
+        "median_proof_bytes": 4155172,
+        "median_seconds": {
+          "cp_prove": 2.18,
+          "cp_verify": 1.01,
+          "mac_direct": 0.6452557500451803
+        },
+        "programs_sha256": {
+          "cp_commit": "94835a5fb0f6c4a5681de2812a8bb58f89eeec09fd42d7d52d6b5044dcabaaa9",
+          "cp_prove": "5f098af42a3a4bc7651fc652a64dacf48724908829d36c2db6c73431e2186543",
+          "cp_verify": "240dc8ee32e5533a80933edd34220faedb753fd3a0e9d85679921a838db73fa2"
+        },
+        "proof_bytes": 4154236,
+        "proofs_sha256": [
+          "1a351dab588f5410a052f33bc54004697b55305ec1cc2360bdb243b0b2f011e7",
+          "7184f4ef980bd7279b61c84bafb749f22216dbef39b6efc5ce17d3f61a4694c6",
+          "506d0d2bbd404ff2e2f922673eb727e5f7780d74118364790cc5a7b3e8e3f26a"
+        ],
+        "public_sha256": {
+          "config/KL.bin": "b8fb55ed7c70c4cdc7bac01e804dd0dc79349022ba7972957c7e50a29dc974a2",
+          "config/layout.txt": "a0cce649d992c6f17d1e27c68ac4b900b828ff6ef0bfe8da7c2491fed9f02225",
+          "config/policy.txt": "8d9ae1dda2e503550cafade93c54c1b8ecc8eb4b6dab3b843c72a478bb892d2f",
+          "example.proof": "1a351dab588f5410a052f33bc54004697b55305ec1cc2360bdb243b0b2f011e7",
+          "example.req": "55655047a089095c99fac8cd13c30481c011c13c1816f27874705098220fbbe5",
+          "example.y": "871cd8edd0dbd8de891216d6409fba14bb5f0f72b880c5fcc512218b282298fb",
+          "ivk/key.bin": "30b92abb71b2951fe5f1bb0366b95c512184a4e057e9117c5d089423351cd8b1",
+          "ivk/leaf/0.bin": "e8b739afafb5f8d7e684f8bd4969c2e144d87b31f4e68b207a4855c182ba8f85"
+        },
+        "samples": 105,
+        "sizes": [
+          4154236,
+          4155172,
+          4155556
+        ]
+      },
+      "change_proof_bytes": 40,
+      "change_seconds": {
+        "cp_prove": -0.09,
+        "cp_verify": 0.0,
+        "mac_direct": -0.023042
+      },
+      "hp21": {
+        "commitment_id": "f62696379dd06d87aaff83075090d5fea507f557c8472789c0b2f8a05fc383d3",
+        "costs": {
+          "cp_commit": {
+            "elapsed_seconds": 15.92,
+            "peak_host_rss_bytes": 871088128
+          },
+          "cp_prove.1": {
+            "elapsed_seconds": 2.0,
+            "peak_host_rss_bytes": 915550208
+          },
+          "cp_prove.2": {
+            "elapsed_seconds": 2.16,
+            "peak_host_rss_bytes": 912265216
+          },
+          "cp_prove.3": {
+            "elapsed_seconds": 2.09,
+            "peak_host_rss_bytes": 906186752
+          },
+          "cp_verify.1": {
+            "elapsed_seconds": 1.01,
+            "peak_host_rss_bytes": 158351360
+          },
+          "cp_verify.2": {
+            "elapsed_seconds": 1.01,
+            "peak_host_rss_bytes": 158076928
+          },
+          "cp_verify.3": {
+            "elapsed_seconds": 1.01,
+            "peak_host_rss_bytes": 158093312
+          }
+        },
+        "device_mib_peak_sampled": 74121,
+        "device_sampling_ms": 200,
+        "gpu": "NVIDIA H100 80GB HBM3, 9.0, 580.196.07, 0 MiB, 81559 MiB",
+        "input_sha256": {
+          "config/KL.bin": "b8fb55ed7c70c4cdc7bac01e804dd0dc79349022ba7972957c7e50a29dc974a2",
+          "config/layout.txt": "10f8849f051573cc86fa336d347822caf9998a5112785713732bfaffba0a8bff",
+          "config/policy.txt": "a4c5a5bd086bb339b5ee73a1372350d6da9d9f69b29630bf2e37af43db3c6a42",
+          "example.req": "55655047a089095c99fac8cd13c30481c011c13c1816f27874705098220fbbe5",
+          "public-seed.bin": "630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd"
+        },
+        "mac_direct_seconds": [
+          0.6148736658506095,
+          0.6281675421632826,
+          0.6222140002064407
+        ],
+        "median_proof_bytes": 4155212,
+        "median_seconds": {
+          "cp_prove": 2.09,
+          "cp_verify": 1.01,
+          "mac_direct": 0.6222140002064407
+        },
+        "programs_sha256": {
+          "cp_commit": "9a80d7ba0a7d9e336c13caa8dcbbbf6471cb8223194d7fb37654587c8c994fea",
+          "cp_prove": "c79e77b01aeec76a3d89808c99d8f5e34386f237852d6c9125735d7b3cf5ec6c",
+          "cp_verify": "b0e561e5806e01f61feabbfc1bbc1ef80360dde03d7b608e17f574f6a5547a0e"
+        },
+        "proof_bytes": 4160236,
+        "proofs_sha256": [
+          "5e489082a0ead8b6a15ccdf99d38da6fb39395cc91ba789412b5f565a012bcae",
+          "3e79f7cd021b1f712bcb6be6c762dd19ba60c39a438fd3c8bfab3f2b1884747c",
+          "72fa4c0bd529eebfbcac64671336016108934f4b845aa43bcdb444481ac3af2c"
+        ],
+        "public_sha256": {
+          "config/KL.bin": "b8fb55ed7c70c4cdc7bac01e804dd0dc79349022ba7972957c7e50a29dc974a2",
+          "config/layout.txt": "10f8849f051573cc86fa336d347822caf9998a5112785713732bfaffba0a8bff",
+          "config/policy.txt": "a4c5a5bd086bb339b5ee73a1372350d6da9d9f69b29630bf2e37af43db3c6a42",
+          "example.proof": "5e489082a0ead8b6a15ccdf99d38da6fb39395cc91ba789412b5f565a012bcae",
+          "example.req": "55655047a089095c99fac8cd13c30481c011c13c1816f27874705098220fbbe5",
+          "example.y": "871cd8edd0dbd8de891216d6409fba14bb5f0f72b880c5fcc512218b282298fb",
+          "ivk/key.bin": "2fdfccf1bb3eb576412e736914a65add6e76208542d34ff48105a75d6de20f9e",
+          "ivk/leaf/0.bin": "f154b55d0f49025ebf03ba26d1ba00732fe39510adcf659953fe100531843e1b"
+        },
+        "samples": 127,
+        "sizes": [
+          4160236,
+          4153572,
+          4155212
+        ]
+      },
+      "reference": {
+        "allow": 1,
+        "end": 64,
+        "group": 1,
+        "layers": 4,
+        "next_token": 284,
+        "row_sha256": "8a32d12822d6bb978f42e87d464db4b04d8443758d55f44d9d1a2f9b4b7c0c65",
+        "score": -627140546,
+        "seconds": 0.7364812083542347,
+        "token": 15,
+        "width": 512
+      }
+    }
+  },
+  "qualified_backend": false,
+  "sash_companion": {
+    "allow": 1,
+    "prove": {
+      "bytes": 1466462,
+      "elapsed_seconds": 0.03822679212316871,
+      "exit_code": 0,
+      "max_rss_bytes": 27295744,
+      "prove_and_encode_seconds": 0.014737333,
+      "system_seconds": 0.008765,
+      "user_seconds": 0.04419,
+      "witness_seconds": 0.002026875
+    },
+    "score": -481,
+    "sha256": "3332f6182b5f1dcbb51d3b25bc7ac625bbb672f333cad2fac4af531ee35c5355",
+    "verify": {
+      "elapsed_seconds": 0.026951999869197607,
+      "exit_code": 0,
+      "max_rss_bytes": 12173312,
+      "system_seconds": 0.003881,
+      "user_seconds": 0.014485
+    }
+  },
+  "schedule": "Same H100. One cp_commit per case followed by 3 prover and 3 verifier calls. H821 small then dense then HP21 small then dense. First accepted proof per case verified three times on Mac in alternating order. No warmup subtraction. Times are descriptive.",
+  "schema_id": "hallmark/paired-hp21-measurements/1",
+  "scope": "Public fixed readout. 0094 base against 0102 with identical pinned requests, numeric scales and public weights. No new calibration.",
+  "slurm_cpus": 16,
+  "slurm_memory_gib": 120,
+  "source": {
+    "research/probes/flashprove/readout/reference.py": "efb7d1018e6dd10da0f5be56bd279064917a94e3a048479f918067c3a7b5a245",
+    "research/probes/flashprove/tinyllama/gpu_job.sh": "79c52835686b421e9cf3edd48388d5a2d2d1e04806c444e0ff69b1139d41defe",
+    "scripts/flashprove_readout.py": "8a2bc3510af329d0680faf23b1e462b47cbf6364f178084acf19c306faa5b423"
+  },
+  "stage_manifest_sha256": "6d6901d555203ef7a0a525c71d18f3b87d93e8c9153e9d02770a5d1026bf1ee5"
+}

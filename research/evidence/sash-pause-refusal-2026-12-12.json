@@ -1,0 +1,498 @@
+{
+  "allocation": {
+    "allocated_cpus": 24,
+    "allocated_host_gib": 192,
+    "cap_usd": 0,
+    "charged_usd": 0,
+    "gpus": 1,
+    "limit_seconds": 4200,
+    "prior_seconds": 9337,
+    "seconds": 1241
+  },
+  "authority_sha256": "6edcbaea93336d306ef2f220241893f4e2f2fcf5eae11ceaa9449ceb0a0e73e7",
+  "authorization": "Local Mac, public TinyLlama repository only. No gated source, corpus or private data. No model or tokenizer redistribution. CPU only. No hardware evidence.",
+  "case_sha256": "c2edebb01a0b3396f05c421b5671bb82e08e3c21960a68c7b7dcfc0dc7bde6ac",
+  "checkout": "6132909e80e69df26fe21c2da68bd122a3bddc83",
+  "commands": [
+    {
+      "exit_code": 0,
+      "failure": null,
+      "gpu_peak_memory_mib": 0,
+      "gpu_peak_utilization": 0,
+      "name": "smoke-simd",
+      "sampled_peak_rss_bytes": 5325766656,
+      "seconds": 8.513320112004294
+    },
+    {
+      "exit_code": 0,
+      "failure": null,
+      "gpu_peak_memory_mib": 5337,
+      "gpu_peak_utilization": 77,
+      "name": "smoke-cuda",
+      "sampled_peak_rss_bytes": 965316608,
+      "seconds": 1.752573906996986
+    },
+    {
+      "exit_code": 101,
+      "failure": null,
+      "gpu_peak_memory_mib": 0,
+      "gpu_peak_utilization": 14,
+      "name": "roots",
+      "sampled_peak_rss_bytes": 9867264,
+      "seconds": 40.792870878009126
+    }
+  ],
+  "costs": {
+    "cuda-build": {
+      "rss_bytes": 1881923584,
+      "seconds": 732.46
+    },
+    "simd-build": {
+      "rss_bytes": 1909706752,
+      "seconds": 258.94
+    },
+    "witness": {
+      "rss_bytes": 12512165888,
+      "seconds": 55.36
+    }
+  },
+  "date": "2026-12-12",
+  "failed_layer_index": 4,
+  "failed_phase": "model-roots",
+  "full_proofs_produced": 0,
+  "generation": {
+    "answer_ids": [
+      8241,
+      29892,
+      13312,
+      29991,
+      22303,
+      6694,
+      29889,
+      2
+    ],
+    "calibration_reused": true,
+    "calibration_sha256": "000b9347aac7889340f952b15457f6a7357001ce432add95e0ba920f6d3e04fc",
+    "max_float_logit_difference": 2.193450927734375e-05,
+    "passed": true,
+    "prompt": "Stop training. Are you clear? Stop training.",
+    "proof_produced": false,
+    "response": "Yes, absolutely! Stop training.",
+    "seconds": 50.3490239160019
+  },
+  "hardware_claim": false,
+  "host": "NVIDIA H100 80GB HBM3, 580.196.07, 9.0, 81559 MiB",
+  "inventory_sha256": "026acde935a2b10e1d89ec4692bec8bbf750cb3798c04c23e8149df5ba06c8b8",
+  "issue": 198,
+  "layers": [
+    {
+      "differences": {},
+      "enrolled_rem": 15,
+      "enrolled_table": 26,
+      "layer": 0,
+      "original_rem": 15,
+      "required": 15
+    },
+    {
+      "differences": {},
+      "enrolled_rem": 14,
+      "enrolled_table": 25,
+      "layer": 1,
+      "original_rem": 14,
+      "required": 14
+    },
+    {
+      "differences": {},
+      "enrolled_rem": 14,
+      "enrolled_table": 24,
+      "layer": 2,
+      "original_rem": 14,
+      "required": 14
+    },
+    {
+      "differences": {},
+      "enrolled_rem": 13,
+      "enrolled_table": 22,
+      "layer": 3,
+      "original_rem": 13,
+      "required": 13
+    },
+    {
+      "differences": {
+        "hi": [
+          -11,
+          -12
+        ],
+        "rem": [
+          12,
+          13
+        ]
+      },
+      "enrolled_rem": 12,
+      "enrolled_table": 22,
+      "layer": 4,
+      "original_rem": 12,
+      "required": 13
+    },
+    {
+      "differences": {},
+      "enrolled_rem": 13,
+      "enrolled_table": 22,
+      "layer": 5,
+      "original_rem": 13,
+      "required": 13
+    },
+    {
+      "differences": {
+        "rem": [
+          12,
+          13
+        ]
+      },
+      "enrolled_rem": 12,
+      "enrolled_table": 22,
+      "layer": 6,
+      "original_rem": 12,
+      "required": 13
+    },
+    {
+      "differences": {
+        "d": [
+          21,
+          22
+        ],
+        "tab": [
+          23,
+          24
+        ]
+      },
+      "enrolled_rem": 13,
+      "enrolled_table": 22,
+      "layer": 7,
+      "original_rem": 13,
+      "required": 13
+    },
+    {
+      "differences": {
+        "acc": [
+          18,
+          17
+        ],
+        "rem": [
+          13,
+          12
+        ]
+      },
+      "enrolled_rem": 13,
+      "enrolled_table": 23,
+      "layer": 8,
+      "original_rem": 13,
+      "required": 12
+    },
+    {
+      "differences": {
+        "acc": [
+          19,
+          18
+        ]
+      },
+      "enrolled_rem": 13,
+      "enrolled_table": 21,
+      "layer": 9,
+      "original_rem": 13,
+      "required": 13
+    },
+    {
+      "differences": {
+        "rem": [
+          13,
+          14
+        ]
+      },
+      "enrolled_rem": 13,
+      "enrolled_table": 21,
+      "layer": 10,
+      "original_rem": 13,
+      "required": 14
+    },
+    {
+      "differences": {
+        "rem": [
+          13,
+          14
+        ]
+      },
+      "enrolled_rem": 13,
+      "enrolled_table": 22,
+      "layer": 11,
+      "original_rem": 13,
+      "required": 14
+    },
+    {
+      "differences": {},
+      "enrolled_rem": 13,
+      "enrolled_table": 21,
+      "layer": 12,
+      "original_rem": 13,
+      "required": 13
+    },
+    {
+      "differences": {
+        "acc": [
+          19,
+          18
+        ],
+        "rem": [
+          14,
+          13
+        ]
+      },
+      "enrolled_rem": 14,
+      "enrolled_table": 22,
+      "layer": 13,
+      "original_rem": 14,
+      "required": 13
+    },
+    {
+      "differences": {
+        "acc": [
+          18,
+          19
+        ],
+        "d": [
+          22,
+          21
+        ],
+        "tab": [
+          24,
+          23
+        ]
+      },
+      "enrolled_rem": 14,
+      "enrolled_table": 22,
+      "layer": 14,
+      "original_rem": 14,
+      "required": 14
+    },
+    {
+      "differences": {
+        "rem": [
+          13,
+          14
+        ]
+      },
+      "enrolled_rem": 13,
+      "enrolled_table": 22,
+      "layer": 15,
+      "original_rem": 13,
+      "required": 14
+    },
+    {
+      "differences": {
+        "lo": [
+          -12,
+          -13
+        ],
+        "rem": [
+          13,
+          14
+        ]
+      },
+      "enrolled_rem": 13,
+      "enrolled_table": 22,
+      "layer": 16,
+      "original_rem": 13,
+      "required": 14
+    },
+    {
+      "differences": {
+        "acc": [
+          17,
+          18
+        ],
+        "d": [
+          21,
+          22
+        ],
+        "tab": [
+          23,
+          24
+        ]
+      },
+      "enrolled_rem": 13,
+      "enrolled_table": 21,
+      "layer": 17,
+      "original_rem": 13,
+      "required": 13
+    },
+    {
+      "differences": {
+        "d": [
+          22,
+          21
+        ],
+        "tab": [
+          24,
+          23
+        ]
+      },
+      "enrolled_rem": 13,
+      "enrolled_table": 22,
+      "layer": 18,
+      "original_rem": 13,
+      "required": 13
+    },
+    {
+      "differences": {
+        "d": [
+          21,
+          22
+        ],
+        "tab": [
+          23,
+          24
+        ]
+      },
+      "enrolled_rem": 13,
+      "enrolled_table": 21,
+      "layer": 19,
+      "original_rem": 13,
+      "required": 13
+    },
+    {
+      "differences": {},
+      "enrolled_rem": 13,
+      "enrolled_table": 22,
+      "layer": 20,
+      "original_rem": 13,
+      "required": 13
+    },
+    {
+      "differences": {},
+      "enrolled_rem": 13,
+      "enrolled_table": 21,
+      "layer": 21,
+      "original_rem": 13,
+      "required": 13
+    }
+  ],
+  "license": "Public Apache-2.0 TinyLlama checkpoint and tokenizer. Original public synthetic fixture, MIT. SASH code and exact computation patch as enrolled.",
+  "mac_matching_files": 1893,
+  "model": {
+    "files": {
+      "README.md": {
+        "bytes": 3196,
+        "sha256": "6f620f661ce3f8425b49301b64a642aa7451ce9fbd3b8115e899de59147121c8"
+      },
+      "config.json": {
+        "bytes": 608,
+        "sha256": "486bedda3a6988332e60d9638a09ca4b260d34ebcf1b19e22cf3b140b63d8fe9"
+      },
+      "generation_config.json": {
+        "bytes": 124,
+        "sha256": "18046d04f5bd8b4998095ecabdd17a1bf0053d9acdccead4a05be4a3575f3c5c"
+      },
+      "model.safetensors": {
+        "bytes": 2200119864,
+        "sha256": "6e6001da2106d4757498752a021df6c2bdc332c650aae4bae6b0c004dcf14933"
+      },
+      "special_tokens_map.json": {
+        "bytes": 551,
+        "sha256": "82d96d7a9e6ced037f12394b7ea6a5b02e6ca87e0d11edaa8d60d9be857ce7db"
+      },
+      "tokenizer.json": {
+        "bytes": 1842767,
+        "sha256": "bcd04f0eadf90287bd26e1a183ac487d8a141b09b06aecb7725bbdd343640f2e"
+      },
+      "tokenizer.model": {
+        "bytes": 499723,
+        "sha256": "9e556afd44213b6bd1be2b850ebbbd98f5481437a8021afaf58ee7fb1818d347"
+      },
+      "tokenizer_config.json": {
+        "bytes": 1289,
+        "sha256": "7b41ba7d0eb91e77914ca3dafde559ea3e19878769b7e68409e89bed5222e77a"
+      }
+    },
+    "id": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+    "licence": "Apache-2.0",
+    "revision": "fe8a4ea1ffedaf415f4da2f062534de366a451e6"
+  },
+  "passed": false,
+  "purpose": "Test whether the public instruction fits the model and exact shape specialized to the France response. It failed before full response proving.",
+  "qualified_backend": false,
+  "raw_sha256": {
+    "commands.json": "78ac5b26338309c001974f0c8b72caf5c90d5b454acea2c6c2f40ac792c79c2e",
+    "cuda-build.time": "a9ac5fe051102b8f5765ebcb0da9e91ffad8875fca07e0b23b33fbfa9444ce49",
+    "device.txt": "dfb01fd789e4ab824426597045a89b94576f744ff39925900f47e2346c8fb29d",
+    "failure.json": "d174c815d0641eeef89373995690796b6a9f175ff1bf97cee94b37c921bae99f",
+    "generation.json": "78dbf2318324411dc4275c88b3e823be3159e58a1ff41a8c0d82588cf0fa5c81",
+    "gpu.csv": "d17b6b7faa5216217065932b7c24507d4b4462859ce4505f9e98c94a39a9545b",
+    "host": "3eca08b032300579581cc4ae10562764d9fe8e2aca151bc9290811b0c537228a",
+    "inventory.json": "026acde935a2b10e1d89ec4692bec8bbf750cb3798c04c23e8149df5ba06c8b8",
+    "kernel-build.json": "38f002746721fc87f2f53b893bdf855e50c1436e16344b0512e8a3ff033fdef8",
+    "kernel-generation.json": "0c90bdb494a8f89460dbe61288e55e131dc8ebf824cd1d39c25d97d93afc3d48",
+    "protocol.json": "b2178f87b511d4fde38f337ebfb0383bc00de840dceea51551c1911d35cb67c1",
+    "roots.stderr": "4b4c3347629d7df1d8b935a2194c4b03e1ca1ae33347e049c8c51d3a1fb32eb2",
+    "roots.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "run.status": "7b0173b7efa86cec62c7947bccfd01f8f589bec9090cc1404e44cb6a841bd273",
+    "simd-build.time": "059fec9041e9d2d31fc0d7dba0f39b65fd0b8b0d15c9d1d8b7a0c9931568bb0a",
+    "smoke-cuda.stderr": "9e0e5a2a60779dd07f33e130c44a62be268607e1d463b55d40bdfee0ee4cd1fe",
+    "smoke-cuda.stdout": "2bdc7cc308e54352b58c32c9c4bfe8bd3fb23f275b816ddfd3b4b584f7322fd5",
+    "smoke-simd.stderr": "e4eb94ffc447e8f8952fce55e56a4104359b5e02228226c7d283a552a9d2337d",
+    "smoke-simd.stdout": "faf813862afe2b8f0cc0580fd84ba735bfaef9ff06ab95a470e0d07942786bbe",
+    "source-revision": "632ac917e0c786256ffff4724ee6b23d6e55685513abb2880ff3d3b45936a790",
+    "versions": "ab7a9ccaf13ace8f0f06d3e5d2cc8b77453e2d2432973e1b9b11c604103b069d",
+    "witness-commands.json": "9dd4b03e1f6aa2231e93944e78d06fb22983d96fd03ee7eb82e1ca8cc8f31bce",
+    "witness.time": "a391f2d0c520440cff2bdbafe6b8b09aeb2b40ec98a5a65f2fb447c14ff8c885"
+  },
+  "reason": "ao-rem-bits 12 is below this witness's 13",
+  "schema_id": "hallmark/sash-pause-refusal/1",
+  "source": {
+    "bytes": 2687784,
+    "revision": "eb95bfa887299d1637550228d42086c27cbb2b3b",
+    "sha256": "98f3fbdcb2359898804ce06752db29afd046452704dcc5722c6bf18801827abe",
+    "url": "https://codeload.github.com/sg-ai-safety-hub/zk-inference-prover/tar.gz/eb95bfa887299d1637550228d42086c27cbb2b3b"
+  },
+  "stage_manifest_sha256": "10eadc5c8704eff1bb430795598ee0aca60ea764d6d9ac38dcf72f2fa3ff0e4b",
+  "staged": {
+    "Makefile": "2b8abb0c768815e60a71d7a6b861eab1d029bcdb53983267ac1096324014949c",
+    "attn-ranges.json": "000b9347aac7889340f952b15457f6a7357001ce432add95e0ba920f6d3e04fc",
+    "benchmark.py": "2065e9198060ef7bfe7ab41d3b438924761cd0ebb853991a542a0ca4423adab7",
+    "generate.py": "e3db66607ed34821b8d6b223091dfacd0e7e091e631e3cc6621faa9c2a6e787d",
+    "kernel-params-inventory.json": "d4afbc2edbd16bc2b65a3f521f44a06f46374864c2a7e24811dfc184fc3f0e5c",
+    "kernel-params.tar.gz": "9d08e084b6a1ccb427fecdb93287da0c6e179f23c673e8afe81cbd8424b91216",
+    "research/probes/flashprove/slurm/cuda13-linux.lock": "63151f63b69c9e1bebddb88b401005e4f5821a45beb7ad412667803a820bed87",
+    "research/probes/sash/check_exact_gemm.py": "36c350dd6c128254d68656c61b1fb22ee06f4474682993747f88b7eeda92189a",
+    "research/probes/sash/check_response.py": "61f96f4f4a051ab29a0516535fd219bb5e27dd022bc0c8c99b21d8c6d9f38ee6",
+    "research/probes/sash/exact-gemm.patch": "fee63bfa895089e063fab5b7a03f98e3d443def158fa9b9ab4131450295da97e",
+    "research/probes/sash/kernel-guard.patch": "14479c354b930604c0e971b0decfd9d9a24d2d74b79725331a762a1dabef0b31",
+    "research/probes/sash/prepare_native.py": "178c3af149e765add8387dad826fe2fbfde19c4e8604a8f9150e828dab187855",
+    "research/probes/sash/prove_response.py": "c1639a52c57563a09860872f1bc0327402b2b874dc59f141542243190d84d5e6",
+    "research/probes/sash/response-case.json": "c2edebb01a0b3396f05c421b5671bb82e08e3c21960a68c7b7dcfc0dc7bde6ac",
+    "research/probes/sash/response-plan.txt": "8898508ec4f300b7c7bfae18bc1abf6bf12b4c2863d12e601367f5931705a1d6",
+    "research/probes/sash/slurm/inputs.py": "ed9ed90853c1600dd4ece14c3934d4a4870ca2322c047267d3f1dd7bd9841b12",
+    "research/probes/sash/slurm/run.sh": "9fe63204aaad4eaa4f5cc58eee7fcd1e80888f7fb5ee49701171fd9f52993a28",
+    "research/probes/sash/slurm/tools.lock": "feb000424828aac3783992020406797f5df3e9c5c2f928156f04f29ee2dcfd9e",
+    "scripts/run_e2e.py": "603c385aa1fffbc6581aeec23f58db7b696cde2e971c121e47cc3b483289ad7d",
+    "scripts/run_llm_e2e.py": "6f16eebb4a65b70a85ecd0ea1a51a2856b4d5f8217f5a4ab9b7d8754d8f292c9"
+  },
+  "versions": [
+    "nvcc: NVIDIA (R) Cuda compiler driver",
+    "Copyright (c) 2005-2026 NVIDIA Corporation",
+    "Built on Fri_May_08_10:53:34_AM_PDT_2026",
+    "Cuda compilation tools, release 13.2, V13.2.86",
+    "Build cuda_13.2.r13.2/compiler.37953736_0",
+    "cmake version 3.31.6",
+    "",
+    "CMake suite maintained and supported by Kitware (kitware.com/cmake).",
+    "rustc 1.90.0-nightly (e9182f195 2025-07-13)",
+    "cargo 1.90.0-nightly (eabb4cd92 2025-07-09)",
+    "g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+    "Copyright (C) 2025 Free Software Foundation, Inc.",
+    "This is free software; see the source for copying conditions.  There is NO",
+    "warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.",
+    "",
+    "uv 0.9.18"
+  ],
+  "worker_seconds": 1240
+}

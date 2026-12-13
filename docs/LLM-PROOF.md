@@ -13,6 +13,11 @@ links**. A verifier checks all of them against model, shape and calibration
 roots the caller enrolled before proving. No general-purpose zkVM or hardware
 attestation is involved.
 
+The [zkProbe companion](ZKPROBE.md) uses the matching input and output roots
+at the layer 11 → 12 boundary after this verification. It also checks a
+[caller-signed prefix and reminder policy](decisions/0096-mandatory-prompt-enforcement.md)
+against the complete prompt token array. Both are opt-in.
+
 ![What the TinyLlama proof covers: a 32-position input block, 23 segment proofs stacked as layers, the output head's argmax at positions 24 to 31, and seven links feeding each output back as the next input.](assets/figures/llm-statement.svg)
 
 | Read | For |

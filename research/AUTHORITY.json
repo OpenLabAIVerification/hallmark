@@ -452,6 +452,31 @@
         "h200"
       ]
     },
+    "zkprobe_196": {
+      "recorded_at": "2026-12-12",
+      "authority_basis": "Owner authorized isolated research extensions, retained unchanged backends and separate verification, and restricted execution for this epic to the local Mac and existing Slurm allocation.",
+      "purpose": "Issues 185, 186, 188 and 196 through 205",
+      "paid_jobs": false,
+      "max_cost_minor": 0,
+      "currency": "USD-cent",
+      "other_compute_providers": false,
+      "public_assets_only": true,
+      "allowed_sources": "Pinned ungated TinyLlama including tokenizer files for local use without redistribution. Existing numeric scales and public proof in PR 190 for verification. No raw WikiText or gated access.",
+      "cluster_limits_set_by": "research-agent",
+      "cluster": {
+        "gpus_per_job": 1,
+        "max_cpus": 24,
+        "max_host_memory_gib": 192,
+        "max_seconds_per_job": 7200,
+        "max_total_allocated_seconds": 21600,
+        "concurrent_jobs": 1,
+        "automatic_retries": 0,
+        "genuine_tee_runs": false
+      },
+      "private_uploads": false,
+      "ongoing_schedulers": false,
+      "previous_authorities_preserved_outside_this_epic": true
+    },
     "flashprove_small_kit": {
       "recorded_at": "2026-11-03",
       "approval_ref": "docs/decisions/0093-flashprove-backend.md",

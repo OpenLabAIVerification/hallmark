@@ -1,0 +1,181 @@
+diff --git a/blocks/chain/public.h b/blocks/chain/public.h
+index 0ab4978..734d063 100644
+--- a/blocks/chain/public.h
++++ b/blocks/chain/public.h
+@@ -199,6 +199,11 @@ public:
+   // `first_list`, `group`, `table`, `combinations`, `sharing` (`PlanRound`, blocks/numbers/plan.h).
+   Binder(u64 label, const Planned &plan) : label_(label), plan_(plan), mark_(std::make_shared<const char>('\0')) {
+     item(parameters_, "the format's version", (u64)SERVED_VERSION);
++    item(parameters_, "HP21 sum G1 input, strict threshold zero", (u64)0);
++    item(parameters_, "512 token", SMALL_TOKEN);
++    item(parameters_, "512 score", (u64)SMALL_SCORE);
++    item(parameters_, "2048 token", DENSE_TOKEN);
++    item(parameters_, "2048 score", (u64)DENSE_SCORE);
+     write_plan(parameters_, plan);
+   }
+   Binder(const Binder &) = delete;
+diff --git a/blocks/frame/version.h b/blocks/frame/version.h
+index c537ef6..612454f 100644
+--- a/blocks/frame/version.h
++++ b/blocks/frame/version.h
+@@ -20,7 +20,12 @@
+ 
+ namespace blk {
+ 
+-inline constexpr char FORMAT_NUMBER = '8';
++// Hallmark HP21: two fixed, public group-1 input readouts, disjoint from H821.
++inline constexpr char FORMAT_NUMBER = 'P';
++inline constexpr u64 SMALL_TOKEN = 15, DENSE_TOKEN = 24;
++inline constexpr long long SMALL_SCORE = -627140546, DENSE_SCORE = -1349;
++inline constexpr long long readout_score(u64 d) { return d == 512 ? SMALL_SCORE : DENSE_SCORE; }
++inline constexpr u64 readout_token(u64 d) { return d == 512 ? SMALL_TOKEN : DENSE_TOKEN; }
+ 
+ inline constexpr u32 version_word(unsigned field, unsigned hash) {
+   return (u32)'H' | (u32)FORMAT_NUMBER << 8 | (u32)('0' + field) << 16 | (u32)('0' + hash) << 24;
+diff --git a/prover/prover/layer_prove.cuh b/prover/prover/layer_prove.cuh
+index 192742b..c2a42a8 100644
+--- a/prover/prover/layer_prove.cuh
++++ b/prover/prover/layer_prove.cuh
+@@ -438,6 +438,10 @@ inline int Prover::g_gated_products(int g) {
+   return 0;
+ }
+ 
++static __global__ void hp21_selector(T *out, size_t count, int token) {
++  GSL(i, count) out[i] = (i % 64 == (size_t)token) ? F::one() : F::zero();
++}
++
+ // Builds the equality tables at the long points (la = ls + lt coordinates), runs the remaining row
+ // passes over the request's cells and multiplicity bits, and commits to the reads U3 (Q.vec[3]).
+ inline int Prover::g_row_passes(int g) {
+@@ -445,6 +449,10 @@ inline int Prover::g_row_passes(int g) {
+   HFk &Q = *K.h;
+   for (auto &p : K.LPn) {
+     const T *pt;
++    if (p.first == "probe") {
++      hp21_selector<<<nblk(LA), 256>>>(K.phiP[p.first], LA, (int)blk::readout_token(d));
++      continue;
++    }
+     if (p.first == "Z:E") {
+       pt = K.ZE;
+     } else if (p.first == "Z:V") {
+diff --git a/prover/prover/layer_setup.cuh b/prover/prover/layer_setup.cuh
+index 782c0ab..3c7efd8 100644
+--- a/prover/prover/layer_setup.cuh
++++ b/prover/prover/layer_setup.cuh
+@@ -429,6 +429,7 @@ inline int Prover::g_setup_points(int g) {
+   if (g == 0) {
+     K.LPn.push_back({"Z:E", -1}); // Must be the last long point; only xg is read there.
+   }
++  if (g == 1) K.LPn.push_back({"probe", -1});
+   K.SPn.push_back({"z", -1});
+   K.SPn.push_back({"P_V", -1});
+   K.SPn.push_back({"r_tV", -1});
+@@ -502,10 +503,11 @@ inline int Prover::g_setup_points(int g) {
+   if (g == 0) {
+     rdXG.push_back("Z:E");
+   }
++  if (g == 1) rdXG.push_back("probe");
+   rdAR.push_back("P_V");
+   rdAR.push_back("r_tV");
+   for (auto &p : K.LPn) {
+-    if (p.first == "Z:E") {
++    if (p.first == "Z:E" || p.first == "probe") {
+       CK(cudaMalloc(&K.phiP[p.first], LA * sizeof(T)));
+       continue;
+     }
+@@ -552,8 +554,8 @@ inline int Prover::g_setup_tables(int g) {
+     alloc_elements(g, K.etD2, NT);
+     alloc_elements(g, K.ewX, d);
+   }
+-  // Only sub-proof 0 has xg's table at Z:E. Others add its size: shared_alloc() needs equal sizes.
+-  alloc_elements(g, K.sW, K.nW + (g ? kx * mx / LA : 0));
++  // G0 and G1 each have one extra long table. Keep the shared allocation equal.
++  alloc_elements(g, K.sW, K.nW + (g > 1 ? kx * mx / LA : 0));
+ 
+   w = K.sW;
+ 
+diff --git a/prover/prover/layer_walk.cuh b/prover/prover/layer_walk.cuh
+index 158139e..3755155 100644
+--- a/prover/prover/layer_walk.cuh
++++ b/prover/prover/layer_walk.cuh
+@@ -601,6 +601,13 @@ inline int Prover::g_walk_relations(int g) {
+       a = a + rng(3, off3("UX", "Z:E") + ((size_t)l * d) / LS, 1, (size_t)(d / LS), ek, 1, Sy(p256v[l]));
+     W.lin(a - slot(Q.slVE));
+   }
++  if (g == 1) {
++    // Walk::lin records the variable terms. Only the verifier adds the public constant.
++    AF a;
++    for (int l = 0; l < xl; l++)
++      a = a + rng(3, off3("UX", "probe") + ((size_t)l * d) / LS, 1, (size_t)(d / LS), nullptr, 1, Sy(p256v[l]));
++    W.lin(a);
++  }
+   // The summands of c_start, in the order in which gs::Fork::walk10() weights them.
+   gClaim = std::vector<AF>();
+   gClaim.push_back(gw_JF);
+diff --git a/verifier/src/vf_layers_check.inc b/verifier/src/vf_layers_check.inc
+index 317e539..96c16ab 100644
+--- a/verifier/src/vf_layers_check.inc
++++ b/verifier/src/vf_layers_check.inc
+@@ -186,6 +186,11 @@ auto runForkHidG2 = [&](u64 g) {
+   // A long table's run is 2^la cells (T tokens of S2 features); a short one's, one feature's T.
+   // In group 0, xbI has one more long table, at Z_E; no other matrix has a table at Z_E.
+   if (hasE) tables("xbI", iXI, 1, {"Z_E"}, true);
++  if (g == 1) {
++    vector<Ex> phi(La, eZ());
++    for (u64 x = 0; x < S2; ++x) phi[blockRow(x, blk::readout_token(d), T)] = eO();
++    addFun(iXI, 1, La, phi, "xbI@probe");
++  }
+   tables("xbO", iXO, 1, rdXO, true);
+   tables("ad", iAD, y.parts[1], rdAD, false);
+   tables("ar", iAR, 1, rdAR, false);
+@@ -1159,6 +1164,13 @@ auto runForkHidG2 = [&](u64 g) {
+       F.section("the embedding's value is a read of the first stream");
+       F.lin(a);
+     }
++    if (g == 1) {
++      F.section("HP21 residual sum");
++      Aff a = affC(eI(-blk::readout_score(d)));
++      const u64 t = tabAt("xbI@probe");
++      for (u64 kh = 0; kh < d / S2; ++kh) affAdd(a, xbA(t, kh), eO());
++      F.lin(a);
++    }
+     // The range check's claims. First: its matrix was sampled once; two lookups ran (fo, its own).
+     if (tl.foldDrawn != 1) refuse(F.G_ + "internal-g-rows-booked");
+     if (1 + tl.groupsRun() != 2) refuse(F.G_ + "internal-g-calls-booked");
+diff --git a/verifier/src/vf_layers_plan.inc b/verifier/src/vf_layers_plan.inc
+index cde10ca..e11e3c6 100644
+--- a/verifier/src/vf_layers_plan.inc
++++ b/verifier/src/vf_layers_plan.inc
+@@ -25,6 +25,8 @@ vector<HPlan2> hidPlans2;
+ size_t borderCmpF = 0; // Comparisons of placement records made; `runStage` checks the total.
+ {
+   const u32 hb = statedTarget.hb - (u32)POW; // line `sec` minus `work positions`[0]; for PlaceF::hb
++  if (NGr < 2 || T != 64 || !((d == 512 && Lam == 4) || (d == 2048 && Lam == 2)))
++    refuse("hp21-shape");
+   hidPlans2.resize(NGr);
+   for (u64 g = 0; g < NGr; g++) {
+     HPlan2 &P = hidPlans2[g];
+@@ -81,12 +83,12 @@ size_t borderCmpF = 0; // Comparisons of placement records made; `runStage` chec
+        * order"; row 13 is added below. */
+       const size_t lin = forestLins(fo) + 3 + (2 + ((u64)ledNO() + (u64)ledNS() + (u64)ledLines()) * NI) +
+                          (nT ? NN * Lam + (p3 ? LamM * (1 + NE) : 0) : 0) + 3 + (p3 ? 3 : 0) + (p3 ? LamM : 0) + 3 +
+-                         (g == 0 ? 1 : 0) + 3 + 1;
++                         (g <= 1 ? 1 : 0) + 3 + 1;
+       // nX4: the range check's reads: NX in docs/format/11-2-feed-forward-segment.md, "The claims,
+       // in order".
+       const size_t nX4 =
+           rdAF.size() * (size_t)y.parts[0] * (size_t)(y.mrow[0] >> la) + rdQA.size() * (size_t)(y.mrow[3] >> la) +
+-          (rdXI.size() + (g == 0 ? 1 : 0) + rdXO.size()) * (size_t)(y.mxb >> la) +
++          (rdXI.size() + (g <= 1 ? 1 : 0) + rdXO.size()) * (size_t)(y.mxb >> la) +
+           rdAD.size() * (size_t)y.parts[1] * (size_t)(y.mrow[1] >> lt) + rdAR.size() * (size_t)(y.mrow[2] >> lt) +
+           rdQS.size() * (size_t)(y.mrow[3] >> lt) + 3;
+       P.nLin = lin + P.tl.lins(nX4);
+@@ -129,7 +131,7 @@ size_t borderCmpF = 0; // Comparisons of placement records made; `runStage` chec
+     msg += (size_t)layerSlots(muH) + (p3 ? (size_t)layerSlots(muH2) : 0) + (g == 0 ? 1 : 0) +
+            wsForkSlots((int)lkW) + P.tl.smallElems();
+ 
+-    P.nU[2] = wW / WPE + (g == 0 ? mats[iXI].k * (mats[iXI].m >> la) : 0); // xb_0 has one more long table, at Z_E.
++    P.nU[2] = wW / WPE + (g <= 1 ? mats[iXI].k * (mats[iXI].m >> la) : 0); // embedding or HP21
+     P.tl.addTrees(P.Fp, P.Tp, P.nU, aTX, hb);
+     t2Plan(P.Fp, P.Tp);
+     /* A layer sub-proof reads at most one foreign array: G_0 none, G_g (g > 0) the last border

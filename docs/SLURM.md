@@ -1,6 +1,137 @@
 # Running Hallmark on Slurm with Apptainer
 
-This guide explains how to run Hallmark's GPU workloads (TinyLlama LLM prover via SASH and classifier proofs via STWO) on a generic Slurm cluster with Apptainer containers.
+The [public SASH worker](#public-sash-measurement-for-the-controls) and
+the FlashProve workers below use one existing Slurm allocation. They
+require no cloud account or Apptainer container.
+
+**Cost warning.** The older Apptainer commands `submit-llm` and
+`submit-classifier` invoke paid HF Jobs launchers. Do not use either
+command for allocation-only work or the #196 experiments.
+
+## FlashProve without a system CUDA toolkit
+
+The [dense reproduction](decisions/0103-dense-slurm-reproduction.md) targets a
+single H100 (sm_90), x86-64 CPU with SHA instructions, 580 driver, C++17
+compiler compatible with CUDA 13.2 Update 2, GNU build tools, Python 3.12+
+and pip. It runs as an ordinary user. It does not use either CUDA 12 profile
+below. No external paid service is part of this recipe.
+
+Run `make stage-flashprove-slurm` on the Mac. It prints a new directory and
+the digest of `stage.sha256`. Transfer only that directory to a fresh private
+work directory, check the manifest digest against the Mac, and execute there.
+Check [run authority](../research/AUTHORITY.json) and remaining cumulative
+allocation before each submission. Use one H100 with 16 CPUs and 120 GiB
+of host memory. Choose one target per job.
+
+| Target | Time limit | Work |
+| --- | --- | --- |
+| `e2e-flashprove-slurm` | 40 min | H821 dense |
+| `e2e-flashprove-readout` | 40 min | HP21 small, then dense |
+| `e2e-flashprove-paired` | 65 min | Build H821, run small then dense, rebuild for HP21 and repeat, three proofs per case |
+
+Within the allocation set `EXPECTED` to the Mac's printed digest and
+`TARGET` to the chosen target. The Makefile checks the individual files.
+
+```sh
+printf '%s  stage.sha256\n' "$EXPECTED" | sha256sum --strict -c - &&
+  make "$TARGET"
+```
+
+The paired run puts H821 in `base-small` and `base-dense`, and HP21 in
+`small-proof` and `dense-proof`. The worker does not submit or retry jobs. Use a
+fresh directory for every attempt. Keep the checkout and submitted files
+under caller control. They are the trust anchor.
+
+The worker downloads the pinned archive, hash-locked CUDA wheels and CPU
+export environment, then the pinned public config and checkpoint on the
+node. The private temporary directory must support execution and have room
+for the compiler, the public weights and prover scratch. The job-local path
+and its ancestors must meet the upstream permission checks. Runtime
+libraries belong to the job user. Never run these binaries as another user.
+Reuse only the published numeric kit for this verification. No raw calibration
+corpus is fetched. Only public proof material, build files and logs go under
+`results/<job-id>`. Keep these local. Never transfer `isk`.
+
+Copy the public directories from the job result to the Mac. For the dense
+base set `FLASHPROVE_TINYLLAMA_CASE` to the absolute path of
+`dense-proof/public` and run `make verify-flashprove-tinyllama-proof`. For
+the host join, use that variable with `make e2e-composed LLM_BACKEND=flashprove`
+and an already prepared `CLASSIFIER_RUN` as in the
+[composed guide](COMPOSED-DEMO.md). For HP21 keep
+`small-proof/public` and `dense-proof/public` under one directory. Set
+`FLASHPROVE_READOUT_CASES` to that parent and run
+`make verify-flashprove-readout`. Both verification targets are CPU-only.
+
+### Public Laya decision
+
+Use `make stage-flashprove-laya` on the Mac and transfer only its new stage
+directory. The stage includes a caller-built public request, the trusted model
+pins, sources and locks. It excludes the checkpoint. As for the other workers,
+check the stage manifest against the Mac digest before running code. Use
+`make e2e-flashprove-laya` inside one existing H100 allocation with eight
+CPUs, 32 GiB host RAM and a 15 minute bound. Fetch `results/<job-id>/proof`
+and check with `make verify-flashprove-laya LAYA_PROOF=<file>` on the Mac.
+
+### Public SASH measurement for the controls
+
+This separate native worker uses the pinned CUDA 13.2 Update 2 wheels on
+Linux x86-64, a 580 driver, C++ compiler, pip, git, curl, make and GNU time.
+The 12.x Apptainer recipes below have a different build identity.
+First run [the Mac residual example](ZKPROBE.md) with `make e2e-zkprobe`
+or run `make e2e-controls`. Set `RUN` to that successful Mac run directory.
+
+```sh
+make stage-sash-controls ZKPROBE_INPUTS="$RUN/inputs" \
+  SASH_CALIBRATION="$RUN/extraction/worker/capture/attn-ranges.json"
+```
+
+Staging checks the public proof digest, extracts fixed kernel parameters
+and requires the original case digest for the Mac-fitted numeric attention
+ranges. An initial x86-64 refit failed that check. See
+[the preparation amendment](decisions/0107-composed-controls.md#cross-platform-preparation-amendment).
+The stage contains no model, witness or secret key. Transfer it separately.
+The node builds in a fresh private directory and fetches the pinned public
+TinyLlama files directly. The node checks the ranges again before inference.
+It runs an aligned synthetic example before the 23 production-sized
+segments and requires matching SIMD and CUDA proof inventories.
+
+Within one authorized H100 allocation with 24 CPUs, 192 GiB host memory,
+a 70 minute upper bound and sufficient executable temporary space, set
+`EXPECTED` to the Mac's printed digest and run
+
+```sh
+printf '%s  stage.sha256\n' "$EXPECTED" | sha256sum --strict -c - &&
+  make e2e-sash-controls
+```
+
+Check the job exit status and the full result inventory. Use only the
+`cuda-0-proofs.tar.gz` file from `results/<job-id>` as `SASH_GRID` for
+`make e2e-controls` on the Mac. It must reproduce all 69 enrolled member
+hashes, then pass the native verifier again. Neither timing logs nor job
+exit status can replace these checks. Keep raw logs, proof files and build
+products out of git. No job launcher or retry is part of these targets.
+
+### Proving the training pause example
+
+[Decision 0109](decisions/0109-training-pause-example.md#reproduction)
+gives the commands for the separate “Stop training.” case. Use the same
+allocation limits and enrolled ranges. Keep the new caller on the Mac
+and transfer only its public stage. The six-hour validity window starts
+at staging and must cover verification. The composed France example
+still requires its own 69 pinned files.
+
+The [first attempt](../research/evidence/sash-pause-refusal-2026-12-12.json)
+failed at layer 4. Equal token counts do not guarantee equal lookup
+bounds. The [new shape enrollment](decisions/0111-pause-shape-enrollment.md)
+keeps every model root and binds the plan before proving. With the new
+plan, the [paired run](../research/evidence/sash-pause-pair-2026-12-13.json)
+used 2,305 seconds on one H100. Both inventories matched.
+
+For the whole #196 campaign the [allocation record](../research/evidence/controls-allocation-2026-12-13.json)
+counts 12,883 of 21,600 seconds across 14 non-overlapping jobs. This
+includes 3,685 seconds across five failures, CPU work during reservations
+and compilation. Queue time and Mac work are excluded. Incremental spend
+and the cap were both USD 0. No commercial job or confidential VM ran.
 
 ## Requirements
 
@@ -139,91 +270,20 @@ Expected memory: ~32 GB
 
 ### 2. Classifier GPU Job
 
-Runs the classifier proof campaign with CPU and CUDA backends.
-
-```bash
-./hallmark-slurm.sh submit-classifier \
-  --partition gpu \
-  --container hallmark-cuda12.9.sif \
-  --work-dir /data/$USER/hallmark \
-  --prepared /data/$USER/prepared \
-  --native-pin abc123def456 \
-  --source-dir /data/$USER/source \
-  --build-dir /data/$USER/cpu-build
-```
-
-Required parameters:
-- `--prepared PATH`: Directory with prepared classifier inputs
-- `--native-pin PIN`: Native preparation pin (hex string)
-- `--source-dir PATH`: Source directory for classifier
-
-Optional parameters:
-- `--build-dir PATH`: Reuse CPU build from previous job
-- `--reservation NAME`: Slurm reservation
-- `--constraint VALUE`: Node constraint
-
-This job:
-- Reconstructs native witnesses
-- Builds or reuses CPU/CUDA provers
-- Runs 3 iterations × 9 cases × 2 backends = 54 proofs
-- Verifies all proofs and rejects mutations
-- Zero CPU constraint fallbacks required
-
-Generates:
-- `classifier-gpu.log`
-- `run-record.json` (job metadata)
-- `nvidia-smi-start.txt`, `nvidia-smi-end.txt`
-- `job-info.txt` (Slurm job details)
-- Per-case proof files and verification logs
-
-Expected runtime: ~1-2 hours
-Expected memory: ~180 GB
-Expected GPU memory: ~18 GB
+The historical [classifier wrapper](https://github.com/ai-verification-observatory/hallmark/blob/461f605e5f7ef6aefd309052df67aa17373348cf/slurm/sbatch-classifier-gpu.sh)
+invokes [the HF Jobs driver](../scripts/run_classifier_gpu.py) and hardcodes
+a USD 10 balance. This is not a live credit check. Do not use this wrapper
+for a measurement. See the [classifier results](PERFORMANCE.md) for the
+separately recorded CPU and GPU campaigns.
 
 ### 3. LLM GPU Job
 
-Runs the TinyLlama proving workflow with SIMD and CUDA backends.
-
-```bash
-./hallmark-slurm.sh submit-llm \
-  --partition gpu \
-  --container hallmark-cuda12.9.sif \
-  --work-dir /data/$USER/hallmark \
-  --llm-run /data/$USER/llm-e2e-xyz \
-  --credit-balance 10.00 \
-  --max-cost 5.00 \
-  --build-run /data/$USER/llm-gpu-build
-```
-
-Required parameters:
-- `--llm-run PATH`: Completed LLM e2e run directory
-- `--credit-balance N`: Credit balance in USD (for compatibility)
-
-Optional parameters:
-- `--max-cost N`: Maximum cost in USD (default: 5.00)
-- `--build-run PATH`: Reuse build from previous run
-- `--reservation NAME`: Slurm reservation
-- `--constraint VALUE`: Node constraint
-
-This job:
-- Validates enrolled witness archive
-- Builds or reuses SIMD/CUDA provers with generated kernels
-- Proves all 23 TinyLlama segments on both backends
-- Verifies grid and rejects mutations
-- Zero CPU constraint fallback required
-
-Generates:
-- `llm-gpu.log`
-- `run-record.json`
-- `nvidia-smi-start.txt`, `nvidia-smi-end.txt`
-- `job-info.txt`
-- `binary-hashes.txt` (SHA-256 of provers)
-- 23 proof files per backend
-- Full grid verification logs
-
-Expected runtime: ~2-3 hours
-Expected memory: ~210 GB
-Expected GPU memory: ~68 GB
+The historical [LLM wrapper](https://github.com/ai-verification-observatory/hallmark/blob/461f605e5f7ef6aefd309052df67aa17373348cf/slurm/sbatch-llm-gpu.sh) passes
+`--credit-balance` and `--max-cost` to
+[the HF Jobs driver](../scripts/run_llm_gpu.py). Paid runs require separate
+authority and a checked live prepaid balance in USD. Use the
+[public SASH worker](#public-sash-measurement-for-the-controls) to build
+and execute the SIMD and CUDA provers on the allocated node.
 
 ## Reading Results
 
@@ -405,7 +465,7 @@ To enable:
 | Attestation | Not supported | Optional TDX/GPU hooks |
 | Cost tracking | HF billing | Cluster accounting |
 
-The worker entry points (`scripts/run_llm_gpu.py`, `scripts/run_classifier_gpu.py`) remain the same. The Slurm path wraps them in sbatch templates with equivalent resource parameters.
+These are platform differences. The historical GPU wrappers still depend on HF Jobs. The allocation-only workers above use their own build and execution paths.
 
 ## Version Information
 

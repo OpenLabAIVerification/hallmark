@@ -11,6 +11,7 @@ the TinyLlama response, or choose another workflow below.
 | Prove a complete TinyLlama response | `make e2e-llm` | Mac preparation; 32 GB RAM, 16 GiB free; HF CPU jobs | 23 new segments, two honest verifications, 14 rejected mutations |
 | Verify retained LLM proofs locally | `make verify-llm LLM_RUN=…` | Mac; native Rust toolchain; 8 GiB free; no HF credentials | Two honest checks, 36 rejected mutations |
 | Measure SIMD/CUDA proving | `make benchmark-llm-gpu …` | Mac controller; HF CPU/H200 jobs; completed caller-owned LLM run | Matched full runs, 69 identical artifacts, fresh CPU/Mac checks |
+| Verify a signed prompt, a probe and both response-aware decisions | [`make e2e-controls`](ZKPROBE.md) | Apple Silicon Mac, 24 GiB free, pinned public assets | Integrity, each verdict, release recommendation and 110 rejected changes |
 | Bind LLM and classifier proofs | `make e2e-composed` | Both sets of prerequisites; 32 GiB free | Same-request verified relations and classifier verdicts |
 
 ![How Hallmark works: the caller pins roots, programs and the request; SASH proves the TinyLlama answer as 23 linked segments and STWO proves three classifier verdicts; the verifier checks every proof and that both name the same request.](assets/figures/overview.svg)

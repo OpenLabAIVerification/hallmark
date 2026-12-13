@@ -2,6 +2,35 @@
 
 ## Unreleased
 
+Propose dense TinyLlama-1.1B on pinned FlashProve
+([decision 0094](docs/decisions/0094-flashprove-tinyllama.md), proposed): four pinned patches
+under `research/probes/flashprove/tinyllama/` and a TinyLlama kit fitted by upstream's route at
+`eg 7`. `make verify-flashprove-tinyllama` runs upstream's stored proofs and altered copies through
+the unpatched and the patched verifier and requires equal results, and checks a TinyLlama-shaped
+parameter file with the patched planner. `make verify-flashprove-tinyllama-answer` rebuilds the GGUF
+export and the kit on a CPU from pinned inputs and requires that upstream's integer model gives
+SASH's eight answer tokens on SASH's prompt, that the part of `cp_prove`'s set-up that needs only
+the kit admits it on a CPU, and that `cp_commit`'s mandatory worst-case check,
+computed on a CPU, finds every site within its limit. The kit's committed table is sized for
+TinyLlama's weight rows, and the answer target runs upstream's weight-table set-up on a CPU.
+`research/probes/flashprove/tinyllama/gpu_job.sh` is the worker for one commitment and its proofs
+on an sm_90 GPU, and `scripts/flashprove_tinyllama_proof.py` checks such a proof on a CPU with
+caller-held values and altered copies. Four dense proofs of one request, SASH's, were made on a
+rented H100 and the first checked this way, at the contributor's own cost and with no owner-approved budget (decision 0094); the
+two CPU targets above make no commitment or proof. The first proof's public files are a release of the
+contributor's fork, and the probe's README gives the commands that repeat the check from it.
+`make e2e-flashprove-tinyllama` rents one sm_90 host under a caller-set spend cap, proves there,
+deletes the host and rechecks here; before paying it writes the caller's enrollment and holds the
+request's token ids to the pinned tokenizer and chat template
+(`make verify-flashprove-tinyllama-request`). Its controller passed four times and made six more
+proofs, again at the contributor's cost and under no owner's cap. `make verify-flashprove-tinyllama-proof` is the free
+check of such a proof, and `make e2e-composed LLM_BACKEND=flashprove FLASHPROVE_TINYLLAMA_CASE=…` takes one in place of
+SASH's proofs, with its own model identity in the classifier proofs; one composed run with it has
+passed, on the contributor's Mac with the reference records' frozen classifier quantizations. SASH stays the default of the composed demo. The answer target also holds the kit to the ranges
+of the layers' scale words and to the column rule of attention's committed matrices, as `cp_prove`
+does at its start, and the caller's check requires each altered copy's own refusal. `make verify-flashprove` (decision 0093) is
+unchanged.
+
 Add FlashProve as a pinned external proof backend for Mixture-of-Experts models:
 `make verify-flashprove` checks the stored upstream proofs on a Mac, and
 `make e2e-flashprove` proves upstream's synthetic small kit on one HF H200

@@ -1,13 +1,17 @@
 # SASH and FlashProve compared
 
-Hallmark drives two external LLM provers, each pinned and unchanged at the
-prover: [SASH](LLM-PROOF.md), a Circle STARK prover, and
-[FlashProve](FLASHPROVE.md), Anthropic's hash-based zkSNARK. They prove different
-statements about different models, so this page compares what each one proves,
-then what each one cost on Hallmark's own runs. No row is a like-for-like speed
-claim. Every number comes from the
-[comparison record](../research/evidence/prover-comparison-2026-11-04.json),
-which gives the evidence file and JSON path of each one.
+The original comparison uses the SASH Circle STARK prover and the unmodified
+FlashProve v0.16.0 MoE prover. Its [November measurements](../research/evidence/prover-comparison-2026-11-04.json)
+describe two different statements. The table and reproduction commands below
+retain that scope.
+
+Three additional, separately verified research profiles now exist.
+[Dense TinyLlama](decisions/0103-dense-slurm-reproduction.md) covers the same
+public text as SASH under a different integer model. [HP21](decisions/0102-flashprove-residual-readout.md)
+adds a public projection. [HLY1](decisions/0104-opened-laya.md) verifies a
+bidirectional encoder by opening products and checking them against a public
+table. [Performance](PERFORMANCE.md) separates their costs. None of these
+profiles inherits a hiding or security claim from upstream.
 
 ## What each one proves
 
@@ -21,8 +25,7 @@ which gives the evidence file and JSON path of each one.
 | Soundness basis | SASH's STARK implementation, not independently reviewed | Protocol proved in Lean (about 124 bits per hash query) for the Lean verifier; `cp_verify` and the CUDA prover are tested, not proved |
 | Mac verifier | Patched native build, with the caller's shape roots compiled in | Unchanged upstream source, built with Apple clang |
 
-Neither backend covers the other's model class in Hallmark. TinyLlama is dense,
-so it stays on SASH. Proving Maverick itself would need Meta's gated weights,
+The original MoE verifier cannot accept dense TinyLlama. SASH stays the default. Proving Maverick itself would need Meta's gated weights,
 which the run authority excludes.
 
 ## Measured on Hallmark's runs

@@ -19,7 +19,7 @@ def require(condition, message):
         raise ValueError(message)
 
 
-def main(model, output, case_path):
+def main(model, output, case_path, enrolled_ranges=None):
     import numpy as np
     import torch
     from harness.witness.common import SPECS, setup
@@ -67,20 +67,25 @@ def main(model, output, case_path):
     )
     del native, logits, reference_logits
     gc.collect()
-    calibrator = Model(str(model), SPECS["bf16-only"])
-    calibrator.attn_calib = {}
-    for text in case["calibration_texts"]:
-        calibrator.forward(torch.tensor(tokenizer.encode(text)))
-    ranges = {
-        key: torch.stack(value).amax(0).tolist() for key, value in calibrator.attn_calib.items()
-    }
     calibration = output / "attn-ranges.json"
-    calibration.write_text(json.dumps(ranges, indent=1, sort_keys=True) + "\n")
+    if enrolled_ranges is None:
+        calibrator = Model(str(model), SPECS["bf16-only"])
+        calibrator.attn_calib = {}
+        for text in case["calibration_texts"]:
+            calibrator.forward(torch.tensor(tokenizer.encode(text)))
+        ranges = {
+            key: torch.stack(value).amax(0).tolist() for key, value in calibrator.attn_calib.items()
+        }
+        calibration.write_text(json.dumps(ranges, indent=1, sort_keys=True) + "\n")
+        del calibrator
+        gc.collect()
+    else:
+        # BF16 calibration can differ by platform. Never change the caller's digest.
+        require(enrolled_ranges.stat().st_size <= 1 << 20, "oversized calibration")
+        calibration.write_bytes(enrolled_ranges.read_bytes())
     require(
         sha(calibration) == case["calibration_sha256"], "calibration differs from enrolled case"
     )
-    del calibrator
-    gc.collect()
     spec = SPECS[case["spec"]]
     native = Model(str(model), spec, attn_scales=attention_scales(spec, str(calibration)))
     logits, cache = native.forward(tokens, Cache(native.L))
@@ -182,6 +187,7 @@ def main(model, output, case_path):
         response=case["response"],
         answer_ids=answer,
         max_float_logit_difference=difference,
+        calibration_reused=enrolled_ranges is not None,
         calibration_sha256=sha(calibration),
         seconds=time.monotonic() - started,
         proof_produced=False,
@@ -191,5 +197,5 @@ def main(model, output, case_path):
 
 
 if __name__ == "__main__":
-    require(len(sys.argv) == 4, "usage: prepare_native.py MODEL OUTPUT CASE")
+    require(len(sys.argv) in (4, 5), "usage: prepare_native.py MODEL OUTPUT CASE [ENROLLED_RANGES]")
     main(*(Path(arg).resolve() for arg in sys.argv[1:]))

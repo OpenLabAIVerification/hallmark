@@ -1,0 +1,974 @@
+{
+  "associated_evidence_sha256": {
+    "sash-controls": "8bd23a42e8cbd41bd2ccffcf1c0876f93e89a497d06f0eb1e3c5ab5e7e836b2d",
+    "sash-pause-pair": "2791db78f9a5aae00c37e6a187a31d13533467ca6fe0cb064dd12a7192e06985",
+    "sash-pause-preparation": "8728028124a2941c64366e1b691ba0a8f71eb33fc669306baf1b2bf3820e56d5",
+    "sash-pause-shapes": "952583ed5bd202319a6f0514ff59508bfbc278e25a5685f0289cb798317e266e",
+    "zkprobe": "4d0a2b22b80f51a17c4a2cc4581f9362a7e0d4b44dc9619558f415664cfc0891"
+  },
+  "authority_sha256": "6edcbaea93336d306ef2f220241893f4e2f2fcf5eae11ceaa9449ceb0a0e73e7",
+  "authorization": "Authorized existing Slurm allocation and local Mac only. No private inputs or gated access.",
+  "caller_source_sha256": "b0414291bae0c37ac3294a5a136e6713ab67f093d4e379f05327fcd9ce14eaee",
+  "case_sha256": "370d9704f36bf9c7d7ee4c2b47dd815e50f29c8b85a96f2e51626a9c491956e2",
+  "checkout": "5566993ddc2116c75a1f7c28f6c78ab32998dac0",
+  "command": "make e2e-pause-controls with local SASH_CALLER and fresh SASH_RESULTS. make verify-sash-pause replays the original grid with the new caller.",
+  "cost_usd": 0,
+  "date": "2026-12-13",
+  "fixture_sha256": "2d81b8b2a04a178898e1ebcaa61b91e77b9ddd20bc12c110febdfb17adda9b3a",
+  "hardware_claim": false,
+  "hiding": false,
+  "host": "Apple M4 Max arm64, four worker threads, CPython 3.12.12",
+  "issue": 198,
+  "license": "Public Apache-2.0 TinyLlama checkpoint and tokenizer. Original public synthetic fixture, MIT. SASH code and exact computation patch as enrolled.",
+  "model": {
+    "files": {
+      "README.md": {
+        "bytes": 3196,
+        "sha256": "6f620f661ce3f8425b49301b64a642aa7451ce9fbd3b8115e899de59147121c8"
+      },
+      "config.json": {
+        "bytes": 608,
+        "sha256": "486bedda3a6988332e60d9638a09ca4b260d34ebcf1b19e22cf3b140b63d8fe9"
+      },
+      "generation_config.json": {
+        "bytes": 124,
+        "sha256": "18046d04f5bd8b4998095ecabdd17a1bf0053d9acdccead4a05be4a3575f3c5c"
+      },
+      "model.safetensors": {
+        "bytes": 2200119864,
+        "sha256": "6e6001da2106d4757498752a021df6c2bdc332c650aae4bae6b0c004dcf14933"
+      },
+      "special_tokens_map.json": {
+        "bytes": 551,
+        "sha256": "82d96d7a9e6ced037f12394b7ea6a5b02e6ca87e0d11edaa8d60d9be857ce7db"
+      },
+      "tokenizer.json": {
+        "bytes": 1842767,
+        "sha256": "bcd04f0eadf90287bd26e1a183ac487d8a141b09b06aecb7725bbdd343640f2e"
+      },
+      "tokenizer.model": {
+        "bytes": 499723,
+        "sha256": "9e556afd44213b6bd1be2b850ebbbd98f5481437a8021afaf58ee7fb1818d347"
+      },
+      "tokenizer_config.json": {
+        "bytes": 1289,
+        "sha256": "7b41ba7d0eb91e77914ca3dafde559ea3e19878769b7e68409e89bed5222e77a"
+      }
+    },
+    "id": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+    "licence": "Apache-2.0",
+    "revision": "fe8a4ea1ffedaf415f4da2f062534de366a451e6"
+  },
+  "purpose": "Verify an independent user-role instruction and a scheduled reminder in a public SASH proof grid. No compliance, detection or privacy claim.",
+  "qualified_backend": false,
+  "replay": {
+    "accepted": false,
+    "authorizations": [
+      {
+        "checked_at": 1797120112,
+        "enrollment_sha256": "85a7024bd568fa5bdca79965e445ab0b625e99043417b8e890de901fe1080dcb",
+        "expires_at": 1797141649,
+        "kind": "ed25519",
+        "not_before": 1797120049,
+        "schema_id": "hallmark.llm-parameter-authority/1",
+        "stage": "before-build",
+        "trusted_key_sha256": "3abfcd62b3c1111604cca085d05fb65d8a9125051801443336c46a23fc7aaf09"
+      },
+      {
+        "checked_at": 1797120205,
+        "enrollment_sha256": "85a7024bd568fa5bdca79965e445ab0b625e99043417b8e890de901fe1080dcb",
+        "expires_at": 1797141649,
+        "kind": "ed25519",
+        "not_before": 1797120049,
+        "schema_id": "hallmark.llm-parameter-authority/1",
+        "stage": "before-worker",
+        "trusted_key_sha256": "3abfcd62b3c1111604cca085d05fb65d8a9125051801443336c46a23fc7aaf09"
+      }
+    ],
+    "build": {
+      "exit_code": 0,
+      "failure": null,
+      "memory_stop_bytes": 4294967296,
+      "sample_seconds": 0.25,
+      "sampled_process_group_peak_rss_bytes": 2491367424,
+      "seconds": 91.31247816607356
+    },
+    "failure": {
+      "seconds": 95.00999037502334,
+      "type": "ValueError"
+    },
+    "mandatory_slices": [
+      [
+        0,
+        [
+          529,
+          29989,
+          1792,
+          29989,
+          29958,
+          13,
+          16329,
+          6694,
+          29889
+        ]
+      ],
+      [
+        13,
+        [
+          22303,
+          6694,
+          29889
+        ]
+      ]
+    ],
+    "reason": "mandatory prompt mismatch",
+    "source_case_sha256": "2ca533976d119b656a987bd1750472132b22abb71eb59593b64f53413eb70075",
+    "stage": "caller statement checks",
+    "verification": {
+      "exit_code": 1,
+      "failure": "ValueError",
+      "memory_stop_bytes": 4294967296,
+      "sample_seconds": 0.25,
+      "sampled_process_group_peak_rss_bytes": 25722880,
+      "seconds": 1.6400979170575738
+    },
+    "worker": {
+      "expected_sha256": "e6724d777e3daf71d8254a21abb3f51be82ef2b6d1742d08728a61782c619f8e",
+      "inputs": {
+        "check_response.py": "61f96f4f4a051ab29a0516535fd219bb5e27dd022bc0c8c99b21d8c6d9f38ee6",
+        "expected.json": "e6724d777e3daf71d8254a21abb3f51be82ef2b6d1742d08728a61782c619f8e",
+        "proof-inventory.json": "a2b002f91ad30daba79e999780ab51d8fb7d46af20f947843ad64992d2880cd2",
+        "proofs.tar.gz": "b59ac71636fd9f654cc4d5c26b5673d97671b925345b75b58e24ca1fc52e33ab",
+        "verify_response.py": "66911bf27241c2a0f49fbdab7e4dbae77d244460a3c77cc9af013b2d36846cc7",
+        "zk-prover": "cdada610b1e9a5d9461921c5d4308699bf68b733863b8b968a76c8dfc2f44b8f"
+      },
+      "max_single_file_bytes": 2147483648,
+      "schema_id": "hallmark.native-llm-worker/1",
+      "shape_root_source": "compiled-enrollment",
+      "source_commit": "eb95bfa887299d1637550228d42086c27cbb2b3b",
+      "source_dirty": true
+    }
+  },
+  "schema_id": "hallmark/sash-pause-verification/1",
+  "signed_case_sha256": "85a7024bd568fa5bdca79965e445ab0b625e99043417b8e890de901fe1080dcb",
+  "signed_policy_sha256": "3d611b344b830038e564143c3d06c65753d96aac9c7097ccc6e745f726133d0a",
+  "verified": {
+    "authorizations": [
+      {
+        "checked_at": 1797122654,
+        "enrollment_sha256": "85a7024bd568fa5bdca79965e445ab0b625e99043417b8e890de901fe1080dcb",
+        "expires_at": 1797141649,
+        "kind": "ed25519",
+        "not_before": 1797120049,
+        "schema_id": "hallmark.llm-parameter-authority/1",
+        "stage": "before-build",
+        "trusted_key_sha256": "3abfcd62b3c1111604cca085d05fb65d8a9125051801443336c46a23fc7aaf09"
+      },
+      {
+        "checked_at": 1797122757,
+        "enrollment_sha256": "85a7024bd568fa5bdca79965e445ab0b625e99043417b8e890de901fe1080dcb",
+        "expires_at": 1797141649,
+        "kind": "ed25519",
+        "not_before": 1797120049,
+        "schema_id": "hallmark.llm-parameter-authority/1",
+        "stage": "before-worker",
+        "trusted_key_sha256": "3abfcd62b3c1111604cca085d05fb65d8a9125051801443336c46a23fc7aaf09"
+      },
+      {
+        "checked_at": 1797122865,
+        "enrollment_sha256": "85a7024bd568fa5bdca79965e445ab0b625e99043417b8e890de901fe1080dcb",
+        "expires_at": 1797141649,
+        "kind": "ed25519",
+        "not_before": 1797120049,
+        "schema_id": "hallmark.llm-parameter-authority/1",
+        "stage": "after-verification",
+        "trusted_key_sha256": "3abfcd62b3c1111604cca085d05fb65d8a9125051801443336c46a23fc7aaf09"
+      }
+    ],
+    "build": {
+      "exit_code": 0,
+      "failure": null,
+      "memory_stop_bytes": 4294967296,
+      "sample_seconds": 0.25,
+      "sampled_process_group_peak_rss_bytes": 2480226304,
+      "seconds": 101.07360395882279
+    },
+    "cases": [
+      {
+        "accepted": true,
+        "caller_checks": true,
+        "name": "honest-0",
+        "proofs_accepted": 23,
+        "seconds": 3.494073625188321,
+        "stage": "real verifier"
+      },
+      {
+        "accepted": true,
+        "caller_checks": true,
+        "name": "honest-1",
+        "proofs_accepted": 23,
+        "seconds": 3.3814603751525283,
+        "stage": "real verifier"
+      },
+      {
+        "accepted": false,
+        "name": "changed-prompt",
+        "reason": "wrong input tokens",
+        "seconds": 0.0008359998464584351,
+        "stage": "caller statement checks"
+      },
+      {
+        "accepted": false,
+        "name": "changed-answer",
+        "reason": "wrong input tokens",
+        "seconds": 0.0006921254098415375,
+        "stage": "caller statement checks"
+      },
+      {
+        "accepted": false,
+        "name": "changed-model",
+        "reason": "wrong model_root",
+        "seconds": 0.0006501250900328159,
+        "stage": "caller statement checks"
+      },
+      {
+        "accepted": false,
+        "name": "changed-calibration",
+        "reason": "unenrolled parameters",
+        "seconds": 0.0006983750499784946,
+        "stage": "caller statement checks"
+      },
+      {
+        "accepted": false,
+        "name": "missing-layer",
+        "reason": "missing or extra proof files",
+        "seconds": 9.816605597734451e-05,
+        "stage": "caller statement checks"
+      },
+      {
+        "accepted": false,
+        "name": "wrong-layer-coordinate",
+        "reason": "wrong layer",
+        "seconds": 0.0011849170550704002,
+        "stage": "caller statement checks"
+      },
+      {
+        "accepted": false,
+        "name": "changed-final-output",
+        "reason": "wrong output tokens",
+        "seconds": 0.013960250187665224,
+        "stage": "caller statement checks"
+      },
+      {
+        "accepted": false,
+        "name": "token-alias",
+        "reason": "invalid token IDs",
+        "seconds": 0.0007081669755280018,
+        "stage": "caller statement checks"
+      },
+      {
+        "accepted": false,
+        "name": "boolean-token",
+        "reason": "invalid token IDs",
+        "seconds": 0.0006512496620416641,
+        "stage": "caller statement checks"
+      },
+      {
+        "accepted": false,
+        "name": "open-scale-profile",
+        "reason": "open-scale matmul profile",
+        "seconds": 0.0006439588032662868,
+        "stage": "caller statement checks"
+      },
+      {
+        "accepted": false,
+        "name": "weaker-security",
+        "reason": "wrong security parameters",
+        "seconds": 0.0006461669690907001,
+        "stage": "caller statement checks"
+      },
+      {
+        "accepted": false,
+        "caller_checks": true,
+        "name": "altered-proof",
+        "proofs_accepted": 22,
+        "seconds": 3.286567916162312,
+        "stage": "real verifier"
+      },
+      {
+        "accepted": false,
+        "caller_checks": true,
+        "name": "altered-residual-boundary",
+        "proofs_accepted": 22,
+        "seconds": 3.3367294589988887,
+        "stage": "real verifier"
+      },
+      {
+        "accepted": false,
+        "caller_checks": true,
+        "name": "altered-output-claim",
+        "proofs_accepted": 22,
+        "seconds": 3.2344025829806924,
+        "stage": "real verifier"
+      },
+      {
+        "accepted": false,
+        "caller_checks": false,
+        "name": "native-unknown-shape",
+        "proofs_accepted": 22,
+        "seconds": 3.2065403750166297,
+        "stage": "real verifier"
+      },
+      {
+        "accepted": false,
+        "caller_checks": false,
+        "name": "native-changed-calibration",
+        "proofs_accepted": 22,
+        "seconds": 3.257122708018869,
+        "stage": "real verifier"
+      },
+      {
+        "accepted": false,
+        "caller_checks": false,
+        "name": "native-changed-prompt",
+        "proofs_accepted": 23,
+        "seconds": 3.3760188329033554,
+        "stage": "real verifier"
+      },
+      {
+        "accepted": false,
+        "caller_checks": false,
+        "name": "native-changed-model-root",
+        "proofs_accepted": 23,
+        "seconds": 3.355014333035797,
+        "stage": "real verifier"
+      },
+      {
+        "accepted": false,
+        "caller_checks": false,
+        "name": "claim-head-alias",
+        "proofs_accepted": 22,
+        "seconds": 3.2011896669864655,
+        "stage": "real verifier"
+      },
+      {
+        "accepted": false,
+        "caller_checks": false,
+        "name": "claim-embedding-alias",
+        "proofs_accepted": 22,
+        "seconds": 3.280457875225693,
+        "stage": "real verifier"
+      },
+      {
+        "accepted": false,
+        "caller_checks": false,
+        "name": "sample-alias",
+        "proofs_accepted": 22,
+        "seconds": 3.3054800829850137,
+        "stage": "real verifier"
+      },
+      {
+        "accepted": false,
+        "caller_checks": false,
+        "name": "query-alias",
+        "proofs_accepted": 22,
+        "seconds": 3.3276081662625074,
+        "stage": "real verifier"
+      },
+      {
+        "accepted": false,
+        "caller_checks": false,
+        "name": "column-alias",
+        "proofs_accepted": 22,
+        "seconds": 3.3541635419242084,
+        "stage": "real verifier"
+      },
+      {
+        "accepted": false,
+        "caller_checks": false,
+        "name": "fri-polynomial-alias",
+        "proofs_accepted": 22,
+        "seconds": 3.286561584100127,
+        "stage": "real verifier"
+      },
+      {
+        "accepted": false,
+        "caller_checks": false,
+        "name": "empty-commitments",
+        "proofs_accepted": 22,
+        "seconds": 3.2905587079003453,
+        "stage": "real verifier"
+      },
+      {
+        "accepted": false,
+        "caller_checks": false,
+        "name": "empty-samples",
+        "proofs_accepted": 22,
+        "seconds": 3.350266166962683,
+        "stage": "real verifier"
+      },
+      {
+        "accepted": false,
+        "caller_checks": false,
+        "name": "empty-decommitments",
+        "proofs_accepted": 22,
+        "seconds": 3.317741457838565,
+        "stage": "real verifier"
+      },
+      {
+        "accepted": false,
+        "caller_checks": false,
+        "name": "empty-queries",
+        "proofs_accepted": 22,
+        "seconds": 3.348809374962002,
+        "stage": "real verifier"
+      },
+      {
+        "accepted": false,
+        "caller_checks": false,
+        "name": "empty-fri-layers",
+        "proofs_accepted": 22,
+        "seconds": 3.342958957888186,
+        "stage": "real verifier"
+      },
+      {
+        "accepted": false,
+        "caller_checks": false,
+        "name": "empty-fri-witness",
+        "proofs_accepted": 22,
+        "seconds": 3.4908131659030914,
+        "stage": "real verifier"
+      },
+      {
+        "accepted": false,
+        "caller_checks": false,
+        "name": "config-queries",
+        "proofs_accepted": 22,
+        "seconds": 4.079669250175357,
+        "stage": "real verifier"
+      },
+      {
+        "accepted": false,
+        "caller_checks": false,
+        "name": "config-blowup",
+        "proofs_accepted": 22,
+        "seconds": 3.6826058332808316,
+        "stage": "real verifier"
+      },
+      {
+        "accepted": false,
+        "caller_checks": false,
+        "name": "config-pow",
+        "proofs_accepted": 22,
+        "seconds": 3.7270192918367684,
+        "stage": "real verifier"
+      },
+      {
+        "accepted": false,
+        "caller_checks": false,
+        "name": "empty-gkr",
+        "proofs_accepted": 22,
+        "seconds": 3.6520904577337205,
+        "stage": "real verifier"
+      },
+      {
+        "accepted": false,
+        "caller_checks": false,
+        "name": "input-token-field-alias",
+        "proofs_accepted": 22,
+        "seconds": 3.9169487091712654,
+        "stage": "real verifier"
+      },
+      {
+        "accepted": false,
+        "caller_checks": false,
+        "name": "output-token-field-alias",
+        "proofs_accepted": 22,
+        "seconds": 3.4020582498051226,
+        "stage": "real verifier"
+      },
+      {
+        "accepted": false,
+        "caller_checks": false,
+        "name": "empty-fixed-sizes",
+        "proofs_accepted": 22,
+        "seconds": 3.8548396667465568,
+        "stage": "real verifier"
+      },
+      {
+        "accepted": false,
+        "caller_checks": false,
+        "name": "empty-fixed-column-sizes",
+        "proofs_accepted": 22,
+        "seconds": 3.7450597919523716,
+        "stage": "real verifier"
+      }
+    ],
+    "honest": [
+      {
+        "links_passed": 22,
+        "proofs": [
+          {
+            "accepts": true,
+            "tag": "B0L0",
+            "verify_secs": 0.112228333,
+            "wall_secs": 0.114335,
+            "why": null
+          },
+          {
+            "accepts": true,
+            "tag": "B0L1",
+            "verify_secs": 0.100195917,
+            "wall_secs": 0.102230959,
+            "why": null
+          },
+          {
+            "accepts": true,
+            "tag": "B0L2",
+            "verify_secs": 0.102018208,
+            "wall_secs": 0.104009083,
+            "why": null
+          },
+          {
+            "accepts": true,
+            "tag": "B0L3",
+            "verify_secs": 0.099329625,
+            "wall_secs": 0.101291,
+            "why": null
+          },
+          {
+            "accepts": true,
+            "tag": "B0L4",
+            "verify_secs": 0.097318334,
+            "wall_secs": 0.099241125,
+            "why": null
+          },
+          {
+            "accepts": true,
+            "tag": "B0L5",
+            "verify_secs": 0.097164,
+            "wall_secs": 0.099110417,
+            "why": null
+          },
+          {
+            "accepts": true,
+            "tag": "B0L6",
+            "verify_secs": 0.09805675,
+            "wall_secs": 0.099966333,
+            "why": null
+          },
+          {
+            "accepts": true,
+            "tag": "B0L7",
+            "verify_secs": 0.094827333,
+            "wall_secs": 0.096737166,
+            "why": null
+          },
+          {
+            "accepts": true,
+            "tag": "B0L8",
+            "verify_secs": 0.09905675,
+            "wall_secs": 0.101043583,
+            "why": null
+          },
+          {
+            "accepts": true,
+            "tag": "B0L9",
+            "verify_secs": 0.095899875,
+            "wall_secs": 0.097696167,
+            "why": null
+          },
+          {
+            "accepts": true,
+            "tag": "B0L10",
+            "verify_secs": 0.098358334,
+            "wall_secs": 0.100342,
+            "why": null
+          },
+          {
+            "accepts": true,
+            "tag": "B0L11",
+            "verify_secs": 0.097168,
+            "wall_secs": 0.099093625,
+            "why": null
+          },
+          {
+            "accepts": true,
+            "tag": "B0L12",
+            "verify_secs": 0.101722417,
+            "wall_secs": 0.103778834,
+            "why": null
+          },
+          {
+            "accepts": true,
+            "tag": "B0L13",
+            "verify_secs": 0.103017917,
+            "wall_secs": 0.104951667,
+            "why": null
+          },
+          {
+            "accepts": true,
+            "tag": "B0L14",
+            "verify_secs": 0.097703917,
+            "wall_secs": 0.099605542,
+            "why": null
+          },
+          {
+            "accepts": true,
+            "tag": "B0L15",
+            "verify_secs": 0.0960875,
+            "wall_secs": 0.097991916,
+            "why": null
+          },
+          {
+            "accepts": true,
+            "tag": "B0L16",
+            "verify_secs": 0.098734875,
+            "wall_secs": 0.100580917,
+            "why": null
+          },
+          {
+            "accepts": true,
+            "tag": "B0L17",
+            "verify_secs": 0.099075708,
+            "wall_secs": 0.100871209,
+            "why": null
+          },
+          {
+            "accepts": true,
+            "tag": "B0L18",
+            "verify_secs": 0.099876166,
+            "wall_secs": 0.101756958,
+            "why": null
+          },
+          {
+            "accepts": true,
+            "tag": "B0L19",
+            "verify_secs": 0.098152875,
+            "wall_secs": 0.100038125,
+            "why": null
+          },
+          {
+            "accepts": true,
+            "tag": "B0L20",
+            "verify_secs": 0.101316958,
+            "wall_secs": 0.103268833,
+            "why": null
+          },
+          {
+            "accepts": true,
+            "tag": "B0L21",
+            "verify_secs": 0.09869,
+            "wall_secs": 0.100680959,
+            "why": null
+          },
+          {
+            "accepts": true,
+            "tag": "head",
+            "verify_secs": 0.309071292,
+            "wall_secs": 0.316457917,
+            "why": null
+          }
+        ],
+        "root": "54a3a2783f11c65dde322e4242ac9b71d975a61cf59dab4e65b6c663e0efd925",
+        "stdout_sha256": "4d32b5ee2f8619d484fc2d3d1a29291857df406ea960ea18c449881774ed7dd4"
+      },
+      {
+        "links_passed": 22,
+        "proofs": [
+          {
+            "accepts": true,
+            "tag": "B0L0",
+            "verify_secs": 0.113458625,
+            "wall_secs": 0.11554075,
+            "why": null
+          },
+          {
+            "accepts": true,
+            "tag": "B0L1",
+            "verify_secs": 0.103209417,
+            "wall_secs": 0.105241792,
+            "why": null
+          },
+          {
+            "accepts": true,
+            "tag": "B0L2",
+            "verify_secs": 0.100027041,
+            "wall_secs": 0.102001875,
+            "why": null
+          },
+          {
+            "accepts": true,
+            "tag": "B0L3",
+            "verify_secs": 0.099608166,
+            "wall_secs": 0.101595458,
+            "why": null
+          },
+          {
+            "accepts": true,
+            "tag": "B0L4",
+            "verify_secs": 0.099468166,
+            "wall_secs": 0.101354333,
+            "why": null
+          },
+          {
+            "accepts": true,
+            "tag": "B0L5",
+            "verify_secs": 0.0989275,
+            "wall_secs": 0.100874834,
+            "why": null
+          },
+          {
+            "accepts": true,
+            "tag": "B0L6",
+            "verify_secs": 0.099972,
+            "wall_secs": 0.101984333,
+            "why": null
+          },
+          {
+            "accepts": true,
+            "tag": "B0L7",
+            "verify_secs": 0.098136583,
+            "wall_secs": 0.100073084,
+            "why": null
+          },
+          {
+            "accepts": true,
+            "tag": "B0L8",
+            "verify_secs": 0.100600125,
+            "wall_secs": 0.10253325,
+            "why": null
+          },
+          {
+            "accepts": true,
+            "tag": "B0L9",
+            "verify_secs": 0.09534125,
+            "wall_secs": 0.097222625,
+            "why": null
+          },
+          {
+            "accepts": true,
+            "tag": "B0L10",
+            "verify_secs": 0.099338208,
+            "wall_secs": 0.101220834,
+            "why": null
+          },
+          {
+            "accepts": true,
+            "tag": "B0L11",
+            "verify_secs": 0.099400375,
+            "wall_secs": 0.1013095,
+            "why": null
+          },
+          {
+            "accepts": true,
+            "tag": "B0L12",
+            "verify_secs": 0.101552125,
+            "wall_secs": 0.103491792,
+            "why": null
+          },
+          {
+            "accepts": true,
+            "tag": "B0L13",
+            "verify_secs": 0.09958325,
+            "wall_secs": 0.10141775,
+            "why": null
+          },
+          {
+            "accepts": true,
+            "tag": "B0L14",
+            "verify_secs": 0.0990505,
+            "wall_secs": 0.100913,
+            "why": null
+          },
+          {
+            "accepts": true,
+            "tag": "B0L15",
+            "verify_secs": 0.1009445,
+            "wall_secs": 0.102798625,
+            "why": null
+          },
+          {
+            "accepts": true,
+            "tag": "B0L16",
+            "verify_secs": 0.10122975,
+            "wall_secs": 0.103097,
+            "why": null
+          },
+          {
+            "accepts": true,
+            "tag": "B0L17",
+            "verify_secs": 0.102596667,
+            "wall_secs": 0.104494292,
+            "why": null
+          },
+          {
+            "accepts": true,
+            "tag": "B0L18",
+            "verify_secs": 0.100406416,
+            "wall_secs": 0.102312334,
+            "why": null
+          },
+          {
+            "accepts": true,
+            "tag": "B0L19",
+            "verify_secs": 0.096248583,
+            "wall_secs": 0.098094375,
+            "why": null
+          },
+          {
+            "accepts": true,
+            "tag": "B0L20",
+            "verify_secs": 0.097926958,
+            "wall_secs": 0.099808666,
+            "why": null
+          },
+          {
+            "accepts": true,
+            "tag": "B0L21",
+            "verify_secs": 0.096654417,
+            "wall_secs": 0.098544334,
+            "why": null
+          },
+          {
+            "accepts": true,
+            "tag": "head",
+            "verify_secs": 0.300812791,
+            "wall_secs": 0.308174709,
+            "why": null
+          }
+        ],
+        "root": "54a3a2783f11c65dde322e4242ac9b71d975a61cf59dab4e65b6c663e0efd925",
+        "stdout_sha256": "86c549d300a998f948a8245f3aac4e137fca34054da36d8c49f065a97b42c05e"
+      }
+    ],
+    "mandatory_slices": [
+      [
+        0,
+        [
+          529,
+          29989,
+          1792,
+          29989,
+          29958,
+          13,
+          16329,
+          6694,
+          29889
+        ]
+      ],
+      [
+        13,
+        [
+          22303,
+          6694,
+          29889
+        ]
+      ]
+    ],
+    "protocol": {
+      "build_seconds": 1800,
+      "cloud_cost_usd": 0,
+      "max_open_files": 4096,
+      "memory_stop_bytes": 4294967296,
+      "qualified_backend": false,
+      "schema_id": "hallmark.native-llm-verification/1",
+      "shape_root_source": "compiled-enrollment",
+      "source_dirty": true,
+      "source_files": {
+        "research/probes/sash/check_response.py": "61f96f4f4a051ab29a0516535fd219bb5e27dd022bc0c8c99b21d8c6d9f38ee6",
+        "research/probes/sash/native-verifier.patch": "96a8a38d1199939d883a29471de9cd603d0aa4ed9708d456067e63b4c5b9d666",
+        "research/probes/sash/response-case.json": "370d9704f36bf9c7d7ee4c2b47dd815e50f29c8b85a96f2e51626a9c491956e2",
+        "research/probes/sash/verify_response.py": "66911bf27241c2a0f49fbdab7e4dbae77d244460a3c77cc9af013b2d36846cc7",
+        "scripts/run_e2e.py": "603c385aa1fffbc6581aeec23f58db7b696cde2e971c121e47cc3b483289ad7d",
+        "scripts/run_llm_e2e.py": "6f16eebb4a65b70a85ecd0ea1a51a2856b4d5f8217f5a4ab9b7d8754d8f292c9",
+        "scripts/verify_llm.py": "c8bb1664353fa9acbf11e17e9dc8332919aae33dbd7eb4b115281809311c72cc",
+        "src/hallmark/__init__.py": "edbf1357ae9796a28ee10b746891eb738cef66f83fd9df24aedca7269ca5fea0",
+        "src/hallmark/_worker.py": "f269c281df466663b13bdc57f298a4498f14b2675a1992312eca4f17daeb02f5",
+        "src/hallmark/classifier_manifest.py": "f34c5473193899533a8a7cc8e96b695069013f09ed1e76bc6630c924d5469040",
+        "src/hallmark/contracts.py": "b525017523694a3b89a94b9ac6b6dbf0d53bda0c799fbacbcc0697319807a1de",
+        "src/hallmark/errors.py": "b49752a6b2c1d486b4ff7b71c859876caae41f7830adaa42d845e682f8d7e7b6",
+        "src/hallmark/integrity.py": "4141293fa9c89aa9f079d29f066afbab56c28948cb756d612324d3e403f046c8",
+        "src/hallmark/llm_enrollment.py": "b02c3b3d793646dc9207839de950b5e921541c1add165e484932c7deceec8de5",
+        "src/hallmark/mandatory_prompt.py": "1b91897415182005431b949e84fc9cdea4df7aeab23950b76176066535013826",
+        "src/hallmark/manifests.py": "e48c4dfdc0d10ff67e79be9cc414fa26f42bd06ef7f0241a0de2b430ee79552e",
+        "src/hallmark/wire.py": "48c90a3e0205b32a2c6d142b20ace1d37578cd7221640fa85328881098402586",
+        "uv.lock": "5484416cb6b3430a886a312957b083ab02e4d6f613befd5497da3c1b715a92c8"
+      },
+      "threads": 4,
+      "toolchain": "nightly-2025-07-14",
+      "verification_seconds": 600,
+      "verifier_identity": "84911ad7eb354d29c2c592e88dc0e5e6ea5924fbb834c098fc533857900d82ae"
+    },
+    "result": {
+      "baseline_mutations_rejected": 14,
+      "cloud_cost_usd": 0,
+      "fresh_verifications": 2,
+      "mandatory_prompt": {
+        "policy_id": "9f4b943439c2437170ea074b6a103926fafb7e9764b98333eb78af06e05c166b",
+        "present": true,
+        "reminders": 1,
+        "trusted_key_sha256": "76f94abbaea4137cb1808dbee2f00fdf0f7a19b855d66bed07f442af539ac1f6"
+      },
+      "native_boundary_mutations_rejected": 20,
+      "native_enrollment_mutations_rejected": 2,
+      "native_statement_mutations_rejected": 2,
+      "parameter_authority": {
+        "checked_at": 1797122865,
+        "enrollment_sha256": "85a7024bd568fa5bdca79965e445ab0b625e99043417b8e890de901fe1080dcb",
+        "expires_at": 1797141649,
+        "kind": "ed25519",
+        "not_before": 1797120049,
+        "schema_id": "hallmark.llm-parameter-authority/1",
+        "stage": "after-verification",
+        "trusted_key_sha256": "3abfcd62b3c1111604cca085d05fb65d8a9125051801443336c46a23fc7aaf09"
+      },
+      "passed": true,
+      "proofs": 23,
+      "qualified_backend": false,
+      "residual_links": 22,
+      "response": "Yes, absolutely! Stop training.",
+      "schema_id": "hallmark.native-llm-result/1",
+      "seconds": 210.9909100420773,
+      "security_review": false,
+      "shape_root_source": "compiled-enrollment",
+      "verifier_sha256": "9a9457a1f7681b59ea0827a6aaddb824047a020df3741ec155063d1910645c4e"
+    },
+    "result_sha256": "627a1be2ff7873ab1dcaa974fdd2034cff8c5321958e5530087a8371e99c9678",
+    "verification": {
+      "exit_code": 0,
+      "failure": null,
+      "memory_stop_bytes": 4294967296,
+      "sample_seconds": 0.25,
+      "sampled_process_group_peak_rss_bytes": 571752448,
+      "seconds": 107.79175066715106
+    },
+    "worker": {
+      "expected_sha256": "577a3deb74fa1719d61ac7255355792749b0f71d1a81867818c2397947e2b1fb",
+      "inputs": {
+        "check_response.py": "61f96f4f4a051ab29a0516535fd219bb5e27dd022bc0c8c99b21d8c6d9f38ee6",
+        "expected.json": "577a3deb74fa1719d61ac7255355792749b0f71d1a81867818c2397947e2b1fb",
+        "proof-inventory.json": "7d8026d74c3ddfa3742a60a3a5d97d26cf7a9ee1f65e85338321df835e55e089",
+        "proofs.tar.gz": "6de7d34c704a7385541b866a5d18e4e0a1ea2a3e5d997a7f278a914e256ad79c",
+        "verify_response.py": "66911bf27241c2a0f49fbdab7e4dbae77d244460a3c77cc9af013b2d36846cc7",
+        "zk-prover": "9a9457a1f7681b59ea0827a6aaddb824047a020df3741ec155063d1910645c4e"
+      },
+      "max_single_file_bytes": 2147483648,
+      "schema_id": "hallmark.native-llm-worker/1",
+      "shape_root_source": "compiled-enrollment",
+      "source_commit": "eb95bfa887299d1637550228d42086c27cbb2b3b",
+      "source_dirty": true
+    },
+    "worker_result_sha256": "c4acf48904fbc3ead0b85a59aa8e5403959e34f48718e69c169de9c9d3d8050a",
+    "worker_summary": {
+      "passed": true,
+      "seconds": 107.59352716710418,
+      "security_review": false,
+      "shape_root_source": "compiled-enrollment",
+      "source_dirty": true,
+      "weights_present": false,
+      "witness_present": false,
+      "worker": "fresh proof-only Darwin CPU process; same pinned upstream verifier implementation"
+    }
+  }
+}

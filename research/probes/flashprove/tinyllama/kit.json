@@ -1,0 +1,118 @@
+{
+  "schema_id": "hallmark.flashprove-tinyllama-kit/1",
+  "upstream_revision": "9e2bdd8ff5bf9c62f18263d7dac189b0400b260c",
+  "patches_json_sha256": "7e0a518f51d2cd96b9c64a18a12d0b7eddb69f3759615966d8f63a6c2d37696c",
+  "scales_patch": {
+    "name": "scales.patch",
+    "sha256": "73c42a3c16a6b7440f378b4703d312eb5d7f82a697f2bd6a051cbca4b3501c2c",
+    "bytes": 34669
+  },
+  "model": {
+    "case": "research/probes/sash/response-case.json",
+    "files": [
+      "config.json",
+      "model.safetensors",
+      "tokenizer.json"
+    ],
+    "note": "id, revision, licence, sizes and SHA-256 come from the case file, the pins of Hallmark's SASH path"
+  },
+  "calibration_text": {
+    "what": "WikiText-2 (raw), training split, as upstream's make_calibration_set.py pins it",
+    "url": "https://huggingface.co/datasets/Salesforce/wikitext/resolve/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1/train-00000-of-00001.parquet",
+    "bytes": 6357543,
+    "sha256": "e83889baabc497075506f91975be5fac0d45c5290b6b20582c8cd1e853d0c9f7",
+    "licence": "CC BY-SA: the dataset card's tags name CC BY-SA 3.0 and GFDL, its text CC BY-SA 4.0 (WikiText, S. Merity et al., 'Pointer Sentinel Mixture Models', arXiv:1609.07843, 2016). No text and no token id from it is committed; scale statistics computed from it are (kit/maxima.json, words.json, KL.bin, six lines of policy.txt) and the calibration set's SHA-256",
+    "licence_review": "not cleared by the owner. Reviewed only by this proposal's contributor: the dataset card's tags (CC BY-SA 3.0, GFDL) and its text (CC BY-SA 4.0) name different versions, and research/AUTHORITY.json excludes ambiguous licences. The owner decides (decision 0094, not done 1); a no means refitting the kit on another text. The three program patches do not depend on it; scales.patch pins the calibration set's SHA-256 (TINYLLAMA_SET_SHA256) and would change with the text"
+  },
+  "environments": {
+    "scales": {
+      "python": "3.13",
+      "packages": {
+        "torch": "2.9.1",
+        "numpy": "2.3.5",
+        "gguf": "0.19.0",
+        "pyarrow": "23.0.1",
+        "tokenizers": "0.22.2",
+        "safetensors": "0.8.0",
+        "transformers": "5.15.1"
+      },
+      "locks": {
+        "macos-arm64": {
+          "file": "scales-macos-arm64.txt",
+          "sha256": "a90ecc08252b4d47abd4f5287f5c37fff10faaeadab68a9860b8d1ef1988f40d"
+        },
+        "linux-x86_64": {
+          "file": "scales-linux-x86_64.txt",
+          "sha256": "141cc59c3a21f196a6753bda102d725f2d0865de4e0f0c5655fd9b10c5077c8b"
+        }
+      },
+      "note": "every distribution pinned with hashes by the lock file; the Python patch version is uv's choice of 3.13"
+    },
+    "integer_model": {
+      "python": "3.13",
+      "packages": {
+        "torch": "2.13.0",
+        "numpy": "2.4.6",
+        "gguf": "0.19.0"
+      },
+      "locks": {
+        "macos-arm64": {
+          "file": "integer_model-macos-arm64.txt",
+          "sha256": "b9d89b9e3571659760261c5c14441c99c331da76b6526f17b15edd94215df78c"
+        },
+        "linux-x86_64": {
+          "file": "integer_model-linux-x86_64.txt",
+          "sha256": "bba3b40f517585fa71af22286ddc71a6ef892143ea416c91625fe8dbd5a249a2"
+        }
+      },
+      "note": "every distribution pinned with hashes by the lock file; the Python patch version is uv's choice of 3.13"
+    }
+  },
+  "e_res": 11,
+  "eg": 7,
+  "gguf": {
+    "name": "tinyllama-1.1b-chat-v1.0-bf16.gguf",
+    "bytes": 2200293664,
+    "sha256": "442c1b8566410a3ebddb9651c5d141f1e2847fa1a6474c5f8af103074470cbae"
+  },
+  "calibration_set": {
+    "bytes": 131200,
+    "sha256": "9b2b8fc6b98904de5c905bcd7eecfd2f7895ddacef28d249ca44e3b594fa2f31",
+    "drawn_rows_sha256": "8cd63f617d474124a50ee052eae2fd0be603ea45f191ec8ccb4f443f676fb58c"
+  },
+  "base_policy_sha256": "68e4ff9f007b7d5cf73aa7e9145a404d84b1dfe46ba35c22580266f083829488",
+  "files": {
+    "policy.txt": "fa78c67815bc8df600d1faf87be269cb8ba47d56028a1ac8f0ff0d8307ee5883",
+    "KL.bin": "4d4ec6d8f06f93875db1d10140ffa5e703bcfb78525ef1d8ba69ba65a462d125",
+    "layout.txt": "37efa3f6110925f402135f6fdbfc42976635325b8d5964c88e48292a77f0e490",
+    "wsums.txt": "ea8de8b9ffa775000b41837122001839fbd5ba5a3ff4e0b491ea7194fe0aeb3c",
+    "fold.txt": "2fe9b54f031e417ff9daf365147da70a0ca1d12adcd1ab587a50bc615de086fd",
+    "words.json": "5e98e00253e07194bdea4bcb124019880b8d6a6ee5df97669da6d7a8cd5ee4a7",
+    "maxima.json": "13f24c6a5e378fd012d9626f963099c749ab8f017d4bd702377a19b0ea720b31"
+  },
+  "h_par": "cbcd5045b1434a81f4403d046db5ea318a626736217054432faaa45ba963a652",
+  "configuration": "4550cdcb814a43b1043d40f431eab56d3667628a435470215ba4aa2f52a663a9",
+  "request": {
+    "T": 64,
+    "filler": 0,
+    "r": 24,
+    "e": 32
+  },
+  "bounds": {
+    "final_norm_relative_l2": 0.0001,
+    "logit_slope": [
+      0.75,
+      1.33
+    ],
+    "logit_correlation": 0.998
+  },
+  "mutation_controls": [
+    "final-norm-MF-plus-1",
+    "layer-10-kv-plus-1"
+  ],
+  "worst_case": {
+    "short": [],
+    "ratio_tolerance": 0.001,
+    "note": "cp_commit's worst-case check computed on a CPU by worst_case_cpu.py (Hallmark's port of upstream's worst_case.cuh): every site fits at eg 7; at eg 8 the gate of layer 21 does not (one row; without the line gcl, which the verifier refuses at NE 0, its key's limit is 32,639)"
+  }
+}

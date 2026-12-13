@@ -1,0 +1,73 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "alignment": {
+      "const": "absolute-input",
+      "title": "Alignment",
+      "type": "string"
+    },
+    "expires_at": {
+      "maximum": 18446744073709551615,
+      "minimum": 0,
+      "title": "Expires At",
+      "type": "integer"
+    },
+    "not_before": {
+      "maximum": 18446744073709551615,
+      "minimum": 0,
+      "title": "Not Before",
+      "type": "integer"
+    },
+    "prefix": {
+      "items": {
+        "exclusiveMaximum": 4294967296,
+        "minimum": 0,
+        "type": "integer"
+      },
+      "maxItems": 1024,
+      "minItems": 1,
+      "title": "Prefix",
+      "type": "array"
+    },
+    "reminder": {
+      "items": {
+        "exclusiveMaximum": 4294967296,
+        "minimum": 0,
+        "type": "integer"
+      },
+      "maxItems": 1024,
+      "title": "Reminder",
+      "type": "array"
+    },
+    "schema_id": {
+      "const": "hallmark/mandatory-prompt/1",
+      "title": "Schema Id",
+      "type": "string"
+    },
+    "stride": {
+      "maximum": 18446744073709551615,
+      "minimum": 0,
+      "title": "Stride",
+      "type": "integer"
+    },
+    "tokenizer": {
+      "maxLength": 64,
+      "minLength": 64,
+      "pattern": "^[0-9a-fA-F]{64}$",
+      "title": "Tokenizer",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_id",
+    "tokenizer",
+    "alignment",
+    "prefix",
+    "reminder",
+    "stride",
+    "not_before",
+    "expires_at"
+  ],
+  "title": "MandatoryPromptPolicy",
+  "type": "object"
+}
