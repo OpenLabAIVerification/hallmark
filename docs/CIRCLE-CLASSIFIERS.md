@@ -33,13 +33,13 @@ stop, up to 4 GiB of proof outputs, and at least 12 GiB free plus build caches.
 The proof driver stops below 8 GiB free. Run:
 
 ```bash
-make e2e
+make e2e-circle
 ```
 
 To reuse only the exact hash-pinned quantizations from a caller-owned run:
 
 ```bash
-make e2e CLASSIFIER_RUN=runs/e2e-circle-<your-run>
+make e2e-circle CLASSIFIER_RUN=runs/e2e-circle-<your-run>
 ```
 
 The target builds the locked prover and a verifier without the prover feature,
@@ -62,7 +62,7 @@ proofs and rejection checks. Its driver takes 97.81 s excluding compilation.
 
 ## Check constraint failures
 
-After `make e2e`, retain its `native-preparation-pin.json` and
+After `make e2e-circle`, retain its `native-preparation-pin.json` and
 `proofs/caller-pin.json` hashes while the run is under your control. Keep the
 binaries it built; the conformance command checks their hashes against that
 run's protocol before using them. Replace the paths and both saved pins:
@@ -173,8 +173,7 @@ flowchart TD
 
 This backend depends directly on **STWO 2.2.0**, pinned in its own
 [Cargo lockfile](../research/probes/circle/Cargo.lock), with
-`nightly-2025-07-14`. It does not invoke SASH's Llama CLI or modify the existing
-LLM backend. The LLM continues to use the separately pinned SASH/Nitroo fork.
+`nightly-2025-07-14`. This comparison is independent of the FlashProve LLM backend.
 Their APIs, roots and proof encodings differ.
 
 | Owner | Files and responsibility |
@@ -259,12 +258,12 @@ baseline, budgets, provenance and rejected implementation paths.
 ## LLM request composition
 
 `make e2e-composed` prepares native classifiers and joins three new Circle
-proofs to freshly checked SASH proofs. See the [run guide](COMPOSED-DEMO.md).
+proofs to a freshly checked H821 proof. See the [run guide](COMPOSED-DEMO.md).
 
 ```mermaid
 flowchart TD
   A[Caller-frozen prompt, response, model, nonce and Circle policy] --> B[Three new Circle classifier proofs]
-  C[Retained SASH TinyLlama proof bundle] --> D[Fresh native verification: 23 proofs and 22 links]
+  C[Retained FlashProve TinyLlama proof] --> D[Fresh native verification of one response]
   A --> E[Host checks text, model and complete classifier roster]
   B --> F[Fresh Circle proof-only verification against caller inputs]
   D --> E

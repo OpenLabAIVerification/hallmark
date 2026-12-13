@@ -1,8 +1,25 @@
 # Results and limitations
 
+## Prompt safety classifier, 2026-12-13
+
+One fresh [HZ21 proof](ZKPROBE.md) per request checked the dense model
+and learned activation score. Independent Mac verification accepted
+four of four cases and rejected all twelve alterations, including a
+one-unit change to the checked equation. See the [proof record](../research/evidence/flashprove-zkprobe-proofs-2026-12-13.json)
+and [timer boundaries](PERFORMANCE.md).
+
+On 30 synthetic primary test prompts the frozen head produced 10 true
+positives, 19 true negatives, one false positive and no misses.
+The 5% empirical false-positive rate missed the 1% target. The separate
+variant set includes a miss. See [per-example scores and intervals](../research/evidence/flashprove-zkprobe-study-2026-12-13.json).
+This is a proof pipeline demonstration, with no safety qualification.
+
 ## AI R&D controls, 2026-12-12
 
-The [controls workflow](ZKPROBE.md) verifies token positions, a SASH
+The remaining sections report earlier experiments. Use their
+[original checkout](https://github.com/ai-verification-observatory/hallmark/blob/03de0ea856408f632b91e6a4f957d9879ffee157/docs/RESULTS.md) for old commands.
+
+The [archived controls workflow](https://github.com/ai-verification-observatory/hallmark/blob/03de0ea856408f632b91e6a4f957d9879ffee157/docs/ZKPROBE.md) verifies token positions, a SASH
 residual readout and two decisions over both sides of one public request.
 The [screening study](decisions/0108-screening-results.md) measured
 17/18 and 9/18 test positives detected, with 2/12 benign groups blocked
@@ -15,7 +32,7 @@ extraction and training outside those proofs.
 
 As of 2026-10-25, the [owner-selected LLM integrity MVP](MVP.md) is complete.
 The fixed TinyLlama response has a complete specialized proof, including EOS;
-`make e2e-llm` reproduces it. The original private/hardware v1 roadmap remains
+The previous `make e2e-llm` target reproduced it. The original private/hardware v1 roadmap remains
 future work, with no hiding or operational qualification claimed.
 
 Hallmark also has a working **synthetic classifier research pipeline**:
@@ -26,7 +43,7 @@ hybrid verifier. [Reproduce the demo](DEMO.md) or read [what is proved](PROOFS.m
 A separate [TinyLlama experiment](LLM-PROOF.md) verifies a complete eight-token
 response with 23 SASH proof segments and 22 residual links. Its quantization,
 measurements and failure history are documented separately from the classifier
-results below. `make e2e-llm` now [reproduces that result](../research/evidence/llm-e2e-reproduction-2026-10-23.json)
+results below. The previous `make e2e-llm` [reproduced that result](../research/evidence/llm-e2e-reproduction-2026-10-23.json)
 from fresh preparation, build and proofs in 31 minutes 15 seconds, with two fresh
 verifications and all 14 changed-claim rejections.
 

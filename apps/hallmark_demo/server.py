@@ -6,7 +6,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from .engine import RunManager, parse_json
+from .engine import RunManager
+from .records import parse_json
 
 WEB = Path(__file__).parent / "web"
 

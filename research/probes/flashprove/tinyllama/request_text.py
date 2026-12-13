@@ -1,5 +1,4 @@
-"""The pinned tokenizer and its chat template on a case's text, as SASH's preparation applies them
-(research/probes/sash/prepare_native.py). Prints what they give; the caller compares.
+"""The pinned tokenizer and its chat template on the pinned dialogue. The caller checks the IDs.
 
 usage: python request_text.py MODEL_DIR CASE_JSON   (in the kit's `scales` environment)
 """

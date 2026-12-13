@@ -176,7 +176,7 @@ high-memory Linux CPU proof attempt before selecting a GPU configuration.
 The first real layer-0 root build subsequently rejected the witness on one
 attention row. The upstream Python `int_gemm_exact` helper cast its exact float64
 result back to float32, losing an odd integer above 2²⁴. The
-[one-line patch and regression](probes/sash/README.md) retain the selected dtype;
+[one-line patch and regression](https://github.com/ai-verification-observatory/hallmark/blob/03de0ea856408f632b91e6a4f957d9879ffee157/research/probes/sash/README.md) retain the selected dtype;
 [decision 0065](../docs/decisions/0065-exact-llm-witness-accumulators.md) gives this
 candidate a new identity. Fresh generation returns the same answer. All 23,552
 attention rows in its new witness agree with exact integer Q/K products and

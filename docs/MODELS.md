@@ -71,7 +71,7 @@ The [loader](../scripts/predict_published_classifier.py) admits only the exact
 two released quantizations, hash-checking bytes before parsing. It rejects
 symlinks, modified weights and inputs over **96 UTF-8 bytes**, without truncation.
 Output is native inference, not a proof. To generate and separately check
-dedicated classifier proofs, use `make e2e`.
+dedicated classifier proofs, use `make e2e-circle`.
 
 ## Immutable identities
 

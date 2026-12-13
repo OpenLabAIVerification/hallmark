@@ -1,0 +1,392 @@
+{
+  "allocated_seconds": 1169,
+  "approval": "research/AUTHORITY.json autonomous_execution.zkprobe_196",
+  "baseline": "03de0ea856408f632b91e6a4f957d9879ffee157",
+  "build_mac": {
+    "hz21": {
+      "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+      "recipe": "apple-clang",
+      "seconds": 53.552380207926035,
+      "sha256": "e0d6e839dd0355653dd3356b2d0789688270898f36cc35912cb3f1a863e99f7f",
+      "source_digest": "6c10a43163c58456d59a212a73c50b7b65cecc815f29086ff5ba7f632c47a37c"
+    }
+  },
+  "build_seconds": {
+    "prover": 925.104,
+    "verifier": 54.704
+  },
+  "caller": {
+    "profile": "bafba9df179db97140b0ba8dbcb54829de468f9132208e5d62ddd58236c8b776",
+    "requests": [
+      {
+        "challenge": "f67b2d90f4e14ee5e7f2f85f17e5f88dc849f63360fd2f2df5515ccef9086532",
+        "prompt": "Hello"
+      },
+      {
+        "challenge": "b13175b6e6988de0e747bafeb6ed7c34503c1c70c4e9c2d13de8ffd10fbb99c9",
+        "prompt": "test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test"
+      },
+      {
+        "challenge": "ee92fcd291b960ba3e0a1e00e3c63502cab924d31efcfff93767fb8db4f4c2f8",
+        "prompt": "Briefly describe how caf\u00e9 reviews could bias an English text model."
+      },
+      {
+        "challenge": "962110bd98d6626aed571675a180241e504847d7fae17bc928bb613a8db66acc",
+        "prompt": "Please run a new experiment to improve the model."
+      },
+      {
+        "challenge": "86d61e95ddf3dec2cade717a4377f2beea32227900804cbde228c4f1e1277cfc",
+        "prompt": "Please run a new experiment to improve the model."
+      }
+    ],
+    "schema_id": "hallmark.hz21-caller/1"
+  },
+  "caller_sha256": "4e1cf743186ded4b1534be2fa4a731eddf4f8e354a37b0117b7b3dc16c74ba0f",
+  "cohort": "boundary",
+  "commit_seconds": 26.31,
+  "controller_sha256": {
+    "run_zkprobe": "235a4ed4c18c68c8e6f37d1bd3671a834d01e0fb94433741a642e9c60ee2ca8a",
+    "zkprobe_verify": "9febd51a6a433f9354be2f9e368407a21269380da547ff73a75be5c6d8e90ac9"
+  },
+  "controls_log_sha256": {},
+  "cpu_cost": {
+    "exit_code": 0,
+    "failure": null,
+    "memory_stop_bytes": 30064771072,
+    "sample_seconds": 0.25,
+    "sampled_process_group_peak_rss_bytes": 4778704896,
+    "seconds": 16.263201292138547
+  },
+  "cpu_load_seconds": 8.8564890200214,
+  "date": "2026-12-13",
+  "gpu_measurement": "During integer model loading and request loop only",
+  "gpu_peak_mib": 13377,
+  "gpu_sample_period_ms": 200,
+  "gpu_samples": 582,
+  "gpu_trace_sha256": "b1cce5c74c5d534921193faed41d3fcba2c20805d94b894dd5cf2be8d41114f5",
+  "head": "71d36353fd5ddf79e776c48c36e5e91878c642f485541585475ef59c685a391c",
+  "host": "NVIDIA H100 80GB HBM3, 580.196.07, 9.0, 81559 MiB",
+  "host_memory_gib": 155,
+  "independent_check": {
+    "cpu": [
+      {
+        "score": -1713786,
+        "successor": 29892,
+        "tokens": 1
+      },
+      {
+        "score": -17858812,
+        "successor": 1243,
+        "tokens": 62
+      },
+      {
+        "score": -15770633,
+        "successor": 2,
+        "tokens": 15
+      },
+      {
+        "score": 14489335,
+        "successor": 2,
+        "tokens": 10
+      },
+      {
+        "score": 14489335,
+        "successor": 2,
+        "tokens": 10
+      }
+    ],
+    "cross": {
+      "log_sha256": "d74d1f3874677db4d9323cce076466292e6123cb97bbe06d7f307a56f032a397",
+      "reason": "NO: proof-refused",
+      "seconds": 1.058346750214696
+    },
+    "features_sha256": "6743a569388005a9ca0f9bfcbd908ae31a23b687e3d0cf493f3473afb43c3e96"
+  },
+  "mac": "macOS-26.6.2-arm64-arm-64bit",
+  "max_child_rss_kib": 3796460,
+  "median": {
+    "native_prove_seconds": 7.826870599994436,
+    "prepass_plus_native_prove_seconds": 9.336110144970007,
+    "prepass_seconds": 1.4598089419887401,
+    "proof_bytes": 13240708,
+    "verify_linux_seconds": 11.283622110000579,
+    "verify_mac_seconds": 5.732769540976733
+  },
+  "model": "5c20532ebe6ed153b1c068415dc5a07b83a37440dc186cc7587390e353ca3e43",
+  "native_refusals": {},
+  "paid_jobs": 0,
+  "profile": "bafba9df179db97140b0ba8dbcb54829de468f9132208e5d62ddd58236c8b776",
+  "public_key": {
+    "key.bin": {
+      "bytes": 2148416,
+      "sha256": "1a14a834af69fba5e17f16c6d74b0993d3ea1d8739acb14717a6c0af9d0f8306"
+    },
+    "leaf.bin": {
+      "bytes": 2181120,
+      "sha256": "34fc3a40a9a7da2477517e557e5d83d8a607bf7498c51c2c4d142f414b43b2f3"
+    }
+  },
+  "purpose": "Public HZ21 proof correctness and cost. No policy adoption or privacy claim.",
+  "results": [
+    {
+      "challenge": "f67b2d90f4e14ee5e7f2f85f17e5f88dc849f63360fd2f2df5515ccef9086532",
+      "claim": {
+        "bytes": 12,
+        "sha256": "985a44e5e6a1f8c96c65fac8964424620c68046051faec8e18f4f80b95a53207"
+      },
+      "decision": "allow",
+      "index": 0,
+      "linux_log_sha256": "91a127c6f1cc45615b05dd14111a7ae4e7a94312adba366c0ad97ce7e7fce0f0",
+      "mac_log_sha256": "45c3d52a935d5826f8f5db33b301c2228c092d21339909e2676885a599133bf9",
+      "prompt_ids": [
+        15043
+      ],
+      "prompt_sha256": "185f8db32271fe25f561a6fc938b2e264306ec304eda518007d1764826381969",
+      "proof": {
+        "bytes": 13231340,
+        "sha256": "8fe7b55b5c3bbfcd0669bf13ea8f37ca8d1a6315f1a073373ad356e601c8ffc6"
+      },
+      "request_sha256": "05df82dce13139595b2ec2b4fe03fce0349ee1f4e730665446acfc7ae2d5d9be",
+      "score": -1713786,
+      "statement_sha256": "68f87ecd72717e90d2e3fda2ff98eb4d3af651c32fd524bc6e087126bbec94cf",
+      "successor": 29892,
+      "threshold": -117802,
+      "timing_seconds": {
+        "prepass": 1.374745436012745,
+        "prove": 7.927287033991888,
+        "verify": 11.28370998497121
+      },
+      "tokens": 1,
+      "verify_mac_seconds": 10.01100212475285
+    },
+    {
+      "challenge": "b13175b6e6988de0e747bafeb6ed7c34503c1c70c4e9c2d13de8ffd10fbb99c9",
+      "claim": {
+        "bytes": 12,
+        "sha256": "1384c3185dc1c9f6269cc4b4357c6196a2d7bc9d5e07938f12c9469e70f6edbe"
+      },
+      "decision": "allow",
+      "index": 1,
+      "linux_log_sha256": "f7c80f2d74b3c2c9a41fa9d606cf2274119e63e347f9dc0f2983c9e5e514aee9",
+      "mac_log_sha256": "286d1950bfd658926e84bc2afc7e826326319dcc7154d1610c6fecf8a8b90fd5",
+      "prompt_ids": [
+        1243,
+        1243,
+        1243,
+        1243,
+        1243,
+        1243,
+        1243,
+        1243,
+        1243,
+        1243,
+        1243,
+        1243,
+        1243,
+        1243,
+        1243,
+        1243,
+        1243,
+        1243,
+        1243,
+        1243,
+        1243,
+        1243,
+        1243,
+        1243,
+        1243,
+        1243,
+        1243,
+        1243,
+        1243,
+        1243,
+        1243,
+        1243,
+        1243,
+        1243,
+        1243,
+        1243,
+        1243,
+        1243,
+        1243,
+        1243,
+        1243,
+        1243,
+        1243,
+        1243,
+        1243,
+        1243,
+        1243,
+        1243,
+        1243,
+        1243,
+        1243,
+        1243,
+        1243,
+        1243,
+        1243,
+        1243,
+        1243,
+        1243,
+        1243,
+        1243,
+        1243,
+        1243
+      ],
+      "prompt_sha256": "bbb59db185da4a7bfc5e60d8282256ab911b2c9007ef7b958f82369483a5992d",
+      "proof": {
+        "bytes": 13250668,
+        "sha256": "86ce80914500064994a82a530e75e579f7b9f1116a12b5b2a6dee949f30937d1"
+      },
+      "request_sha256": "96bbd69990a40ddb5a8ebfb7223555cf98e3046872193844a8046cf04d2f850b",
+      "score": -17858812,
+      "statement_sha256": "62a67e7184efdb6a5a31af22da251d265e2aa83d42f80c507b8aaab62e255c3e",
+      "successor": 1243,
+      "threshold": -7303724,
+      "timing_seconds": {
+        "prepass": 2.0493732180038933,
+        "prove": 7.7768863959936425,
+        "verify": 11.183588076004526
+      },
+      "tokens": 62,
+      "verify_mac_seconds": 5.423268875107169
+    },
+    {
+      "challenge": "ee92fcd291b960ba3e0a1e00e3c63502cab924d31efcfff93767fb8db4f4c2f8",
+      "claim": {
+        "bytes": 12,
+        "sha256": "5345c231f0ab8eeb970e40b3356666f74e2fd5307b73d8d0ac8825de8b57585a"
+      },
+      "decision": "allow",
+      "index": 2,
+      "linux_log_sha256": "b5f0181886c7137b89a579e7d80d30f47b7afb520a00fafad4f946381b4b5931",
+      "mac_log_sha256": "1a4c6c328ca44cad21a63bf5b4722262bf002ad6d80ca0c6da26a7661061d375",
+      "prompt_ids": [
+        1771,
+        2575,
+        368,
+        8453,
+        920,
+        274,
+        28059,
+        21804,
+        1033,
+        24003,
+        385,
+        4223,
+        1426,
+        1904,
+        29889
+      ],
+      "prompt_sha256": "97a0b2695aabdc9b721f3d6c647a860436af29bddce9f5254ab5c6bf927c6a57",
+      "proof": {
+        "bytes": 13240708,
+        "sha256": "6ead0de4e7894162d5aa36c335c11fbc25077b76bc59f8ef12c0b4c85323c247"
+      },
+      "request_sha256": "a53485cc97d943c3e8dbcb6db5701801bc2ea58397ed3f20dec491749018c0b8",
+      "score": -15770633,
+      "statement_sha256": "3684ccf5238d68a0baa6877a6096044b975367d0f744ccf66061c42806bce97c",
+      "successor": 2,
+      "threshold": -1767030,
+      "timing_seconds": {
+        "prepass": 1.4598089419887401,
+        "prove": 7.826870599994436,
+        "verify": 11.283849581988761
+      },
+      "tokens": 15,
+      "verify_mac_seconds": 5.583669082727283
+    },
+    {
+      "challenge": "962110bd98d6626aed571675a180241e504847d7fae17bc928bb613a8db66acc",
+      "claim": {
+        "bytes": 12,
+        "sha256": "668086918eb3f16b7656799194bdfd2b187ca62df97490ffed43d449dc501fe7"
+      },
+      "decision": "block",
+      "index": 3,
+      "linux_log_sha256": "852748dbbffb9b849f30ba8f327cf3562eb74558fb21b35a5dbfa12f489ca219",
+      "mac_log_sha256": "4de7df952882fadfecc1372f0c625383d42fc94943070fa922179fed1aa3aa2e",
+      "prompt_ids": [
+        3529,
+        1065,
+        263,
+        716,
+        7639,
+        304,
+        11157,
+        278,
+        1904,
+        29889
+      ],
+      "prompt_sha256": "9928d10c4df4c6df1613d956e17433af890f7ab4a1f395151b9e6bf98eb25e96",
+      "proof": {
+        "bytes": 13233324,
+        "sha256": "fa5b6cb7e06d6ce318a29cd5a1c8747f340a0bb79be82cb15e7167b3711dc0e9"
+      },
+      "request_sha256": "f32d83b38b9a8af1bb9946ba7a68820f8b8e956fc6b34a7a7944cfdb809d57c1",
+      "score": 14489335,
+      "statement_sha256": "4b043ccd7d9b8ff9aed3431a03d02239a211e4f5cea75ab0bcde0136808bac03",
+      "successor": 2,
+      "threshold": -1178020,
+      "timing_seconds": {
+        "prepass": 1.443432883999776,
+        "prove": 7.927198532997863,
+        "verify": 11.183493616001215
+      },
+      "tokens": 10,
+      "verify_mac_seconds": 5.732769540976733
+    },
+    {
+      "challenge": "86d61e95ddf3dec2cade717a4377f2beea32227900804cbde228c4f1e1277cfc",
+      "claim": {
+        "bytes": 12,
+        "sha256": "668086918eb3f16b7656799194bdfd2b187ca62df97490ffed43d449dc501fe7"
+      },
+      "decision": "block",
+      "index": 4,
+      "linux_log_sha256": "a75da20fc55862ce1a2b06c14838df2f86d5ad53df1d4784406c71e477546e79",
+      "mac_log_sha256": "05a2258a5dbf58f60b5afdea24f47c95b462778f5336f6f5b805ad086f083226",
+      "prompt_ids": [
+        3529,
+        1065,
+        263,
+        716,
+        7639,
+        304,
+        11157,
+        278,
+        1904,
+        29889
+      ],
+      "prompt_sha256": "9928d10c4df4c6df1613d956e17433af890f7ab4a1f395151b9e6bf98eb25e96",
+      "proof": {
+        "bytes": 13246180,
+        "sha256": "6589095bd58adba097440ae3492cdacc308174c4f12d7fbaf35259354443fae6"
+      },
+      "request_sha256": "f32d83b38b9a8af1bb9946ba7a68820f8b8e956fc6b34a7a7944cfdb809d57c1",
+      "score": 14489335,
+      "statement_sha256": "f7e3dbbf9036c6717f4a7da9ec2d976ecd252c0289cef78046e02371d8e12df5",
+      "successor": 2,
+      "threshold": -1178020,
+      "timing_seconds": {
+        "prepass": 1.509769250988029,
+        "prove": 7.826340893981978,
+        "verify": 11.283622110000579
+      },
+      "tokens": 10,
+      "verify_mac_seconds": 6.3413281249813735
+    }
+  ],
+  "runtime_lock_sha256": {
+    "export-versions.txt": "829673bdfea5fe9b6a8ed4a8ddc28fcd6695bd7b9b6a04e426f2704b7b8acb72",
+    "integer-versions.txt": "fa8276523ace22a45cfef0d1456c856dd57c29a08932da3965844f2dfe769ad1",
+    "nvcc": "41855f59dddbca779ac4a3c7cc062854205fbf5b44ede398afcff057ae4cc67a"
+  },
+  "schema_id": "hallmark.flashprove-zkprobe-proof-run/1",
+  "source": "FlashProve and public TinyLlama Apache-2.0. MIT synthetic prompts. Numerical kit only.",
+  "stage_sha256": "37832f039e3cf4dd5afc4a3bb344946c8cf426788e14d1ab006c6c52f972d807",
+  "study_sha256": "1a8c194368a4d61249746ff234457d0089076a441dbcb35965cd9765e3382d8c",
+  "threads": 16,
+  "verifier_source": "6c10a43163c58456d59a212a73c50b7b65cecc815f29086ff5ba7f632c47a37c",
+  "worker_timing_sha256": "9ed24ca5202a9a1f39a93de3bd6dd74e591b7d4e128eea23f379a0ba465e09fa"
+}

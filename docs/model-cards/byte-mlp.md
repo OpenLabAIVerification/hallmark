@@ -137,7 +137,7 @@ recorded examples is not a global float/integer equivalence theorem.
 ## Proof integration
 
 These exact weights appear in Hallmark's 96-byte, three-classifier demo.
-`make e2e` proves them with **STWO Circle STARK**: it trains/reproduces the frozen
+`make e2e-circle` proves them with **STWO Circle STARK**: it trains/reproduces the frozen
 integer exports, pins public preprocessing and generates nine proofs with fresh
 proof-only verification. Model download
 and native inference are independent of the proof workflow.

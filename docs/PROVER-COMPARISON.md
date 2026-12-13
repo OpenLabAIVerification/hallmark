@@ -1,11 +1,18 @@
 # SASH and FlashProve compared
 
+**Historical record.** This page preserves measurements and commands
+from the [previous proof system](https://github.com/ai-verification-observatory/hallmark/blob/03de0ea856408f632b91e6a4f957d9879ffee157/docs/PROVER-COMPARISON.md).
+Use the recorded source revision for that experiment. The current
+checkout uses FlashProve for [zkProbe](ZKPROBE.md) and
+[the dense response](LLM-PROOF.md). Old proof files and verifier pins
+do not apply to either profile.
+
 The original comparison uses the SASH Circle STARK prover and the unmodified
 FlashProve v0.16.0 MoE prover. Its [November measurements](../research/evidence/prover-comparison-2026-11-04.json)
 describe two different statements. The table and reproduction commands below
 retain that scope.
 
-Three additional, separately verified research profiles now exist.
+Three separately verified research profiles followed that comparison.
 [Dense TinyLlama](decisions/0103-dense-slurm-reproduction.md) covers the same
 public text as SASH under a different integer model. [HP21](decisions/0102-flashprove-residual-readout.md)
 adds a public projection. [HLY1](decisions/0104-opened-laya.md) verifies a

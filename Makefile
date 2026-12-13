@@ -1,4 +1,4 @@
-.PHONY: demo-web demo-tui check-demo e2e e2e-llm benchmark-llm-gpu e2e-composed verify-llm verify-flashprove verify-flashprove-tinyllama verify-flashprove-tinyllama-answer verify-flashprove-tinyllama-request verify-flashprove-tinyllama-proof e2e-flashprove e2e-flashprove-tinyllama compare-provers check check-train check-llm check-guard check-comparison check-conformance check-spec check-admission test package-check package-check-train package-check-guard package-check-comparison smoke docs docs-serve
+.PHONY: demo-web demo-tui check-demo e2e e2e-circle e2e-composed verify-flashprove verify-flashprove-tinyllama verify-flashprove-tinyllama-answer verify-flashprove-tinyllama-request verify-flashprove-tinyllama-proof e2e-flashprove e2e-flashprove-tinyllama compare-provers check check-train check-llm check-guard check-comparison check-conformance check-spec check-admission test package-check package-check-train package-check-guard package-check-comparison smoke docs docs-serve
 
 check:
 	uv lock --check
@@ -16,7 +16,9 @@ docs:
 docs-serve:
 	uv run --locked --project website python scripts/build_docs.py --serve
 
-e2e:
+e2e: e2e-zkprobe
+
+e2e-circle:
 	uv run --locked --python 3.12.12 --extra train python scripts/run_circle_e2e.py $(if $(CLASSIFIER_RUN),--classifier-run "$(CLASSIFIER_RUN)")
 
 .PHONY: circle-build
@@ -24,17 +26,8 @@ circle-build:
 	cargo +nightly-2025-07-14 build --manifest-path research/probes/circle/Cargo.toml --locked --release --features prover --bin circle-prove -j 4
 	cargo +nightly-2025-07-14 build --manifest-path research/probes/circle/Cargo.toml --locked --release --no-default-features --bin circle-verify -j 4
 
-e2e-llm:
-	uv run --locked --python 3.12.12 --extra llm python scripts/run_llm_e2e.py --max-cost-usd 2.50
-
-benchmark-llm-gpu:
-	uv run --locked --python 3.12.12 --extra llm python scripts/run_llm_gpu.py --llm-run "$(LLM_RUN)" --credit-balance-usd "$(GPU_CREDIT_BALANCE_USD)" --max-cost-usd 5.00 $(if $(GPU_BUILD_RUN),--build-run "$(GPU_BUILD_RUN)")
-
 e2e-composed:
-	uv run --locked --python 3.12.12 --extra train --extra llm python scripts/run_circle_composed.py $(if $(LLM_RUN),--llm-run "$(LLM_RUN)") $(if $(CLASSIFIER_RUN),--classifier-run "$(CLASSIFIER_RUN)") $(if $(filter flashprove,$(LLM_BACKEND)),--llm-backend flashprove --flashprove-case "$(FLASHPROVE_TINYLLAMA_CASE)")
-
-verify-llm:
-	uv run --locked --python 3.12.12 python scripts/verify_llm.py --run "$(LLM_RUN)"
+	uv run --locked --python 3.12.12 --extra train python scripts/run_circle_composed.py --flashprove-case "$(FLASHPROVE_TINYLLAMA_CASE)" $(if $(CLASSIFIER_RUN),--classifier-run "$(CLASSIFIER_RUN)")
 
 verify-flashprove:
 	uv run --locked --python 3.12.12 python scripts/flashprove.py
@@ -76,7 +69,7 @@ check-train:
 	OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 uv run --locked --extra train pytest -m train --require-train
 
 check-llm:
-	HF_HUB_OFFLINE=1 HF_HUB_DISABLE_TELEMETRY=1 uv run --locked --extra llm pytest tests/test_llm_e2e.py tests/test_sash_response.py
+	HF_HUB_OFFLINE=1 HF_HUB_DISABLE_TELEMETRY=1 uv run --locked --extra llm --extra zkprobe pytest tests/test_proof_jobs.py tests/test_flashprove*.py tests/test_flashprobe*.py tests/test_llm_enrollment.py
 
 check-guard:
 	OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 uv run --locked --extra guard python scripts/check_guard.py
@@ -112,9 +105,22 @@ check-demo:
 	uv run --locked --project apps ruff format --check apps
 	uv run --locked --project apps pytest apps/tests
 
-.PHONY: e2e-zkprobe
+.PHONY: e2e-zkprobe stage-zkprobe verify-zkprobe train-zkprobe
+ZKPROBE = uv run --locked --python 3.12.12 --extra zkprobe python scripts/run_zkprobe.py
+CALLER ?= research/probes/flashprove/zkprobe/demo-caller.json
+PROOFS ?= runs/hz21-demo/proofs
+
 e2e-zkprobe:
-	uv run --locked --python 3.12.12 python scripts/run_zkprobe.py
+	$(ZKPROBE) run $(if $(CONTROLS),--controls)
+
+stage-zkprobe:
+	$(ZKPROBE) stage
+
+verify-zkprobe:
+	$(ZKPROBE) verify --caller "$(CALLER)" $(if $(CALLER_SHA256),--caller-sha256 "$(CALLER_SHA256)") --proofs "$(PROOFS)" $(if $(CONTROLS),--controls)
+
+train-zkprobe:
+	OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false uv run --locked --python 3.12.12 --extra train --extra zkprobe python scripts/zkprobe_study.py
 
 .PHONY: stage-flashprove-slurm e2e-flashprove-slurm e2e-flashprove-readout e2e-flashprove-paired verify-flashprove-readout
 stage-flashprove-slurm:
@@ -145,21 +151,3 @@ benchmark-ai-rd:
 .PHONY: prove-ai-rd
 prove-ai-rd: circle-build
 	OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1 RAYON_NUM_THREADS=4 uv run --locked --python 3.12.12 --extra guard --extra train python scripts/prove_screening.py $(if $(LAYA_MODEL),--model "$(LAYA_MODEL)") $(if $(AI_RD_RUN),--heads "$(AI_RD_RUN)")
-
-.PHONY: stage-sash-controls e2e-sash-controls stage-sash-pause verify-sash-pause
-stage-sash-controls:
-	uv run --locked --python 3.12.12 python scripts/stage_sash_slurm.py
-
-e2e-sash-controls:
-	sha256sum --strict --quiet -c stage.sha256
-	bash research/probes/sash/slurm/run.sh
-
-stage-sash-pause:
-	uv run --locked --python 3.12.12 python scripts/sash_pause.py --stage
-
-verify-sash-pause:
-	uv run --locked --python 3.12.12 python scripts/sash_pause.py --verify "$(SASH_CALLER)" "$(SASH_RESULTS)"
-
-.PHONY: e2e-controls e2e-pause-controls
-e2e-controls e2e-pause-controls: circle-build
-	OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1 RAYON_NUM_THREADS=4 uv run --locked --python 3.12.12 --extra guard --extra train python scripts/run_controls.py $(if $(filter e2e-pause-controls,$@),--pause)

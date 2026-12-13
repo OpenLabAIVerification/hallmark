@@ -339,6 +339,22 @@ function results(run) {
     );
     root.append(quote);
   }
+  if (summary.decisions?.length)
+    root.append(
+      resultTable(
+        ["Prompt", "Score", "Threshold", "Decision", "Fixture label"],
+        summary.decisions.map((row) => [
+          row.name,
+          row.score,
+          row.threshold,
+          {
+            text: row.decision,
+            cls: !row.expected ? "" : row.decision === row.expected ? "pass" : "block",
+          },
+          row.expected ?? "—",
+        ]),
+      ),
+    );
   if (summary.cases.length)
     root.append(
       resultTable(

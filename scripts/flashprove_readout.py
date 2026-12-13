@@ -12,8 +12,8 @@ from pathlib import Path
 import flashprove as fp
 import flashprove_tinyllama as dense
 import flashprove_tinyllama_proof as base
+from proof_io import require
 from run_e2e import sha, write_json
-from run_llm_e2e import require
 
 from hallmark._worker import digest, read_regular, stream_regular, write_new
 

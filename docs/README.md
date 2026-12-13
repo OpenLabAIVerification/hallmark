@@ -4,26 +4,26 @@
 [Learn verifiable inference](learn/index.md) · [Choose a workflow](START.md) ·
 [Inspect the evidence](research/index.md)
 
-Start with the [architecture, commands and proof flows](ARCHITECTURE.md) and the
-[LLM integrity MVP and acceptance record](MVP.md), then run the
-[TinyLlama workflow](LLM-PROOF.md). Read the exact proof statement before relying
-on a result. The [composed demo](COMPOSED-DEMO.md) adds classifier proofs over the
-same opened request; [results](RESULTS.md) preserve measurements and limitations.
+Start with [zkProbe](ZKPROBE.md) to prove a prompt safety score.
+[Architecture](ARCHITECTURE.md) distinguishes the native proof from
+the caller's checks. [The workbench](WORKBENCH.md) replays retained
+examples. [Results](RESULTS.md) preserves earlier measurements.
 
 ## Use and reproduce
 
 | Document | Purpose |
 |---|---|
+| [zkProbe safety classifier](ZKPROBE.md) | `make e2e`, a learned FlashProve readout, CPU verification, errors and replay |
 | [Performance](PERFORMANCE.md) | Every measurement with its run, machine and timer boundary; how the timers nest; what was never measured |
-| [Architecture and proof flows](ARCHITECTURE.md) | Make target matrix, classifier/LLM/composition diagrams, exact proof boundaries, SASH source/patch ownership and backend trade-offs |
-| [MVP scope and acceptance](MVP.md) | Completed fixed-case integrity scope, evidence matrix and deferred v1 roadmap |
+| [Architecture and proof flows](ARCHITECTURE.md) | Make target matrix, classifier/LLM/composition diagrams, exact proof boundaries, FlashProve extensions and backend trade-offs |
+| [Previous MVP](MVP.md) | Archived fixed-case integrity scope and evidence matrix |
 | [Composed LLM/classifier demo](COMPOSED-DEMO.md) | `make e2e-composed`; fresh verification and classifier proofs over one exact request |
 | [What is proved](PROOFS.md) | Classifier claim, public inputs, caller checks and exclusions |
-| [TinyLlama response proof](LLM-PROOF.md) | `make e2e-llm`, local verification, signed parameter enrollment and exact inference relation |
+| [TinyLlama response proof](LLM-PROOF.md) | `make verify-flashprove-tinyllama-proof`, local verification, signed parameter enrollment and exact inference relation |
 | [GPU prover measurements](GPU-BENCHMARK.md#generated-constraint-result) | H200 matched pair: 53.94 s CUDA proving, 10.15× over SIMD; generated constraints, zero CPU fallback, cost/timing boundaries and reproduction |
 | [FlashProve proofs](FLASHPROVE.md) | Pinned upstream FlashProve: `make verify-flashprove` on the Mac, H200 proving of the synthetic small kit (4.1 MB proof, 48 tokens) |
-| [SASH and FlashProve compared](PROVER-COMPARISON.md) | What each prover proves, and proof size, verify time, prover cost on Hallmark's runs; `make compare-provers` |
-| [Slurm + Apptainer](SLURM.md) | CUDA 12.8.1 and 12.9.1 container profiles, sbatch templates and launcher for generic GPU clusters ([decision 0092](decisions/0092-slurm-apptainer-cuda12-profile.md), proposed) |
+| [Historical prover comparison](PROVER-COMPARISON.md) | What each prover proves, and proof size, verify time, prover cost on Hallmark's runs; `make compare-provers` |
+| [Slurm and GPU requirements](SLURM.md) | FlashProve HZ21 on H100 with CUDA 13.2, plus separate classifier containers |
 | [End-to-end demo](DEMO.md) | Train, export, prove and separately verify three classifiers on one Mac |
 | [Published classifier models](MODELS.md) | Hugging Face cards/weights, immutable revisions, hash-checked inference and publication receipt |
 | [Results and limitations](RESULTS.md) | Model/data notes, measured results, failed experiments and evidence links |
@@ -51,7 +51,12 @@ before using a command or relying on a capability.
 | [Specification checks](SPEC-CHECK.md) | Local links, requirement coverage and explicit live tracker audit |
 | [Dependency notices](DEPENDENCIES.md) | Reviewed software versions, licences and redistribution limits |
 
-For the current demo, the shortest design trail is:
+For the default demo, follow the [dense enrollment](decisions/0103-dense-slurm-reproduction.md),
+[first internal readout](decisions/0102-flashprove-residual-readout.md),
+[trained safety probe](decisions/0112-flashprove-zkprobe.md) and
+[FlashProve migration](decisions/0113-flashprove-only.md).
+
+For the standalone Circle classifiers, see the earlier decisions.
 
 1. [0058: specialized trained classifier path](decisions/0058-specialized-trained-classifier-path.md)
 2. [0059: contextual byte CNN](decisions/0059-contextual-byte-cnn-screen.md)

@@ -11,8 +11,8 @@ from hallmark.errors import HallmarkError
 from hallmark.evaluation import calibrate_threshold
 from hallmark.manifests import ArtifactDigest, Digest32, FileRef, _Artifact, _Record
 from hallmark.receipts import EpochRecord
+from hallmark.sign_readout import ProbeManifest, ProbeWeights, Score, Width, readout
 from hallmark.wire import H, WireValue
-from hallmark.zkprobe import ProbeManifest, ProbeWeights, Score, Width, readout
 
 Count = Annotated[int, Field(ge=0, le=65536)]
 
@@ -244,9 +244,9 @@ def software_enrollment(
     ):
         raise HallmarkError("REQUEST_MISMATCH", "enroll")
     return ProbeManifest(
-        schema_id="hallmark/zkprobe/1",
+        schema_id="hallmark/software-probe/1",
         model_id=plan.model_id,
-        quantization_profile="sash-bf16-sign/1",
+        quantization_profile="bf16-sign/1",
         layer_index=11,
         pooling_mode="last",
         width=plan.width,

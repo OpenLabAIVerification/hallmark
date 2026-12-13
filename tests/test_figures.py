@@ -22,6 +22,9 @@ def test_figures_are_self_contained_and_themed():
 
 def test_headline_numbers_come_from_the_reference_record():
     figures = render_figures.render()
+    scores = figures["zkprobe-scores.svg"]
+    assert scores.count("<circle ") == 30
+    assert "t02.r" in scores and "−117,802" in scores and "1 of 20 blocked" in scores
     assert "547.75 s" in figures["perf-llm-gpu.svg"]
     assert "53.94 s" in figures["perf-llm-gpu.svg"]
     assert "10.15×" in figures["perf-llm-gpu.svg"]

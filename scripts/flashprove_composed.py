@@ -1,17 +1,4 @@
-"""The FlashProve side of the composed demo: a fresh check of one dense TinyLlama proof.
-
-scripts/run_circle_composed.py calls this in place of SASH's native verification when it is given
---llm-backend flashprove. Nothing is proved here and no GPU is used: the folder holds the public
-files of a run of scripts/run_flashprove_tinyllama_gpu.py (or the published archive), and every
-check of scripts/flashprove_tinyllama_proof.py runs again on them under the enrolled commitment
-ID, after the pinned tokenizer and chat template have tied the request's ids to the case's text.
-A saved result never stands in for these checks.
-
-What the composition can then say is narrower than with SASH: one FlashProve proof that the
-enrolled commitment's integer model, in a 64-token window, chooses the case's eight answer tokens
-after its 25 prompt tokens. Only Hallmark's patched cp_verify accepts such a proof (decision
-0094), and the commitment ID is an enrolled value that no CPU program here recomputes.
-"""
+"""Check the enrolled FlashProve token request, response and proof for composition."""
 
 from pathlib import Path
 
@@ -20,8 +7,8 @@ import flashprove as fp
 import flashprove_tinyllama as ft
 import flashprove_tinyllama_proof as proof
 import flashprove_tinyllama_request as request_text
+from proof_io import require
 from run_e2e import sha, write_json
-from run_llm_e2e import require
 
 from hallmark.wire import H
 
@@ -38,7 +25,8 @@ SOURCES = (
             "flashprove_composed.py",
             "composed_input.py",
             "run_e2e.py",
-            "run_llm_e2e.py",
+            "proof_io.py",
+            "llm_authority.py",
         )
     ),
     *sorted((ROOT / "src/hallmark").glob("*.py")),
@@ -56,7 +44,7 @@ SOURCES = (
             "request_text.py",
         )
     ),
-    ROOT / "research/probes/sash/response-case.json",
+    ROOT / "research/probes/flashprove/tinyllama/response-case.json",
 )
 
 

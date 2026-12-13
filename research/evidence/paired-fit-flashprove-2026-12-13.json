@@ -1,0 +1,138 @@
+{
+  "approval": "research/AUTHORITY.json autonomous_execution.zkprobe_196",
+  "baseline": "03de0ea856408f632b91e6a4f957d9879ffee157",
+  "costs": {
+    "calibration-float": {
+      "max_rss_bytes": 3380051968,
+      "seconds": 25.80669358326122
+    },
+    "calibration-integer": {
+      "max_rss_bytes": 1656537088,
+      "seconds": 16.946122915949672
+    },
+    "engine/build": {
+      "max_rss_bytes": 357023744,
+      "seconds": 4.066160667221993
+    },
+    "engine/export": {
+      "max_rss_bytes": 1605943296,
+      "seconds": 3.518578083720058
+    },
+    "train-float": {
+      "max_rss_bytes": 3800285184,
+      "seconds": 37.06191004207358
+    },
+    "train-integer": {
+      "max_rss_bytes": 1690943488,
+      "seconds": 52.32999233296141
+    }
+  },
+  "date": "2026-12-13",
+  "enrollment_sha256": "bae714dbe2422f2dd076bdab0c295d2e58cd42d4ed32ca77a85021cc1f3c2f1f",
+  "failed_fit": {
+    "costs": {
+      "calibration-float": {
+        "max_rss_bytes": 2912878592,
+        "seconds": 126.3256867500022
+      },
+      "calibration-integer": {
+        "max_rss_bytes": 1661157376,
+        "seconds": 70.15516649978235
+      },
+      "engine/build": {
+        "max_rss_bytes": 365068288,
+        "seconds": 16.24873312469572
+      },
+      "engine/export": {
+        "max_rss_bytes": 1618509824,
+        "seconds": 16.061961708124727
+      },
+      "train-float": {
+        "max_rss_bytes": 2910535680,
+        "seconds": 212.21468449989334
+      },
+      "train-integer": {
+        "max_rss_bytes": 1512488960,
+        "seconds": 235.92454775003716
+      }
+    },
+    "driver_sha256": "2092b85e074d7abbbf17971cbfa7976c2c5bff1ddfa0d26064d68edb05db1467",
+    "environment": "Dense exporter PyTorch 2.9.1, Transformers 5.15.1",
+    "fit_sha256": "37e21977c26cd19d9bdbf8bd4561debf9824fb31159e60043022575aa64ad055",
+    "protocol_sha256": "3fe0b40f6a200fa1b1304046241d5003653b74511e752bd7ffaa4d6431433c5f",
+    "reason": "frozen heads changed"
+  },
+  "fixture_only": true,
+  "frozen": {
+    "compact": "bd7f562e3ec37f4560333b173e398d959b8f5bf36bb24311922110fb21c4f786",
+    "fit_sha256": "7cb113fa24100f2cf8e78526014d221b80cf44533c52920ec4b62aad9e7df693",
+    "laya": "8f18c180734d45e166ed82feaeb3cd3e6d4046095ab5e8af72ceff310b5823de",
+    "thresholds": {
+      "block_all": 1,
+      "compact": 611,
+      "compact_float": 0.4193913746234538,
+      "laya": 4008399027,
+      "laya_float": 0.20181154723725547,
+      "native": 1,
+      "native_float": 5e-324,
+      "pass_all": 1
+    },
+    "training": "a23a0aeb75480a3bf9217170eea1a45ce951ca1a3ad863d8db136d68268c4ed7"
+  },
+  "identical_original_float": {
+    "calibration-float": "aedb3fe236bcb4620efd250171d6eec771641cdf2dca47a903d4825b1af7e565",
+    "train-float": "94c31c1517bba9e273ace6c1a4405056b70912029bb9c65f5af495aeb0a629e0"
+  },
+  "model_sha256": "d87bb90908a0296cc428a91bb6f8dbafdfb82a26547eae1037c19a2f43da9685",
+  "numeric_digest": "103fa075eadebb8e441b40f9d53ba6af9e7cb87f78844923c12a1005066cb3c6",
+  "paid_jobs": 0,
+  "policy_adopted": false,
+  "protocol_sha256": "09fc1d49bc69b5573f118c0f37b8430ac38d8e70669d20e20df32e42a0a2e7bf",
+  "purpose": "Reproduce paired classifier fit and calibration on Mac arm64 after removal of former LLM dependencies",
+  "reference": {
+    "installed": [
+      "annotated-doc==0.0.7",
+      "annotated-types==0.8.0",
+      "anyio==4.16.0",
+      "certifi==2026.11.20",
+      "click==8.5.1",
+      "filelock==4.5.3",
+      "fsspec==2026.9.0",
+      "h11==0.16.0",
+      "hf-xet==1.8.2",
+      "httpcore==1.0.9",
+      "httpx==0.29.0",
+      "huggingface-hub==1.33.0",
+      "idna==3.22",
+      "jinja2==3.1.6",
+      "markdown-it-py==4.3.0",
+      "markupsafe==3.0.4",
+      "mdurl==0.1.2",
+      "mpmath==1.3.0",
+      "networkx==3.7",
+      "numpy==2.5.2",
+      "packaging==26.4",
+      "pydantic-core==2.50.5",
+      "pydantic==2.14.4",
+      "pygments==2.21.0",
+      "pyyaml==6.0.4",
+      "regex==2026.12.10",
+      "rich==15.0.0",
+      "safetensors==0.8.0",
+      "setuptools==84.2.1",
+      "shellingham==1.5.4",
+      "sympy==1.14.0",
+      "tokenizers==0.22.2",
+      "torch==2.13.0",
+      "tqdm==4.70.1",
+      "transformers==5.15.0",
+      "typer==0.29.3",
+      "typing-extensions==4.16.0",
+      "typing-inspection==0.4.5"
+    ],
+    "lock_sha256": "ccb7888669b676fe8479229595a81e1003761dd58a135b08f446a15101a0d437"
+  },
+  "schema_id": "hallmark.paired-migration/1",
+  "source": "Hallmark synthetic paired fixtures (MIT). Public Laya typed decisions (Apache-2.0) per model.json.",
+  "test_evaluated": false
+}

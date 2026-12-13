@@ -421,7 +421,21 @@ class Workbench(App):
                 headline += "\n\nGenerated response:\n" + summary["response"]
             self.query_one("#result-summary", Static).update(headline + "\n\n" + "\n".join(facts))
             table = Table(box=None, expand=True)
-            if summary["cases"]:
+            if summary.get("decisions"):
+                for title in ("Prompt", "Score", "Threshold", "Decision", "Fixture label"):
+                    table.add_column(title)
+                for row in summary["decisions"]:
+                    style = ""
+                    if row["expected"]:
+                        style = "green" if row["decision"] == row["expected"] else "red"
+                    table.add_row(
+                        row["name"],
+                        row["score"],
+                        row["threshold"],
+                        Text(row["decision"], style=style),
+                        row["expected"] or "—",
+                    )
+            elif summary["cases"]:
                 for title in ("Request", "Rule", "MLP", "CNN", "All-pass policy"):
                     table.add_column(title)
                 for case in summary["cases"]:

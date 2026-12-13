@@ -41,8 +41,8 @@ from fractions import Fraction
 from pathlib import Path
 
 import flashprove as fp
+from proof_io import require
 from run_e2e import write_json
-from run_llm_e2e import require
 
 ROOT = Path(__file__).resolve().parents[1]
 PROBE = ROOT / "research/probes/flashprove/tinyllama"

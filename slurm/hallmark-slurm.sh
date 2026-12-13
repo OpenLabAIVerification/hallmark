@@ -13,7 +13,6 @@ Commands:
   build-image       Build the Apptainer image
   submit-cpu        Submit CPU smoke test job
   submit-classifier Submit classifier GPU job
-  submit-llm        Submit LLM GPU job
 
 Build image options:
   --profile PROFILE   Image profile: cuda12.9 or cuda12.8 (default: cuda12.9)
@@ -34,13 +33,6 @@ Submit classifier options:
   --source-dir PATH   Path to source directory (required)
   --build-dir PATH    Path to CPU build directory (optional)
 
-Submit LLM options:
-  (same as CPU, plus:)
-  --llm-run PATH      Path to LLM run directory (required)
-  --credit-balance N  Credit balance in USD (required)
-  --max-cost N        Maximum cost in USD (default: 5.00)
-  --build-run PATH    Path to build run directory (optional)
-
 Examples:
   # Build CUDA 12.8 image
   $0 build-image --profile cuda12.8 --output hallmark-cuda12.8.sif
@@ -53,9 +45,6 @@ Examples:
       --prepared /data/user/prepared --native-pin abc123 \\
       --source-dir /data/user/source
 
-  # Submit LLM GPU job
-  $0 submit-llm --partition gpu --container hallmark-cuda12.9.sif \\
-      --llm-run /data/user/llm-e2e-xyz --credit-balance 10.00
 EOF
 }
 
@@ -200,59 +189,6 @@ submit_classifier() {
     rm "$sbatch_file"
 }
 
-submit_llm() {
-    local partition=""
-    local container=""
-    local work_dir="/data/${USER}/hallmark"
-    local source="${HALLMARK_ROOT}"
-    local llm_run=""
-    local credit_balance=""
-    local max_cost="5.00"
-    local build_run=""
-    local reservation=""
-    local constraint=""
-    
-    while [[ $# -gt 0 ]]; do
-        case $1 in
-            --partition) partition="$2"; shift 2 ;;
-            --container) container="$2"; shift 2 ;;
-            --work-dir) work_dir="$2"; shift 2 ;;
-            --source) source="$2"; shift 2 ;;
-            --llm-run) llm_run="$2"; shift 2 ;;
-            --credit-balance) credit_balance="$2"; shift 2 ;;
-            --max-cost) max_cost="$2"; shift 2 ;;
-            --build-run) build_run="$2"; shift 2 ;;
-            --reservation) reservation="$2"; shift 2 ;;
-            --constraint) constraint="$2"; shift 2 ;;
-            *) echo "Unknown option: $1" >&2; exit 1 ;;
-        esac
-    done
-    
-    if [ -z "$partition" ] || [ -z "$container" ] || [ -z "$llm_run" ] || \
-       [ -z "$credit_balance" ]; then
-        echo "Error: --partition, --container, --llm-run, and --credit-balance are required" >&2
-        exit 1
-    fi
-    
-    local sbatch_file=$(mktemp)
-    sed "s|__PARTITION__|${partition}|g" "${SCRIPT_DIR}/sbatch-llm-gpu.sh" > "$sbatch_file"
-    
-    local sbatch_args=()
-    [ -n "$reservation" ] && sbatch_args+=(--reservation="$reservation")
-    [ -n "$constraint" ] && sbatch_args+=(--constraint="$constraint")
-    
-    CONTAINER_IMAGE="$container" \
-    WORK_DIR="$work_dir" \
-    HALLMARK_SOURCE="$source" \
-    LLM_RUN="$llm_run" \
-    CREDIT_BALANCE="$credit_balance" \
-    MAX_COST="$max_cost" \
-    BUILD_RUN="$build_run" \
-    sbatch "${sbatch_args[@]}" "$sbatch_file"
-    
-    rm "$sbatch_file"
-}
-
 if [ $# -eq 0 ]; then
     show_usage
     exit 1
@@ -270,9 +206,6 @@ case $COMMAND in
         ;;
     submit-classifier)
         submit_classifier "$@"
-        ;;
-    submit-llm)
-        submit_llm "$@"
         ;;
     help|-h|--help)
         show_usage

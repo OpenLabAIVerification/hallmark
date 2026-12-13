@@ -1,11 +1,13 @@
 """Workflow definitions; proof semantics remain in the existing frozen drivers."""
 
 import platform
+import re
 import shutil
 import subprocess
-from dataclasses import asdict, dataclass, replace
-from decimal import Decimal, InvalidOperation
+from dataclasses import asdict, dataclass
 from pathlib import Path
+
+from .records import read_json
 
 
 @dataclass(frozen=True)
@@ -61,14 +63,16 @@ LLM_EXAMPLE = Example(
     title="Fixed TinyLlama case",
     prompt="Name the capital of France in one short sentence.",
     response="The capital of France is Paris.",
-    note="Pinned quantized TinyLlama-1.1B; 23 linked proof segments through EOS.",
+    note="One dense TinyLlama-1.1B proof covers eight tokens through EOS.",
 )
+DEMO = "research/probes/flashprove/zkprobe/demo-caller.json"
+DEMO_SHA256 = "0405ad36fac34589d1f96f15d415031b451d1bf368c3bf7c0685ea7e7c088728"
 LLM_RUN = Parameter(
     "llm_run",
-    "Retained LLM run",
-    "Paste a directory under runs/; the driver rechecks admission.",
+    "FlashProve public case",
+    "Select the public directory containing example.proof, config and ivk under runs/.",
     kind="retained",
-    suggestions="llm_run",
+    required=True,
 )
 CLASSIFIER_RUN = Parameter(
     "classifier_run",
@@ -76,36 +80,6 @@ CLASSIFIER_RUN = Parameter(
     "Optional: reuse a completed classifier run.",
     kind="retained",
     suggestions="classifier_run",
-)
-BUILD_RUN = Parameter(
-    "build_run",
-    "Cached CUDA build",
-    "Optional: reuse an admitted completed CUDA build.",
-    kind="retained",
-    suggestions="build_run",
-)
-BALANCE = Parameter(
-    "balance",
-    "Current prepaid HF balance · USD",
-    "Check available prepaid credits immediately before launch.",
-    kind="money",
-    required=True,
-)
-LLM_COST = Parameter(
-    "max_cost",
-    "Maximum paid job cost · USD",
-    "At most $2.50, including startup windows. No top-ups or automatic retries.",
-    kind="money",
-    required=True,
-    default="2.50",
-)
-GPU_COST = Parameter(
-    "max_cost",
-    "Maximum paid job cost · USD",
-    "At most $5.00. No top-ups or automatic job retries.",
-    kind="money",
-    required=True,
-    default="5.00",
 )
 CIRCLE_STAGES = (
     Stage("mlp", "Train and export MLP", ("mlp-training",)),
@@ -117,6 +91,36 @@ CIRCLE_STAGES = (
 )
 
 WORKFLOWS = (
+    Workflow(
+        id="zkprobe",
+        title="Verify a safety classifier",
+        summary="Check the four demo prompts or a run you created with the TinyLlama probe.",
+        scheme="FlashProve / HZ21",
+        claim="One proof per request binds the model and the classifier score. "
+        "Proof validity and classification accuracy are separate.",
+        duration="Minutes on CPU",
+        disk_gib=2,
+        paid_ceiling=None,
+        fields=(
+            Parameter(
+                "proofs",
+                "Demo proofs or your caller directory",
+                "Use demo proofs or your runs/hz21-run-… folder. Never trust a prover’s caller.",
+                kind="retained",
+                required=True,
+                default="runs/hz21-demo/proofs",
+            ),
+        ),
+        stages=(
+            Stage("prepare", "Check public inputs", ("Admitting public inputs",)),
+            Stage("compile", "Build enrolled verifier", ("Building HZ21 verifier",)),
+            Stage("verify", "Verify each proof", ("Checking request",)),
+            Stage("controls", "Reject changed claims", ("Checking altered inputs",)),
+        ),
+        schema="hallmark.hz21-verified/1",
+        docs="docs/ZKPROBE.md",
+        mac_only=False,
+    ),
     Workflow(
         id="classifiers-circle",
         title="Circle STARK classifiers",
@@ -133,83 +137,37 @@ WORKFLOWS = (
     ),
     Workflow(
         id="composed-circle",
-        title="End-to-end Circle STARK",
-        summary="Verify TinyLlama and bind three fresh Circle classifier proofs to its request.",
-        scheme="SASH + STWO / Circle STARK",
-        claim="23 linked LLM proofs and three classifier proofs joined by the host; no recursion.",
-        duration="Minutes with retained LLM proofs; about 1 hour fresh",
-        disk_gib=12,  # The composed driver itself demands 32 GiB without a retained LLM run.
-        paid_ceiling="2.50",
-        fields=(LLM_RUN, CLASSIFIER_RUN, replace(LLM_COST, read_only=True)),
+        title="Verify and classify a dialogue",
+        summary="Join one TinyLlama proof and three fresh Circle classifier proofs.",
+        scheme="FlashProve + STWO / Circle STARK",
+        claim="The host matches requests across four independent proofs. No recursion.",
+        duration="Minutes with retained response proof",
+        disk_gib=12,
+        paid_ceiling=None,
+        fields=(LLM_RUN, CLASSIFIER_RUN),
         stages=(
-            Stage("verify", "Fresh LLM verification", ("Building the verifier", "Verifying twice")),
+            Stage("verify", "Check dense response proof", ("FlashProve",)),
             *CIRCLE_STAGES,
         ),
-        schema="hallmark.circle-composed-request-result/1",
+        schema="hallmark.circle-composed-flashprove-request-result/1",
         docs="docs/COMPOSED-DEMO.md",
-        example=LLM_EXAMPLE,
-        local_when="llm_run",
-    ),
-    Workflow(
-        id="llm",
-        title="TinyLlama response",
-        summary="Prove the fixed short answer through EOS using bounded HF CPU jobs.",
-        scheme="SASH / Circle STARK",
-        claim="23 linked segments for the pinned quantized TinyLlama-1.1B case.",
-        duration="About 30–60 min",
-        disk_gib=16,
-        paid_ceiling="2.50",
-        fields=(LLM_COST,),
-        stages=(
-            Stage("prepare", "Prepare model and witnesses", ("python", "Downloading", "witness")),
-            Stage("build", "Build prover on HF", ("build:",)),
-            Stage("prove", "Prove all 23 segments", ("prove:",)),
-            Stage("verify", "Fresh CPU verification", ("verify:",)),
-            Stage("checks", "Retain evidence and clean up", ("retention",)),
-        ),
-        schema="hallmark.llm-e2e-result/1",
-        docs="docs/LLM-PROOF.md",
         example=LLM_EXAMPLE,
     ),
     Workflow(
         id="verify-llm",
-        title="Verify retained LLM proofs",
-        summary="Rebuild the enrolled native verifier and check a retained bundle.",
-        scheme="SASH / native Mac",
-        claim="Fresh verification of existing proofs; no new LLM inference or proving.",
-        duration="Seconds after compilation",
-        disk_gib=8,
+        title="Verify a TinyLlama response",
+        summary="Rebuild the dense verifier, check the response and test eight changes.",
+        scheme="FlashProve / H821",
+        claim="Fresh verification of one retained public answer proof.",
+        duration="Minutes on CPU",
+        disk_gib=2,
         paid_ceiling=None,
-        fields=(replace(LLM_RUN, required=True),),
-        stages=(
-            Stage("prepare", "Admit retained proof bundle", ("enrollment",)),
-            Stage("compile", "Build enrolled native verifier", ("Building the verifier",)),
-            Stage("verify", "Verify proofs and mutations", ("Verifying twice",)),
-        ),
-        schema="hallmark.native-llm-result/1",
-        docs="docs/LLM-PROOF.md#verify-retained-proofs-on-your-mac",
+        fields=(LLM_RUN,),
+        stages=(Stage("verify", "Build verifier and check proof", ("Outputs:",)),),
+        schema="hallmark.flashprove-tinyllama-proof/1",
+        docs="docs/LLM-PROOF.md",
         example=LLM_EXAMPLE,
-    ),
-    Workflow(
-        id="gpu",
-        title="CPU / GPU prover benchmark",
-        summary="Run matched SIMD and CUDA proving on one H200, then verify.",
-        scheme="SASH / generated CUDA",
-        claim="Same fixed relation and inputs on both backends; paid remote execution.",
-        duration="About 35 min with cached build",
-        disk_gib=16,
-        paid_ceiling="5.00",
-        fields=(replace(LLM_RUN, required=True), BUILD_RUN, BALANCE, GPU_COST),
-        stages=(
-            Stage("prepare", "Admit retained preparation", ("Inputs",)),
-            Stage("build", "Build generated CUDA prover", ("build:",)),
-            Stage("prove", "Matched SIMD / CUDA run", ("prove:",)),
-            Stage("verify", "Fresh CPU / Mac verification", ("verify:", "Building the verifier")),
-            Stage("checks", "Compare artifacts and retain outputs", ("retention",)),
-        ),
-        schema="hallmark.llm-gpu-result/1",
-        docs="docs/GPU-BENCHMARK.md",
-        example=LLM_EXAMPLE,
+        mac_only=False,
     ),
     Workflow(
         id="conformance",
@@ -228,22 +186,6 @@ WORKFLOWS = (
     ),
 )
 CATALOG = {item.id: item for item in WORKFLOWS}
-
-
-def money(value, ceiling=None):
-    if not isinstance(value, str) or len(value) > 16:
-        raise ValueError("Enter a decimal dollar amount")
-    try:
-        number = Decimal(value)
-    except InvalidOperation:
-        raise ValueError("Enter a decimal dollar amount") from None
-    if not number.is_finite() or number <= 0 or (ceiling and number > Decimal(ceiling)):
-        raise ValueError(
-            f"Amount must be positive and at most ${ceiling}"
-            if ceiling
-            else "Amount must be positive"
-        )
-    return str(number)
 
 
 def retained_path(root, value, required=False):
@@ -280,47 +222,46 @@ def plan(root, workflow, parameters, uv):
         if field.required and not parameters.get(field.name):
             raise ValueError("Required: " + field.label)
     args = [str(uv), "run", "--locked", "--python", "3.12.12"]
-    paid = workflow.paid_ceiling is not None
-    llm = retained_path(root, parameters.get("llm_run"), workflow.id in {"verify-llm", "gpu"})
+    llm = retained_path(root, parameters.get("llm_run"))
     classifier = retained_path(root, parameters.get("classifier_run"))
-    build = retained_path(root, parameters.get("build_run"))
-    maximum = (
-        money(parameters.get("max_cost", workflow.paid_ceiling), workflow.paid_ceiling)
-        if paid
-        else None
-    )
-    if workflow.id == "classifiers-circle":
-        args += ["--extra", "train", "python", "scripts/run_circle_e2e.py"]
-        if classifier:
-            args += ["--classifier-run", str(classifier)]
-    elif workflow.id == "llm":
-        args += ["--extra", "llm", "python", "scripts/run_llm_e2e.py", "--max-cost-usd", maximum]
-    elif workflow.id == "verify-llm":
-        args += ["python", "scripts/verify_llm.py", "--run", str(llm)]
-    elif workflow.id == "composed-circle":
-        args += ["--extra", "train", "--extra", "llm", "python", "scripts/run_circle_composed.py"]
-        if llm:
-            args += ["--llm-run", str(llm)]
-            paid = False
-        if classifier:
-            args += ["--classifier-run", str(classifier)]
-        if Decimal(maximum) != Decimal(workflow.paid_ceiling):
-            raise ValueError("Composed runs use the displayed fixed startup-inclusive ceiling")
-    elif workflow.id == "gpu":
+    if workflow.id == "zkprobe":
+        proofs = retained_path(root, parameters["proofs"], required=True)
+        caller, pin = DEMO, DEMO_SHA256
+        if proofs.parent == root / "runs" and re.fullmatch(r"hz21-run-[a-z0-9_]{8}", proofs.name):
+            receipt = read_json(proofs / "stage.json", 4096)
+            pin = receipt.get("caller_sha256")
+            if (
+                receipt.get("directory") != "public-" + proofs.name
+                or not isinstance(pin, str)
+                or not re.fullmatch("[0-9a-f]{64}", pin)
+            ):
+                raise ValueError("Missing or invalid pre-submission caller pin")
+            caller = str(proofs / "caller.json")
+            proofs = retained_path(root, str(proofs / "worker/proofs"), required=True)
         args += [
             "--extra",
-            "llm",
+            "zkprobe",
             "python",
-            "scripts/run_llm_gpu.py",
-            "--llm-run",
-            str(llm),
-            "--credit-balance-usd",
-            money(parameters.get("balance")),
-            "--max-cost-usd",
-            maximum,
+            "scripts/run_zkprobe.py",
+            "verify",
+            "--caller",
+            caller,
+            "--caller-sha256",
+            pin,
+            "--proofs",
+            str(proofs),
+            "--controls",
         ]
-        if build:
-            args += ["--build-run", str(build)]
+    elif workflow.id in {"classifiers-circle", "composed-circle"}:
+        args += ["--extra", "train", "python"]
+        if workflow.id == "composed-circle":
+            args += ["scripts/run_circle_composed.py", "--flashprove-case", str(llm)]
+        else:
+            args += ["scripts/run_circle_e2e.py"]
+        if classifier:
+            args += ["--classifier-run", str(classifier)]
+    elif workflow.id == "verify-llm":
+        args += ["python", "scripts/flashprove_tinyllama_proof.py", "--case", str(llm)]
     elif workflow.id == "conformance":
         args += [
             "python",
@@ -334,25 +275,7 @@ def plan(root, workflow, parameters, uv):
         ]
     else:
         raise ValueError("Workflow has no command adapter")
-    adapter = workflow.id in {"llm", "gpu", "composed-circle"}
-    if adapter:
-        index = next(i for i, item in enumerate(args) if item.startswith("scripts/"))
-        args[index : index + 1] = [
-            str(Path(__file__).with_name("execute.py")),
-            "--root",
-            str(root),
-            "--workflow",
-            workflow.id,
-        ]
-        if workflow.id == "composed-circle":
-            args += ["--max-cost-usd", maximum]
-    return dict(
-        command=args,
-        paid=paid,
-        ceiling=maximum if paid else "0",
-        parameters=parameters,
-        monitor_adapter=adapter,
-    )
+    return dict(command=args, paid=False, ceiling="0", parameters=parameters)
 
 
 def preflight(root, workflow, uv):
@@ -361,7 +284,7 @@ def preflight(root, workflow, uv):
     def add(label, ok, detail):
         checks.append(dict(label=label, ok=bool(ok), detail=detail))
 
-    add("Checkout", (root / "research/probes/sash/response-case.json").is_file(), str(root))
+    add("Checkout", (root / "research/probes/flashprove/zkprobe/profile.json").is_file(), str(root))
     add(
         "Platform",
         not workflow.mac_only or (platform.system(), platform.machine()) == ("Darwin", "arm64"),
@@ -378,6 +301,9 @@ def preflight(root, workflow, uv):
     except (OSError, subprocess.SubprocessError):
         version = []
     add("Frozen tool", version == ["uv", "0.9.18"], "uv 0.9.18 supplied by the app environment")
-    if workflow.id in {"verify-llm", "classifiers-circle", "composed-circle"}:
+    if workflow.id in {"verify-llm", "zkprobe", "composed-circle"}:
+        add("Native compiler", shutil.which("c++"), "C++ compiler for FlashProve")
+        add("Git", shutil.which("git"), "Apply pinned FlashProve source patches")
+    if workflow.id in {"classifiers-circle", "composed-circle"}:
         add("Rust", shutil.which("cargo"), "Native verifier needs the documented Rust toolchain")
     return checks

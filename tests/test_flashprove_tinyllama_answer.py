@@ -59,7 +59,7 @@ def test_scales_patch_touches_only_the_scale_tools_and_marks_every_file():
         assert "Modified by the Hallmark project" in hunk, path
 
 
-def test_the_model_pins_are_the_sash_paths():
+def test_the_model_pins_are_the_public_tinyllama_files():
     model = CASE["model"]
     assert model["id"] == "TinyLlama/TinyLlama-1.1B-Chat-v1.0"
     assert set(KIT["model"]["files"]) <= set(model["files"])
@@ -177,7 +177,7 @@ def test_the_setup_files():
     )  # the embedding shares the stream's exponent
 
 
-def test_the_request_is_sashs_prompt_and_answer_in_one_window(tmp_path):
+def test_the_request_is_the_enrolled_prompt_and_answer_in_one_window(tmp_path):
     answer.request_files(tmp_path)
     req = KIT["request"]
     data = (tmp_path / "request.bin").read_bytes()
@@ -190,7 +190,7 @@ def test_the_request_is_sashs_prompt_and_answer_in_one_window(tmp_path):
     )
     assert req["e"] < req["T"]  # so y is not covered, and the token file holds 0
     assert (tmp_path / "y.bin").read_bytes() == struct.pack("<I", 0)
-    # Checked tokens r + 1 .. e: exactly SASH's eight answer tokens, the last of them EOS.
+    # Checked tokens r + 1 .. e: exactly the enrolled eight answer tokens, the last of them EOS.
     assert words[req["r"] + 1 : req["e"] + 1] == tuple(reply) and reply[-1] == 2
 
 

@@ -31,9 +31,9 @@ def fixture(hp=False):
         expires_at=100,
     )
     roster = ControlRoster(
-        schema_id="hallmark/controls/1",
+        schema_id="hallmark/controls/2",
         model=pin(1),
-        sash=pin(2),
+        inference=pin(2),
         prompt_key=key.public_key().public_bytes_raw(),
         prompt=policy.identity(),
         probe=pin(4),
@@ -81,7 +81,7 @@ def test_admission_checks_signature_lifetime_token_positions_and_caller():
     ):
         with pytest.raises(HallmarkError):
             roster.admit(pair, expected, **(args | changed))
-    for k in ("sash", "model", "prompt", "prompt_key", "probe", "compact", "laya", "hp21"):
+    for k in ("inference", "model", "prompt", "prompt_key", "probe", "compact", "laya", "hp21"):
         with pytest.raises(HallmarkError):
             roster.model_copy(update={k: pin(99)}).admit(pair, expected, **args)
     with pytest.raises(ValidationError):
@@ -100,7 +100,7 @@ def test_join_rejects_reuse_partial_rosters_wrong_order_and_type_confusion(requi
     b = roster.admit(pair, expected, **args)
     root = pin(12)
     results = (
-        CheckedControl("sash", roster.sash, 1, root=root),
+        CheckedControl("inference", roster.inference, 1, root=root),
         CheckedControl("prompt", roster.prompt, 1),
         CheckedControl("probe", roster.probe, 1, b, root),
         CheckedControl("compact", roster.compact, 1, b),
@@ -118,7 +118,7 @@ def test_join_rejects_reuse_partial_rosters_wrong_order_and_type_confusion(requi
             dict(enrollment=pin(14)),
             dict(kind="other"),
         ]
-        if control.kind in ("sash", "prompt"):
+        if control.kind in ("inference", "prompt"):
             changes.append(dict(bit=0))
         else:
             deny = (*results[:i], replace(control, bit=0), *results[i + 1 :])

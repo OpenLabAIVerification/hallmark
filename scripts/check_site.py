@@ -64,9 +64,17 @@ def main():
     if errors:
         raise SystemExit("\n".join(errors[:80]))
     home = (root / "index.html").read_text()
-    assert 'id="hm-title"' in home and "53.94" in home
-    assert "huggingface.co/abdelstark/hallmark-byte-mlp" in home
-    assert "huggingface.co/abdelstark/hallmark-contextual-byte-cnn" in home
+    data = root / "research/evidence/flashprove-zkprobe-proofs-2026-12-13.json"
+    proof = json.loads(data.read_bytes())
+    stats = proof["median"]
+    assert 'id="hm-title"' in home and "zkProbe" in home
+    assert f"<dd>{stats['native_prove_seconds']:.2f} s</dd>" in home
+    assert f"<dd>{stats['prepass_plus_native_prove_seconds']:.2f} s</dd>" in home
+    assert f"<dd>{stats['proof_bytes'] / 1e6:.2f} MB</dd>" in home
+    assert len(proof["results"]) == 4 and "<dd>4 of 4</dd>" in home
+    models = (root / "docs/MODELS/index.html").read_text()
+    assert "huggingface.co/abdelstark/hallmark-byte-mlp" in models
+    assert "huggingface.co/abdelstark/hallmark-contextual-byte-cnn" in models
     assert (root / "assets/build.json").is_file()
     assert (root / "search.json").is_file()
     lesson = (root / "docs/learn/computation-and-claims/index.html").read_text()
@@ -74,6 +82,8 @@ def main():
     architecture = (root / "docs/ARCHITECTURE/index.html").read_text()
     assert "mermaid" in architecture
     explorer = (root / "docs/learn/read-a-proof/index.html").read_text()
+    assert 'id="a-score-from-internal-activations"' in explorer
+    assert 'data-proof-choice="zkprobe" aria-pressed="true"' in explorer
     assert 'id="a-complete-short-llm-response"' in explorer
     assert 'id="an-exact-classifier-verdict"' in explorer
     assert "### A complete short LLM response" not in explorer

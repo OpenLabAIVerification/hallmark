@@ -11,7 +11,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from record_reference import measured
 from reference_files import check_archive, relative
-from verify_reference import run
+from zkprobe_verify import verify
 
 
 def archive(path, names):
@@ -64,9 +64,10 @@ def test_noncanonical_paths_reject(name):
 
 
 def test_reference_rejects_wrong_external_pin_before_proof_build(tmp_path):
-    (tmp_path / "reference-manifest.json").write_text("{}")
-    with pytest.raises(ValueError, match="external reference manifest pin"):
-        run(tmp_path, "0" * 64)
+    caller = tmp_path / "caller.json"
+    caller.write_text("{}")
+    with pytest.raises(ValueError, match="external caller pin"):
+        verify(caller, tmp_path / "proofs", tmp_path, caller_sha256="0" * 64)
 
 
 def test_observer_preserves_return_and_failure():

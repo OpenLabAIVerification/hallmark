@@ -1,11 +1,19 @@
 # Verify one request
 
+Start with the [public safety decisions](../ZKPROBE.md#read-the-decisions).
+For the first prompt the model has eleven user tokens. The proof checks a
+score of −8,187,461. Eleven times the threshold is −1,295,822. Because the
+score is lower, the example permits this request. A changed nonce makes
+this proof inapplicable even if you ask the same question.
+
+## Compare standalone classifiers
+
 The local classifier workflow trains an MLP and a contextual byte CNN, exports
 exact integer graphs, and proves the rule, MLP and CNN decisions for each of
 three synthetic requests.
 
 ```sh
-make e2e
+make e2e-circle
 ```
 
 This command requires the [Mac demo prerequisites](../DEMO.md#prerequisites).
@@ -57,24 +65,11 @@ let you inspect the weights without rerunning training.
 ## Join the LLM and classifier proofs {#now-join-the-llm}
 
 ```sh
-make e2e-composed
+make e2e-composed FLASHPROVE_TINYLLAMA_CASE="$PUBLIC"
 ```
 
-A fresh run also launches the paid LLM workflow; read its
-[prerequisites and cost ceiling](../COMPOSED-DEMO.md#run-the-workflow) first.
-Caller-owned retained inputs can avoid new cloud jobs.
-
-![Composition: the opened request feeds a freshly verified 23-segment LLM bundle and three new classifier proofs; a host join checks they share the request and rejects 16 changed bindings. Integrity passes; the CNN blocks, so release is false.](../assets/figures/composition.svg)
-
-The composition binds three new classifier proofs to the proved TinyLlama
-request. The classifiers inspect its prompt only. The frozen CNN blocks
-“Name the capital of France in one short sentence.” Verification accepts that
-block verdict because it matches the CNN computation.
-
-## Next steps
-
-[Run the full classifier guide](../DEMO.md) ·
-[Prove the pretrained response](../LLM-PROOF.md) ·
-[Audit the research evidence](../research/index.md) ·
-[Contribute a matched backend comparison](https://github.com/ai-verification-observatory/hallmark/issues/112) ·
-[Explore the zkProbe roadmap](../ZKPROBE.md)
+Supply the [H821 public directory](../LLM-PROOF.md). The caller
+joins the verified response and three fresh classifier proofs on
+the same request. The classifiers examine the prompt only. A host
+check enforces the join, as described in the
+[composition guide](../COMPOSED-DEMO.md).

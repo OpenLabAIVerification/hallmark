@@ -6,6 +6,61 @@ timers nest, and says what was never measured. The raw records, logs and proofs
 for the original baseline are in [reference runs](REFERENCE-RUN.md).
 The experiments below link their own numeric records.
 
+## zkProbe HZ21, 2026-12-13
+
+The [native proof record](../research/evidence/flashprove-zkprobe-proofs-2026-12-13.json)
+covers four public prompts of 11, 14, 12 and 17 tokens. They share a
+model setup. Each request proves one greedy successor and a layer-12
+readout. The [training record](../research/evidence/flashprove-zkprobe-study-2026-12-13.json)
+covers the separate CPU prediction check and independent enrollment.
+
+| Boundary | Observation |
+| --- | ---: |
+| H100 allocation, cold start through four worker checks | 1,137 s |
+| Native prover compilation, included above | 925.44 s |
+| Public model commitment, included above | 25.92 s |
+| Load CPU model once, included above | 9.19 s |
+| CPU prepass per prompt, median | 1.73 s |
+| H100 `cp_prove` process, median | 7.95 s |
+| Prepass + proving, median of paired sums | 9.62 s |
+| Worker CPU verification, median | 11.13 s |
+| Independent Apple Silicon verification, median in this run | 42.75 s |
+| Median proof alone | 13,245,380 bytes |
+| Four proof files combined | 52,984,096 bytes |
+| Shared public key and leaf | 4,329,536 bytes |
+| GPU memory during request loop, sampled every 200 ms | 13,377 MiB peak |
+
+The worker rechecked every proof. Its first build, weight export and
+public commitment are separate from steady per-request work. The
+independent enrollment job took 1,076 s and preceded the proving
+allocation. The Mac times measure individual verifier processes during
+other activity on the host. They exclude rebuilding the binaries,
+input preparation and negative controls. Small sample sizes and host
+load prevent a general throughput claim. The proof size excludes a
+12-byte scalar and token claim per prompt, shared key, request and model.
+
+The [second allocation](../research/evidence/flashprove-zkprobe-boundary-2026-12-13.json)
+took 1,169 s for five proofs, including the two ends of the supported
+window. Its medians were 7.83 s for native proving, 9.34 s with the CPU
+prepass, 11.28 s for worker verification and 5.73 s for Mac verification.
+These are a separate batch with a different prompt mix and host load.
+
+The [local replay](../research/evidence/flashprove-zkprobe-replay-2026-12-13.json)
+of the original four examples took 178.41 s in total, including three
+compiler invocations and all twelve controls. The median time of the
+four honest verifier processes was 12.07 s. The public proof directory
+held 57,313,680 bytes. Extracting only the required parts of the source
+archive reduced the extracted tree from 553,856 to 17,216 KiB on this
+filesystem. The archive download and the pinned verifier digest stayed
+the same.
+
+The measurements below are earlier experiments. Their commands and
+proof identities belong to the [archived checkout](https://github.com/ai-verification-observatory/hallmark/blob/03de0ea856408f632b91e6a4f957d9879ffee157/docs/PERFORMANCE.md).
+The earlier segmented answer proof covers different token positions,
+arithmetic and hardware. Dividing its timers by HZ21's gives no matched
+speedup.
+
+
 ## Verifying all controls on one request
 
 [Decision 0107](decisions/0107-composed-controls.md) fixes the caller rule
@@ -110,11 +165,11 @@ Upstream Rust emitted warnings including passing arrays by
 value through foreign function interfaces. Matching bytes give a check
 on this case only. The [failed refit](../research/evidence/sash-preparation-2026-12-12.json)
 and [failed packaging attempt](../research/evidence/sash-packaging-2026-12-12.json)
-remain in the record. See [the reproduction procedure](SLURM.md#public-sash-measurement-for-the-controls).
+remain in the record. See [the reproduction procedure](https://github.com/ai-verification-observatory/hallmark/blob/03de0ea856408f632b91e6a4f957d9879ffee157/docs/SLURM.md#public-sash-measurement-for-the-controls).
 
 ### Cost of the signed training instruction
 
-The [second case](ZKPROBE.md#checking-the-stop-training-instruction)
+The [second case](https://github.com/ai-verification-observatory/hallmark/blob/03de0ea856408f632b91e6a4f957d9879ffee157/docs/ZKPROBE.md#checking-the-stop-training-instruction)
 has a different proof grid and five controls. It uses the two previously
 fitted classifier heads and a newly enrolled probe with the original
 coefficients. The [Mac run](../research/evidence/controls-pause-2026-12-13.json)

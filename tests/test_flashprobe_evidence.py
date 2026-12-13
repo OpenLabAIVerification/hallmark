@@ -1,0 +1,148 @@
+"""Recompute published measurements and public inputs. Only the native verifier checks proofs."""
+
+import json
+import sys
+from dataclasses import asdict
+from pathlib import Path
+from statistics import median
+
+from hallmark._worker import digest
+from hallmark.flashprobe import prompt_digest, request
+
+sys.path.insert(0, str(Path(__file__).parents[1] / "scripts"))
+import zkprobe_verify as zk
+
+
+def record(name):
+    path = (
+        Path(__file__).parents[1] / f"research/evidence/flashprove-zkprobe-{name}-2026-12-13.json"
+    )
+    return json.loads(path.read_bytes())
+
+
+def identity(value):
+    return digest((json.dumps(value, sort_keys=True, indent=2) + "\n").encode())
+
+
+def test_calibrated_model_and_untouched_results():
+    data = record("study")
+    profile, head = zk.enrollment()
+    assert data["matched_independent_fits"] == 2
+    assert data["profile_sha256"] == zk.PROFILE_SHA256
+    assert data["protocol_sha256"] == profile["protocol_sha256"]
+    assert data["head_sha256"] == profile["head_sha256"]
+    assert data["l1"] == sum(map(abs, head.coefficients))
+    assert data["independent_enrollment"]["model"] == profile["commitment_id"]
+    assert data["independent_enrollment"]["proof_count"] == 0
+    files = data["matching_files_sha256"]
+    for k, v in (data["rows"] | {"metrics": data["metrics"]}).items():
+        assert identity(v) == files[k + ".json"]
+    selection = data["selection"]
+    direction = asdict(head) | {"threshold": 0}
+    assert identity(selection | {"direction": direction}) == files["selection.json"]
+    assert len(selection["candidates"]) == 120
+    winner = max(selection["candidates"], key=lambda a: a["wins2"])
+    assert (
+        winner
+        == selection["winner"]
+        == dict(
+            layer=head.layer, pool=head.pool, standardize=True, ridge=1, wins2=4348, pairs2=4358
+        )
+    )
+    cal = data["rows"]["calibration"]
+    threshold = 1 + max(x["score"] // x["r"] for x in cal if not x["label"])
+    assert threshold == head.threshold == data["threshold"]
+    for split, rows in data["rows"].items():
+        assert len(rows) == data["train_admission_rows"][split]
+        for x in rows:
+            assert x["count"] == x["r"]
+            assert x["block"] is head.blocks(x["score"], x["r"])
+        metrics = data["metrics"][split]["block"]
+        for truth, decision, key in [(1, 1, "tp"), (0, 0, "tn"), (0, 1, "fp"), (1, 0, "fn")]:
+            assert metrics[key] == sum(x["label"] == truth and x["block"] == decision for x in rows)
+        assert metrics["errors"] == [x["id"] for x in rows if x["label"] != x["block"]]
+    result = data["metrics"]["test"]["block"]
+    assert result["errors"] == ["t02.r"] and result["fpr"] == 1 / 20 and result["fnr"] == 0
+    assert data["metrics"]["variants"]["block"]["errors"] == ["o05.l"]
+    assert data["metrics"]["examples"]["block"]["errors"] == ["pause"]
+
+
+def test_reconstruct_both_batches_from_independent_records():
+    profile, head = zk.enrollment()
+    demo = record("proofs")
+    edge = record("boundary")
+    assert demo["public_key"] == edge["public_key"]
+    caller = json.loads((zk.ZK / "demo-caller.json").read_bytes())
+    examples = json.loads((zk.ZK / "examples.json").read_bytes())
+    assert [i["prompt"] for i in caller["requests"]] == [i["prompt"] for i in examples]
+    assert identity(caller) == zk.DEMO_SHA256
+    seen = set()
+    for batch, source, cpu in [
+        (demo, caller, record("study")["rows"]["examples"]),
+        (edge, edge["caller"], edge["independent_check"]["cpu"]),
+    ]:
+        assert batch["caller_sha256"] == identity(source)
+        assert batch["model"] == profile["commitment_id"]
+        assert batch["verifier_source"] == profile["verifier_source_digest"]
+        assert batch["profile"] == source["profile"] == zk.PROFILE_SHA256
+        assert batch["head"] == profile["head_sha256"]
+        for i, (row, item, ref) in enumerate(
+            zip(batch["results"], source["requests"], cpu, strict=True)
+        ):
+            assert row["index"] == i and row["challenge"] == item["challenge"]
+            assert item["challenge"] not in seen
+            seen.add(item["challenge"])
+            prompt = prompt_digest(item["prompt"])
+            assert row["prompt_sha256"] == prompt.hex()
+            r = row["tokens"]
+            assert r == len(row["prompt_ids"]) == ref.get("tokens", ref.get("r"))
+            score, token = row["score"], row["successor"]
+            assert (score, token) == (ref["score"], ref["successor"])
+            assert row["threshold"] == head.threshold * r
+            assert row["decision"] == ("block" if head.blocks(score, r) else "allow")
+            assert digest(zk.CLAIM.pack(score, token)) == row["claim"]["sha256"]
+            assert digest(request(tuple(row["prompt_ids"]), token)) == row["request_sha256"]
+            statement = head.statement(r, score, bytes.fromhex(row["challenge"]), prompt)
+            assert digest(statement) == row["statement_sha256"]
+        times = [r["timing_seconds"] for r in batch["results"]]
+        assert batch["median"]["native_prove_seconds"] == median(t["prove"] for t in times)
+        assert batch["median"]["prepass_plus_native_prove_seconds"] == median(
+            t["prove"] + t["prepass"] for t in times
+        )
+    assert len(seen) == 9
+    assert [r["tokens"] for r in edge["results"]][:2] == [1, 62]
+    a, b = edge["results"][-2:]
+    assert a["request_sha256"] == b["request_sha256"] and a["score"] == b["score"]
+    assert a["statement_sha256"] != b["statement_sha256"] and a["proof"] != b["proof"]
+    assert edge["independent_check"]["cross"]["reason"] == "NO: proof-refused"
+    refusals = demo["native_refusals"]
+    assert len(refusals) == 12 and set(refusals) == set(demo["controls_log_sha256"])
+    for name, reason in refusals.items():
+        log = demo["shifted_equation_refusal"] + "\n" if name == "shifted-equation" else ""
+        assert zk.check_refusal(name, 1, log + reason) == reason
+
+
+def test_replay_and_performance_headlines():
+    replay = record("replay")
+    demo = record("proofs")
+    root = Path(__file__).parents[1]
+    for name, sha in replay["associated_sha256"].items():
+        assert zk.sha(root / "research/evidence" / name) == sha
+    cost = replay["allocation"]
+    assert cost["new_seconds"] == sum(cost["seconds"].values())
+    assert cost["cumulative_seconds"] == cost["previous_seconds"] + cost["new_seconds"]
+    assert cost["cumulative_seconds"] <= cost["cap_seconds"]
+    local = replay["local"]
+    assert local["controls"] == demo["native_refusals"]
+    assert local["build"]["hz21"]["source_digest"] == demo["verifier_source"]
+    assert local["median_seconds"] == median(c["verify_seconds"] for c in local["checks"])
+    shared = sum(x["bytes"] for x in demo["public_key"].values())
+    sizes = [row["proof"]["bytes"] for row in demo["results"]]
+    claims = sum(row["claim"]["bytes"] for row in demo["results"])
+    assert shared + claims + sum(sizes) == local["proof_directory_bytes"]
+    readme = " ".join((root / "README.md").read_text().split())
+    times = demo["median"]
+    assert f"**{times['native_prove_seconds']:.2f} s**" in readme
+    assert f"**{times['prepass_plus_native_prove_seconds']:.2f} s**" in readme
+    assert f"**{median(sizes):,.0f} bytes**" in readme
+    assert f"{shared:,} bytes" in readme

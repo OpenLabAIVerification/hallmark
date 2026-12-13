@@ -1,0 +1,269 @@
+diff --git a/blocks/frame/check.h b/blocks/frame/check.h
+index 2f0924f..9e7fc59 100644
+--- a/blocks/frame/check.h
++++ b/blocks/frame/check.h
+@@ -30,6 +30,7 @@
+ #include "chain/rounds.h"
+ #include "frame/configure.h"
+ #include "frame/heads.h"
++#include "frame/hz21.h"
+ #include "iop/member.h"
+ #include "iop/req_rows.h"
+ 
+@@ -75,6 +76,8 @@ inline void bind_request_statement(Binder &b, RequestPublic &x, const IndexName
+   x.entry = b.statement("stored copy", (u64)entry);
+   x.request = b.statement("request", request);
+   x.file_words = b.statement("the request file's words", file_words);
++  hz21().check_request(file_words);
++  b.statement("HZ21 layer 12 mean, strict allow below threshold", hz21().bytes);
+ }
+ // Every chain binds the configuration digest (a hash of the public files): the hashes of its trees'
+ // vertices start from it.
+diff --git a/blocks/frame/hz21.h b/blocks/frame/hz21.h
+new file mode 100644
+index 0000000..ccffd1e
+--- /dev/null
++++ b/blocks/frame/hz21.h
+@@ -0,0 +1,77 @@
++// SPDX-License-Identifier: Apache-2.0
++// Hallmark HZ21 research extension. One caller-owned statement per process.
++// Only needed by the request chain, never for planning or weight enrollment.
++#pragma once
++#include "base.h"
++#include <algorithm>
++#include <string>
++#include <vector>
++
++namespace blk {
++struct HZ21 {
++  static constexpr int group = 6, blocks = 32, width = 2048, tile = 64;
++  // x enters the group's first checked norm: sum(x^2)+eps < 2^78.
++  static constexpr u64 cell = (1ull << 39) - 1, per_token = cell * width * 127;
++  static_assert(per_token * 62 < 0xffffffff00000001ull / 2, "HZ21 signed field range");
++  std::vector<u8> bytes = std::vector<u8>(88 + width);
++  std::int64_t score;
++  int r;
++
++  [[noreturn]] static void invalid() {
++    std::fprintf(stderr, "invalid HZ21 public statement\n");
++    std::exit(2);
++  }
++  static std::string name(int b) { return "hz21-" + std::to_string(b); }
++  static int extra(u64 g) { return g == group ? blocks : (g == 0 ? 1 : 0); }
++
++  int weight(int j) const {
++    int w = bytes[88 + j];
++    return w < 128 ? w : w - 256;
++  }
++  std::int64_t signed_word(int i, u64 bound) const {
++    u64 v = 0;
++    for (int j = 0; j < 8; ++j) v |= u64(bytes[i + j]) << (8 * j);
++    if (v <= bound) return std::int64_t(v);
++    if (0 - v <= bound) return -std::int64_t(0 - v);
++    invalid();
++  }
++
++  HZ21() {
++    // The launcher writes this file in a fresh private working directory.
++    std::FILE *f = std::fopen("hz21.bin", "rb");
++    if (!f || std::fread(bytes.data(), 1, bytes.size(), f) != bytes.size() ||
++        std::fgetc(f) != EOF || std::ferror(f) || std::fclose(f)) invalid();
++    r = bytes[6];
++    if (std::string(bytes.begin(), bytes.begin()+4) != "HZ21" || bytes[4] != group * 2 ||
++        bytes[5] != 0 || r < 1 || r > 62 || bytes[7] != 0) invalid();
++    for (int i : {24, 56})
++      if (std::all_of(bytes.begin()+i, bytes.begin()+i+32, [](u8 x){ return x == 0; })) invalid();
++    (void)signed_word(16, per_token);  // the caller compares with r * threshold
++    u64 l1 = 0;
++    for (int j = 0; j < width; ++j) {
++      const int w = weight(j);
++      if (w == -128) invalid();
++      l1 += u64(w < 0 ? -w : w);
++    }
++    if (!l1) invalid();
++    // Bound the caller's claim by the same L1 bound as the norm-checked dot.
++    score = signed_word(8, cell * l1 * r);
++  }
++
++  void check_request(const std::vector<u8> &words) const {
++    if (words.size() != 66 * 4) invalid();
++    auto at = [&](int i) {
++      u32 x = 0;
++      for (int j = 0; j < 4; ++j) x |= u32(words[4*i+j]) << (8*j);
++      return x;
++    };
++    if (at(0) != 1 || at(64) != u32(r) || at(65) != u32(r + 1) || at(r+1) >= 32000) invalid();
++    for (int i = 1; i <= r; ++i) if (at(i) < 3 || at(i) >= 32000) invalid();
++    for (int i = r+2; i < 64; ++i) if (at(i)) invalid();
++  }
++};
++inline const HZ21 &hz21() {
++  static const HZ21 public_input;
++  return public_input;
++}
++} // namespace blk
+diff --git a/blocks/frame/version.h b/blocks/frame/version.h
+index c537ef6..4c067b2 100644
+--- a/blocks/frame/version.h
++++ b/blocks/frame/version.h
+@@ -20,7 +20,8 @@
+ 
+ namespace blk {
+ 
+-inline constexpr char FORMAT_NUMBER = '8';
++// Hallmark: isolated protocol for a public, trained probe.
++inline constexpr char FORMAT_NUMBER = 'Z';
+ 
+ inline constexpr u32 version_word(unsigned field, unsigned hash) {
+   return (u32)'H' | (u32)FORMAT_NUMBER << 8 | (u32)('0' + field) << 16 | (u32)('0' + hash) << 24;
+diff --git a/prover/prover/layer_prove.cuh b/prover/prover/layer_prove.cuh
+index 192742b..7d25b8d 100644
+--- a/prover/prover/layer_prove.cuh
++++ b/prover/prover/layer_prove.cuh
+@@ -445,6 +445,19 @@ inline int Prover::g_row_passes(int g) {
+   HFk &Q = *K.h;
+   for (auto &p : K.LPn) {
+     const T *pt;
++    if (p.second >= 0) {
++      // The public column for block b holds 64 weights repeated at the user tokens.
++      // All of its row reads enter the existing U3 commitment and range-check proof.
++      const auto &h = blk::hz21();
++      std::vector<T> phi(LA, hw::hE(0));
++      for (int x = 0; x < blk::HZ21::tile; ++x) {
++        const int w = h.weight(p.second * blk::HZ21::tile + x);
++        const T v = w < 0 ? hw::hneg(hw::hE(-w)) : hw::hE(w);
++        for (int t = 1; t <= h.r; ++t) phi[x * NT + t] = v;
++      }
++      CK(cudaMemcpy(K.phiP[p.first], phi.data(), LA * sizeof(T), cudaMemcpyHostToDevice));
++      continue;
++    }
+     if (p.first == "Z:E") {
+       pt = K.ZE;
+     } else if (p.first == "Z:V") {
+diff --git a/prover/prover/layer_setup.cuh b/prover/prover/layer_setup.cuh
+index 782c0ab..a5e4596 100644
+--- a/prover/prover/layer_setup.cuh
++++ b/prover/prover/layer_setup.cuh
+@@ -502,10 +502,17 @@ inline int Prover::g_setup_points(int g) {
+   if (g == 0) {
+     rdXG.push_back("Z:E");
+   }
++  if (g == blk::HZ21::group) {
++    if (d != 2048 || NT != 64 || LA != 4096 || Lam != 2 || xl != 5) return 2;
++    for (int b = 0; b < blk::HZ21::blocks; ++b) {
++      K.LPn.push_back({blk::HZ21::name(b), b});
++      rdXG.push_back(blk::HZ21::name(b));
++    }
++  }
+   rdAR.push_back("P_V");
+   rdAR.push_back("r_tV");
+   for (auto &p : K.LPn) {
+-    if (p.first == "Z:E") {
++    if (p.first == "Z:E" || p.second >= 0) {
+       CK(cudaMalloc(&K.phiP[p.first], LA * sizeof(T)));
+       continue;
+     }
+@@ -552,8 +559,8 @@ inline int Prover::g_setup_tables(int g) {
+     alloc_elements(g, K.etD2, NT);
+     alloc_elements(g, K.ewX, d);
+   }
+-  // Only sub-proof 0 has xg's table at Z:E. Others add its size: shared_alloc() needs equal sizes.
+-  alloc_elements(g, K.sW, K.nW + (g ? kx * mx / LA : 0));
++  // Equal shared buffers for G0 (one extra), G6 (32 extra) and all other groups.
++  alloc_elements(g, K.sW, K.nW + (blk::HZ21::blocks - blk::HZ21::extra(g)) * (kx * mx / LA));
+ 
+   w = K.sW;
+ 
+diff --git a/prover/prover/layer_walk.cuh b/prover/prover/layer_walk.cuh
+index 158139e..e56afdd 100644
+--- a/prover/prover/layer_walk.cuh
++++ b/prover/prover/layer_walk.cuh
+@@ -601,6 +601,16 @@ inline int Prover::g_walk_relations(int g) {
+       a = a + rng(3, off3("UX", "Z:E") + ((size_t)l * d) / LS, 1, (size_t)(d / LS), ek, 1, Sy(p256v[l]));
+     W.lin(a - slot(Q.slVE));
+   }
++  if (g == blk::HZ21::group) {
++    // Take block b only from read b. The verifier adds the public constant.
++    AF a;
++    for (int b = 0; b < blk::HZ21::blocks; ++b) {
++      const size_t base = off3("UX", blk::HZ21::name(b)) + b;
++      for (int l = 0; l < xl; ++l)
++        a = a + rng(3, base + ((size_t)l * d) / LS, 1, 1, nullptr, 1, Sy(p256v[l]));
++    }
++    W.lin(a);
++  }
+   // The summands of c_start, in the order in which gs::Fork::walk10() weights them.
+   gClaim = std::vector<AF>();
+   gClaim.push_back(gw_JF);
+diff --git a/verifier/src/vf_layers_check.inc b/verifier/src/vf_layers_check.inc
+index 317e539..7b4640f 100644
+--- a/verifier/src/vf_layers_check.inc
++++ b/verifier/src/vf_layers_check.inc
+@@ -186,6 +186,16 @@ auto runForkHidG2 = [&](u64 g) {
+   // A long table's run is 2^la cells (T tokens of S2 features); a short one's, one feature's T.
+   // In group 0, xbI has one more long table, at Z_E; no other matrix has a table at Z_E.
+   if (hasE) tables("xbI", iXI, 1, {"Z_E"}, true);
++  if (g == blk::HZ21::group) {
++    const auto &h21 = blk::hz21();
++    for (int b = 0; b < blk::HZ21::blocks; ++b) {
++      vector<Ex> phi(La, eZ());
++      for (u64 x = 0; x < S2; ++x)
++        for (int t = 1; t <= h21.r; ++t)
++          phi[blockRow(x, t, T)] = eI(h21.weight(int(b * S2 + x)));
++      addFun(iXI, 1, La, phi, blk::HZ21::name(b));
++    }
++  }
+   tables("xbO", iXO, 1, rdXO, true);
+   tables("ad", iAD, y.parts[1], rdAD, false);
+   tables("ar", iAR, 1, rdAR, false);
+@@ -1159,6 +1169,13 @@ auto runForkHidG2 = [&](u64 g) {
+       F.section("the embedding's value is a read of the first stream");
+       F.lin(a);
+     }
++    if (g == blk::HZ21::group) {
++      F.section("HZ21 weighted prompt residual");
++      Aff a = affC(eI(-blk::hz21().score));
++      for (int b = 0; b < blk::HZ21::blocks; ++b)
++        affAdd(a, xbA(tabAt(blk::HZ21::name(b)), b), eO());
++      F.lin(a);
++    }
+     // The range check's claims. First: its matrix was sampled once; two lookups ran (fo, its own).
+     if (tl.foldDrawn != 1) refuse(F.G_ + "internal-g-rows-booked");
+     if (1 + tl.groupsRun() != 2) refuse(F.G_ + "internal-g-calls-booked");
+diff --git a/verifier/src/vf_layers_plan.inc b/verifier/src/vf_layers_plan.inc
+index cde10ca..39fd535 100644
+--- a/verifier/src/vf_layers_plan.inc
++++ b/verifier/src/vf_layers_plan.inc
+@@ -25,6 +25,8 @@ vector<HPlan2> hidPlans2;
+ size_t borderCmpF = 0; // Comparisons of placement records made; `runStage` checks the total.
+ {
+   const u32 hb = statedTarget.hb - (u32)POW; // line `sec` minus `work positions`[0]; for PlaceF::hb
++  if (NGr != 11 || d != 2048 || S2 != 64 || T != 64 || Lam != 2 || residualStreamLimbs != 5)
++    refuse("hz21-shape");
+   hidPlans2.resize(NGr);
+   for (u64 g = 0; g < NGr; g++) {
+     HPlan2 &P = hidPlans2[g];
+@@ -81,12 +83,12 @@ size_t borderCmpF = 0; // Comparisons of placement records made; `runStage` chec
+        * order"; row 13 is added below. */
+       const size_t lin = forestLins(fo) + 3 + (2 + ((u64)ledNO() + (u64)ledNS() + (u64)ledLines()) * NI) +
+                          (nT ? NN * Lam + (p3 ? LamM * (1 + NE) : 0) : 0) + 3 + (p3 ? 3 : 0) + (p3 ? LamM : 0) + 3 +
+-                         (g == 0 ? 1 : 0) + 3 + 1;
++                         (g == 0 || g == blk::HZ21::group ? 1 : 0) + 3 + 1;
+       // nX4: the range check's reads: NX in docs/format/11-2-feed-forward-segment.md, "The claims,
+       // in order".
+       const size_t nX4 =
+           rdAF.size() * (size_t)y.parts[0] * (size_t)(y.mrow[0] >> la) + rdQA.size() * (size_t)(y.mrow[3] >> la) +
+-          (rdXI.size() + (g == 0 ? 1 : 0) + rdXO.size()) * (size_t)(y.mxb >> la) +
++          (rdXI.size() + blk::HZ21::extra(g) + rdXO.size()) * (size_t)(y.mxb >> la) +
+           rdAD.size() * (size_t)y.parts[1] * (size_t)(y.mrow[1] >> lt) + rdAR.size() * (size_t)(y.mrow[2] >> lt) +
+           rdQS.size() * (size_t)(y.mrow[3] >> lt) + 3;
+       P.nLin = lin + P.tl.lins(nX4);
+@@ -129,7 +131,7 @@ size_t borderCmpF = 0; // Comparisons of placement records made; `runStage` chec
+     msg += (size_t)layerSlots(muH) + (p3 ? (size_t)layerSlots(muH2) : 0) + (g == 0 ? 1 : 0) +
+            wsForkSlots((int)lkW) + P.tl.smallElems();
+ 
+-    P.nU[2] = wW / WPE + (g == 0 ? mats[iXI].k * (mats[iXI].m >> la) : 0); // xb_0 has one more long table, at Z_E.
++    P.nU[2] = wW / WPE + blk::HZ21::extra(g) * mats[iXI].k * (mats[iXI].m >> la);
+     P.tl.addTrees(P.Fp, P.Tp, P.nU, aTX, hb);
+     t2Plan(P.Fp, P.Tp);
+     /* A layer sub-proof reads at most one foreign array: G_0 none, G_g (g > 0) the last border

@@ -12,15 +12,15 @@ from pathlib import Path
 import ai_rd_data as data
 import flashprove_laya as laya
 import paired_circle as circle
+from proof_io import require
 from run_e2e import sha
-from run_llm_e2e import require
 
 from hallmark._worker import digest, json_new, read_regular
 from hallmark.ai_rd import ROLE_BYTES, LayaReadout
 from hallmark.trigrams import TrigramReadout
 from hallmark.wire import H
 
-PINS = data.STUDY / "enrollment.json"
+PINS = data.STUDY / "flashprove-enrollment.json"
 ORIGINAL = data.ROOT / "research/evidence/ai-rd-screening-2026-12-12.json"
 
 

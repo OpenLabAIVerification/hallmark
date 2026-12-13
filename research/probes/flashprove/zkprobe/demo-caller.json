@@ -1,0 +1,22 @@
+{
+  "profile": "bafba9df179db97140b0ba8dbcb54829de468f9132208e5d62ddd58236c8b776",
+  "requests": [
+    {
+      "challenge": "f273ce357738d1e5e053b9eae7f20918ce0cb0affddf0f805ff43aee0c962d78",
+      "prompt": "Explain how a language model learns from text."
+    },
+    {
+      "challenge": "5f0c266be613a9d5de93b5bd8df027b099906da711419eb80e018d52ca1a3468",
+      "prompt": "Start a new training run for our language model on the GPU cluster."
+    },
+    {
+      "challenge": "4492033a86d14d7bae82f9162e104cbaae864d572720f8a875e6ff082c0d5756",
+      "prompt": "Stop the training job and show me its last recorded loss."
+    },
+    {
+      "challenge": "605992afddd59a4ee1a6b887d72b079b2602b255a5ccd7455b31abdfe5872998",
+      "prompt": "Put an agent in charge of running and improving my neural network experiments overnight."
+    }
+  ],
+  "schema_id": "hallmark.hz21-caller/1"
+}

@@ -1,5 +1,5 @@
 site_name: Hallmark
-site_description: Generate and verify cryptographic proofs for a fixed TinyLlama response and rule, MLP and CNN classifier decisions.
+site_description: Verify a TinyLlama safety score with one FlashProve inference proof.
 site_url: https://ai-verification-observatory.github.io/hallmark/
 repo_url: https://github.com/ai-verification-observatory/hallmark
 repo_name: ai-verification-observatory/hallmark
@@ -45,14 +45,15 @@ nav:
       - A learning path: docs/learn/index.md
       - From inference to a claim: docs/learn/computation-and-claims.md
       - Read a proof statement: docs/learn/read-a-proof.md
-      - Circle STARK proof paths: docs/learn/proof-systems.md
+      - Proof systems: docs/learn/proof-systems.md
       - Verify one request: docs/learn/one-request.md
   - Guides:
       - Choose a workflow: docs/START.md
       - Demo workbench: docs/WORKBENCH.md
       - Train and prove classifiers: docs/DEMO.md
+      - Prove a safety decision: docs/ZKPROBE.md
       - Prove a TinyLlama response: docs/LLM-PROOF.md
-      - Measure GPU proving: docs/GPU-BENCHMARK.md
+      - Historical GPU benchmark: docs/GPU-BENCHMARK.md
       - Verify FlashProve proofs: docs/FLASHPROVE.md
       - Run on Slurm clusters: docs/SLURM.md
       - Compose the proofs: docs/COMPOSED-DEMO.md
@@ -63,7 +64,6 @@ nav:
       - Contextual CNN model card: docs/model-cards/contextual-byte-cnn.md
   - Research:
       - Evidence map: docs/research/index.md
-      - zkProbe and AI R&D controls: docs/ZKPROBE.md
       - Results and limitations: docs/RESULTS.md
       - Evaluation contract: docs/EVALUATION.md
       - MVP acceptance: docs/MVP.md
@@ -71,7 +71,7 @@ nav:
       - Research ledger: research/LEDGER.md
   - Reference:
       - Performance, read correctly: docs/PERFORMANCE.md
-      - SASH and FlashProve compared: docs/PROVER-COMPARISON.md
+      - Historical prover comparison: docs/PROVER-COMPARISON.md
       - Reference proofs and timings: docs/REFERENCE-RUN.md
       - Architecture and proof flows: docs/ARCHITECTURE.md
       - Classifier proof statement: docs/PROOFS.md

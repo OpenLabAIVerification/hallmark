@@ -1,4 +1,4 @@
-"""Caller admission and in-process composition of freshly verified controls (0107)."""
+"""Software fixture for ordered control composition. Separate from native HZ21."""
 
 from dataclasses import dataclass
 from typing import Literal, Self
@@ -25,9 +25,9 @@ class CheckedControl:
 
 class ControlRoster(_Artifact):
     _domain = "policy"
-    schema_id: Literal["hallmark/controls/1"]
+    schema_id: Literal["hallmark/controls/2"]
     model: Digest32
-    sash: Digest32
+    inference: Digest32
     prompt_key: Digest32
     prompt: Digest32
     probe: Digest32
@@ -37,7 +37,7 @@ class ControlRoster(_Artifact):
 
     @model_validator(mode="after")
     def distinct(self) -> Self:
-        ids = (self.sash, self.prompt, self.probe, self.compact, self.laya, self.hp21)
+        ids = (self.inference, self.prompt, self.probe, self.compact, self.laya, self.hp21)
         if len(set(ids)) != len(ids):
             raise ValueError("duplicate control")
         return self
@@ -76,7 +76,7 @@ class ControlRoster(_Artifact):
     def join(self, results: tuple[CheckedControl, ...], context: bytes) -> dict[str, int]:
         """Check the complete ordered roster. A verified deny is a valid result."""
         roster = self._validated()
-        names: tuple[str, ...] = ("sash", "prompt", "probe", "compact", "laya")
+        names: tuple[str, ...] = ("inference", "prompt", "probe", "compact", "laya")
         if roster.hp21 is not None:
             names += ("hp21",)
         if (
@@ -98,11 +98,11 @@ class ControlRoster(_Artifact):
                 or result.enrollment != getattr(roster, name)
                 or type(result.bit) is not int
                 or result.bit not in (0, 1)
-                or (name in ("sash", "prompt") and result.bit != 1)
+                or (name in ("inference", "prompt") and result.bit != 1)
                 or (result.context is not None and type(result.context) is not bytes)
                 or (result.root is not None and type(result.root) is not bytes)
                 or result.context != (context if name in ("probe", "compact", "laya") else None)
-                or result.root != (root if name in ("sash", "probe") else None)
+                or result.root != (root if name in ("inference", "probe") else None)
             ):
                 raise HallmarkError("REQUEST_MISMATCH", "verify")
         return {r.kind: r.bit for r in results}

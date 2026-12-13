@@ -8,13 +8,13 @@
     "bytes": 34669
   },
   "model": {
-    "case": "research/probes/sash/response-case.json",
+    "case": "research/probes/flashprove/tinyllama/response-case.json",
     "files": [
       "config.json",
       "model.safetensors",
       "tokenizer.json"
     ],
-    "note": "id, revision, licence, sizes and SHA-256 come from the case file, the pins of Hallmark's SASH path"
+    "note": "The case pins the public checkpoint, tokenizer, licence, revision and dialogue."
   },
   "calibration_text": {
     "what": "WikiText-2 (raw), training split, as upstream's make_calibration_set.py pins it",

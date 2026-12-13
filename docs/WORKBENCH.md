@@ -1,191 +1,88 @@
 # Terminal and web workbench
 
-Both interfaces run Circle STARK proof workflows. The
-[current Circle acceptance](../research/evidence/circle-default-2026-10-28.json)
-records a real browser-launched nine-proof run and default-selection checks.
-Both interfaces have passed real proof-workflow acceptance. The earlier
-[QA record](../research/evidence/demo-workbench-2026-10-27.json) pins the inputs,
-result hashes and checks; [decision 0082](decisions/0082-demo-workbench.md)
-records the implementation boundary.
-
-The workbench launches the same drivers as `make e2e`, `make e2e-llm` and the
-other documented workflows. It adds a shared run history, observed stage
-progress, local resource charts, logs, results and artifact downloads.
-
-![Circle classifier result: nine verified proofs, 63 public-input rejections, 18 substitutions and three roster rejections.](assets/workbench-circle.png)
-
-An earlier fresh TinyLlama run shows the separate LLM workflow:
-
-![Browser result view from the fresh TinyLlama run: twenty-three proof segments, two honest verification checks, fourteen rejected mutations and three completed jobs with deleted buckets.](assets/workbench-web.png)
-
-The terminal reads the same controller.
+The default workflow checks four public safety decisions from the
+[zkProbe demonstration](ZKPROBE.md). The web client and the terminal
+client call the same CPU verifier as the command line. Neither interface
+can submit a remote job or execute a command supplied in a form.
 
 ## Start an interface
 
-From a source checkout, using uv:
+From the checkout run either command.
 
 ```sh
 make demo-web
 make demo-tui
 ```
 
-The app environment is separately locked under `apps/`. It supplies the frozen
-uv 0.9.18 required by proof workflows. Python 3.12–3.14 can run the app; proof
-commands explicitly select 3.12.12. First launch installs the app dependencies;
-proof/training dependencies are prepared by their existing drivers.
+The app environment lives in `apps/` and provides uv 0.9.18. Python
+3.12–3.14 can run the app. Proof commands select 3.12.12. On first
+launch, uv installs locked dependencies. Building FlashProve requires a
+C++ compiler and Git. The caller downloads the pinned source archive and
+public tokenizer unless you configure [local copies](ZKPROBE.md).
 
-The web app opens `http://127.0.0.1:8765`. Both commands use the same local
-controller when it is already running for this checkout. The TUI's **W** key
-opens the web view of that controller. To choose a port or checkout:
+Open `http://127.0.0.1:8765` or press **W** in the terminal. The
+interfaces share the same controller for this checkout. Only loopback is
+supported. To select a different port or checkout use the app directly.
 
 ```sh
 uv run --locked --project apps --no-dev hallmark-demo web --port 8766 --no-browser
 uv run --locked --project apps --no-dev hallmark-demo tui --root /path/to/hallmark
 ```
 
-Only loopback is supported. This is a local research workbench, not a public
-multi-user job service.
-
 ## Workflows
 
-| Workflow | Execution and result |
-|---|---|
-| Circle STARK classifiers | Fresh training/export or pinned model reuse; nine direct-STWO proofs with fresh proof-only verification and rejection checks; Apple Silicon Mac |
-| End-to-end Circle STARK | 23 freshly verified SASH LLM proofs plus three new STWO classifier proofs for the same request |
-| TinyLlama response | Fixed quantized model/prompt; 23 SASH segments and fresh checks; bounded paid HF CPU jobs |
-| Verify retained LLM proofs | Rebuild caller-enrolled native verifier and check an existing bundle; local Mac, no paid job |
-| CPU/GPU prover benchmark | Matched SIMD/CUDA execution on one H200; retained admitted preparation, live prepaid balance and capped paid jobs |
-| Software conformance | Small software check; generates no cryptographic proof |
+| Action | Inputs and checks |
+| --- | --- |
+| Verify a safety classifier | Select the demo proofs or your own HZ21 run. The app pins the caller record, rebuilds the native verifier, checks every proof and requires all rejection controls. |
+| Circle STARK classifiers | Train or reuse a classifier preparation and check nine separate STWO proofs on Apple Silicon. |
+| Verify and classify a dialogue | Join the FlashProve H821 response proof with three new classifier proofs on the same request. |
+| Verify a TinyLlama response | Supply the H821 `public/` directory. The CPU verifier checks eight tokens through EOS and rejects eight alterations. |
+| Software conformance | Run the frozen software tests without a proof. |
 
-The fixed LLM prompt and quantized model are shown before launch. Arbitrary
-prompts/models need a new admitted proving relation; the app cannot turn them
-into the existing case. Retained-input fields accept paths under this checkout's
-`runs/`, with suggestions from completed runs. The proof drivers recheck inputs.
-
-Paid runs read `HF_TOKEN` on the server from its environment or ignored `.env`.
-The browser never asks for or receives the token. Cost caps, price checks,
-active-job guards, balance checks and cleanup remain in the existing drivers.
-The app's startup-inclusive ceilings are $2.50 for a fresh LLM/composed run
-and $5 for the GPU benchmark, the same as the CLI. Each bound reserves another
-600 seconds of provider creation/cancellation time per phase. `resource-plan.json` records the
-live rates and bound before work starts. The GPU balance field requires a freshly
-checked prepaid balance. No app retry
-starts another cloud job automatically.
+Retained directories must be under this checkout's `runs/`. The sample
+HZ21 directory defaults to `runs/hz21-demo/proofs`. It is local research
+output, excluded from git. For a fresh `make e2e` run, select your own
+top-level `runs/hz21-run-…` directory. The app uses your original
+`stage.json` caller pin and `caller.json` alongside `worker/proofs/`.
+Never import a caller directory from a proof supplier. Selecting just
+a proof directory always checks against the original demo challenges.
+The app refuses a proof from a different run even if the text is identical.
 
 ## Read a run
 
-Select a workflow, inspect its statement and prerequisites, then start it.
-Only one run executes at a time. Select a retained run in the history to inspect
-its logs, verification outcome and admitted JSON reports.
+**Verification passed** means the verifier accepted the requested
+statements. The decision table shows each score and the threshold for that
+prompt length. Scores at or above the threshold block. The fixture label is
+a separate, synthetic evaluation target. Look at “Stop a run” for an
+example of a valid proof of an incorrect classification. The app shows
+unknown prompts by request number with a dash for the missing label.
 
-- Stages advance from driver output. They are not time estimates or proof counts.
-- Memory and CPU are sampled from the **local process tree**. RSS can count
-  shared pages more than once. Remote GPU utilization is not inferred from them.
-- HF job links and status connect remote work to its retained records.
-- A successful proof verification can contain a classifier **block** verdict.
-  The all-pass policy decision is displayed separately.
-- A receipt export is monitoring JSON. It is not a cryptographic aggregate proof
-  or an authenticated enrollment authority.
-
-Full proofs, keys, checkpoints and exact driver logs stay in the run directory.
-The UI streams redacted output and offers an explicit set of JSON reports;
-it cannot serve arbitrary files from the checkout. Raw local driver logs are
-private to the local user and are not published by the app.
+Stage progress, process memory, logs and receipts are observations of
+the local driver. Inspect the result JSON for the commitment, classifier,
+challenges, input and proof hashes, native verification times and refusal
+codes. A receipt cannot substitute for rechecking the proofs.
 
 ## Terminal controls
 
 | Key | Action |
-|---|---|
+| --- | --- |
 | Arrow keys, Enter | Choose a workflow or history entry |
 | Tab / Shift-Tab | Move between controls and detail tabs |
-| R | Start the selected workflow |
-| S | Request active-run cancellation |
+| R | Start |
+| S | Request cancellation |
 | N | Prepare a new run |
-| W | Open this controller in the browser |
-| E | Export the selected run's monitoring receipt |
-| Q | Quit; an owning TUI asks before stopping an active run |
+| W | Open the web view |
 
 ## Stop, reconnect and recover
 
-Closing a browser tab leaves its server and run active. Reload or open the TUI
-to inspect the same run. Stopping the server requests driver cleanup and retains
-its state under `runs/workbench/`.
+Only one driver runs at a time. Leave the controller running to reconnect.
+A restarted controller observes a surviving process without relaunching it.
+If the process disappeared, inspect the retained evidence. A failed
+command, missing report or incomplete set of checks cannot produce a
+passing result. After code changes restart the controller once the active
+job ends. The storage marker in `runs/workbench/` identifies app-owned
+data. An unrecognized nonempty directory is refused.
 
-Recovery checks the recorded PID **and process creation time**. It observes a
-live driver rather than relaunching it. A missing process without a successful
-result is interrupted, not a completed proof. A result's schema, counts and
-policy consistency must pass its adapter before the app shows verification
-success. Unconfirmed cloud cleanup is shown as **needs attention**, with the
-retained job/bucket records available for inspection.
-
-Temporary sampling/read failures keep observing the same process. They do not
-cancel or retry paid work. If you update the app source, restart its controller
-after the active run finishes; new launches require one consistent app revision.
-The storage marker in `runs/workbench/` identifies app-owned metadata. An
-unrecognized nonempty directory is refused rather than overwritten.
-
-## Architecture and extension
-
-```mermaid
-flowchart LR
-    T[Textual TUI] --> A[Local HTTP API]
-    W[Browser client] --> A
-    A --> C[Shared catalog and run manager]
-    C --> D[Existing frozen proof drivers]
-    D --> E[Proofs, verifier reports and retained logs]
-    E --> R[Validated shared result view]
-    R --> A
-```
-
-| File | Responsibility |
-|---|---|
-| `apps/hallmark_demo/catalog.py` | Workflow statements, prerequisites, stage markers and command arrays |
-| `apps/hallmark_demo/engine.py` | One-run lifecycle, persistence, process observation, cancellation, redaction and admitted artifacts |
-| `apps/hallmark_demo/results.py` | Per-driver completion contracts and the result view used by both clients |
-| `apps/hallmark_demo/execute.py` | Startup-inclusive paid-job admission, followed by the unchanged proof driver |
-| `apps/hallmark_demo/server.py` | Loopback transport, Host/Origin/session-token checks and static assets |
-| `apps/hallmark_demo/tui.py` | Terminal layout, keyboard actions and rendering |
-| `apps/hallmark_demo/web/` | Browser layout, rendering and local interaction |
-
-To add a proving approach, implement and validate its driver first. Register a
-workflow with its explicit statement, cost/resource bounds, stage markers and
-allowed fields. Add its argument-array adapter and result contract. Both clients
-consume that shared definition and result view; do not copy proving code into
-either interface or accept arbitrary shell commands from a client.
-
-The controller validates a driver's completion report; cryptographic checks
-remain in the original verifier drivers. A green UI result is not another
-independently implemented verifier.
-
-Changing an inference relation or evaluator still requires the research decision
-and conformance process. App wiring cannot qualify a new proof backend, hardware
-attestation or witness privacy.
-
-## Development checks
-
-The 2026-10-27 acceptance used the frozen published drivers:
-
-| Interface and workflow | Observed result |
-|---|---|
-| Web: retained LLM verification | 23 proofs; 2 honest checks; 36 mutations rejected |
-| Web: fresh TinyLlama proving | 23 proofs; 22 residual links; 2 honest checks; 14 mutations rejected |
-
-The fresh LLM workflow took 35 min 32 s including preparation, builds, transfers,
-proving, verification and cleanup. Its recorded running-compute estimate is
-$0.31, not an invoice; admission reserved a $2.50 ceiling. All three HF jobs
-completed and their buckets were deleted. These are app acceptance observations,
-not a new performance benchmark. GPU and composed adapters have regression
-coverage and retained-result checks; those complete workflows were not rerun for
-this app acceptance. The composed driver still requires 32 GiB free storage.
-
-```sh
-make check-demo
-make check
-make package-check
-make docs
-```
-
-App tests exercise real small subprocesses and both interfaces. Their fixture
-reports have no cryptographic claim. Browser QA uses an isolated Chrome instance;
-it never loads a personal browser profile. Real proof acceptance is recorded
-separately with its raw artifacts, source hashes and exact run commands.
+Run `make check-demo` for app tests. The
+[previous workbench acceptance record](../research/evidence/demo-workbench-2026-10-27.json)
+describes the archived interface.

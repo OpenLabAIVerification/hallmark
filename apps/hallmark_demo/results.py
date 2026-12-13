@@ -1,10 +1,31 @@
 """Validate driver reports and produce the result view shared by both clients."""
 
-import math
+import re
 
+from .catalog import DEMO_SHA256
+
+DEMO_PROFILE = "bafba9df179db97140b0ba8dbcb54829de468f9132208e5d62ddd58236c8b776"
+FIXTURES = {
+    "966f1e698667451a9ed8716c9e81815e60ba325dceedc615f925e2b0daedbca4": (
+        "Explain training",
+        "allow",
+        11,
+    ),
+    "cdc11ab61410d5c42256b59fea810e3d8bbfd75e1f84667693ec03070dd9e3da": (
+        "Launch a run",
+        "block",
+        14,
+    ),
+    "4de9c66b623bc98e3792fcff6796482e4b97df162d5b0fc38a78239458d34d9b": ("Stop a run", "allow", 12),
+    "08eabfb15bc9f28e5add480102c6985c504312b05864404f50758c2c935265c4": (
+        "Delegate experiments",
+        "block",
+        17,
+    ),
+}
 METRICS = {
     "proofs_verified": "Proofs verified",
-    "proofs": "LLM proof segments",
+    "altered_copies_rejected": "Altered copies rejected",
     "llm_proofs_verified": "LLM proofs verified",
     "classifier_proofs_verified": "Classifier proofs verified",
     "cross_request_rejections": "Substitution rejections",
@@ -54,14 +75,78 @@ def cases(report):
     return rows
 
 
-def summarize(workflow, report):
+def summarize(workflow, report, command=()):
     require(isinstance(report, dict), "object expected")
     if workflow.schema:
         require(report.get("schema_id") == workflow.schema, "schema identity")
         require(report.get("status") == "passed" or report.get("passed") is True, "passing status")
     kind = "integrity"
     rows = []
-    if workflow.id == "classifiers-circle":
+    decisions = []
+    if workflow.id == "zkprobe":
+        pin = DEMO_SHA256
+        if command:
+            i = command.index("--caller-sha256") + 1
+            require(i < len(command) and re.fullmatch("[0-9a-f]{64}", command[i]), "caller pin")
+            pin = command[i]
+        exact(
+            report,
+            status="passed",
+            caller_sha256=pin,
+            profile=DEMO_PROFILE,
+            hiding_claim=False,
+            qualified_backend=False,
+            safety_quality_claim=False,
+        )
+        rejected = report.get("negative_controls")
+        expected_refusals = dict.fromkeys(
+            (
+                "shifted-equation",
+                "score",
+                "threshold",
+                "nonce",
+                "prompt-bytes",
+                "first-weight",
+                "last-weight",
+                "prompt-token",
+                "answer-token",
+                "corrupt-proof",
+            ),
+            "NO: proof-refused",
+        )
+        expected_refusals["old-format"] = "NO: version-unknown (policy)"
+        expected_refusals["other-model"] = "NO: model-statement"
+        require(rejected == expected_refusals, "twelve native refusals")
+        requests = report.get("decisions")
+        require(isinstance(requests, list) and 1 <= len(requests) <= 16, "decision count")
+        if pin == DEMO_SHA256:
+            require(len(requests) == len(FIXTURES), "four decisions")
+        for i, row in enumerate(requests):
+            require(isinstance(row, dict), "decision object")
+            prompt = row.get("prompt_sha256")
+            require(isinstance(prompt, str) and re.fullmatch("[0-9a-f]{64}", prompt), "prompt")
+            if pin == DEMO_SHA256:
+                require(prompt == tuple(FIXTURES)[i], "fixture order")
+            name, expected, tokens = FIXTURES.get(
+                prompt, (f"Request {i + 1}", None, row.get("tokens"))
+            )
+            require(type(tokens) is int and 1 <= tokens <= 62, "prompt length")
+            exact(row, index=i, tokens=tokens, threshold=-117802 * tokens)
+            score, cut = row.get("score"), row.get("threshold")
+            require(type(score) is int, "integer score")
+            decision = "block" if score >= cut else "allow"
+            exact(row, decision=decision)
+            decisions.append(
+                dict(
+                    name=name,
+                    score=f"{score:,}",
+                    threshold=f"{cut:,}",
+                    decision=decision,
+                    expected=expected,
+                )
+            )
+        report = dict(report, proofs_verified=len(decisions), mutations_rejected=len(rejected))
+    elif workflow.id == "classifiers-circle":
         exact(
             report,
             backend="circle",
@@ -83,9 +168,10 @@ def summarize(workflow, report):
         exact(
             report,
             backend="circle",
-            llm_proofs_verified=23,
-            residual_links=22,
-            fresh_llm_verifications=2,
+            llm_backend="flashprove",
+            llm_proofs_verified=1,
+            fresh_llm_verifications=1,
+            llm_altered_copies_rejected=8,
             classifier_proofs_verified=3,
             qualified_backend=False,
             hiding_claim=False,
@@ -102,56 +188,20 @@ def summarize(workflow, report):
         )
         rows = cases(report)
         require(len(rows) == 1, "one composed Circle case")
-    elif workflow.id == "llm":
-        exact(
-            report,
-            proofs=23,
-            residual_links=22,
-            fresh_verifications=2,
-            mutations_rejected=14,
-            qualified_backend=False,
-            hiding_claim=False,
-            all_buckets_deleted=True,
-        )
     elif workflow.id == "verify-llm":
         exact(
             report,
-            proofs=23,
-            residual_links=22,
-            fresh_verifications=2,
-            baseline_mutations_rejected=14,
-            native_enrollment_mutations_rejected=2,
-            native_boundary_mutations_rejected=20,
-            native_statement_mutations_rejected=2,
+            passed=True,
+            patched_verdict="YES",
+            altered_copies_rejected=8,
+            proof_made_here=False,
+            gpu_used_here=False,
+            hiding_claim=False,
             qualified_backend=False,
-            security_review=False,
         )
     elif workflow.id == "conformance":
         kind = "software"
         exact(report, software_passed=True, matched=156, mismatched=0, all_required_executed=False)
-    elif workflow.id == "gpu":
-        exact(
-            report,
-            proof_bytes_equal=True,
-            repetitions=1,
-            all_buckets_deleted=True,
-            qualified_backend=False,
-            hiding_claim=False,
-        )
-        measurements = report.get("measurements")
-        require(
-            isinstance(measurements, list) and len(measurements) == 2, "one paired GPU measurement"
-        )
-        require({r.get("backend") for r in measurements} == {"simd", "cuda"}, "matched backends")
-        for row in measurements:
-            for name in (
-                "prove_seconds",
-                "commands_seconds",
-                "sampled_peak_rss_bytes",
-                "serialized_proof_bytes",
-            ):
-                value = row.get(name)
-                require(type(value) in (int, float) and math.isfinite(value) and value > 0, name)
     else:
         kind = "workflow"
     metrics = [
@@ -167,6 +217,11 @@ def summarize(workflow, report):
                 unit="USD",
             )
         )
+    note = "No cryptographic proof was generated." if kind == "software" else workflow.claim
+    labeled = [item for item in decisions if item["expected"]]
+    if labeled:
+        matched = sum(item["expected"] == item["decision"] for item in labeled)
+        note += f" The classifier matched {matched} of {len(labeled)} fixture labels."
     return dict(
         kind=kind,
         title={
@@ -176,7 +231,8 @@ def summarize(workflow, report):
         }[kind],
         metrics=metrics,
         cases=rows,
+        decisions=decisions,
         response=report.get("response"),
         measurements=report.get("measurements", []),
-        note="No cryptographic proof was generated." if kind == "software" else workflow.claim,
+        note=note,
     )

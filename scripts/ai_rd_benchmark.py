@@ -2,22 +2,18 @@
 
 import argparse
 import json
-import os
-import tarfile
 import tempfile
 import time
 from pathlib import Path
 
 import ai_rd_data as data
 import ai_rd_eval as study
-import composed_input
 import flashprove_laya as laya
 import paired_circle as circle
-from probe_audit import HARNESS_LOCK
-from probe_circuit import summary
+from flashprove_tinyllama import run as logged_run
+from flashprove_tinyllama_answer import frozen_pins, locked
+from proof_io import require, summary
 from run_e2e import sha
-from run_llm_e2e import fetch, require
-from verify_llm import bounded
 
 from hallmark._worker import RunBudget, invoke, json_new, read_regular, write_new
 from hallmark.integrity import parse_json
@@ -25,8 +21,9 @@ from hallmark.wire import H
 
 ROOT = data.ROOT
 STUDY = data.STUDY
-PROTOCOL = STUDY / "protocol.json"
+PROTOCOL = STUDY / "flashprove-protocol.json"
 REPRODUCTION = STUDY / "reproduction.json"
+FLOAT_LOCK = laya.PROFILE / "float-macos-arm64.txt"
 
 
 def numeric_digest(models):
@@ -61,6 +58,12 @@ def protocol():
         Path(data.__file__),
         Path(study.__file__),
         Path(laya.__file__),
+        ROOT / "scripts/composed_input.py",
+        ROOT / "scripts/flashprove_tinyllama.py",
+        ROOT / "scripts/flashprove_tinyllama_answer.py",
+        ROOT / "scripts/proof_io.py",
+        ROOT / "research/probes/flashprove/tinyllama/kit.json",
+        ROOT / "research/probes/flashprove/tinyllama/response-case.json",
         ROOT / "src/hallmark/evaluation.py",
         ROOT / "src/hallmark/openings.py",
         ROOT / "src/hallmark/data_admission.py",
@@ -79,11 +82,12 @@ def protocol():
         data.PAIRS,
         STUDY / "split.json",
         laya.PROFILE / "float_reference.py",
+        FLOAT_LOCK,
         laya.PROFILE / "build.py",
         laya.PROFILE / "model.json",
     ]
     return dict(
-        schema_id="hallmark/screening-protocol/1",
+        schema_id="hallmark/screening-protocol/2",
         fixture_only=True,
         human_review=False,
         fpr_target="0.01",
@@ -91,7 +95,7 @@ def protocol():
         bootstrap={"seed": 17, "draws": 2000},
         circle=circle.program_id().hex(),
         laya=laya.program().hex(),
-        float_lock=HARNESS_LOCK,
+        float_python="3.12.12",
         max_seconds=7200,
         max_threads=4,
         max_cost_usd=0,
@@ -112,32 +116,32 @@ def check():
 
 
 def float_environment(out):
-    """Reuse the pinned harness lock solely for the float library stack."""
+    """The paired fit needs a different PyTorch version from the dense GGUF exporter."""
     out.mkdir()
-    source = composed_input.case()["source"]
-    archive = out / "source.tar.gz"
-    fetch(source["url"], archive, source["sha256"], source["bytes"])
-    with tarfile.open(archive) as tar:
-        tar.extractall(out / "src", filter="data")
-    (tree,) = (out / "src").iterdir()
-    require(sha(tree / "harness/uv.lock") == HARNESS_LOCK, "unexpected float environment")
-    env = {k: os.environ[k] for k in ("PATH", "TMPDIR", "HOME") if k in os.environ}
-    bounded(
-        [
-            "uv",
-            "sync",
-            "--project",
-            tree / "harness",
-            "--locked",
-            "--python",
-            "3.12.12",
-            "--no-install-project",
+    python = out / "venv/bin/python"
+    commands = {
+        "create": ["venv", "-q", "--python", "3.12.12", out / "venv"],
+        "install": [
+            "pip",
+            "install",
+            "-q",
+            "-p",
+            python,
+            "--require-hashes",
+            "--no-deps",
+            "--only-binary=:all:",
+            "-r",
+            FLOAT_LOCK,
         ],
-        out / "sync",
-        env | {"UV_PROJECT_ENVIRONMENT": str(out / "venv")},
-        900,
-    )
-    return out / "venv/bin/python"
+        "versions": ["pip", "freeze", "-p", python],
+    }
+    for step, args in commands.items():
+        code, text = logged_run(["uv", *args], out / f"{step}.log", timeout=600)
+        require(code == 0, f"float environment {step} failed")
+    packages = frozen_pins(text, "Laya")
+    require(packages == locked(FLOAT_LOCK), "different float environment")
+    json_new(out / "versions.json", dict(installed=packages, lock_sha256=sha(FLOAT_LOCK)))
+    return python
 
 
 def extract(folder, engine, python, model, requests, deadline):
@@ -337,7 +341,7 @@ def run(out, source, fit_only=False):
         decisions=scores,
         adaptive=adaptive,
         counts=manifest["counts"],
-        probe=dict(covered=0, reason="No SASH residuals on the paired inputs"),
+        probe=dict(covered=0, reason="HZ21 addresses a separate prompt-only task"),
     )
     json_new(out / "result.json", result)
     print(json.dumps(result["primary"]["splits"]["test"], indent=2))

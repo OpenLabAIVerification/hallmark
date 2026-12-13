@@ -10,7 +10,7 @@ it the enrolled one is taken (research/probes/flashprove/tinyllama/enrollment.js
 script makes no commitment or proof and uses no GPU. It downloads the pinned archive, builds both
 verifiers and requires, in order:
 
-1. the case's configuration is the committed kit, byte for byte, and its request is SASH's
+1. the case's configuration is the committed kit, byte for byte, and its request matches
    (kit.json: 25 prompt ids, 8 answer ids, filler to the window, r and e);
 2. upstream's integrations/check_proof.py, with the patched cp_verify, accepts the proof under the
    caller's commitment ID, range, end token, exact-match claim and the patched build's digest;
@@ -28,7 +28,7 @@ A pass says that these files fit the patched verifier's checks for this request 
 commitment ID that the caller states. The ID is not recomputed here: it is cp_commit's own print
 on the GPU host, so a pass does not tie the proof to TinyLlama's weights; enrollment.json holds
 it as a value. It says nothing of hiding (the seed
-is public), of the checkpoint the weights were converted from, or of SASH's integer function
+is public), of the checkpoint the weights were converted from, or of other integer models
 (decision 0094).
 """
 
@@ -46,8 +46,8 @@ from pathlib import Path
 
 import flashprove as fp
 import flashprove_tinyllama as ft
+from proof_io import require
 from run_e2e import sha, write_json
-from run_llm_e2e import require
 
 ROOT, PROBE = ft.ROOT, ft.PROBE
 KIT = json.loads((PROBE / "kit.json").read_text())
@@ -65,7 +65,7 @@ PUBLIC = (
 
 
 def request_bytes():
-    """SASH's request as FlashProve takes it: the window of T tokens, then r and e."""
+    """The enrolled request: the window of T tokens, then r and e."""
     req = KIT["request"]
     ids = CASE["prompt_ids"] + CASE["answer_ids"]
     require(req["r"] == len(CASE["prompt_ids"]) - 1 and req["e"] == len(ids) - 1, "r and e")
@@ -91,7 +91,7 @@ def checked_case(case, output):
             f"the case's {name} is not the committed kit's",
         )
     require(
-        (copy / "example.req").read_bytes() == request_bytes(), "the case's request is not SASH's"
+        (copy / "example.req").read_bytes() == request_bytes(), "request differs from enrollment"
     )
     return copy
 

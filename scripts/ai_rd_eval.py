@@ -7,7 +7,7 @@ from fractions import Fraction
 import flashprove_laya as laya
 import numpy as np
 import paired_circle as circle
-from run_llm_e2e import require
+from proof_io import require
 
 from hallmark.evaluation import metrics, wilson_interval
 from hallmark.trigrams import TrigramReadout, windows

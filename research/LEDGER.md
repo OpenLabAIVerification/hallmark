@@ -1,5 +1,67 @@
 # Evidence ledger
 
+## 2026-12-13 · HZ21 public prompt decisions
+
+At `03de0ea856408f632b91e6a4f957d9879ffee157` the proof of a fixed
+layer-two sum could not check a learned pause classifier on general
+prompt lengths. The owner requested FlashProve alone. The acceptance
+gate, mutable areas and candidate protocol are in
+[0112](../docs/decisions/0112-flashprove-zkprobe.md). The separate
+[removal decision](../docs/decisions/0113-flashprove-only.md)
+covers the CLI, examples, apps, package metadata and migration of the
+other studies. Source and raw numbers were stored before interpreting
+them. Research use of public, ungated assets only under
+[the current authority](AUTHORITY.json). No raw calibration corpus,
+paid execution, private inputs or hardware-attestation job.
+
+1. `uv run --locked --extra train --extra zkprobe pytest tests/test_flashprobe.py`
+   and a single CPU prompt first. Freeze the MIT synthetic dataset,
+   public weights, evaluator, folds, threshold rule and baselines.
+   `make train-zkprobe` extracts the pinned dense integer activations,
+   fits on training prompts and calibrates separately. The first planner
+   refused a four-limb assumption. The kit uses five limbs. Preserve the
+   initial run, correct the range argument and repeat the unchanged
+   search twice under [v2](probes/flashprove/zkprobe/protocol.json).
+   [Study data](evidence/flashprove-zkprobe-study-2026-12-13.json) records
+   the source identity, 120 candidates, feature hashes, per-split costs,
+   predictions, errors and intervals. Both repetitions matched exactly.
+2. Run [the enrollment stage](../docs/SLURM.md) with `hz21-enroll`
+   before creating the challenges. Freeze the public commitment ID,
+   kit, verifier and fitted direction in [the profile](probes/flashprove/zkprobe/profile.json).
+   `make e2e-zkprobe CONTROLS=1` generates four caller-owned challenges.
+   [All four](evidence/flashprove-zkprobe-proofs-2026-12-13.json)
+   passed native verification twice across hosts. A patched verifier
+   with the same statement and an affine constant shifted by one
+   rejected the linear relation. All other required refusals matched.
+3. Repeat `scripts/run_zkprobe.py run` with five `--prompt` arguments
+   exactly as in the [boundary caller](evidence/flashprove-zkprobe-boundary-2026-12-13.json).
+   All five verified. Independent CPU inference covered the one-token
+   minimum, 62-token maximum, Unicode and repeated request. Swapping the
+   repeated proofs while retaining the other challenge failed.
+4. Save only public verifier inputs in the ignored local demo directory.
+   `make verify-zkprobe CONTROLS=1` used the original caller digest and
+   a fresh native build with selective source extraction. The
+   [replay and allocation record](evidence/flashprove-zkprobe-replay-2026-12-13.json)
+   gives 178.41 s total for this replay. Preflight, enrollment and the
+   two proof jobs used 3,383 additional seconds, 16,266 cumulative of
+   21,600 on one H100 at zero incremental charge. The four original
+   native proof calls had median 7.95 s, 9.62 s with the integer prepass.
+   Verifier times varied with Mac load. No matched speed comparison.
+5. Separately run `make benchmark-ai-rd FIT_ONLY=1 LAYA_MODEL="$MODEL"`
+   for the paired comparison. The first migration using the dense exporter
+   environment failed the frozen coefficient check. Preserve both that
+   fit and the corrected [paired fit record](evidence/paired-fit-flashprove-2026-12-13.json).
+   A training-vector check preceded the corrected fit with its own Mac lock.
+   Training and calibration features and fitted coefficients match the
+   earlier run. The new training identity is distinct. No held-out rows
+   used for this repair.
+
+The trained probe missed the 1% test false-positive target. See the
+[error analysis](../docs/ZKPROBE.md#fit-and-evaluate). The proof confirms
+the computation behind every decision, including the stop-job false
+block. This remains research with public prompts and scores. No safety,
+confidentiality or independent qualification follows.
+
 ## 2026-10-28: PR #135 fresh-clone recovery
 
 Resumed `research/gpu-repeat` at `3d9196c0ca32b0bad1a9f248fb9ce14596893a79`;
@@ -3768,7 +3830,7 @@ weights, third-party compute purchases or private transcripts.
    when a report path already existed (1,217 seconds). The fix preserves
    the original and the final binary-bound report.
 4. `make stage-sash-controls ZKPROBE_INPUTS="$RUN/inputs" SASH_CALIBRATION="$RUN/extraction/worker/capture/attn-ranges.json"`,
-   then [the digest check](../docs/SLURM.md#public-sash-measurement-for-the-controls)
+   then [the digest check](https://github.com/ai-verification-observatory/hallmark/blob/03de0ea856408f632b91e6a4f957d9879ffee157/docs/SLURM.md#public-sash-measurement-for-the-controls)
    and `make e2e-sash-controls` inside one existing H100 allocation.
    The [paired result](evidence/sash-controls-2026-12-12.json) used
    2,222 seconds with 24 CPUs and 192 GiB, bringing cumulative
@@ -3815,7 +3877,7 @@ pins the new SASH case and issues two independent six-hour signatures.
    Only the public stage went to the allocation. The worker fetched
    the pinned public TinyLlama assets itself.
 2. Compare the staged manifest to the caller's SHA-256 digest and run
-   `make e2e-sash-controls` under the [Slurm limits](../docs/SLURM.md#proving-the-training-pause-example).
+   `make e2e-sash-controls` under the [Slurm limits](https://github.com/ai-verification-observatory/hallmark/blob/03de0ea856408f632b91e6a4f957d9879ffee157/docs/SLURM.md#proving-the-training-pause-example).
    The job used one H100, 24 CPUs and 192 GiB for 2,305 seconds.
    The worker matched all 23 pre-enrolled roots. Linux separately
    verified both grids. Each produced 741,555,182 serialized proof bytes.
@@ -3840,7 +3902,7 @@ separate refusal test, `make verify-sash-pause SASH_CALLER="$CALLER" SASH_RESULT
 used the genuine France archive with the new signatures. The caller
 rejected the mandatory prompt mismatch before native verification.
 
-Use the [five-control command](../docs/ZKPROBE.md#checking-the-stop-training-instruction)
+Use the [five-control command](https://github.com/ai-verification-observatory/hallmark/blob/03de0ea856408f632b91e6a4f957d9879ffee157/docs/ZKPROBE.md#checking-the-stop-training-instruction)
 with the returned instruction files. These cache variables name the
 verified public inputs, model, prior fitted heads and exact source archive.
 

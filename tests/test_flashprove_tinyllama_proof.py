@@ -26,7 +26,7 @@ def case(tmp_path):
     return folder
 
 
-def test_the_request_is_sashs_window_and_range():
+def test_the_request_is_the_enrolled_window_and_range():
     words = struct.unpack("<66I", proof.request_bytes())
     ids = proof.CASE["prompt_ids"] + proof.CASE["answer_ids"]
     assert list(words[: len(ids)]) == ids and set(words[len(ids) : 64]) == {0}

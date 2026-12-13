@@ -62,7 +62,7 @@ def run(
     output,
     *,
     llm=False,
-    llm_backend="sash",
+    llm_backend="flashprove",
 ):
     for binary, pin in ((prover, prover_pin), (verifier, verifier_pin)):
         if comparison.sha(read_regular(binary, 128 * 1024**2)) != pin:

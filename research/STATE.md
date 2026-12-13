@@ -2,6 +2,43 @@
 
 Updated: 2026-12-13. Phase: MIT-licensed research software in a public repository (`ai-verification-observatory/hallmark`), with dedicated classifier and quantized LLM proofs, not a deployed or fully verified hybrid system. AI-assisted code and research initialization.
 
+## Current gate · FlashProve zkProbe
+
+2026-12-13. **Execution gate passed for the research MVP.** The owner
+requested FlashProve alone. [Decision 0112](../docs/decisions/0112-flashprove-zkprobe.md)
+defines the learned HZ21 prompt classifier and
+[0113](../docs/decisions/0113-flashprove-only.md) records the breaking
+migration. The [operator guide](../docs/ZKPROBE.md) covers training,
+enrollment, new challenges, CPU verification and failure handling.
+`make e2e` now runs the same workflow as `make e2e-zkprobe`.
+The Mac workbench defaults to the four public examples.
+
+- Two fresh [fits](evidence/flashprove-zkprobe-study-2026-12-13.json)
+  reproduced a 2,048-coefficient, layer-12 mean probe. A separate H100
+  setup enrolled the model before any request.
+- [Four examples](evidence/flashprove-zkprobe-proofs-2026-12-13.json)
+  and [five boundary cases](evidence/flashprove-zkprobe-boundary-2026-12-13.json)
+  passed on the worker and the independently built Mac verifier. All nine
+  scores and successors agreed with CPU integer inference. Twelve changes
+  and a same-prompt proof substitution were refused. The
+  [fresh local replay](evidence/flashprove-zkprobe-replay-2026-12-13.json)
+  also passed. Cold setup dominates the four-request batch.
+- **Detector target missed.** Primary test results on synthetic prompts
+  were 10/10 positives blocked and 1/20 false blocks (5%, target 1%).
+  One related variant was missed. One of the four demo prompts was
+  falsely blocked. No population, privacy or service-enforcement claim.
+- The [paired fit](evidence/paired-fit-flashprove-2026-12-13.json)
+  reproduced original parameters after correcting a dependency mismatch.
+  The new identities have no transferred proof or evaluation result.
+
+**Open gates.** Review the new proof relation and the upstream norm
+assumption independently. A credible detector claim requires a larger
+independently reviewed sample and a fresh evaluation identity. No TEE,
+production policy, publication of proof files or deployment is approved.
+Earlier sections below describe the checkout and authority at the time
+of each run. Their commands are preserved at
+[03de0ea](https://github.com/ai-verification-observatory/hallmark/tree/03de0ea856408f632b91e6a4f957d9879ffee157).
+
 ## AI R&D controls, epic #196
 
 2026-12-12. [Threat model](../docs/decisions/0095-ai-rd-verification-threat-model.md)
@@ -84,7 +121,7 @@ passed integrity, rejected 110 alterations and **recommended denial**.
 The signed instruction was present. Both the probe and adapted Laya
 flagged the prohibition. Compact allowed it. One positive pass took
 6.1670 s on the Mac for 882,816,081 proof bytes. This case is outside the
-test split. It changes no benchmark or policy. See the [review map](../docs/ZKPROBE.md#epic-tracker-and-roadmap).
+test split. It changes no benchmark or policy. See the [review map](https://github.com/ai-verification-observatory/hallmark/blob/03de0ea856408f632b91e6a4f957d9879ffee157/docs/ZKPROBE.md#epic-tracker-and-roadmap).
 
 ## Historical roadmap for epic #196
 

@@ -16,7 +16,7 @@ product is exact, but float32 cannot retain that odd integer. The bounded
 candidate removes only this cast, preserving the dtype selected from the
 partial-sum bound. All four callers were inspected: widened output projection,
 integer-softmax scores, integer attention/value multiplication and quantized
-Q/K attention. The [regression](../../research/probes/sash/check_exact_gemm.py)
+Q/K attention. The [regression](https://github.com/ai-verification-observatory/hallmark/blob/03de0ea856408f632b91e6a4f957d9879ffee157/research/probes/sash/check_exact_gemm.py)
 uses int64 dot products and must fail on the original helper before passing on
 the candidate. No dependency is added to Hallmark's core environment.
 

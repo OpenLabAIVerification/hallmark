@@ -20,7 +20,7 @@ from hallmark._worker import read_regular, write_new
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def run(classifier_run=None, *, llm=False, llm_backend="sash"):
+def run(classifier_run=None, *, llm=False, llm_backend="flashprove"):
     if (platform.system(), platform.machine()) != ("Darwin", "arm64"):
         raise ValueError("Circle demo requires an Apple Silicon Mac; see docs/DEMO.md")
     uv = subprocess.check_output(["uv", "--version"], text=True, timeout=10).split()[:2]

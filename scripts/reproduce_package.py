@@ -126,10 +126,19 @@ def validate_build_inputs(files):
     locked = {p["name"]: p["version"] for p in lock["package"]}
     if any(locked.get(name) != version for name, version in expected.items()):
         raise ValueError("build dependency pins differ from lock")
-    review = json.loads(files["research/evidence/dev-dependency-removal-2026-10-29.json"])
+    prior = "dev-dependency-removal-2026-10-29.json"
+    raw = files["research/evidence/" + prior]
+    review = json.loads(raw)
+    delta = json.loads(files["research/evidence/zkprobe-dependency-review-2026-12-13.json"])
     reviewed = {p["name"]: p["version"] for p in review["packages"]}
     if (
-        review["lock_sha256"] != digest(files["uv.lock"])
+        delta["prior_review"] != prior
+        or delta["prior_review_sha256"] != digest(raw)
+        or delta["prior_lock_sha256"] != review["lock_sha256"]
+        or delta["lock_sha256"] != digest(files["uv.lock"])
+        or delta["unchanged_packages"] != len(reviewed)
+        or delta["unchanged_artifacts"]
+        != sum(len(p.get("wheels", [])) + int("sdist" in p) for p in lock["package"])
         or reviewed
         != {name: version for name, version in locked.items() if name != "hallmark-research"}
         or len(reviewed) != len(review["packages"])

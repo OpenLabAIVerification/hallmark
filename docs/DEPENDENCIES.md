@@ -83,7 +83,7 @@ release commit/archive and checks the installed engine/framework against it.
 The [dependency inventory](../research/probes/circle/dependencies.json) records
 all 109 third-party Rust packages, exact versions/checksums and reviewed licence
 alternatives, including the five prover-only entries added by its coverage check.
-This does not change the Python inference lock or the SASH LLM dependency tree.
+This does not change the Python inference lock or the FlashProve sources.
 
 Hallmark's gate AIR adapts upstream PLONK/LogUp API patterns; the retained
 [Apache-2.0 licence](../research/probes/circle/LICENSE.stwo) and
@@ -128,12 +128,27 @@ checks that all 52 third-party package entries are unchanged and carries forward
 their earlier metadata and licence evidence; it does not claim a new upstream
 metadata observation. The [2026-10-29 review](../research/evidence/dev-dependency-removal-2026-10-29.json)
 removes the unused `pytest-cov` dev dependency and its `coverage` transitive; the
-remaining 50 entries and their evidence are copied unchanged. The [LLM workflow](LLM-PROOF.md)
-downloads the separately pinned SASH source, its locked Python witness environment
-and the Apache-2.0 TinyLlama checkpoint. The [source review](../research/real-llm-proof-plan.md)
-records their revisions and licence scope. These model files, the CUDA build image
-and the resulting prover binary are not part of Hallmark's wheel or source archive.
+remaining 50 entries and their evidence are copied unchanged.
 
+The `zkprobe` extra uses the same pinned tokenizer package as the guard.
+The [lock review](../research/evidence/zkprobe-dependency-review-2026-12-13.json)
+compared the non-project entries before and after the change. All 50
+packages and 620 artifact records are identical. Package builds check
+both the current lock and the identity of the earlier review.
+The [FlashProve source revision](../research/probes/flashprove/source.json)
+is Apache-2.0. Hallmark applies the dense patches and the separate
+[HZ21 change notice](../research/probes/flashprove/zkprobe/NOTICE.md).
+The [model case](../research/probes/flashprove/tinyllama/response-case.json)
+pins the ungated TinyLlama checkpoint and tokenizer. The HZ21 worker
+uses public numerical scales and a published masking seed. It fetches
+neither gated material nor the original calibration corpus. The source
+distribution excludes model checkpoints, weights, prover binaries and
+proof directories. The small public HZ21 direction and threshold are
+enrollment inputs.
+
+The paired Laya comparison has a separate [Mac CPU lock](../research/probes/flashprove/laya/float-macos-arm64.txt)
+for its float reference. The reference does not depend on a second LLM
+prover. No upstream binaries are redistributed.
 
 ## Optional demo apps
 

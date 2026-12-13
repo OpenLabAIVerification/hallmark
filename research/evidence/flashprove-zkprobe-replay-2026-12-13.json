@@ -1,0 +1,106 @@
+{
+  "allocation": {
+    "automatic_retries": 0,
+    "cap_seconds": 21600,
+    "concurrent": 1,
+    "cumulative_seconds": 16266,
+    "gpus_per_job": 1,
+    "jobs": 4,
+    "new_seconds": 3383,
+    "previous_seconds": 12883,
+    "seconds": {
+      "boundary": 1169,
+      "demo": 1137,
+      "enrollment": 1076,
+      "preflight": 1
+    }
+  },
+  "approval": "research/AUTHORITY.json autonomous_execution.zkprobe_196",
+  "associated_sha256": {
+    "controls-allocation-2026-12-13.json": "cb4ef19672713dc0f0fc0aade88ff896774491879c7e0d4be162360ec192be64",
+    "flashprove-zkprobe-boundary-2026-12-13.json": "b8535ed310f2dc4d4bcae4d6c1227de7129405e9659afc60cf8b5eb9b2d0302f",
+    "flashprove-zkprobe-proofs-2026-12-13.json": "005621cf417929a1064047e4149d07695ed4d6bec8d8c84891f8b5904d553870",
+    "flashprove-zkprobe-study-2026-12-13.json": "1a8c194368a4d61249746ff234457d0089076a441dbcb35965cd9765e3382d8c"
+  },
+  "baseline": "03de0ea856408f632b91e6a4f957d9879ffee157",
+  "date": "2026-12-13",
+  "host": "macOS-26.6.2-arm64-arm-64bit",
+  "local": {
+    "build": {
+      "h821": {
+        "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+        "recipe": "apple-clang",
+        "seconds": 19.318837457802147,
+        "sha256": "1444679fb0563b5ac65fe5826208e52a1399663e03dcbad8f13091a21b1a8399",
+        "source_digest": "33e9d53ef4640823782db51318e0024847ef9600ea8d15256e13d5fbc23fbbd1"
+      },
+      "hz21": {
+        "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+        "recipe": "apple-clang",
+        "seconds": 32.59276916598901,
+        "sha256": "e0d6e839dd0355653dd3356b2d0789688270898f36cc35912cb3f1a863e99f7f",
+        "source_digest": "6c10a43163c58456d59a212a73c50b7b65cecc815f29086ff5ba7f632c47a37c"
+      },
+      "shift": {
+        "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+        "recipe": "apple-clang",
+        "seconds": 42.20208479184657,
+        "sha256": "d6c2d1ed4a5f17889fc6c29c9cb1e88b1bf33670b3d753ff3e2319c99a3e790c",
+        "source_digest": "0aba818ea6103c481b98e0d59c86fa4e55608f7fee4f9beac780dedc7c8d261a"
+      }
+    },
+    "checks": [
+      {
+        "index": 0,
+        "native_log_sha256": "a746e433d36b1d5e1000cdfc38c3b735c46c4cf827e13f48d36d1955a04e73f1",
+        "verify_seconds": 10.244047709275037
+      },
+      {
+        "index": 1,
+        "native_log_sha256": "180f45a4210fd7eb296caae033cfbe6e2eb390fd82f9ee8df7f6aeb705250ab7",
+        "verify_seconds": 13.88663295796141
+      },
+      {
+        "index": 2,
+        "native_log_sha256": "666b5c9bda48176d11bf5eefbdfbc200802617d96061803dc517c7e4c1538890",
+        "verify_seconds": 5.794148084241897
+      },
+      {
+        "index": 3,
+        "native_log_sha256": "15399b484894001241b08d47ca87d56d3adfe8c2c4ba9666af3ceb910b099536",
+        "verify_seconds": 15.95375670818612
+      }
+    ],
+    "command": "make verify-zkprobe CONTROLS=1",
+    "controller_sha256": {
+      "flashprove": "5716fd0cd40743e20c96ada79879f8ce3b61d5b7736812899a9b1ff713986eb7",
+      "run_zkprobe": "235a4ed4c18c68c8e6f37d1bd3671a834d01e0fb94433741a642e9c60ee2ca8a",
+      "zkprobe_verify": "f3411f7c7580acec52ba9800c567498a399dac64f94dc4e35c0934d6f93f1a26"
+    },
+    "controls": {
+      "answer-token": "NO: proof-refused",
+      "corrupt-proof": "NO: proof-refused",
+      "first-weight": "NO: proof-refused",
+      "last-weight": "NO: proof-refused",
+      "nonce": "NO: proof-refused",
+      "old-format": "NO: version-unknown (policy)",
+      "other-model": "NO: model-statement",
+      "prompt-bytes": "NO: proof-refused",
+      "prompt-token": "NO: proof-refused",
+      "score": "NO: proof-refused",
+      "shifted-equation": "NO: proof-refused",
+      "threshold": "NO: proof-refused"
+    },
+    "du_kib_src_full": 553856,
+    "du_kib_src_verifier": 17216,
+    "inputs_sha256": "1ea1109f991757fc4c50b140bdfc5a74e35572cb3a21ffd9fe03902033598e13",
+    "median_seconds": 12.065340333618224,
+    "proof_directory_bytes": 57313680,
+    "result_sha256": "6480a41e77e74e7aeaf281019770ad9f290c5d0b880b55caca557c06c11da64b",
+    "wall_seconds": 178.41
+  },
+  "paid_jobs": 0,
+  "purpose": "Reference replay from pinned caller file, public proof package and clean verifier build. Timings are descriptive.",
+  "schema_id": "hallmark.hz21-replay/1",
+  "source": "FlashProve and public TinyLlama Apache-2.0. MIT synthetic prompts. Numerical kit only."
+}

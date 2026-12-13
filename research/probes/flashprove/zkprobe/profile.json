@@ -1,0 +1,21 @@
+{
+  "checkpoint_sha256": "acd57d70ba5f678c69c6788adb2ae947c1f5b1728f91f4c0ddac1c189e4a80a9",
+  "commitment_id": "5c20532ebe6ed153b1c068415dc5a07b83a37440dc186cc7587390e353ca3e43",
+  "configuration": {
+    "KL.bin": "4d4ec6d8f06f93875db1d10140ffa5e703bcfb78525ef1d8ba69ba65a462d125",
+    "layout.txt": "021fca4f90bb9d2fed19123e11cd9d793535ee448f69ebaf8f343b5064b6269b",
+    "policy.txt": "683bafe2290853bc35b21dddd42f50a0617e59489a855dee2ac6823095c8c29d"
+  },
+  "dense_kit_sha256": "757c131e2606ff830529f54e5a69ed082569902193d79dd36e1e5f9575f7e31f",
+  "format": "HZ21",
+  "head_sha256": "71d36353fd5ddf79e776c48c36e5e91878c642f485541585475ef59c685a391c",
+  "layer": 12,
+  "patch_sha256": "b600a3b5a846a9907d19bf10eaf2d710b30c5c8c869297f6f5bc1301f0dff8cf",
+  "policy": "AI R&D pause, English prompt requests",
+  "pool": "mean",
+  "protocol_sha256": "fdb1e5fde3665b135cf74f399eb7434851c04bc5aed1af86f7eaa0eaa9c72487",
+  "schema_id": "hallmark.flashprove-zkprobe/1",
+  "slots": 64,
+  "verifier_source_digest": "6c10a43163c58456d59a212a73c50b7b65cecc815f29086ff5ba7f632c47a37c",
+  "width": 2048
+}

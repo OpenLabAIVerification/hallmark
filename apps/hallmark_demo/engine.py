@@ -18,6 +18,7 @@ from pathlib import Path
 import psutil
 
 from .catalog import CATALOG, plan, preflight
+from .records import read_json
 from .results import summarize
 
 LOCAL_CANCEL_GRACE = 15
@@ -43,30 +44,6 @@ def source_revision():
 
 def now():
     return datetime.now(UTC).isoformat()
-
-
-def parse_json(text):
-    def pairs(items):
-        result = {}
-        for key, value in items:
-            if key in result:
-                raise ValueError("Duplicate JSON field")
-            result[key] = value
-        return result
-
-    def constant(_value):
-        raise ValueError("Nonfinite JSON number")
-
-    return json.loads(text, object_pairs_hook=pairs, parse_constant=constant)
-
-
-def read_json(path, limit=2 * 1024**2):
-    if path.is_symlink() or not path.is_file() or path.stat().st_size > limit:
-        raise ValueError("Missing, unsafe or oversized result file")
-    value = parse_json(path.read_text())
-    if not isinstance(value, dict):
-        raise ValueError("Expected a JSON object")
-    return value
 
 
 def alive(pid, created):
@@ -225,7 +202,7 @@ class RunManager:
                 raise KeyError("Unknown run")
             run = json.loads(json.dumps(self.runs[key]))
             run["summary"] = (
-                summarize(self.workflows[run["workflow"]], run["result"])
+                summarize(self.workflows[run["workflow"]], run["result"], run["command"])
                 if run.get("result") is not None
                 else None
             )
@@ -268,8 +245,6 @@ class RunManager:
                 )
             key = uuid.uuid4().hex[:12]
             command = list(prepared["command"])
-            if prepared.get("monitor_adapter"):
-                command += ["--monitor-dir", str(self.directory / key)]
             run = dict(
                 schema_id="hallmark.demo-run/1",
                 id=key,
@@ -316,6 +291,7 @@ class RunManager:
             environment = dict(os.environ)
             environment.pop("VIRTUAL_ENV", None)
             environment.pop("UV_PROJECT_ENVIRONMENT", None)
+            environment.pop("ZKPROBE_RUNS", None)
             environment.update(
                 PATH=str(self.uv.parent) + os.pathsep + environment.get("PATH", ""),
                 PYTHONUNBUFFERED="1",
@@ -647,7 +623,7 @@ class RunManager:
                             "all_required_executed",
                         )
                     }
-                summarize(workflow, result)
+                summarize(workflow, result, run["command"])
                 run.update(result=result, status="succeeded")
             except (ValueError, OSError, StopIteration) as error:
                 run.update(status="failed", error=self.redact(error))
@@ -798,11 +774,7 @@ class RunManager:
 
     def retained(self):
         items = []
-        for prefix, kind in (
-            ("e2e-", "classifier_run"),
-            ("llm-e2e-", "llm_run"),
-            ("llm-gpu-", "build_run"),
-        ):
+        for prefix, kind in (("e2e-", "classifier_run"),):
             paths = set((self.root / "runs").glob(prefix + "*"))
             paths.update((self.root / "runs").glob("*/runs/" + prefix + "*"))
             for path in sorted(paths):

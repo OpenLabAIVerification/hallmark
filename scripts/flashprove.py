@@ -18,15 +18,15 @@ import tempfile
 import time
 from pathlib import Path
 
+from proof_io import fetch, require
 from run_e2e import sha, write_json
-from run_llm_e2e import fetch, require
 
 ROOT = Path(__file__).resolve().parents[1]
 PROBE = ROOT / "research/probes/flashprove"
 PIN = json.loads((PROBE / "source.json").read_text())
 
 
-def source_tree(output):
+def source_tree(output, *, components=None):
     archive = output / "source.tar.gz"
     local = os.environ.get("FLASHPROVE_SOURCE_ARCHIVE")
     if local:
@@ -37,7 +37,15 @@ def source_tree(output):
     else:
         fetch(PIN["url"], archive, PIN["sha256"], PIN["bytes"])
     with tarfile.open(archive) as tar:
-        tar.extractall(output / "src", filter="data")
+        # A verifier build can skip the large proof examples and Lean sources.
+        selected = None
+        if components is not None:
+            selected = (
+                member
+                for member in tar
+                if member.name.partition("/")[2].partition("/")[0] in components
+            )
+        tar.extractall(output / "src", members=selected, filter="data")
     (tree,) = (output / "src").iterdir()
     return tree
 

@@ -1,20 +1,21 @@
 # What Hallmark proves
 
-For the pretrained TinyLlama response, see [the LLM proof statement](LLM-PROOF.md).
-This page explains the classifier proofs exercised by `make e2e`.
+The default [HZ21 safety proof](ZKPROBE.md) binds a learned integer
+classifier to an internal boundary of the TinyLlama computation.
+[H821](LLM-PROOF.md) is a separate statement about a complete answer.
 
-Classifiers use **direct-STWO Circle STARKs**, with Hallmark’s dedicated
-SHA-256/integer/classifier circuits. The LLM uses SASH’s specialized Circle STARK
-application. [Architecture](ARCHITECTURE.md#classifiers-make-e2e) shows the
-flow; [Circle classifier details](CIRCLE-CLASSIFIERS.md) give concrete parameters
-and ownership. The proofs establish the following logical relation.
+This page covers the independent STWO Circle STARK classifiers exercised
+by `make e2e-circle`. Hallmark supplies the SHA-256, integer and classifier
+circuits. [Architecture](ARCHITECTURE.md#standalone-circle-classifiers) shows the
+flow. [Circle classifier details](CIRCLE-CLASSIFIERS.md) give concrete
+parameters and ownership. The proofs establish the following logical relation.
 
 **For a fixed integer classifier and a particular prompt, the proof checks that
 running that classifier on those bytes gives the stated pass/block verdict.**
 
 ![What one classifier proof states: a witness of prompt bytes, salt and intermediate values; four constrained steps (complete input, SHA-256 commitment, integer classifier, threshold decision); a public statement of 100 fields.](assets/figures/classifier-statement.svg)
 
-That is the claim exercised by [`make e2e`](DEMO.md). The demo makes three proofs
+That is the claim exercised by [`make e2e-circle`](DEMO.md). The demo makes three proofs
 per request: one for a literal rule, one for a trained MLP and one for a trained
 CNN. A separate verifier checks each proof. The caller then combines their
 verdicts with `all-pass`. Here, **enrolled** means chosen and pinned before proving.

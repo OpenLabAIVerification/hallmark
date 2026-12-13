@@ -268,6 +268,9 @@ train = [
     { name = "numpy" },
     { name = "scikit-learn" },
 ]
+zkprobe = [
+    { name = "tokenizers" },
+]
 
 [package.dev-dependencies]
 build = [
@@ -295,8 +298,9 @@ requires-dist = [
     { name = "pydantic", specifier = ">=2.10,<3" },
     { name = "scikit-learn", marker = "extra == 'train'", specifier = ">=1.6,<2" },
     { name = "tokenizers", marker = "extra == 'guard'", specifier = "==0.23.3" },
+    { name = "tokenizers", marker = "extra == 'zkprobe'", specifier = "==0.23.3" },
 ]
-provides-extras = ["llm", "train", "guard"]
+provides-extras = ["llm", "train", "zkprobe", "guard"]
 
 [package.metadata.requires-dev]
 build = [

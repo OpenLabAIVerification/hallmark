@@ -13,8 +13,8 @@ The [first attempt](../../research/evidence/sash-pause-refusal-2026-12-12.json)
 passed both smoke proofs but stopped at `model-roots` on layer 4. The
 instruction needs 13 bits for the attention remainder there. The France
 plan supplies 12. The Mac and Linux workers agreed on all 1,893 compared
-files, including the layer 11 output. The [new plan](../../research/probes/sash/pause-plan.txt)
-increases nine bounds relative to the [France plan](../../research/probes/sash/response-plan.txt).
+files, including the layer 11 output. The [new plan](https://github.com/ai-verification-observatory/hallmark/blob/03de0ea856408f632b91e6a4f957d9879ffee157/research/probes/sash/pause-plan.txt)
+increases nine bounds relative to the [France plan](https://github.com/ai-verification-observatory/hallmark/blob/03de0ea856408f632b91e6a4f957d9879ffee157/research/probes/sash/response-plan.txt).
 
 | Parameter | Zero-based layers | Bits before | Bits after |
 |---|---|---:|---:|
@@ -62,13 +62,13 @@ The additional cost ceiling remains USD 0. No automatic retries.
 The [numeric record](../../research/evidence/sash-pause-shapes-2026-12-13.json)
 includes two failed attempts to link the CPU tool. The stock CLI references
 device entry points even when only computing roots. On Apple Silicon the
-[link file](../../research/probes/sash/shape_cpu_only.S) supplies 27 traps.
+[link file](https://github.com/ai-verification-observatory/hallmark/blob/03de0ea856408f632b91e6a4f957d9879ffee157/research/probes/sash/shape_cpu_only.S) supplies 27 traps.
 Every entry terminates the process. This tool runs only on the caller's
 side to derive parameters. Neither proof generator nor the native verifier
 uses the link file.
 
 For reproduction, use the public source archive pinned in
-[the original case](../../research/probes/sash/response-case.json), checked
+[the original case](https://github.com/ai-verification-observatory/hallmark/blob/03de0ea856408f632b91e6a4f957d9879ffee157/research/probes/sash/response-case.json), checked
 before extraction. Set `ROOT` to the checkout, `SRC` to the fresh SASH tree
 and `NATIVE` to the independent instruction witness directory from
 [0109](0109-training-pause-example.md). Use absolute paths. Start with
