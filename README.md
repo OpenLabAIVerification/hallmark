@@ -37,6 +37,11 @@ covered one and 62 tokens, Unicode and repeated requests. The same
 prompt produced the same score twice. Swapping the proofs between the
 two challenges failed verification.
 
+The [entire frozen primary test](research/evidence/flashprove-zkprobe-test-2026-12-13.json)
+also ran through FlashProve. **All 30 proofs verified independently.**
+The classifier agreed with 29 of 30 synthetic labels. It incorrectly
+blocked a question about a meeting agenda.
+
 ## Quickstart
 
 Use Git, Make, uv 0.9.18, Python 3.12.12 and a C++17 compiler.
@@ -115,7 +120,11 @@ For the [four examples](research/evidence/flashprove-zkprobe-proofs-2026-12-13.j
 median was **9.62 s**. The median serialized proof was **13,245,380
 bytes**. The two shared public key files add 4,329,536 bytes once.
 
-These figures exclude the cold build, weight export, commitment,
+Across the 30 primary test prompts, median proving took **7.93 s**,
+or **9.59 s** with scoring. Worker verification took another **9.13 s**
+median. [Full timing breakdown](docs/PERFORMANCE.md#proving-the-entire-primary-test-set).
+
+The proving figures exclude the cold build, weight export, commitment,
 verification and transfers. The full four-request GPU allocation took
 **18 min 57 s**, including 15 min 25 s to compile the native prover.
 Batch requests to share setup. A [second pair of runs](research/evidence/flashprove-zkprobe-threads-2026-12-13.json)

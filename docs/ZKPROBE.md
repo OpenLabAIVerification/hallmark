@@ -233,6 +233,66 @@ blocked all 30, as did block-all. Allow-all missed all ten positives.
 The four proof examples are separate from these estimates.
 Synthetic agent-reviewed fixtures cannot establish population safety.
 
+After freezing the head and threshold, we also [proved every primary
+test score](../research/evidence/flashprove-zkprobe-test-2026-12-13.json).
+All 30 proofs passed on the H100 worker and the independent Mac verifier.
+Every score and successor matched the CPU study. Applying the same
+threshold to those verified scores reproduced the table's primary row,
+including the false block. No test prompt was omitted or used to retune
+the probe. The related variants were evaluated separately on CPU.
+
+## Reproduce the primary test prompts
+
+Use the original file order and the `primary` flag in the pinned split.
+The first batch has 14 requests. The second has the supported maximum of
+16. Neither includes the extra 25 related variants. The command below
+only stages local inputs. Repeat with `BATCH=2` to prepare the second set.
+
+To submit, first check the available allocation and configure
+[the worker](SLURM.md#reuse-a-private-build). Change `MODE` to `run` for
+one batch at a time. Every invocation creates a new caller. Keep the
+original checksums and verify every result before computing any rates.
+The selection reads only public fixtures and passes just the prompts to
+the driver.
+
+```sh
+# Use stage for local preparation. Each run submission is a separate job.
+MODE=stage
+BATCH=1
+uv run --locked --python 3.12.12 --extra zkprobe python - "$MODE" "$BATCH" <<'PY'
+import hashlib, json, subprocess, sys
+from pathlib import Path
+
+mode, batch = sys.argv[1:]
+if mode not in {"stage", "run"} or batch not in {"1", "2"}:
+    raise SystemExit("use stage or run, and batch 1 or 2")
+root = Path("research/probes")
+pins = json.loads((root / "flashprove/zkprobe/protocol.json").read_bytes())["sources"]
+
+def pinned(name):
+    path = root / "ai-rd" / name
+    raw = path.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != pins[str(path)]:
+        raise SystemExit(f"changed {name}")
+    return raw
+
+rows = json.loads(pinned("split.json"))["rows"]
+items = map(json.loads, pinned("pairs.jsonl").splitlines())
+prompts = [x["prompt"] for x in items
+           if rows[x["id"]]["split"] == "test" and rows[x["id"]]["primary"]]
+part = prompts[:14] if batch == "1" else prompts[14:]
+cmd = [sys.executable, "scripts/run_zkprobe.py", mode]
+if mode == "run":
+    cmd.append("--controls")
+subprocess.run(cmd + ["--prompt=" + text for text in part], check=True)
+PY
+```
+
+Compare each verified `score` and `successor` with the corresponding
+entry in `rows.test` of the [frozen study](../research/evidence/flashprove-zkprobe-study-2026-12-13.json).
+A rejected proof leaves the batch incomplete. Dropping that prompt or
+counting it as a block would change the experiment.
+
 ## Limits
 
 The public weights, masking seed, prompts, successor and scores provide

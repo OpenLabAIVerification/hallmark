@@ -28,7 +28,7 @@ flowchart TD
 | `make e2e` | Four fresh public [safety decisions](ZKPROBE.md) with one H100 allocation and local verification |
 | `make train-zkprobe` | Fit, calibrate and evaluate the fixed training procedure on CPU |
 | `make stage-zkprobe` | Public worker inputs and separate caller state, without a submission |
-| `make verify-zkprobe CALLER=… PROOFS=…` | Recompute requests and verify existing proofs locally |
+| `make verify-zkprobe CALLER=… CALLER_SHA256=… PROOFS=…` | Recompute requests and verify existing proofs locally |
 | `make verify-flashprove-tinyllama-proof FLASHPROVE_TINYLLAMA_CASE=…` | Fixed H821 eight-token response |
 | `make verify-flashprove` | Unchanged upstream example proofs on synthetic weights |
 | `make e2e-circle` | Independent rule, MLP and CNN comparison |

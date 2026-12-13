@@ -66,8 +66,8 @@ For the standalone Circle classifiers, see the earlier decisions.
 
 ## Inspect the research record
 
-- [Real LLM proof plan](../research/real-llm-proof-plan.md): pretrained response
-  target, SASH source review, measured preparation and remaining proof gates.
+- [Original response proof plan](../research/real-llm-proof-plan.md) records
+  the alternatives and constraints considered before the FlashProve migration.
 - [STATE](../research/STATE.md): completed MVP and future qualification gates.
   Older entries below the opening summary are historical.
 - [Ledger](../research/LEDGER.md): chronological commands, failures and results.

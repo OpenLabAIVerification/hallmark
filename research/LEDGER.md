@@ -1,5 +1,32 @@
 # Evidence ledger
 
+## 2026-12-13 · From the frozen study to 30 proved classifications
+
+At [6394633](https://github.com/ai-verification-observatory/hallmark/tree/6394633be89639519d686ef3d7d16236b0544790)
+test whether every primary test prompt yields the original
+[CPU study](evidence/flashprove-zkprobe-study-2026-12-13.json) score,
+successor and decision under native verification. Keep the existing
+split, probe, threshold, tokenizer, worker build and evaluation.
+Only fresh calls, measurement records, tests and documentation change.
+Require all proofs and both sets of controls. A failed batch has no
+classification result.
+
+Use the [exact prompts and commands](../docs/ZKPROBE.md#reproduce-the-primary-test-prompts)
+with `MODE=run` for `BATCH=1` then `BATCH=2`, using the checked build
+from the eight-thread runs below. Check the original caller hash in
+each batch. Both [batches](evidence/flashprove-zkprobe-test-2026-12-13.json)
+passed on worker and Mac. All 30 new proofs reproduced the CPU
+predictions, including the false block on `t02.r`. Primary test counts
+were 10 true positives, 19 true negatives, one false positive and no
+false negatives. No label, threshold or model changed after testing.
+
+The allocated times were 394 and 431 seconds. Cumulative use was
+21,046 of 21,600 seconds, including the earlier epic and failure.
+No paid jobs, automatic retries or new authority. The remaining 554
+seconds are below the 900-second reuse job limit. Stop submissions.
+[Timings](../docs/PERFORMANCE.md#proving-the-entire-primary-test-set)
+separate native proof, verification and allocation boundaries.
+
 ## 2026-12-13 · Worker verification time
 
 At [62e9f74](https://github.com/ai-verification-observatory/hallmark/tree/62e9f74991dd1028fbb29562f8f7d38222f9f7cb)

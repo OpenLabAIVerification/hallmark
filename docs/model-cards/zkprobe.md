@@ -87,6 +87,9 @@ Run `make train-zkprobe` to reproduce the fit. Two independent runs
 matched on the head and all five feature archives. The [numeric
 record](../../research/evidence/flashprove-zkprobe-study-2026-12-13.json)
 includes candidate scores, per-example predictions and input hashes.
-The [proof observations](../../research/evidence/flashprove-zkprobe-proofs-2026-12-13.json)
-cover the four public examples. Changing the backbone, tokenizer, head
-or threshold requires a new enrollment and fresh proofs.
+Separate native proofs covered the [four public examples](../../research/evidence/flashprove-zkprobe-proofs-2026-12-13.json)
+and [all 30 primary test prompts](../../research/evidence/flashprove-zkprobe-test-2026-12-13.json).
+Every verified primary score and successor matched the independent CPU
+calculation. This includes the false block on `t02.r`. The related
+variants were evaluated on CPU only. Changing the backbone, tokenizer,
+head or threshold requires a new enrollment and fresh proofs.

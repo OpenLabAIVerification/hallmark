@@ -6,6 +6,7 @@ Run these from a reviewed Git checkout with the locked development environment:
 make package-check
 make package-check-train
 make package-check-guard
+make package-check-comparison
 ```
 
 The first gate installs only core dependencies; it requires scikit-learn to be
@@ -16,6 +17,13 @@ Both use one BLAS/OpenMP thread. No model or research-data download occurs.
 The guard gate adds a separate environment for the optional ONNX/tokenizer
 runtime and executes a tiny authored graph, with complete chunk coverage.
 Linux/macOS CPython 3.12 CI exercises this additional gate without research assets.
+The comparison gate installs both optional stacks.
+
+Each gate uses the installed `hallmark.flashprobe` module and the source
+distribution's enrolled head to rebuild all four [public request and
+statement hashes](../research/evidence/flashprove-zkprobe-proofs-2026-12-13.json).
+This checks the exact integer wire format without a tokenizer or GPU.
+Native verification still requires [proof files and a compiler](ZKPROBE.md).
 
 ## Inputs and environment
 

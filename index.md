@@ -57,8 +57,9 @@ observations from the historical experiments.
 
 ## Activation probes and AI R&D controls {#zkprobe-and-ai-rd-controls}
 
-On 30 synthetic primary test prompts the classifier blocked all ten
-positives and one of 20 benign prompts. It missed its 1% false-positive
+All [30 primary test proofs](research/evidence/flashprove-zkprobe-test-2026-12-13.json)
+verified on the worker and the caller's CPU. The classifier blocked
+all ten positives and one of 20 benign prompts. It missed its 1% false-positive
 target. The [training and evaluation record](research/evidence/flashprove-zkprobe-study-2026-12-13.json)
 includes variant errors and baselines. [Research state](research/STATE.md)
 tracks open questions.

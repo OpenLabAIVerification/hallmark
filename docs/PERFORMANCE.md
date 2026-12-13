@@ -128,6 +128,32 @@ Setup costs vary. The two reuse allocations alone cannot isolate the
 threading effect. Neither the independent Mac checks nor the scheduler
 and transfer delays are included in per-request time.
 
+### Proving the entire primary test set
+
+The [test-set run](../research/evidence/flashprove-zkprobe-test-2026-12-13.json)
+covered all 30 primary prompts, in order, after the model and threshold
+had been fixed. The same H100 ran a batch of 14 in 394 seconds and a
+batch of 16 in 431 seconds. Each batch reused the checked build,
+regenerated the commitment and checked every request on the worker.
+The Mac rebuilt the verifier and checked each proof against the original
+caller, with the twelve refusal controls on the first proof in each batch.
+
+| Median over 30 proofs | Observed |
+| --- | ---: |
+| H100 native prover | 7.93 s |
+| CPU prepass + native prover | 9.59 s |
+| Worker verification | 9.13 s |
+| CPU prepass + native prover + worker verification | 18.73 s |
+| Independent Mac verification | 19.77 s |
+| Proof size | 13,241,724 bytes |
+
+The proof files totalled 397,291,264 bytes, excluding the
+public key and claims. Per-request medians exclude setup, transfer,
+compilation and controls. The Mac had variable load. These measurements
+use a different prompt mix from the four-example thread comparison.
+The 825 allocated seconds include the two model setups and all worker
+checks. See [the reproduction steps](ZKPROBE.md#reproduce-the-primary-test-prompts).
+
 ## Earlier experiments
 
 The measurements below are earlier experiments. Their commands and

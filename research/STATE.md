@@ -29,6 +29,12 @@ The Mac workbench defaults to the four public examples.
   threads brought worker verification from 11.31 to 9.13 seconds
   median. The [Mac replay](evidence/flashprove-zkprobe-mac-2026-12-13.json)
   measured the verifier and control builds separately from GPU work.
+- [All 30 primary test prompts](evidence/flashprove-zkprobe-test-2026-12-13.json)
+  matched their original CPU scores, successors and decisions after
+  independent verification. This brings the total to 55 proofs with
+  distinct challenges, including the repeated timing inputs. The
+  existing allocation has 554 of 21,600 seconds left. That is below
+  the 900-second job limit for a warm run. Local replay needs no GPU.
 - **Detector target missed.** Primary test results on synthetic prompts
   were 10/10 positives blocked and 1/20 false blocks (5%, target 1%).
   One related variant was missed. One of the four demo prompts was

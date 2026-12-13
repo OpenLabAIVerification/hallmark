@@ -1,5 +1,10 @@
 # A short response from a real pretrained LLM
 
+**Historical record.** The commands and measurements below belong to
+the [archived implementation](https://github.com/ai-verification-observatory/hallmark/tree/03de0ea856408f632b91e6a4f957d9879ffee157).
+Use [zkProbe](../docs/ZKPROBE.md) for a safety decision or
+[H821](../docs/LLM-PROOF.md) for the current response proof.
+
 2026-10-23. Source review and implementation record. The [complete TinyLlama
 response](../docs/LLM-PROOF.md) now verifies; the source review below retains the
 alternatives and qualification boundaries.
@@ -19,7 +24,7 @@ eight-token answer. Fresh roots and proofs now pass the complete 23-segment grid
 [Decision 0068](../docs/decisions/0068-prove-the-output-head-final-norm.md) records the
 head-family correction and retained first composition failure. A fresh proof-only
 worker accepts two honest runs and rejects 14 changed claims. `make e2e-llm`
-reproduces that complete workflow. The optional [native verifier](../docs/LLM-PROOF.md#verify-retained-proofs-on-your-mac)
+reproduces that complete workflow. The optional [native verifier](https://github.com/ai-verification-observatory/hallmark/blob/03de0ea856408f632b91e6a4f957d9879ffee157/docs/LLM-PROOF.md#verify-retained-proofs-on-your-mac)
 uses compiled shape enrollment for this fixed case; general and security
 qualification remain open.
 
