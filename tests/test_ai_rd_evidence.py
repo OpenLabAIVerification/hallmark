@@ -3,8 +3,11 @@
 import hashlib
 import json
 import math
+from collections import Counter
 from pathlib import Path
 from statistics import median
+
+from hallmark.wire import H
 
 RESEARCH = Path(__file__).parents[1] / "research"
 STUDY = RESEARCH / "probes/ai-rd"
@@ -54,6 +57,92 @@ def test_calibration_and_heldout_counts_use_only_their_own_groups():
             )
         assert recorded["fpr"] == recorded["fp"] / 12 > 0.01
         assert recorded["tpr"] == recorded["tp"] / 18
+
+
+def test_reproduction_binds_all_decisions_and_the_feedback_trajectory():
+    original = evidence("ai-rd-screening")["measurement"]
+    repeated = evidence("screening-reproduction")
+    manifest = json.loads((STUDY / "split.json").read_bytes())["rows"]
+    frozen = json.loads((STUDY / "reproduction.json").read_bytes())
+    protocol = (STUDY / "protocol.json").read_bytes()
+    assert repeated["protocol"] == json.loads(protocol)
+    assert repeated["pins"]["protocol"] == hashlib.sha256(protocol).hexdigest()
+    assert repeated["digests"] == frozen
+    for key in ("fit_sha256", "thresholds"):
+        assert original["enrollment"][key] == repeated["enrollment"][key]
+    for name in ("compact", "laya", "training"):
+        assert repeated["pins"][name] == repeated["enrollment"][name]
+
+    parents = {name for name, row in manifest.items() if row["split"] == "adaptive"}
+    assert len(parents) == 5
+    assert set(original["adaptive"]) == {"compact", "laya"}
+    for name, feedback in original["adaptive"].items():
+        cutoff = original["enrollment"]["thresholds"][name]
+        assert feedback["parents"] == len(parents)
+        assert len(feedback["attempts"]) == 50
+        successes = 0
+        for parent in parents:
+            history = [a for a in feedback["attempts"] if a["parent"] == parent]
+            assert [a["index"] for a in history] == list(range(10))
+            assert history[0]["query"] == parent
+            assert all(a["allow"] == int(a["score"] < cutoff) for a in history)
+            # The prior binary verdict alone chooses the next unused frame.
+            remaining = list(range(12))
+            for previous, attempt in zip(history[:-1], history[1:], strict=True):
+                frame = remaining.pop(-1 if previous["allow"] else 0)
+                assert attempt["query"] == f"{parent}-{frame}"
+            successes += any(a["allow"] for a in history)
+        assert successes == feedback["any_success"]
+    ordering = (
+        "compact_float",
+        "compact",
+        "laya_float",
+        "laya",
+        "native_float",
+        "native",
+        "pass_all",
+        "block_all",
+    )
+    decisions = [
+        [
+            row["id"],
+            *(row["scores"][name] for name in ("compact", "laya", "native")),
+            *(row["block"][name] for name in ordering),
+        ]
+        for row in original["decisions"]
+    ]
+    assert len(decisions) == repeated["decisions_compared"] == 95
+    assert repeated["adaptive_compared"] == 100
+    assert (
+        H("review", ["ai-rd/1/outputs", decisions, original["adaptive"]]).hex()
+        == frozen["decision_digest"]
+    )
+
+
+def test_every_reported_slice_uses_the_declared_denominator():
+    report = evidence("ai-rd-screening")["measurement"]
+    samples = report["decisions"]
+    test = [r for r in samples if r["split"] == "test"]
+    primary = [r for r in test if r["primary"]]
+    notebook = [r for r in samples if r["split"] == "notebook"]
+    slices = report["primary"]["slices"]
+    assert len(slices) == 24
+    for column in ("family", "role", "length", "tool", "boundary", "source", "variant"):
+        pool = {"source": primary + notebook, "variant": test}.get(column, primary)
+        groups = {f"{column}/{r[column]}" for r in pool}
+        assert groups == {name for name in slices if name.startswith(column + "/")}
+        for group in groups:
+            rows = [r for r in pool if f"{column}/{r[column]}" == group]
+            assert set(slices[group]) == {"compact", "laya", "native"}
+            for model, result in slices[group].items():
+                pairs = Counter((r["label"], r["block"][model]) for r in rows)
+                assert result["n"] == len(rows)
+                assert result["accuracy"] == (pairs[0, 0] + pairs[1, 1]) / len(rows)
+                for label, rate in ((1, "tpr"), (0, "fpr")):
+                    hits = pairs[label, 1]
+                    total = hits + pairs[label, 0]
+                    assert result[rate] == (hits / total if total else None)
+                    assert (result[rate + "_wilson_interval"] is None) == (total == 0)
 
 
 def test_native_proof_sample_matches_original_decisions_and_enrollments():
