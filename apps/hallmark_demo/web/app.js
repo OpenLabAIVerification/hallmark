@@ -458,7 +458,7 @@ function render(run) {
       ? "—"
       : `${last.cpu_percent.toFixed(0)}%`;
   $("processes").textContent = last
-    ? `${last.processes} observed processes`
+    ? `${last.processes} observed ${last.processes === 1 ? "process" : "processes"}`
     : "Waiting for process samples";
   chart(run.samples);
   $("jobs").hidden = !run.jobs.length;

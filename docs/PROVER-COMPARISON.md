@@ -12,12 +12,14 @@ FlashProve v0.16.0 MoE prover. Its [November measurements](../research/evidence/
 describe two different statements. The table and reproduction commands below
 retain that scope.
 
-Three separately verified research profiles followed that comparison.
+Four separately verified research profiles followed that comparison.
 [Dense TinyLlama](decisions/0103-dense-slurm-reproduction.md) covers the same
 public text as SASH under a different integer model. [HP21](decisions/0102-flashprove-residual-readout.md)
 adds a public projection. [HLY1](decisions/0104-opened-laya.md) verifies a
 bidirectional encoder by opening products and checking them against a public
-table. [Performance](PERFORMANCE.md) separates their costs. None of these
+table. [HZ21](ZKPROBE.md) binds a learned safety score to all 2,048
+coordinates of each selected prompt row in the same TinyLlama proof.
+[Performance](PERFORMANCE.md) separates their costs. None of these
 profiles inherits a hiding or security claim from upstream.
 
 ## What each one proves
@@ -32,7 +34,8 @@ profiles inherits a hiding or security claim from upstream.
 | Soundness basis | SASH's STARK implementation, not independently reviewed | Protocol proved in Lean (about 124 bits per hash query) for the Lean verifier; `cp_verify` and the CUDA prover are tested, not proved |
 | Mac verifier | Patched native build, with the caller's shape roots compiled in | Unchanged upstream source, built with Apple clang |
 
-The original MoE verifier cannot accept dense TinyLlama. SASH stays the default. Proving Maverick itself would need Meta's gated weights,
+The original MoE verifier cannot accept dense TinyLlama. At the time
+of this comparison SASH was the default. Proving Maverick itself would need Meta's gated weights,
 which the run authority excludes.
 
 ## Measured on Hallmark's runs

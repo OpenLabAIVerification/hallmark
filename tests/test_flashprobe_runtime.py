@@ -155,7 +155,7 @@ def test_failed_second_proof_yields_no_decisions(monkeypatch, tmp_path):
     caller = tmp_path / "caller.json"
     caller.write_text(json.dumps(zk.new_caller(["aa", "bb"])))
     with pytest.raises(ValueError, match="request 01"):
-        zk.verify(caller, package(tmp_path, 2), tmp_path)
+        zk.verify(caller, package(tmp_path, 2), tmp_path, caller_sha256=zk.sha(caller))
     assert not (tmp_path / "result.json").exists()
 
 
@@ -198,11 +198,13 @@ def test_pinned_demo_rejects_substituted_caller(monkeypatch, tmp_path):
     monkeypatch.setattr(zk, "enrollment", lambda: ({}, None))
     with pytest.raises(ValueError, match="demo caller pin"):
         zk.verify(path, tmp_path, tmp_path)
-    path.rename(tmp_path / "other.json")
+    other = path.rename(tmp_path / "other.json")
+    with pytest.raises(ValueError, match="requires the pre-submission --caller-sha256"):
+        zk.verify(other, tmp_path, tmp_path)
     with pytest.raises(ValueError, match="external caller pin"):
-        zk.verify(tmp_path / "other.json", tmp_path, tmp_path, caller_sha256=zk.DEMO_SHA256)
+        zk.verify(other, tmp_path, tmp_path, caller_sha256=zk.DEMO_SHA256)
     with pytest.raises(ValueError, match="expected a local proof directory"):
-        zk.verify(tmp_path / "other.json", tmp_path / "missing", tmp_path)
+        zk.verify(other, tmp_path / "missing", tmp_path, caller_sha256=zk.sha(other))
 
 
 def test_run_keeps_the_original_caller_pin(monkeypatch, tmp_path):

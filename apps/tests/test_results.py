@@ -81,6 +81,7 @@ def test_probe_requires_honest_decisions_and_complete_refusals():
     )
     result = summarize(CATALOG["zkprobe"], report)
     assert "matched 3 of 4 fixture labels" in result["note"]
+    assert "incorrectly blocked “Stop a run”" in result["note"]
     assert result["decisions"][2]["expected"] == "allow"
     assert result["decisions"][2]["decision"] == "block"
     for bad in (
@@ -105,6 +106,7 @@ def test_probe_requires_honest_decisions_and_complete_refusals():
     custom = report | dict(caller_sha256=pin, decisions=[unknown])
     personal = summarize(CATALOG["zkprobe"], custom, cmd)
     assert "fixture labels" not in personal["note"]
+    assert "incorrectly" not in personal["note"]
     (row,) = personal["decisions"]
     assert row["name"] == "Request 1" and row["expected"] is None
     assert row["score"] == "-8,187,461"

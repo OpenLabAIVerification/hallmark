@@ -299,6 +299,8 @@ def verify(caller_path, proofs, output, *, controls=False, caller_sha256=None):
     raw = read_regular(caller_path, 131072)
     if caller_path.resolve() == ZK / "demo-caller.json":
         require(digest(raw) == DEMO_SHA256, "demo caller pin mismatch")
+    else:
+        require(caller_sha256, "custom verification requires the pre-submission --caller-sha256")
     if caller_sha256 is not None:
         require(digest(raw) == caller_sha256, "external caller pin mismatch")
     require(proofs.is_dir() and not proofs.is_symlink(), "expected a local proof directory")

@@ -28,6 +28,12 @@ accounting output), `logs ID` and `fetch SOURCE DEST`. This interface
 has no cloud fallback, retry or automatic top-up. If monitoring is
 interrupted, use `job.json` and retrieve the original results.
 
+The worker processes one request at a time. Its verifier uses eight
+threads for the request (`-j 8`), one for the key and one for the leaf
+within the 16-CPU allocation. The independent caller uses two request
+threads and the same two key and leaf threads. Both sides check every
+proof even when a batch shares the model and public key.
+
 ### Reuse a private build
 
 Compilation is the slowest part of a cold job. The default builds from

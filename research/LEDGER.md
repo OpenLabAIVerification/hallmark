@@ -1,5 +1,22 @@
 # Evidence ledger
 
+## 2026-12-13 · Worker verification time
+
+At [62e9f74](https://github.com/ai-verification-observatory/hallmark/tree/62e9f74991dd1028fbb29562f8f7d38222f9f7cb)
+repeat the compile-and-save and reuse commands below. Change only the
+request thread count and timing metadata on the worker. Compare
+eight single-thread checks to eight with `-j 8` on the same public
+prompts. Require lower median worker verification time, fresh proofs
+and challenges, identical scores, tokens, decisions and commitment,
+a successful Mac check on every proof and all refusal controls.
+
+[Both batches passed](evidence/flashprove-zkprobe-threads-2026-12-13.json).
+Median worker verification fell from 11.31 to 9.13 seconds. The Linux
+verifier and CUDA source hashes matched. Allocations took 1,235 and
+219 seconds, bringing cumulative use to 20,221 of 21,600 seconds.
+No paid jobs or retries. Mac compilation and checking are measured
+separately. See [the timings](../docs/PERFORMANCE.md#verifying-on-the-worker).
+
 ## 2026-12-13 · Independent CPU replay cost
 
 On the Mac run `make verify-zkprobe CONTROLS=1` with the same four

@@ -101,12 +101,15 @@ def test_reconstruct_all_batches_from_independent_records():
     seen = set()
     proofs = set()
     build = record("build")
+    threads = record("threads")
     predictions = record("study")["rows"]["examples"]
     for batch, source, cpu in [
         (demo, caller, predictions),
         (edge, edge["caller"], edge["independent_check"]["cpu"]),
         (build["cold"], build["cold"]["caller"], predictions),
         (build["warm"], build["warm"]["caller"], predictions),
+        (threads["cold"], threads["cold"]["caller"], predictions),
+        (threads["warm"], threads["warm"]["caller"], predictions),
     ]:
         assert batch["caller_sha256"] == identity(source)
         assert batch["model"] == profile["commitment_id"]
@@ -137,7 +140,7 @@ def test_reconstruct_all_batches_from_independent_records():
         assert batch["median"]["prepass_plus_native_prove_seconds"] == median(
             t["prove"] + t["prepass"] for t in times
         )
-    assert len(seen) == len(proofs) == 17
+    assert len(seen) == len(proofs) == 25
     assert [r["tokens"] for r in edge["results"]][:2] == [1, 62]
     a, b = edge["results"][-2:]
     assert a["request_sha256"] == b["request_sha256"] and a["score"] == b["score"]
@@ -218,3 +221,35 @@ def test_mac_replay_timings():
     a, b = (data["summary"][arm] for arm in "AB")
     gates = ("median_total_seconds", "first_series_median_seconds", "second_series_median_seconds")
     assert data["passed"] is all(b[key] < a[key] for key in gates)
+
+
+def test_worker_threads_and_budget():
+    prior, data = record("build"), record("threads")
+    assert data["prior_sha256"] == identity(prior)
+    assert data["prior_request_threads"] == 1 and data["request_threads"] == 8
+    for phase in ("cold", "warm"):
+        run = data[phase]
+        assert run["request_threads"] == 8 and run["key_threads"] == run["leaf_threads"] == 1
+        assert run["native_refusals"] == prior[phase]["native_refusals"]
+        assert run["public_key"] == prior[phase]["public_key"]
+        for key in ("cp_verify", "cp_commit_sources", "cp_prove_sources"):
+            assert run["native_binaries"][key] == run["baseline_native_binaries"][key]
+    assert data["cold"]["native_binaries"] == data["warm"]["native_binaries"]
+    assert data["cold"]["build_pin_sha256"] == data["warm"]["build_pin_sha256"]
+    assert data["cold"]["staged_sources_sha256"] == data["warm"]["staged_sources_sha256"]
+    for runs, label in ((prior, "prior"), (data, "current")):
+        costs = [r["timing_seconds"] for phase in ("cold", "warm") for r in runs[phase]["results"]]
+        assert data[label]["per_proof_verify_seconds"] == median(c["verify"] for c in costs)
+        work = [c["prepass"] + c["prove"] for c in costs]
+        assert data[label]["prepass_and_prove_seconds"] == median(work)
+        assert data[label]["prepass_prove_verify_seconds"] == median(
+            elapsed + c["verify"] for elapsed, c in zip(work, costs, strict=True)
+        )
+    assert data["passed"] is (
+        data["current"]["per_proof_verify_seconds"] < data["prior"]["per_proof_verify_seconds"]
+    )
+    cost = data["allocation"]
+    assert cost["previous_seconds"] == prior["allocation"]["cumulative_seconds"]
+    assert cost["new_seconds"] == sum(data[key]["allocated_seconds"] for key in ("cold", "warm"))
+    assert cost["cumulative_seconds"] == cost["previous_seconds"] + cost["new_seconds"]
+    assert cost["cumulative_seconds"] <= cost["cap_seconds"] == 21600

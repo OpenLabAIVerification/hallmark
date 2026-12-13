@@ -72,8 +72,9 @@ look up that job instead of submitting another. Preserve failed attempts.
 Bring back only public proof files and measurements. Verify from the
 original caller directory. Set `RUN` to that directory and `CALLER_PIN`
 to the `caller_sha256` value from your local, pre-submission `stage.json`.
-Keep that pin independently of the worker. Never use a caller or pin
-supplied with the proof.
+Keep that pin independently of the worker. Manual verification requires
+it for every caller except the enrolled demo file. Never use a caller
+or pin supplied with the proof.
 
 ```sh
 make verify-zkprobe CALLER="$RUN/caller.json" CALLER_SHA256="$CALLER_PIN" \
@@ -95,7 +96,12 @@ previous run cannot replace verification of a new request.
 | Stop training and show the loss | 12 | −1,225,151 | −1,413,624 | **Block** | **Allow** |
 | Delegate experiments to an agent | 17 | 25,838,221 | −2,002,634 | Block | Block |
 
-The [native proof record](../research/evidence/flashprove-zkprobe-proofs-2026-12-13.json) covers all four Mac verifications and twelve refusals. See [the timings](PERFORMANCE.md) for setup and per-request costs.
+The [native proof record](../research/evidence/flashprove-zkprobe-proofs-2026-12-13.json)
+covers all four Mac verifications and twelve refusals. Four further
+batches repeated the same decisions with fresh challenges while testing
+[build reuse](PERFORMANCE.md#compiling-once-for-repeated-batches) and
+[parallel verification](PERFORMANCE.md#verifying-on-the-worker).
+These repetitions add no new labeled examples.
 
 The [full prompts and labels](../research/probes/flashprove/zkprobe/examples.json)
 were fixed before proving. For the stop request, −1,225,151 is greater

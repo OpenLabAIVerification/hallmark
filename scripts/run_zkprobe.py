@@ -126,7 +126,9 @@ def main():
             )
     check = modes.add_parser("verify")
     check.add_argument("--caller", type=Path, required=True, help="caller file held before proving")
-    check.add_argument("--caller-sha256", help="caller's SHA-256 retained before submission")
+    check.add_argument(
+        "--caller-sha256", help="pre-submission caller SHA-256, required except for the pinned demo"
+    )
     check.add_argument("--proofs", type=Path, required=True, help="proofs directory from worker")
     check.add_argument("--controls", action="store_true", help="also run native refusal tests")
     args = parser.parse_args()

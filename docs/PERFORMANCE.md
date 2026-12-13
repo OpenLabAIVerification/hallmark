@@ -106,6 +106,28 @@ across the eight trials. Every decision and all twelve refusal outcomes
 were identical. Total replay time includes controls and setup, so its
 ratio does not measure native proof verification alone.
 
+### Verifying on the worker
+
+The [two configurations](../research/evidence/flashprove-zkprobe-threads-2026-12-13.json)
+used the same Linux verifier binary, the same four prompts twice and
+fresh challenges throughout. Each configuration ran one compile-and-save
+job and one reuse job on the same H100 host. The request thread count
+changed from one to eight. The key and leaf still have one thread each.
+
+| Per request, median over eight proofs | 1 thread | 8 threads |
+| --- | ---: | ---: |
+| Score prepass + prove | 9.46 s | 9.54 s |
+| Worker verification | 11.31 s | 9.13 s |
+| Prepass + prove + worker verification | 20.77 s | 18.65 s |
+
+Each total is the median of the individual sums. The measured reduction
+was 19% for worker verification and 10% for the combined steps. The
+eight-thread jobs took 1,235 and 219 allocated seconds respectively.
+Both peaked at 13,377 MiB of sampled GPU memory in the request loop.
+Setup costs vary. The two reuse allocations alone cannot isolate the
+threading effect. Neither the independent Mac checks nor the scheduler
+and transfer delays are included in per-request time.
+
 ## Earlier experiments
 
 The measurements below are earlier experiments. Their commands and

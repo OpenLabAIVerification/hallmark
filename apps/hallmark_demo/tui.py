@@ -400,7 +400,7 @@ class Workbench(App):
                 f"LOCAL {'RSS' if run['status'] in ACTIVE else 'LAST RSS'} "
                 f"{memory(last['rss_bytes'])}   "
                 f"PEAK {memory(run['local_peak_rss'])}   CPU {cpu}   "
-                f"{last['processes']} processes"
+                f"PROCESSES {last['processes']}"
             )
             self.query_one("#memory", Sparkline).data = [s["rss_bytes"] for s in samples]
         log = self.query_one("#activity", RichLog)

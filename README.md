@@ -57,6 +57,10 @@ export ZKPROBE_RUNNER=/path/to/your/adapter
 make e2e CONTROLS=1
 ```
 
+For repeated runs on a trusted worker, set `ZKPROBE_BUILD=save` on
+the first invocation. [Reuse that build](docs/SLURM.md#reuse-a-private-build)
+only after the caller has verified its results.
+
 For a fresh custom request use public synthetic text only. Tokens disclose
 the prompt. The command accepts multiple `--prompt` arguments.
 
@@ -114,7 +118,11 @@ bytes**. The two shared public key files add 4,329,536 bytes once.
 These figures exclude the cold build, weight export, commitment,
 verification and transfers. The full four-request GPU allocation took
 **18 min 57 s**, including 15 min 25 s to compile the native prover.
-Batch requests to share setup. Earlier experiments covered different
+Batch requests to share setup. A [second pair of runs](research/evidence/flashprove-zkprobe-threads-2026-12-13.json)
+with eight verification threads took **20 min 35 s** to compile, retain
+and process four requests, then **3 min 39 s** to process four fresh
+requests with the saved build. Both runs recomputed the commitment.
+Earlier experiments covered different
 token ranges, arithmetic and hardware. These timings do not establish
 a matched speedup. See [measurements and boundaries](docs/PERFORMANCE.md).
 

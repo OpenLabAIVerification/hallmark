@@ -220,8 +220,13 @@ def summarize(workflow, report, command=()):
     note = "No cryptographic proof was generated." if kind == "software" else workflow.claim
     labeled = [item for item in decisions if item["expected"]]
     if labeled:
-        matched = sum(item["expected"] == item["decision"] for item in labeled)
+        errors = [item for item in labeled if item["expected"] != item["decision"]]
+        matched = len(labeled) - len(errors)
         note += f" The classifier matched {matched} of {len(labeled)} fixture labels."
+        for choice, verb in (("block", "blocked"), ("allow", "allowed")):
+            names = sorted({item["name"] for item in errors if item["decision"] == choice})
+            if names:
+                note += f" It incorrectly {verb} " + ", ".join(f"“{name}”" for name in names) + "."
     return dict(
         kind=kind,
         title={

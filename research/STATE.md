@@ -23,6 +23,12 @@ The Mac workbench defaults to the four public examples.
   and a same-prompt proof substitution were refused. The
   [fresh local replay](evidence/flashprove-zkprobe-replay-2026-12-13.json)
   also passed. Cold setup dominates the four-request batch.
+- [Build reuse](evidence/flashprove-zkprobe-build-2026-12-13.json) and
+  [verification timing](evidence/flashprove-zkprobe-threads-2026-12-13.json)
+  added 16 verified proofs of those same four examples. Eight request
+  threads brought worker verification from 11.31 to 9.13 seconds
+  median. The [Mac replay](evidence/flashprove-zkprobe-mac-2026-12-13.json)
+  measured the verifier and control builds separately from GPU work.
 - **Detector target missed.** Primary test results on synthetic prompts
   were 10/10 positives blocked and 1/20 false blocks (5%, target 1%).
   One related variant was missed. One of the four demo prompts was
