@@ -85,3 +85,20 @@ source tree and a distinct case digest. It never imports code, signing
 keys or a verdict from the proving job. The two inventories must agree.
 The Mac then verifies the actual CUDA grid and mutations. File equality
 alone cannot establish acceptance.
+
+## Result under the amended enrollment
+
+The [new grid](../../research/evidence/sash-pause-pair-2026-12-13.json)
+passed the [independent Mac check](../../research/evidence/sash-pause-verification-2026-12-13.json)
+inside `make e2e-pause-controls`. Both honest verifier processes checked
+all 23 proofs and 22 links, including the same layer 11 commitment.
+The host and native verifier agreed on both mandatory slices. The 38
+negative cases all failed as required. The case and schedule signatures
+were current through the final check.
+
+Separately, the same authorized caller received the original France
+proof archive. The caller rejected the prompt mismatch before native
+verification. This replay check is outside the 38 mutations. It shows
+why a genuine proof for a different question cannot stand in for the
+enrolled instruction. The [full result](0110-pause-controls.md#results)
+also checks the probe and two classifier decisions.

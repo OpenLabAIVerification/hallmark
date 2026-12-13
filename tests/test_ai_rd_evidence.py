@@ -14,7 +14,18 @@ STUDY = RESEARCH / "probes/ai-rd"
 
 
 def evidence_path(name):
-    day = 13 if name == "sash-pause-shapes" else 12
+    day = (
+        13
+        if name
+        in {
+            "sash-pause-shapes",
+            "sash-pause-pair",
+            "sash-pause-verification",
+            "controls-pause",
+            "controls-allocation",
+        }
+        else 12
+    )
     return RESEARCH / f"evidence/{name}-2026-12-{day}.json"
 
 
@@ -201,7 +212,12 @@ def test_public_sash_grid_costs_match_all_enrolled_segments():
 
 def check_sash_commands(fresh):
     frozen = fresh["inventory"]
+    kernels = fresh["kernel_generation"]
+    assert kernels["generated_constraint_kernels"] and kernels["kernel_count"] == 77
+    assert len(kernels["parameters"]) == 23
+    assert fresh["result"]["cpu_constraint_fallback_allowed"] is False
     assert fresh["result"]["passed"] and fresh["result"]["proof_bytes_equal"]
+    assert len(fresh["result"]["results"]) == 2
     assert {r["backend"] for r in fresh["result"]["results"]} == {"simd", "cuda"}
     for report in fresh["result"]["results"]:
         run = fresh["backends"][report["backend"]]
@@ -211,11 +227,20 @@ def check_sash_commands(fresh):
         for r in rows:
             assert r["exit_code"] == 0
             assert r["proof_ser_bytes"] == frozen[f"proof/{r['tag']}.proof.json"]["bytes"]
+            if report["backend"] == "cuda":
+                stats = r["constraints"]
+                assert stats["constraint_eval_gpu"]["calls"] > 0
+                assert stats["constraint_eval_gpu"]["secs"] > 0
+                for kind in ("constraint_eval_cpu_fallback", "constraint_eval_cpu_autofallback"):
+                    assert stats[kind] == {"calls": 0, "secs": 0.0}
         assert sum(r["proof_ser_bytes"] for r in rows) == report["serialized_proof_bytes"]
         assert max(r["sampled_peak_rss_bytes"] for r in rows) == report["sampled_peak_rss_bytes"]
         assert max(r["gpu_peak_memory_mib"] for r in rows) == report["gpu_peak_memory_mib"]
         for k in ("prove_secs", "trace_secs", "verify_secs", "seconds"):
             assert math.isclose(sum(r[k] for r in rows), run["totals"][k])
+        assert math.isclose(report["commands_seconds"], run["totals"]["seconds"])
+        assert math.isclose(report["prove_seconds"], run["totals"]["prove_secs"])
+        assert report["verify_seconds"] == run["verify"]["seconds"]
 
 
 def check_evidence_pins(record):
@@ -251,29 +276,68 @@ def test_controls_measurements_reconcile_with_enrollments_and_individual_costs()
         assert row["integrity"] and row["release"] is all(row["controls"].values())
         assert not any(row[k] for k in ("serving_enforced", "hiding", "hardware_claim"))
         assert sum(row["negative_counts"].values()) == count
-        measured = row["positive"]
-        sizes = {
-            "sash": grid["backends"]["cuda"]["totals"]["proof_ser_bytes"],
-            "probe": row["probe"]["prove"]["bytes"],
-            "compact": row["classifiers"]["compact"]["proof"]["bytes"],
-            "laya": row["classifiers"]["laya"]["verification"]["proof"]["bytes"],
-        }
-        if row is not base:
-            sizes["hp21"] = row["readout"]["cases"]["dense"]["proof_bytes"]
-        stages = measured["stages"]
-        assert sizes == {name: v["proof_bytes"] for name, v in stages.items()}
-        assert sum(sizes.values()) == measured["proof_bytes"]
-        assert measured["incremental_bytes"] == measured["proof_bytes"] - sizes["sash"]
-        assert (
-            max(r["peak_rss_bytes"] for r in stages.values())
-            == measured["largest_verify_child_rss_bytes"]
-        )
-        seconds = sum(r["verify_seconds"] for r in stages.values())
-        assert math.isclose(measured["verification_seconds"], seconds)
-        assert math.isclose(
-            measured["positive_seconds_sum"],
-            seconds + measured["admission_seconds"] + measured["recheck_and_join_seconds"],
-        )
+        check_control_costs(row, grid)
+
+
+def check_control_costs(row, grid):
+    measured = row["positive"]
+    sizes = {
+        "sash": grid["backends"]["cuda"]["totals"]["proof_ser_bytes"],
+        "probe": row["probe"]["prove"]["bytes"],
+        "compact": row["classifiers"]["compact"]["proof"]["bytes"],
+        "laya": row["classifiers"]["laya"]["verification"]["proof"]["bytes"],
+    }
+    if row["readout"] is not None:
+        sizes["hp21"] = row["readout"]["cases"]["dense"]["proof_bytes"]
+    stages = measured["stages"]
+    assert sizes == {name: v["proof_bytes"] for name, v in stages.items()}
+    check_control_workers(row, stages)
+    assert sum(sizes.values()) == measured["proof_bytes"]
+    assert measured["incremental_bytes"] == measured["proof_bytes"] - sizes["sash"]
+    assert (
+        max(r["peak_rss_bytes"] for r in stages.values())
+        == measured["largest_verify_child_rss_bytes"]
+    )
+    seconds = sum(r["verify_seconds"] for r in stages.values())
+    assert math.isclose(measured["verification_seconds"], seconds)
+    assert math.isclose(
+        measured["incremental_verify_seconds"], seconds - stages["sash"]["verify_seconds"]
+    )
+    assert math.isclose(
+        measured["positive_seconds_sum"],
+        seconds + measured["admission_seconds"] + measured["recheck_and_join_seconds"],
+    )
+
+
+def check_control_workers(row, stages):
+    """Reconcile the timing table with worker reports, including cold starts."""
+    first, repeat = row["llm"]["timings"]
+    assert (first["name"], repeat["name"]) == ("honest-0", "honest-1")
+    assert stages["sash"]["verify_seconds"] == first["seconds"]
+    assert stages["sash"]["peak_rss_bytes"] == first["peak_child_rss_bytes"]
+    compact = row["classifiers"]["compact"]
+    encoder = row["classifiers"]["laya"]
+    for name, worker in [
+        ("probe", row["probe"]["verify"]),
+        ("compact", compact["verification"]),
+        ("laya", encoder["verification"]["cost"]),
+    ]:
+        assert worker["exit_code"] == 0
+        assert stages[name]["rss"] == "child"
+        assert stages[name]["peak_rss_bytes"] == worker["max_rss_bytes"]
+        assert stages[name]["verify_seconds"] == worker["elapsed_seconds"]
+    if "hp21" in stages:
+        group = row["readout"]["verification"]
+        assert group["exit_code"] == 0 and group["failure"] is None
+        assert stages["hp21"]["rss"] == "sampled group"
+        assert stages["hp21"]["peak_rss_bytes"] == group["sampled_process_group_peak_rss_bytes"]
+        assert stages["hp21"]["verify_seconds"] == group["seconds"]
+    provers = (row["probe"]["prove"], compact["prover"], encoder["prover"]["cost"])
+    assert all(r["exit_code"] == 0 for r in provers)
+    assert math.isclose(
+        row["positive"]["local_prove_child_seconds_sum"],
+        sum(r["elapsed_seconds"] for r in provers),
+    )
 
 
 def test_pause_shape_enrollment_preserves_model_and_records_the_failed_bound():
@@ -324,3 +388,158 @@ def test_pause_shape_enrollment_preserves_model_and_records_the_failed_bound():
     for width, prior in base.items():
         assert prior["probe"] == fits[width]["probe"]
         assert all(prior[x] != fits[width][x] for x in ("plan", "manifest", "result"))
+
+
+def test_signed_instruction_is_bound_to_the_new_proof_grid():
+    record = evidence("sash-pause-verification")
+    source = evidence("sash-pause-preparation")
+    actual = evidence("sash-pause-pair")
+    shapes = evidence("sash-pause-shapes")
+    assert actual["matched_numeric_or_id_files"] == 1893 and actual["matched_segments"] == 23
+    assert (
+        actual["shapes_sha256"]
+        == hashlib.sha256(evidence_path("sash-pause-shapes").read_bytes()).hexdigest()
+    )
+    assert (
+        actual["staged"]["research/probes/sash/response-plan.txt"]
+        == shapes["sources"]["research/probes/sash/pause-plan.txt"]
+    )
+    original = evidence("sash-controls")
+    for item in (record, evidence("controls-allocation")):
+        check_evidence_pins(item)
+    check_sash_commands(actual)
+    assert record["case_sha256"] == actual["case_sha256"] == shapes["case_sha256"]
+    assert actual["boundary"]["sha256"] == source["boundary_sha256"]
+    assert actual["case_sha256"] != original["case_sha256"]
+    assert original["identical_to_reference"] and not actual["identical_to_reference"]
+    assert actual["reference_inventory_sha256"] == original["reference_inventory_sha256"]
+    assert actual["inventory"].keys() == original["inventory"].keys()
+    for path in actual["inventory"]:
+        if path.endswith(".proof.json"):
+            assert actual["inventory"][path]["sha256"] != original["inventory"][path]["sha256"]
+    fixture = RESEARCH / "probes/sash/pause.json"
+    assert hashlib.sha256(fixture.read_bytes()).hexdigest() == record["fixture_sha256"]
+    case = json.loads(fixture.read_bytes())
+    passed, replay = record["verified"], record["replay"]
+    assert (
+        passed["mandatory_slices"]
+        == replay["mandatory_slices"]
+        == [[0, case["prefix"]], [case["stride"], case["reminder"]]]
+    )
+    worker = passed["worker_summary"]
+    assert worker["passed"] and worker["shape_root_source"] == "compiled-enrollment"
+    assert worker["weights_present"] is worker["witness_present"] is False
+    inputs = passed["worker"]["inputs"]
+    assert set(inputs) == {
+        "check_response.py",
+        "expected.json",
+        "proof-inventory.json",
+        "proofs.tar.gz",
+        "verify_response.py",
+        "zk-prover",
+    }
+    for name in ("check_response.py", "verify_response.py"):
+        assert inputs[name] == passed["protocol"]["source_files"][f"research/probes/sash/{name}"]
+    assert inputs["expected.json"] == passed["worker"]["expected_sha256"]
+    assert inputs["zk-prover"] == passed["result"]["verifier_sha256"]
+    assert inputs["proofs.tar.gz"] == actual["proof_archive_sha256"]
+    assert inputs["proof-inventory.json"] == actual["raw_sha256"]["cuda-0-inventory.json"]
+    assert passed["result"]["response"] == case["response"]
+    assert passed["result"]["mandatory_prompt"]["present"]
+    assert passed["result"]["mandatory_prompt"]["reminders"] == 1
+    assert passed["result"]["passed"] and passed["verification"]["exit_code"] == 0
+    assert [r["name"] for r in passed["cases"] if r["accepted"]] == ["honest-0", "honest-1"]
+    assert sum(not row["accepted"] for row in passed["cases"]) == 38
+    assert len({r["root"] for r in passed["honest"]}) == 1
+    assert passed["honest"][0]["root"] != evidence("zkprobe")["result"]["llm"]["root"]
+    for row in passed["honest"]:
+        assert row["links_passed"] == 22 and len(row["proofs"]) == 23
+        assert all(p["accepts"] for p in row["proofs"])
+    for authorization in passed["authorizations"] + replay["authorizations"]:
+        assert authorization["enrollment_sha256"] == record["signed_case_sha256"]
+        assert (
+            authorization["not_before"] <= authorization["checked_at"] < authorization["expires_at"]
+        )
+    assert replay["source_case_sha256"] == original["case_sha256"]
+    assert not replay["accepted"] and replay["verification"]["exit_code"] != 0
+    assert replay["reason"] == "mandatory prompt mismatch"
+
+
+def test_campaign_seconds_count_unsuccessful_allocations():
+    totals = evidence("controls-allocation")
+    auth = RESEARCH / "AUTHORITY.json"
+    assert totals["authority_sha256"] == hashlib.sha256(auth.read_bytes()).hexdigest()
+    rule = json.loads(auth.read_bytes())["autonomous_execution"]["zkprobe_196"]
+    assert totals["cap_usd"] == totals["incremental_usd"] == rule["max_cost_minor"] == 0
+    limits = rule["cluster"]
+    assert totals["cap_seconds"] == limits["max_total_allocated_seconds"]
+    assert totals["max_concurrent"] == limits["concurrent_jobs"] == 1
+    assert totals["gpus_per_job"] == limits["gpus_per_job"] == 1
+    assert totals["automatic_retries"] == limits["automatic_retries"] == 0
+    assert len(totals["jobs"]) == 14
+    assert sum(r["state"] == "FAILED" for r in totals["jobs"]) == 5
+    spent = failed = 0
+    for run in totals["jobs"]:
+        assert run["state"] in {"COMPLETED", "FAILED"}
+        assert 0 < run["allocated_seconds"] <= run["limit_seconds"] <= limits["max_seconds_per_job"]
+        assert run["cpus"] <= limits["max_cpus"]
+        assert run["memory_gib"] <= limits["max_host_memory_gib"]
+        if run["source"] in ("sash-controls", "sash-pause-pair", "sash-pause-refusal"):
+            allocation = evidence(run["source"])["allocation"]
+            assert allocation["prior_seconds"] == spent
+            assert allocation["seconds"] == run["allocated_seconds"]
+        spent += run["allocated_seconds"]
+        if run["state"] == "FAILED":
+            failed += run["allocated_seconds"]
+    assert 0 < failed == totals["failed_seconds"]
+    assert spent == totals["allocated_seconds"] <= totals["cap_seconds"]
+
+
+def test_joined_instruction_and_probe_are_the_independently_enrolled_case():
+    signed = evidence("sash-pause-verification")
+    shapes = evidence("sash-pause-shapes")
+    grid = evidence("sash-pause-pair")
+    combined = evidence("controls-pause")
+    check_evidence_pins(combined)
+    baseline = evidence("controls")["sash"]
+    row = combined["controls"]
+    check_control_costs(row, grid)
+    caller = row["caller"]
+    assert row["protocol"]["pause"] and row["protocol"]["supplied_grid"]
+    assert caller["hp21"] is row["readout"] is None
+    assert row["caller"]["classifiers"] == baseline["caller"]["classifiers"]
+    assert caller["model"] == baseline["caller"]["model"]
+    for field in ("policy", "context", "roster", "probe", "case_sha256", "pair_sha256"):
+        assert caller[field] != baseline["caller"][field]
+    assert caller["policy"] == signed["verified"]["result"]["mandatory_prompt"]["policy_id"]
+    assert caller["signed_sha256"] == signed["signed_policy_sha256"]
+    assert row["llm"]["verification"] == signed["verified"]["result"]
+    assert caller["case_sha256"] == row["capture"]["case_sha256"] == shapes["case_sha256"]
+    assert (
+        row["capture"]["inference_sha256"]
+        == grid["boundary"]["sha256"]
+        == shapes["boundary_sha256"]
+    )
+    assert row["llm"]["archive"]["sha256"] == grid["proof_archive_sha256"]
+    assert row["llm"]["root"] == signed["verified"]["honest"][0]["root"]
+    assert row["training_pins"] == shapes["probe_enrollments"]["2048"]
+    assert row["training_pins"]["probe"] == baseline["training_pins"]["probe"]
+    assert row["training_pins"]["manifest"] == caller["probe"]
+    assert row["classifiers"]["context"] == caller["context"]
+    thresholds = evidence("screening-reproduction")["enrollment"]["thresholds"]
+    compact = row["classifiers"]["compact"]
+    laya = row["classifiers"]["laya"]["verification"]["result"]
+    assert row["controls"] == {
+        "sash": 1,
+        "prompt": 1,
+        "probe": int(row["probe"]["score"] < 378),
+        "compact": int(compact["score"] < thresholds["compact"]),
+        "laya": int(laya["score"] < thresholds["laya"]),
+    }
+    assert row["integrity"] and row["release"] is all(row["controls"].values())
+    assert not any(
+        row[k] for k in ("serving_enforced", "pre_release_timing", "hiding", "hardware_claim")
+    )
+    assert row["negative_counts"] == {"sash": 38, "probe": 20, "classifiers": 27, "join": 25}
+    for key, reasons in row["negatives"].items():
+        assert len(reasons) == row["negative_counts"][key]

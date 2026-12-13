@@ -3802,3 +3802,75 @@ remained fixed. New probe enrollments preserve all three thresholds.
 The six-hour signatures for the first attempt cannot authorize this case.
 The [authority](AUTHORITY.json) permits only the existing allocation and
 the local Mac here. No new spend or claim of hardware provenance.
+
+## 2026-12-13 · #198 and #205 · Proving the literal instruction
+
+The [new pair](evidence/sash-pause-pair-2026-12-13.json) used checkout
+`5566993ddc2116c75a1f7c28f6c78ab32998dac0`. Keep the Mac caller directory
+separate. Use the original Mac calibration from the public five-control
+run. The [staging procedure](../docs/decisions/0109-training-pause-example.md#reproduction)
+pins the new SASH case and issues two independent six-hour signatures.
+
+1. On the Mac, `make stage-sash-pause SASH_CALIBRATION="$RUN/extraction/worker/capture/attn-ranges.json"`.
+   Only the public stage went to the allocation. The worker fetched
+   the pinned public TinyLlama assets itself.
+2. Compare the staged manifest to the caller's SHA-256 digest and run
+   `make e2e-sash-controls` under the [Slurm limits](../docs/SLURM.md#proving-the-training-pause-example).
+   The job used one H100, 24 CPUs and 192 GiB for 2,305 seconds.
+   The worker matched all 23 pre-enrolled roots. Linux separately
+   verified both grids. Each produced 741,555,182 serialized proof bytes.
+3. On the Mac, compare both inventories and check the returned archive
+   against all 69 entries. All 1,893 compared numeric files matched
+   the Mac and the earlier failed preparation. All 23 proof hashes
+   differ from the France request. Those checks establish file agreement
+   only. The caller still verifies the actual proof chain.
+
+The [scheduler totals](evidence/controls-allocation-2026-12-13.json)
+include all 14 reservations. Failures account for 3,685 of 12,883
+allocated seconds. The ceiling was 21,600 seconds, with a single H100
+at a time, no automatic retries and USD 0 incremental spend. This is
+resource accounting. It provides no hardware attestation.
+
+## 2026-12-13 · #198 and #205 · Independent caller and control decisions
+
+Mac checkout `8e78c2619220fedb9b80ef999f7558082be81d77`, Apple M4 Max,
+four threads. The two caller signatures predate the job. The verifier
+uses the local caller directory and only data from the worker. As a
+separate refusal test, `make verify-sash-pause SASH_CALLER="$CALLER" SASH_RESULTS="$FRANCE"`
+used the genuine France archive with the new signatures. The caller
+rejected the mandatory prompt mismatch before native verification.
+
+Use the [five-control command](../docs/ZKPROBE.md#checking-the-stop-training-instruction)
+with the returned instruction files. These cache variables name the
+verified public inputs, model, prior fitted heads and exact source archive.
+
+```sh
+make e2e-pause-controls SASH_CALLER="$CALLER" SASH_RESULTS="$RESULTS" \
+  AI_RD_RUN="$FIT" LAYA_MODEL="$LAYA" ZKPROBE_INPUTS="$CACHE" \
+  FLASHPROVE_SOURCE_ARCHIVE="$ARCHIVE"
+```
+
+The [proof-only processes](evidence/sash-pause-verification-2026-12-13.json)
+checked 23 proofs and 22 links twice and rejected 38 mutations. The
+[composition](evidence/controls-pause-2026-12-13.json) included those 38,
+20 probe, 27 classifier and 25 join rejections. Both inference and schedule
+passed. The probe blocked at 712, Compact allowed at 30 and adapted Laya
+blocked at 4,498,914,339. The signed prohibition received a deny
+recommendation despite passing integrity. No test threshold changed.
+No serving event was observed.
+
+One verification of each fact plus admission and join summed to 6.1670 s.
+The foreground command took 426.62 s. Its process tree peaked at
+11,441,586,176 RSS bytes sampled every 500 ms. See [the timer boundaries](../docs/PERFORMANCE.md#cost-of-the-signed-training-instruction)
+and [evidence checks](../tests/test_ai_rd_evidence.py). The study split
+and classifier fits are unchanged. The new SASH case, authorization,
+probe manifest and caller challenge have separate identities.
+
+The local Python 3.12.12 gate used `make check` with the locally built
+`ZKPROBE_PARITY_BINARY` and the pinned `FLASHPROVE_SOURCE_ARCHIVE`.
+All 2,747 tests passed. Python reported a fork deprecation warning in
+the event writer test. The required train, LLM, demo, guard, comparison
+and docs targets passed. The separate all-evidence check in the
+[resume guide](../docs/OPERATIONS.md#conformance-corpus) exited 3 as
+expected, with 156 software matches, zero mismatches and 32 unavailable
+cases. This campaign did not qualify the full system.

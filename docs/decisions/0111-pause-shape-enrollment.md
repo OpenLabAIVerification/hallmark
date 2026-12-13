@@ -13,8 +13,16 @@ The [first attempt](../../research/evidence/sash-pause-refusal-2026-12-12.json)
 passed both smoke proofs but stopped at `model-roots` on layer 4. The
 instruction needs 13 bits for the attention remainder there. The France
 plan supplies 12. The Mac and Linux workers agreed on all 1,893 compared
-files, including the layer 11 output. Layers 4, 6, 10, 11, 15 and 16 need
-an additional bit. Some table and exponent ranges also differ.
+files, including the layer 11 output. The [new plan](../../research/probes/sash/pause-plan.txt)
+increases nine bounds relative to the [France plan](../../research/probes/sash/response-plan.txt).
+
+| Parameter | Zero-based layers | Bits before | Bits after |
+|---|---|---:|---:|
+| Lookup table | 2 | 24 | 25 |
+| Lookup table | 17, 19 | 21 | 22 |
+| Attention remainder | 4, 6 | 12 | 13 |
+| Attention remainder | 10, 11, 15, 16 | 13 | 14 |
+
 No complete response proof was produced. The first caller, its replay
 refusal and the provisional probe pins at `0c7cacf` cannot authorize a
 different shape.
@@ -114,3 +122,20 @@ The three software fits reproduced the original coefficients and
 thresholds 3, 70 and 378 at widths 32, 256 and 2,048 respectively.
 Each training plan, result and manifest now binds the new identity.
 These are preflight results only.
+
+## Paired proving on the new enrollment
+
+The [paired run](../../research/evidence/sash-pause-pair-2026-12-13.json)
+at `5566993` used the new plan. All 23 roots agreed with the caller.
+The SHA-256 digests and byte lengths of all 1,889 regenerated witness
+arrays and four ID or calibration files matched the Mac and the earlier
+failed preparation. The comparison excludes the changed plan and the
+23 witness manifests.
+
+Both Linux CPU checks accepted the full chain. SIMD and CUDA produced
+identical inventories for the 69 files. Every one of the 23 serialized
+proofs differed from its France counterpart. The CUDA build generated
+77 constraint kernels and recorded no CPU fallback calls. Complete
+segment commands took 679.58 s with SIMD and 136.54 s with CUDA.
+The [separate caller check](0110-pause-controls.md#results) verified
+the proof bytes, both signatures and the enrolled schedule.

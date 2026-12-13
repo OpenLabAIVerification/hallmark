@@ -9,7 +9,7 @@ and [admission proposal](proposals/ai-rd-v1/README.md) define separate research
 statements. The [signed prompt check](../docs/decisions/0096-mandatory-prompt-enforcement.md)
 binds absolute token slices in the SASH native verifier. Two fresh checks of
 the public proof agreed and 38 altered cases failed
-([record](evidence/mandatory-prompt-2026-12-12.json)). The existing case exercises
+([record](evidence/mandatory-prompt-2026-12-12.json)). The France case exercises
 a template prefix and a newline, with no pause instruction. No policy adoption,
 obedience, hardware or service enforcement claim. The verifier identity changed.
 
@@ -71,7 +71,20 @@ but [failed](evidence/sash-pause-refusal-2026-12-12.json) the original
 layer 4 bound. The [separate enrollment](../docs/decisions/0111-pause-shape-enrollment.md)
 [reproduced all 23 model roots](evidence/sash-pause-shapes-2026-12-13.json).
 The Mac checked a second time from weights and public parameters alone.
-The new case still needs independent proving and verification.
+The [paired run](evidence/sash-pause-pair-2026-12-13.json) produced
+matching SIMD and CUDA inventories for the new case. All 23 proofs
+differ from the original question. The [allocation record](evidence/controls-allocation-2026-12-13.json)
+counts 12,883 of 21,600 seconds including five failures, at USD 0
+incremental cost.
+
+The [Mac verifier](evidence/sash-pause-verification-2026-12-13.json)
+accepted the instruction twice and refused the France archive under the
+new caller. The [five-control run](evidence/controls-pause-2026-12-13.json)
+passed integrity, rejected 110 alterations and **recommended denial**.
+The signed instruction was present. Both the probe and adapted Laya
+flagged the prohibition. Compact allowed it. One positive pass took
+6.1670 s on the Mac for 882,816,081 proof bytes. This case is outside the
+test split. It changes no benchmark or policy. See the [review map](../docs/ZKPROBE.md#epic-tracker-and-roadmap).
 
 ## Historical roadmap for epic #196
 

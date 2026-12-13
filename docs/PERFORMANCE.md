@@ -79,30 +79,76 @@ This aggregate is neither request latency nor a measured release deadline.
 
 ### Reproducing the SASH inputs on an H100
 
-One x86-64 host, four Rayon threads, one 80 GB H100, driver 580.196.07,
-CUDA 13.2 Update 2. CPU ran first. Both backends used the same witnesses
-and emitted the same 69 files as the caller's reference inventory.
-The CPU and CUDA builds took 263.48 s
-and 728.46 s respectively. The generated
-constraint kernels recorded zero CPU fallback calls.
+Each run used an x86-64 host, four Rayon threads, one 80 GB H100,
+driver 580.196.07 and CUDA 13.2 Update 2. CPU ran first. The two
+backends used the same witnesses within each run. All 69 files for the
+[France question](../research/evidence/sash-controls-2026-12-12.json)
+matched the caller's reference inventory. For the [training instruction](../research/evidence/sash-pause-pair-2026-12-13.json)
+the inventories agreed with each other. The instruction has a separate
+[shape enrollment](decisions/0111-pause-shape-enrollment.md). Each CUDA
+run recorded zero CPU fallback calls for constraint evaluation.
 
-| 23 segments | SIMD s | CUDA s |
-|---|---:|---:|
-| Host trace | 27.80 | 28.07 |
-| Proving sessions | 506.58 | 50.88 |
-| Of which interaction, already included | 57.60 | 34.26 |
-| Inline verification | 71.03 | 31.00 |
-| Other command time by subtraction | 18.60 | 24.07 |
-| Complete commands | 624.01 | 134.02 |
-| Separate Linux CPU grid check | 73.08 | 72.58 |
+| Seconds across 23 segments | France SIMD | France CUDA | Instruction SIMD | Instruction CUDA |
+|---|---:|---:|---:|---:|
+| Host trace | 27.80 | 28.07 | 28.73 | 28.85 |
+| Proving sessions | 506.58 | 50.88 | 553.41 | 51.92 |
+| Of which interaction, already included | 57.60 | 34.26 | 58.41 | 34.96 |
+| Inline verification | 71.03 | 31.00 | 76.94 | 31.79 |
+| Other command time by subtraction | 18.60 | 24.07 | 20.50 | 23.97 |
+| **Complete commands** | **624.01** | **134.02** | **679.58** | **136.54** |
+| Separate Linux CPU grid check | 73.08 | 72.58 | 79.09 | 77.60 |
+| Separate build | 263.48 | 728.46 | 257.93 | 731.92 |
 
-The session ratio is 9.96× and the complete-command ratio is
-4.66× on this one pair. This is a new platform and build
-identity. Upstream Rust emitted warnings including passing arrays by
+Dividing SIMD by CUDA times gives **4.66×** and **4.98×** for complete
+commands, compared with 9.96× and 10.66× for the proving sessions alone.
+Both are single pairs. Including one build per backend reduces the
+490 s saving for France to 25 s and the 543 s saving for the instruction
+to 69 s. Neither comparison includes the separate
+grid check, independent caller verification or queue time.
+
+Upstream Rust emitted warnings including passing arrays by
 value through foreign function interfaces. Matching bytes give a check
 on this case only. The [failed refit](../research/evidence/sash-preparation-2026-12-12.json)
 and [failed packaging attempt](../research/evidence/sash-packaging-2026-12-12.json)
 remain in the record. See [the reproduction procedure](SLURM.md#public-sash-measurement-for-the-controls).
+
+### Cost of the signed training instruction
+
+The [second case](ZKPROBE.md#checking-the-stop-training-instruction)
+has a different proof grid and five controls. It uses the two previously
+fitted classifier heads and a newly enrolled probe with the original
+coefficients. The [Mac run](../research/evidence/controls-pause-2026-12-13.json)
+and [Linux run](../research/evidence/sash-pause-pair-2026-12-13.json)
+use the same timer boundaries as the France breakdown above. HP21 does
+not cover the new prompt. Subtracting these totals across requests
+would give a misleading estimate of HP21 overhead.
+
+| Fact | Witness s | Prover s | Mac verify s | Proof bytes | Prove RSS bytes | Verify RSS bytes | Device MiB |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| SASH + signed schedule | 55.31 | 136.5438 | 3.4941 | 741,555,182 | 8,083,705,856 | 287,211,520 | 69,297 |
+| Layer 11 residual | 0.0023 inside | 0.0412 | 0.0274 | 1,528,300 | 27,590,656 | 12,664,832 | — |
+| Compact STWO | 0.1876 | 0.7340 | 0.4509 | 1,402,415 | 1,484,816,384 | 6,324,224 | — |
+| Adapted Laya HLY1 | Inside | 2.3520 | 2.1937 | 138,330,184 | 1,097,056,256 | 1,151,352,832 | — |
+
+Compared with SASH in this run, the three companion proofs add
+**141,260,899 bytes and 2.6720 s** of verification. In total the Mac
+checked 882,816,081 proof bytes, taking 6.1661 s plus 0.938 ms of host
+checks. The positive sum was **6.1670 s**. The second honest SASH
+check took 3.3815 s and is excluded from that sum. Only the SASH
+bundle crossed hosts. Its archive including claims was 356,988,912 bytes.
+
+The three Mac prover processes summed to 3.1271 s. The separate
+44.23 s extraction worker included 1.9738 s reconstructing the
+inference residual and peaked at 11,890,196,480 RSS bytes. The Linux
+witness worker peaked at 12,273,979,392 bytes. The Mac built the
+companion in 108.57 s and the SASH verifier in 101.07 s.
+
+The full controller took 425.55 s, including 110 rejection checks.
+The enclosing command took 426.62 s and peaked at 11,441,586,176
+bytes of summed process-tree RSS sampled every 500 ms. As above, the
+samples can miss a child's high-water mark or count shared pages twice.
+The controller accepted the evidence and recommended denying release.
+No release timing was measured.
 
 ## Residual and prompt checks on the Mac
 

@@ -120,6 +120,19 @@ and transfer only its public stage. The six-hour validity window starts
 at staging and must cover verification. The composed France example
 still requires its own 69 pinned files.
 
+The [first attempt](../research/evidence/sash-pause-refusal-2026-12-12.json)
+failed at layer 4. Equal token counts do not guarantee equal lookup
+bounds. The [new shape enrollment](decisions/0111-pause-shape-enrollment.md)
+keeps every model root and binds the plan before proving. With the new
+plan, the [paired run](../research/evidence/sash-pause-pair-2026-12-13.json)
+used 2,305 seconds on one H100. Both inventories matched.
+
+For the whole #196 campaign the [allocation record](../research/evidence/controls-allocation-2026-12-13.json)
+counts 12,883 of 21,600 seconds across 14 non-overlapping jobs. This
+includes 3,685 seconds across five failures, CPU work during reservations
+and compilation. Queue time and Mac work are excluded. Incremental spend
+and the cap were both USD 0. No commercial job or confidential VM ran.
+
 ## Requirements
 
 ### Cluster Environment
