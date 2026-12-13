@@ -10,8 +10,13 @@ RESEARCH = Path(__file__).parents[1] / "research"
 STUDY = RESEARCH / "probes/ai-rd"
 
 
+def evidence_path(name):
+    day = 13 if name == "sash-pause-shapes" else 12
+    return RESEARCH / f"evidence/{name}-2026-12-{day}.json"
+
+
 def evidence(name):
-    return json.loads((RESEARCH / f"evidence/{name}-2026-12-12.json").read_bytes())
+    return json.loads(evidence_path(name).read_bytes())
 
 
 def test_calibration_and_heldout_counts_use_only_their_own_groups():
@@ -126,7 +131,7 @@ def check_sash_commands(fresh):
 
 def check_evidence_pins(record):
     for name, digest in record["associated_evidence_sha256"].items():
-        path = RESEARCH / f"evidence/{name}-2026-12-12.json"
+        path = evidence_path(name)
         assert hashlib.sha256(path.read_bytes()).hexdigest() == digest
 
 
@@ -180,3 +185,53 @@ def test_controls_measurements_reconcile_with_enrollments_and_individual_costs()
             measured["positive_seconds_sum"],
             seconds + measured["admission_seconds"] + measured["recheck_and_join_seconds"],
         )
+
+
+def test_pause_shape_enrollment_preserves_model_and_records_the_failed_bound():
+    shapes = evidence("sash-pause-shapes")
+    failed = evidence("sash-pause-refusal")
+    prep = evidence("sash-pause-preparation")
+    assert not failed["passed"] and failed["failed_layer_index"] == 4
+    assert not failed["full_proofs_produced"]
+    assert prep["case_sha256"] == failed["case_sha256"] == shapes["previous_case_sha256"]
+    assert shapes["case_sha256"] != failed["case_sha256"]
+    for field in ("model", "source", "boundary_sha256", "calibration_sha256"):
+        assert shapes[field] == prep[field]
+    for name in ("preparation", "refusal"):
+        path = evidence_path(f"sash-pause-{name}")
+        assert hashlib.sha256(path.read_bytes()).hexdigest() == shapes[f"{name}_sha256"]
+    root = RESEARCH / "probes/sash"
+    for name in ("pause-plan.txt", "pause-shapes.json", "pause-enrollments.json"):
+        actual = hashlib.sha256((root / name).read_bytes()).hexdigest()
+        assert actual == shapes["sources"][f"research/probes/sash/{name}"]
+    assert shapes["same_model_roots"] == shapes["same_weight_hashes"] == 23
+    assert shapes["weight_only_matches"] == shapes["compared_segments"] == 23
+    old = (root / "response-plan.txt").read_text().splitlines()
+    new = (root / "pause-plan.txt").read_text().splitlines()
+    assert len(old) == len(new) == 23
+    for layer, change in shapes["plan_differences"].items():
+        fields = old[int(layer)].split()
+        index = fields.index(change["option"]) + 1
+        assert change["after"] == change["before"] + 1 == int(fields[index]) + 1
+        fields[index] = str(change["after"])
+        old[int(layer)] = " ".join(fields)
+    assert old == new
+    assert len(shapes["plan_differences"]) == 9
+    profile = json.loads((root / "pause-shapes.json").read_bytes())
+    original = json.loads((root / "response-case.json").read_bytes())
+    updates = {tag: sorted(p["changes"]) for tag, p in profile.items() if p["changes"]}
+    assert updates == shapes["shape_differences"]
+    assert sum("pre_root" in fields for fields in updates.values()) == 9
+    fixture = json.loads((root / "pause.json").read_bytes())
+    for key in ("prompt", "prompt_ids", "response", "answer_ids"):
+        original[key] = fixture[key]
+    for row in original["expected_roots"]:
+        row.update(profile[row["tag"]]["changes"])
+    raw = (json.dumps(original, sort_keys=True, indent=2) + "\n").encode()
+    assert hashlib.sha256(raw).hexdigest() == shapes["case_sha256"]
+    fits = json.loads((root / "pause-enrollments.json").read_bytes())
+    assert fits == shapes["probe_enrollments"]
+    base = json.loads((RESEARCH / "probes/circle/zkprobe/enrollments.json").read_bytes())
+    for width, prior in base.items():
+        assert prior["probe"] == fits[width]["probe"]
+        assert all(prior[x] != fits[width][x] for x in ("plan", "manifest", "result"))

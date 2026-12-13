@@ -22,8 +22,20 @@ def test_separate_prompt_and_both_signatures_bind(tmp_path):
     assert len(case["prompt_ids"]) == 25
     assert len(case["answer_ids"]) == 8 and case["answer_ids"][-1] == 2
     assert case["prompt"] != original["prompt"]
-    for name in set(case) - {"prompt", "prompt_ids", "response", "answer_ids"}:
+    for name in set(case) - {"prompt", "prompt_ids", "response", "answer_ids", "expected_roots"}:
         assert case[name] == original[name]
+    changed = set()
+    for old, new in zip(original["expected_roots"], case["expected_roots"], strict=True):
+        assert old.keys() == new.keys()
+        assert {k for k in old if old[k] != new[k]} <= {
+            "pre_root",
+            "shape_key",
+            "log_table",
+            "master_table_bits",
+        }
+        if old != new:
+            changed.add(old["layer"])
+    assert changed == {2, 4, 6, 7, 10, 11, 14, 15, 16, 17, 18, 19}
     _, pins, parameters, policy = pause.enrollment(caller["start"])
     assert pins[pause.CASE] == digest(raw) != pause.composed_input.CASE_SHA256
     assert caller["prompt_key"] != caller["case_key"]
@@ -58,6 +70,28 @@ def test_separate_prompt_and_both_signatures_bind(tmp_path):
             check(signed, other, pid, case)
     with pytest.raises(HallmarkError):
         check(signed, pkey, pid, original)
+
+
+@pytest.mark.parametrize("field", ["model_root", "model", "frac_per_head", "tag"])
+def test_shapes_cannot_replace_the_model_or_calibration(field):
+    rows = pause.composed_input.case()["expected_roots"]
+    _, shapes = pause.shape_profile()
+    shapes["B0L4"]["changes"][field] = "changed"
+    with pytest.raises(ValueError, match="model or calibration"):
+        pause.expected_roots(rows, shapes)
+    shapes["../../other"] = shapes.pop("B0L4")
+    with pytest.raises(ValueError, match="shape roster"):
+        pause.expected_roots(rows, shapes)
+
+
+@pytest.mark.parametrize("name", ["PLAN", "SHAPES"])
+def test_instruction_profile_is_pinned_before_signing(name, tmp_path, monkeypatch):
+    path = tmp_path / "altered"
+    path.write_bytes(getattr(pause, name).read_bytes() + b" ")
+    monkeypatch.setattr(pause, name, path)
+    with pytest.raises(ValueError, match="changed instruction shapes"):
+        pause.authorize(tmp_path)
+    assert not (tmp_path / "case.cbor").exists()
 
 
 def test_expired_or_changed_caller_and_mismatched_grids_fail_before_build(tmp_path, monkeypatch):

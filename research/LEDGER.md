@@ -3784,3 +3784,21 @@ A separate `make verify-flashprove` from the exact cached source
 [accepted both upstream examples](evidence/flashprove-original-2026-12-12.json)
 and rejected all 99 alterations. These results do not qualify a backend,
 provide privacy or attest to release gating.
+
+## 2026-12-13 · #198 and #205 · Independent training pause enrollment
+
+The [preflight](evidence/sash-pause-preparation-2026-12-12.json) selected
+the first structural match in 81 public synthetic prompts. The fixed
+instruction [failed](evidence/sash-pause-refusal-2026-12-12.json) the
+original shape at layer 4 after 1,241 allocated seconds. The failure
+remains part of the campaign. No complete proof was produced.
+
+[Decision 0111](../docs/decisions/0111-pause-shape-enrollment.md) gives
+the commands and [Mac measurements](evidence/sash-pause-shapes-2026-12-13.json).
+Two caller builds failed to link. The CPU-only tool reproduced both
+the original roots and the rejection before deriving a distinct plan
+and checking it from weights. All 23 model roots and the calibration
+remained fixed. New probe enrollments preserve all three thresholds.
+The six-hour signatures for the first attempt cannot authorize this case.
+The [authority](AUTHORITY.json) permits only the existing allocation and
+the local Mac here. No new spend or claim of hardware provenance.

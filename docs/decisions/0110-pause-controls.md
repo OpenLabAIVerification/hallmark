@@ -42,8 +42,9 @@ case and training functions unchanged.
    numeric digest. Keep preparation, proof-only verification, mutations
    and controller time distinct.
 
-Use only the Mac and the existing [0109](0109-training-pause-example.md)
-allocation. No additional GPU run. Enforce the local [limits](../../research/AUTHORITY.json),
+Use only the Mac and the existing allocation. After the failed shape
+assumption in [0109](0109-training-pause-example.md), use the one new
+paired run specified by [0111](0111-pause-shape-enrollment.md). Enforce the local [limits](../../research/AUTHORITY.json),
 including one job, four threads, a 7,200 s ceiling and a 28 GiB sampled
 memory stop. Record wall time as observed on a shared machine.
 These opened examples measure computation integrity only. They cannot

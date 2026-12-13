@@ -53,13 +53,17 @@ result covers generation and witness consistency only.
 
 ## Reproduction
 
+The first shape assumption failed. [Decision 0111](0111-pause-shape-enrollment.md)
+supersedes it for this instruction only. All other acceptance requirements
+stand.
+
 Use the [public SASH prerequisites](../SLURM.md#public-sash-measurement-for-the-controls).
 On the Mac set `RUN` to a successful `make e2e-zkprobe` or `make e2e-controls`
-directory. The second fixture uses the same model, calibration and kernels.
+directory. The second fixture uses the same model and calibration and its
+own pre-enrolled shape parameters.
 
 ```sh
-make stage-sash-pause ZKPROBE_INPUTS="$RUN/inputs" \
-  SASH_CALIBRATION="$RUN/extraction/worker/capture/attn-ranges.json"
+make stage-sash-pause SASH_CALIBRATION="$RUN/extraction/worker/capture/attn-ranges.json"
 ```
 
 Staging generates two ephemeral keys on the Mac. The caller directory

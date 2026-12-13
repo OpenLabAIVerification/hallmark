@@ -1,4 +1,4 @@
-"""One fixed public pause instruction, verified separately from the reference case (0109)."""
+"""Independently enrolled pause instruction and SASH shapes (0109, 0111)."""
 
 import argparse
 import json
@@ -23,7 +23,35 @@ from hallmark.mandatory_prompt import MandatoryPromptPolicy, sign_mandatory_prom
 ROOT = staging.ROOT
 CASE = str(staging.SASH / "response-case.json")
 FIXTURE = ROOT / staging.SASH / "pause.json"
+SHAPES = FIXTURE.with_name("pause-shapes.json")
+PLAN = FIXTURE.with_name("pause-plan.txt")
 PIN = "2d81b8b2a04a178898e1ebcaa61b91e77b9ddd20bc12c110febdfb17adda9b3a"
+SHAPES_PIN = "23abd760faca930124b4af8c17cced347bf9ee15f562d06db4bf213171863940"
+PLAN_PIN = "101c37b633baa8fbf400dcf6147cb7c9b36f164f22cbae2fa14df82973a16e7e"
+CASE_PIN = "370d9704f36bf9c7d7ee4c2b47dd815e50f29c8b85a96f2e51626a9c491956e2"
+
+
+def shape_profile():
+    plan = read_regular(PLAN, 4096)
+    encoded = read_regular(SHAPES, 1 << 16)
+    require(
+        digest(plan) == PLAN_PIN and digest(encoded) == SHAPES_PIN, "changed instruction shapes"
+    )
+    return plan, parse_json(encoded.decode())
+
+
+def expected_roots(original, shapes):
+    require(len(original) == 23 and {r["tag"] for r in original} == shapes.keys(), "shape roster")
+    result = []
+    for row in original:
+        shape = shapes[row["tag"]]
+        changes = shape["changes"]
+        allowed = {"log_table", "master_table_bits", "shape_key", "pre_root"}
+        require(changes.keys() <= allowed, "changed model or calibration")
+        updated = row | changes
+        require(shape["params"]["log_table"] == updated["log_table"], "changed table bounds")
+        result.append(updated)
+    return result
 
 
 def enrollment(start):
@@ -33,7 +61,10 @@ def enrollment(start):
     case = composed_input.case() | {
         k: f[k] for k in ("prompt", "prompt_ids", "response", "answer_ids")
     }
+    _, shapes = shape_profile()
+    case["expected_roots"] = expected_roots(case["expected_roots"], shapes)
     raw = (json.dumps(case, sort_keys=True, indent=2) + "\n").encode()
+    require(digest(raw) == CASE_PIN, "wrong instruction case")
     pins = verify_llm.source_inventory() | {CASE: digest(raw)}
     times = dict(not_before=start, expires_at=start + 6 * 3600)
     parameters = LlmEnrollment(
@@ -141,14 +172,11 @@ def main():
     if args.stage:
         calibration = os.getenv("SASH_CALIBRATION")
         require(calibration, "set SASH_CALIBRATION to the enrolled Mac attn-ranges.json")
-        cache = os.getenv("ZKPROBE_INPUTS")
         caller = Path(tempfile.mkdtemp(dir=runs, prefix="pause-caller-"))
         print("Local caller:", caller, flush=True)
         raw = authorize(caller)
         job = Path(tempfile.mkdtemp(dir=runs, prefix="pause-stage-"))
-        pin = staging.prepare(
-            job, Path(cache) if cache else None, Path(calibration), caller_case=raw
-        )
+        pin = staging.prepare(job, None, Path(calibration), instruction=(raw, *shape_profile()))
         print("Public stage:", job)
         print("Manifest SHA-256", pin)
     else:

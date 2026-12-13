@@ -57,19 +57,26 @@ def acquire(url, dest, spec, local=None):
         fetch(url, dest, spec["sha256"], spec["bytes"])
 
 
-def assets(out, cache=None):
+def assets(out, cache=None, *, reference=True):
     out.mkdir()
 
     def cached(name):
         return None if cache is None else cache / name
 
-    path = out / "reference-manifest.json"
-    acquire(RELEASE + path.name, path, dict(bytes=522298, sha256=MANIFEST), cached(path.name))
-    entry = json.loads(read_regular(path, 1 << 20))["assets"]["llm-proofs.tar.gz"]
-    proofs = out / "proofs.tar.gz"
-    acquire(RELEASE + "llm-proofs.tar.gz", proofs, entry, cached("proofs.tar.gz"))
-    require(reference_files.check_archive(proofs, entry["members"]) == 69, "wrong reference roster")
-    write_json(out / "proof-inventory.json", entry["members"])
+    size = 0
+    if reference:
+        path = out / "reference-manifest.json"
+        acquire(RELEASE + path.name, path, dict(bytes=522298, sha256=MANIFEST), cached(path.name))
+        entry = json.loads(read_regular(path, 1 << 20))["assets"]["llm-proofs.tar.gz"]
+        proofs = out / "proofs.tar.gz"
+        acquire(RELEASE + "llm-proofs.tar.gz", proofs, entry, cached("proofs.tar.gz"))
+        require(
+            reference_files.check_archive(proofs, entry["members"]) == 69, "wrong reference roster"
+        )
+        write_json(out / "proof-inventory.json", entry["members"])
+        size = sum(
+            pin["bytes"] for name, pin in entry["members"].items() if name.endswith(".proof.json")
+        )
     source = composed_input.case()["source"]
     acquire(source["url"], out / "source.tar.gz", source, cached("source.tar.gz"))
     model = composed_input.case()["model"]
@@ -78,12 +85,10 @@ def assets(out, cache=None):
     for name, pin in model["files"].items():
         url = f"https://huggingface.co/{model['id']}/resolve/{model['revision']}/{name}"
         acquire(url, folder / name, pin, cached("model/" + name))
-    return sum(
-        pin["bytes"] for name, pin in entry["members"].items() if name.endswith(".proof.json")
-    )
+    return size
 
 
-def capture(out, inputs):
+def capture(out, inputs, *, caller_case=None):
     out.mkdir()
     with tarfile.open(inputs / "source.tar.gz") as tar:
         tar.extractall(out / "src", filter="data")
@@ -103,6 +108,10 @@ def capture(out, inputs):
     python = venv / "bin/python"
     work = out / "worker"
     work.mkdir()
+    case_path = verify_llm.PROBE / "response-case.json"
+    if caller_case is not None:
+        case_path = work / "case.json"
+        write_new(case_path, caller_case)
     # Disallow networking and limit the process to these public inputs and its private output.
     bootstrap = """
 import os,runpy,sys
@@ -123,7 +132,7 @@ runpy.run_path(sys.argv[0],run_name='__main__')
         str(verify_llm.PROBE / "check_exact_gemm.py"),
         str(air.PROBE / "extract.py"),
         str(inputs / "model"),
-        str(verify_llm.PROBE / "response-case.json"),
+        str(case_path),
         str(air.PROBE / "examples.json"),
         "capture",
     ]
@@ -174,10 +183,15 @@ def schedule(out, case):
 
 def verify_inference(inputs, policy):
     verified = verify_llm.run(inputs, **policy)
+    return inference_facts(verified, policy["prompt_id"])
+
+
+def inference_facts(verified, prompt_id):
+    """Only for the fresh, private output of the verifier just invoked by this controller."""
     result = json.loads(read_regular(verified / "result.json", 65536))
     require(
         result["passed"] is True
-        and result["mandatory_prompt"]["policy_id"] == policy["prompt_id"]
+        and result["mandatory_prompt"]["policy_id"] == prompt_id
         and result["mandatory_prompt"]["present"] is True,
         "signed policy missing",
     )

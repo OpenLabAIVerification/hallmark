@@ -45,7 +45,7 @@ def examples():
     )
 
 
-def plan(rows, width):
+def plan(rows, width, *, enrollment=None):
     # Fixed software vector. These digests are source pins, never platform measurements.
     def program(*paths):
         return H(
@@ -55,7 +55,7 @@ def plan(rows, width):
 
     return TrainingPlan(
         schema_id="hallmark/probe-training-plan/1",
-        model_id=air.model_id(),
+        model_id=air.model_id(enrollment),
         image=H(
             "program",
             [
@@ -82,10 +82,11 @@ def plan(rows, width):
     )
 
 
-def import_rows(binary, folder, capture, rows):
+def import_rows(binary, folder, capture, rows, *, enrollment=None):
     report = json.loads(read_regular(capture / "capture.json", 65536))
     require(
-        report["case_sha256"] == composed_input.CASE_SHA256
+        report["case_sha256"]
+        == (composed_input.CASE_SHA256 if enrollment is None else enrollment.case_sha256.hex())
         and report["examples_sha256"] == EXAMPLES_SHA
         and report["calibration_sha256"] == composed_input.case()["calibration_sha256"]
         and len(rows) == len(report["records"]),
@@ -107,9 +108,9 @@ def import_rows(binary, folder, capture, rows):
     return tuple(roots), tuple(features), tuple(active)
 
 
-def train(folder, width, rows, features, roots):
+def train(folder, width, rows, features, roots, *, enrollment=None):
     folder.mkdir()
-    p = plan(rows, width)
+    p = plan(rows, width, enrollment=enrollment)
     xs = tuple(x[:width] for x in features)
     before = time.monotonic()
     weights, record = train_and_audit(p, rows, xs, roots)
@@ -304,12 +305,14 @@ def audit(binary, out, capture, rows, roots, active, manifest, weights, report):
     )
 
 
-def fit_all(binary, out, capture, *, pins=None):
+def fit_all(binary, out, capture, *, pins=None, enrollment=None):
     rows = examples()
-    roots, xs, active = import_rows(binary, out / "commitments", capture, rows)
+    roots, xs, active = import_rows(
+        binary, out / "commitments", capture, rows, enrollment=enrollment
+    )
     fits = {}
     for width in WIDTHS:
-        fits[width] = train(out / f"fit-{width}", width, rows, xs, roots)
+        fits[width] = train(out / f"fit-{width}", width, rows, xs, roots, enrollment=enrollment)
     identities = {str(d): v[2]["pins"] for d, v in fits.items()}
     if pins is not None:
         require(pins == identities, "unrecognized audit or model")

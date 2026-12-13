@@ -19,13 +19,17 @@ PROBE = ROOT / "research/probes/circle/zkprobe"
 MAX_PROOF = 16 << 20
 
 
-def model_id():
+def model_id(enrollment=None):
     return H(
         "model",
         [
             "hallmark/enrolled-sash-case/1",
-            bytes.fromhex(composed_input.CASE_SHA256),
-            verify_llm.verifier_identity(verify_llm.source_inventory()),
+            bytes.fromhex(composed_input.CASE_SHA256)
+            if enrollment is None
+            else enrollment.case_sha256,
+            verify_llm.verifier_identity(verify_llm.source_inventory())
+            if enrollment is None
+            else enrollment.verifier,
         ],
     )
 

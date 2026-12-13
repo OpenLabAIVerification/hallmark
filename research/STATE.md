@@ -1,6 +1,6 @@
 # Research state
 
-Updated: 2026-12-12. Phase: MIT-licensed research software in a public repository (`ai-verification-observatory/hallmark`), with dedicated classifier and quantized LLM proofs, not a deployed or fully verified hybrid system. AI-assisted code and research initialization.
+Updated: 2026-12-13. Phase: MIT-licensed research software in a public repository (`ai-verification-observatory/hallmark`), with dedicated classifier and quantized LLM proofs, not a deployed or fully verified hybrid system. AI-assisted code and research initialization.
 
 ## AI R&D controls, epic #196
 
@@ -64,6 +64,14 @@ rejected 140 changes. Positive checks summed to 11.9246 s.
 This says nothing about actual release timing or enforcement. The
 [unmodified FlashProve regression](evidence/flashprove-original-2026-12-12.json)
 separately accepted two synthetic cases and rejected 99 changes.
+
+2026-12-13. A literal training pause instruction
+[fit the same token counts](evidence/sash-pause-preparation-2026-12-12.json)
+but [failed](evidence/sash-pause-refusal-2026-12-12.json) the original
+layer 4 bound. The [separate enrollment](../docs/decisions/0111-pause-shape-enrollment.md)
+[reproduced all 23 model roots](evidence/sash-pause-shapes-2026-12-13.json).
+The Mac checked a second time from weights and public parameters alone.
+The new case still needs independent proving and verification.
 
 ## Historical roadmap for epic #196
 

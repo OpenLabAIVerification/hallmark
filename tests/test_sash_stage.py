@@ -4,11 +4,15 @@ import hashlib
 import json
 import subprocess
 import sys
+import tarfile
 from pathlib import Path
 
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "research/probes/sash"))
+import check_response
+import sash_pause
 import stage_sash_slurm as stage
 
 
@@ -31,9 +35,10 @@ def test_sash_rejects_replaced_calibration_before_staging(tmp_path):
     assert not (tmp_path / "out").exists()
 
 
-@pytest.mark.parametrize("caller_case", [None, b'{"test":"separate fixture"}'])
-def test_sash_public_stage_and_device_check(tmp_path, monkeypatch, caller_case):
+@pytest.mark.parametrize("paused", [False, True])
+def test_sash_public_stage_and_device_check(tmp_path, monkeypatch, paused):
     def acquire(url, path, pin, local):
+        assert not paused
         if path.name == "reference-manifest.json":
             path.write_text(json.dumps({"assets": {"llm-proofs.tar.gz": {"members": {}}}}))
         else:
@@ -41,6 +46,7 @@ def test_sash_public_stage_and_device_check(tmp_path, monkeypatch, caller_case):
             path.write_bytes(b"fixture")
 
     def parameters(previous, out):
+        assert not paused
         assert (previous / "proofs.tar.gz").read_bytes() == b"fixture"
         (out / "kernel-parameters").mkdir()
         (out / "kernel-parameters/fixed.json").write_bytes(b"fixture")
@@ -52,12 +58,32 @@ def test_sash_public_stage_and_device_check(tmp_path, monkeypatch, caller_case):
     calibration = tmp_path / "ranges"
     calibration.write_bytes(b"fixture")
     fixture_sha = hashlib.sha256(calibration.read_bytes()).hexdigest()
+    instruction = None
+    if paused:
+        instruction = (sash_pause.enrollment(0)[0], *sash_pause.shape_profile())
     monkeypatch.setattr(stage.composed_input, "case", lambda: {"calibration_sha256": fixture_sha})
     tmp_path = tmp_path / "stage"
     tmp_path.mkdir()
-    pin = stage.prepare(tmp_path, None, calibration, caller_case=caller_case)
+    pin = stage.prepare(tmp_path, None, calibration, instruction=instruction)
     case = stage.SASH / "response-case.json"
-    assert (tmp_path / case).read_bytes() == (caller_case or (stage.ROOT / case).read_bytes())
+    plan = stage.SASH / "response-plan.txt"
+    if paused:
+        raw, program, _ = instruction
+        assert (tmp_path / case).read_bytes() == raw
+        assert (tmp_path / plan).read_bytes() == program
+        pins = json.loads((tmp_path / "kernel-params-inventory.json").read_bytes())
+        with tarfile.open(tmp_path / "kernel-params.tar.gz") as tar:
+            assert len(pins) == len(tar.getnames()) == 23
+            for root in json.loads(raw)["expected_roots"]:
+                name = f"params/{root['tag']}.fixed.json"
+                data = tar.extractfile(name).read()
+                assert pins[name] == dict(bytes=len(data), sha256=hashlib.sha256(data).hexdigest())
+                params = json.loads(data)["params"]
+                key = check_response.shape_key(params, root["frac_per_head"])
+                assert key == root["shape_key"]
+    else:
+        for path in (case, plan):
+            assert (tmp_path / path).read_bytes() == (stage.ROOT / path).read_bytes()
     assert (tmp_path / "attn-ranges.json").read_bytes() == calibration.read_bytes()
     assert not (tmp_path / "kernel-parameters").exists()
     manifest = tmp_path / "stage.sha256"

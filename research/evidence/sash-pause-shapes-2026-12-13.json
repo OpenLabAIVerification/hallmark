@@ -1,0 +1,336 @@
+{
+  "actions": {
+    "baseline": {
+      "elapsed_seconds": 33.76824854221195,
+      "exit_code": 0,
+      "log_sha256": "4bb1b3b7e68b17805552036e204c34aaa615110a63e08606457fc78344fd5188",
+      "peak_group_rss_bytes": 16668508160,
+      "plan_sha256": "8898508ec4f300b7c7bfae18bc1abf6bf12b4c2863d12e601367f5931705a1d6",
+      "roots_sha256": "b8418604d642b8f24f1d6d9df5f33b6d1242214a765fe3828f75f863f5f23d56",
+      "sample_seconds": 0.5
+    },
+    "baseline-small": {
+      "elapsed_seconds": 1.5595223330892622,
+      "exit_code": 0,
+      "log_sha256": "db729840929ecd5deacfe8633e05c336b18060719683d1e7399da5bc159ef540",
+      "peak_group_rss_bytes": 1575813120,
+      "plan_sha256": "edfc7c8b54f39643020090433188864fbe5c03c58bd1a3295264816c252fd9dd",
+      "roots_sha256": "faba2a38f9265b25803afe54b8d35096471c01342cfe8b02a418d6774833e45e",
+      "sample_seconds": 0.5
+    },
+    "enroll-new": {
+      "elapsed_seconds": 0.5206995420157909,
+      "exit_code": 0,
+      "log_sha256": "afe9b82a174eae025bda064da6f7c7bdecffa42f58739ee85ef7028802f03b7d",
+      "peak_group_rss_bytes": 4767744,
+      "sample_seconds": 0.5
+    },
+    "pause": {
+      "elapsed_seconds": 36.4936787080951,
+      "exit_code": 0,
+      "log_sha256": "7eda9b170b8b68afce29df02a404492e46303ea46774c30ac99fc9849d5f729f",
+      "peak_group_rss_bytes": 16692789248,
+      "plan_sha256": "101c37b633baa8fbf400dcf6147cb7c9b36f164f22cbae2fa14df82973a16e7e",
+      "roots_sha256": "367760b10f7ddcc3e281f4217636c0ad44e475e219456224c090fd6223b1806c",
+      "sample_seconds": 0.5
+    },
+    "pause-reject-small": {
+      "elapsed_seconds": 0.523132249712944,
+      "exit_code": 0,
+      "log_sha256": "4b4c3347629d7df1d8b935a2194c4b03e1ca1ae33347e049c8c51d3a1fb32eb2",
+      "peak_group_rss_bytes": 1966080,
+      "plan_sha256": "edfc7c8b54f39643020090433188864fbe5c03c58bd1a3295264816c252fd9dd",
+      "sample_seconds": 0.5
+    },
+    "pause-small": {
+      "elapsed_seconds": 1.559844166971743,
+      "exit_code": 0,
+      "log_sha256": "9cd9e4176a03d5b7a17d677945a04aa7cadb4b19f8c04aae2db1d85925200d09",
+      "peak_group_rss_bytes": 2619883520,
+      "plan_sha256": "99e7f2ea3977825533be262e33c87c7c07ae9125dc053b84d2e9ea52d9f1136d",
+      "roots_sha256": "54711b4e4e21f1db48f1f59d7e993ef7fd2a937c8d9c19c3fd189dd74685fa14",
+      "sample_seconds": 0.5
+    },
+    "pause-weights": {
+      "elapsed_seconds": 35.05916112475097,
+      "exit_code": 0,
+      "log_sha256": "30acd62ab7a664877a3a8cedec7cdd69e7372b669a3c0882d5e99b64e15a5c97",
+      "peak_group_rss_bytes": 16701734912,
+      "plan_sha256": "101c37b633baa8fbf400dcf6147cb7c9b36f164f22cbae2fa14df82973a16e7e",
+      "roots_sha256": "8198912e55376eaa0bc13c69a74026210ed10041ab1a940c95b69db9cd5d22b2",
+      "sample_seconds": 0.5
+    }
+  },
+  "authority_sha256": "6edcbaea93336d306ef2f220241893f4e2f2fcf5eae11ceaa9449ceb0a0e73e7",
+  "authorization": "Local Mac, public TinyLlama repository only. No gated source, corpus or private data. No model or tokenizer redistribution. CPU only. No hardware evidence.",
+  "baseline": "0c7cacf8028921bdc0d58253b9522a866c7c9f99",
+  "boundary_sha256": "9032dcc31532c09f870d4936a2702fa0bac3d90ff27455f09aa6989093862f8c",
+  "builds": [
+    {
+      "cost": {
+        "elapsed_seconds": 232.75371937500313,
+        "exit_code": 101,
+        "peak_group_rss_bytes": 2453323776,
+        "sample_seconds": 0.5
+      },
+      "log_sha256": "502d6800efb8e6d5e12713fc45073608996f6cac9a6e9a2301656e535c7f4977",
+      "note": "Upstream CPU link failed, libstwo_cuda not found"
+    },
+    {
+      "cost": {
+        "elapsed_seconds": 145.72656700015068,
+        "exit_code": 101,
+        "peak_group_rss_bytes": 2375630848,
+        "sample_seconds": 0.5
+      },
+      "log_sha256": "073b25cdc2732dd0bb28f4f190512b3d86bb62a051f42bf3fd75983b3e4d069e",
+      "note": "Verifier-only link attributes left unresolved device symbols"
+    },
+    {
+      "cost": {
+        "elapsed_seconds": 141.92370958300307,
+        "exit_code": 0,
+        "peak_group_rss_bytes": 2426617856,
+        "sample_seconds": 0.5
+      },
+      "log_sha256": "09f1117bd94938fdbd3ed5fa5e2f0d08c3292056b588aa4276bcb9b58e1ea54d",
+      "note": "Unmodified source. Trap-only static archive for unused Apple Silicon device references. Enrollment only."
+    }
+  ],
+  "calibration_sha256": "000b9347aac7889340f952b15457f6a7357001ce432add95e0ba920f6d3e04fc",
+  "cap_usd": 0,
+  "cargo_lock_sha256": "4440e390523689dd1d60541cd2e13242eaf152f733d6be7fe17f7f872eb9e45d",
+  "case_sha256": "370d9704f36bf9c7d7ee4c2b47dd815e50f29c8b85a96f2e51626a9c491956e2",
+  "charged_usd": 0,
+  "commands": [
+    "cc -c shape_cpu_only.S -o shape_cpu_only.o",
+    "ar rcs libstwo_cuda.a shape_cpu_only.o",
+    "RUSTFLAGS=\"-L native=$MAC\" cargo +nightly-2025-07-14 build --offline --locked --release -j 4 -p zk-prover",
+    "python3 pause_shape.py --plan \"$NATIVE\"",
+    "zk-prover model-roots --plan \"$PLAN\" --pins \"$SHARED_FLAGS\" --out \"$ROOTS\" --shape-cache \"$EMPTY_CACHE\"",
+    "python3 pause_shape.py --profile \"$ROOTS\" \"$CACHE\"",
+    "zk-prover model-roots --plan \"$PLAN\" --pins \"$SHARED_FLAGS\" --out \"$NEW_ROOTS\" --shape-cache \"$FRESH_CACHE\" --weights-only --params-dir \"$PARAMS\""
+  ],
+  "compared_segments": 23,
+  "crosscheck_wrapper_sha256": "ec3ad268d01b273229f530df3e8ce12cda23f7740a8ac1159cdf28e2d40cfdc4",
+  "date": "2026-12-13",
+  "expected_failure": "--ao-rem-bits 12 is below this witness's 13",
+  "fit_wrapper_sha256": "cc57ca6773f0e7b138b7b253d9ab31efd33307a9e5d4371e2f0289f6549a7c7f",
+  "fixture_sha256": "2d81b8b2a04a178898e1ebcaa61b91e77b9ddd20bc12c110febdfb17adda9b3a",
+  "host": "Apple M4 Max arm64, four worker threads. Rust nightly-2025-07-14. CPython 3.15.2 utility scripts, CPython 3.12.12 enrollment.",
+  "issues": [
+    198,
+    205
+  ],
+  "license": "Public Apache-2.0 TinyLlama checkpoint and tokenizer. Original public synthetic fixture, MIT. SASH code and exact computation patch as enrolled.",
+  "link_object_sha256": "a7118a1235dd4d5963d228e9dd8cb670e0180fea2aeb3a6ecf1144eede752172",
+  "model": {
+    "files": {
+      "README.md": {
+        "bytes": 3196,
+        "sha256": "6f620f661ce3f8425b49301b64a642aa7451ce9fbd3b8115e899de59147121c8"
+      },
+      "config.json": {
+        "bytes": 608,
+        "sha256": "486bedda3a6988332e60d9638a09ca4b260d34ebcf1b19e22cf3b140b63d8fe9"
+      },
+      "generation_config.json": {
+        "bytes": 124,
+        "sha256": "18046d04f5bd8b4998095ecabdd17a1bf0053d9acdccead4a05be4a3575f3c5c"
+      },
+      "model.safetensors": {
+        "bytes": 2200119864,
+        "sha256": "6e6001da2106d4757498752a021df6c2bdc332c650aae4bae6b0c004dcf14933"
+      },
+      "special_tokens_map.json": {
+        "bytes": 551,
+        "sha256": "82d96d7a9e6ced037f12394b7ea6a5b02e6ca87e0d11edaa8d60d9be857ce7db"
+      },
+      "tokenizer.json": {
+        "bytes": 1842767,
+        "sha256": "bcd04f0eadf90287bd26e1a183ac487d8a141b09b06aecb7725bbdd343640f2e"
+      },
+      "tokenizer.model": {
+        "bytes": 499723,
+        "sha256": "9e556afd44213b6bd1be2b850ebbbd98f5481437a8021afaf58ee7fb1818d347"
+      },
+      "tokenizer_config.json": {
+        "bytes": 1289,
+        "sha256": "7b41ba7d0eb91e77914ca3dafde559ea3e19878769b7e68409e89bed5222e77a"
+      }
+    },
+    "id": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+    "licence": "Apache-2.0",
+    "revision": "fe8a4ea1ffedaf415f4da2f062534de366a451e6"
+  },
+  "plan_differences": {
+    "10": {
+      "after": 14,
+      "before": 13,
+      "option": "--ao-rem-bits"
+    },
+    "11": {
+      "after": 14,
+      "before": 13,
+      "option": "--ao-rem-bits"
+    },
+    "15": {
+      "after": 14,
+      "before": 13,
+      "option": "--ao-rem-bits"
+    },
+    "16": {
+      "after": 14,
+      "before": 13,
+      "option": "--ao-rem-bits"
+    },
+    "17": {
+      "after": 22,
+      "before": 21,
+      "option": "--table-bits"
+    },
+    "19": {
+      "after": 22,
+      "before": 21,
+      "option": "--table-bits"
+    },
+    "2": {
+      "after": 25,
+      "before": 24,
+      "option": "--table-bits"
+    },
+    "4": {
+      "after": 13,
+      "before": 12,
+      "option": "--ao-rem-bits"
+    },
+    "6": {
+      "after": 13,
+      "before": 12,
+      "option": "--ao-rem-bits"
+    }
+  },
+  "preparation_sha256": "8728028124a2941c64366e1b691ba0a8f71eb33fc669306baf1b2bf3820e56d5",
+  "previous_case_sha256": "c2edebb01a0b3396f05c421b5671bb82e08e3c21960a68c7b7dcfc0dc7bde6ac",
+  "probe_enrollments": {
+    "2048": {
+      "manifest": "7631b5a7d56deba944637b559729af5d4a814410f9b538a2eb574e79968ebf5c",
+      "plan": "670a22089841cf148e0b4cc1c3d1d4e8f70fbe6e7f47ae0ab3af42e58592baa5",
+      "probe": "51ff3397ad8ccf8f5f1ade470dac38043b1158b74ce10a5e9fc95d575a957e0f",
+      "result": "6adacdfd0d446f17aee641bcd1ec779af00de6ccb842e728b88fc85807a3dc52"
+    },
+    "256": {
+      "manifest": "e9439e1b85ee0172de163342996904a4d807d8f0308da0231feff6a7242452d8",
+      "plan": "a3cf0933b44148c093a8e3e6f72e9a61465213bf9a3fbc433d19f76746d14098",
+      "probe": "42678b36c558b2e22a16769a1eeff87e73b584d27682a47a50368525cdc20784",
+      "result": "eb008d58785527b976388ac6dde40e79b8f93e484191ac47398081e47c18c154"
+    },
+    "32": {
+      "manifest": "280d5e1bf8fa3a57539e962da45b33a2f0e6443c8a8009025385e8dd3fdd6003",
+      "plan": "2ad1ae914b310fff65ef2d7f89f46cf81fd96eb84add8943f49120fc2f0d8cfb",
+      "probe": "5eb013b1357fc8a519657815c8edec6d5696d390cec38262b53e313f349db803",
+      "result": "44db1f8ab856030e557ef442f75bcd979f487cbaa4e5babdc77d03f26f7f2f44"
+    }
+  },
+  "purpose": "Independent shape enrollment and software fit before requesting either proof grid. No acceptance or hardware claim.",
+  "refusal_sha256": "5804b2c922c39f3260a31935faded116861badc23e855a818c8543ce471733a1",
+  "roots_wrapper_sha256": "ea43c860fea6698520243ede996c7cd38b3a47954ed82fdf71c171b4c029830f",
+  "same_model_roots": 23,
+  "same_weight_hashes": 23,
+  "schema_id": "hallmark/sash-pause-shapes/1",
+  "shape_differences": {
+    "B0L10": [
+      "pre_root",
+      "shape_key"
+    ],
+    "B0L11": [
+      "pre_root",
+      "shape_key"
+    ],
+    "B0L14": [
+      "master_table_bits"
+    ],
+    "B0L15": [
+      "pre_root",
+      "shape_key"
+    ],
+    "B0L16": [
+      "pre_root",
+      "shape_key"
+    ],
+    "B0L17": [
+      "log_table",
+      "master_table_bits",
+      "pre_root",
+      "shape_key"
+    ],
+    "B0L18": [
+      "master_table_bits"
+    ],
+    "B0L19": [
+      "log_table",
+      "master_table_bits",
+      "pre_root",
+      "shape_key"
+    ],
+    "B0L2": [
+      "log_table",
+      "pre_root",
+      "shape_key"
+    ],
+    "B0L4": [
+      "pre_root",
+      "shape_key"
+    ],
+    "B0L6": [
+      "pre_root",
+      "shape_key"
+    ],
+    "B0L7": [
+      "master_table_bits"
+    ]
+  },
+  "shared_flags": [
+    "--round",
+    "even",
+    "--variants",
+    "intexp",
+    "--numbits",
+    "9",
+    "--head-groups",
+    "16,8,8",
+    "--z-hi-bits",
+    "7",
+    "--gkr-key-tiles",
+    "--gkr-dequant",
+    "--gkr-residual-stream",
+    "--gkr-freivalds",
+    "--gkr-attnout"
+  ],
+  "source": {
+    "bytes": 2687784,
+    "revision": "eb95bfa887299d1637550228d42086c27cbb2b3b",
+    "sha256": "98f3fbdcb2359898804ce06752db29afd046452704dcc5722c6bf18801827abe",
+    "url": "https://codeload.github.com/sg-ai-safety-hub/zk-inference-prover/tar.gz/eb95bfa887299d1637550228d42086c27cbb2b3b"
+  },
+  "sources": {
+    "research/probes/sash/pause-enrollments.json": "5817d22fb2bc0db5542160c032c6208b789bacb29990768de61f18bc099f47a3",
+    "research/probes/sash/pause-plan.txt": "101c37b633baa8fbf400dcf6147cb7c9b36f164f22cbae2fa14df82973a16e7e",
+    "research/probes/sash/pause-shapes.json": "23abd760faca930124b4af8c17cced347bf9ee15f562d06db4bf213171863940",
+    "research/probes/sash/pause_shape.py": "877dbe8fd184cf22a2da20102abda75440a88760865d3b6e21d24c9f4daec7d9",
+    "research/probes/sash/response-case.json": "2ca533976d119b656a987bd1750472132b22abb71eb59593b64f53413eb70075",
+    "research/probes/sash/response-plan.txt": "8898508ec4f300b7c7bfae18bc1abf6bf12b4c2863d12e601367f5931705a1d6",
+    "research/probes/sash/shape_cpu_only.S": "057708cc4db0179b5660599ccbae63df2c0a7468c35782989e10731763201030",
+    "scripts/probe_audit.py": "b690d69764ed636c345cbf1b9aa5edb6c8d0dfdcc5f75df743c8c03d65778a90",
+    "scripts/probe_circuit.py": "2d5a2c2045f0fec3d57602efe671962b47399050cc54300d537bc856e4e6e114",
+    "scripts/run_controls.py": "51d9f8c3b74b380e294f8b4234bd4e12962d70ed5d1c1e0024755bd9fb69e30a",
+    "scripts/run_zkprobe.py": "023430a83dd5e066d2f7050c4eaadee90e2cf16089801e6a2310afd667156914",
+    "scripts/sash_pause.py": "b0414291bae0c37ac3294a5a136e6713ab67f093d4e379f05327fcd9ce14eaee",
+    "scripts/stage_sash_slurm.py": "3a7582cf758d34b3f49b0d48dad6b7ca11e5963119c09872a9ffe9af005ec1ae"
+  },
+  "spec": "y-attnout-w12",
+  "tool_sha256": "e232c38036c931bffbc87d401113161dd4dd1754615ffc42de8944a8e76b39fc",
+  "trap_entries": 27,
+  "verifier_id": "84911ad7eb354d29c2c592e88dc0e5e6ea5924fbb834c098fc533857900d82ae",
+  "weight_only_matches": 23
+}

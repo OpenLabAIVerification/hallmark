@@ -1,5 +1,6 @@
-"""One caller, full proof-only checks and negative controls for decision 0107."""
+"""One caller, full proof-only checks and negative controls for decisions 0107 and 0110."""
 
+import argparse
 import json
 import os
 import platform
@@ -20,6 +21,7 @@ import probe_circuit as air
 import prove_screening as screening
 import reference_files
 import run_zkprobe as zk
+import sash_pause
 import verify_llm
 from run_e2e import sha
 from run_llm_e2e import require
@@ -35,6 +37,7 @@ from hallmark._worker import (
 from hallmark.ai_rd import ScreeningInput, ToolCall
 from hallmark.controls import CheckedControl, ControlRoster
 from hallmark.errors import HallmarkError
+from hallmark.integrity import parse_json
 from hallmark.mandatory_prompt import SignedMandatoryPrompt
 from hallmark.wire import H
 from hallmark.zkprobe import evaluate_probe, probe_statement
@@ -43,7 +46,64 @@ ROOT = zk.ROOT
 STUDY = screening.data.STUDY
 
 
-def sources():
+PAUSE_PINS = sash_pause.FIXTURE.with_name("pause-enrollments.json")
+
+
+def pause_policy(caller):
+    """The caller is local. No key, case or probe enrollment comes from the proving job."""
+    authority = parse_json(read_regular(caller / "caller.json", 1024).decode())
+    raw, _, enrollment, body = sash_pause.enrollment(authority["start"])
+    signed = read_regular(caller / "case.cbor", 16384)
+    key = bytes.fromhex(authority["case_key"])
+    verify_llm.parameter_authority(
+        signed,
+        key,
+        case_sha256=enrollment.case_sha256,
+        verifier=enrollment.verifier,
+        stage="controls",
+    )
+    policy = dict(
+        prompt_policy=caller / "policy.cbor",
+        prompt_key=authority["prompt_key"],
+        prompt_id=body.identity().hex(),
+        case_key_sha256=digest(key),
+        enrollment_sha256=digest(signed),
+    )
+    verify_llm.prompt_authority(
+        read_regular(policy["prompt_policy"], 16384),
+        bytes.fromhex(policy["prompt_key"]),
+        policy["prompt_id"],
+        json.loads(raw),
+    )
+    return raw, enrollment, policy
+
+
+def verify_pause(out, caller, results, policy):
+    out.mkdir()
+    sash_pause.verify(out, caller, results)
+    (verified,) = (out / "runs").glob("llm-verify-*")
+    root, llm = zk.inference_facts(verified, policy["prompt_id"])
+    auth = llm["verification"]["parameter_authority"]
+    require(
+        auth["kind"] == "ed25519"
+        and auth["enrollment_sha256"] == policy["enrollment_sha256"]
+        and auth["trusted_key_sha256"] == policy["case_key_sha256"],
+        "changed pause caller",
+    )
+    # Account for the exact archive used by the fresh verifier, independent of the France grid.
+    worker = verified / "verification"
+    roster = worker / "proof-inventory.json"
+    members = parse_json(read_regular(roster, 1 << 20).decode())
+    archive = worker / "proofs.tar.gz"
+    require(reference_files.check_archive(archive, members) == 69, "incomplete pause grid")
+    llm["proof_json_bytes"] = sum(
+        row["bytes"] for k, row in members.items() if k.endswith(".proof.json")
+    )
+    llm["archive"] = dict(sha256=sha(archive), inventory_sha256=sha(roster), supplied=True)
+    return root, llm
+
+
+def sources(paused=False):
     paths = [
         Path(__file__),
         Path(zk.__file__),
@@ -55,6 +115,15 @@ def sources():
         hp.PROBE / "profile.json",
         ROOT / "research/AUTHORITY.json",
     ]
+    if paused:
+        paths += [
+            Path(sash_pause.__file__),
+            Path(sash_pause.staging.__file__),
+            sash_pause.FIXTURE,
+            sash_pause.SHAPES,
+            sash_pause.PLAN,
+            PAUSE_PINS,
+        ]
     return (
         zk.pin_sources()
         | flashprove_composed.source_inventory()
@@ -154,7 +223,16 @@ def verify_hp21(out, cases, case):
 
 
 def admission(roster, pair, expected, raw, case, now):
-    composed_input.check_request(pair.opening, expected)
+    # The case was enrolled before accepting prover files. Bind both opened roles.
+    pair = pair._validated()
+    expected = expected._validated()
+    require(
+        pair.opening.prompt == case["prompt"]
+        and pair.opening.response == case["response"]
+        and pair.opening.system_ref == bytes(32)
+        and expected.model == composed_input.model_identity(case),
+        "LLM/classifier request mismatch",
+    )
     return roster.admit(
         pair,
         expected,
@@ -165,7 +243,7 @@ def admission(roster, pair, expected, raw, case, now):
     )
 
 
-def control_results(llm, statement, classifications, readout):
+def control_results(llm, statement, classifications, readout, *, enrollment=None):
     """Consume only successful native calls from this process."""
     v = llm["verification"]
     signed = v["mandatory_prompt"]
@@ -173,7 +251,7 @@ def control_results(llm, statement, classifications, readout):
     tags = classifications["classifiers"]
     b = bytes.fromhex(classifications["context"])
     results = (
-        CheckedControl("sash", air.model_id(), 1, root=bytes.fromhex(llm["root"])),
+        CheckedControl("sash", air.model_id(enrollment), 1, root=bytes.fromhex(llm["root"])),
         CheckedControl("prompt", bytes.fromhex(signed["policy_id"]), 1),
         CheckedControl(
             "probe",
@@ -318,7 +396,10 @@ def costs(llm, probe, classifiers, hp21, admission_seconds, finish_seconds):
     )
 
 
-def run(out, *, inputs_cache=None, model=None, heads=None, hp21=None, grid=None):
+def run(out, *, inputs_cache=None, model=None, heads=None, hp21=None, grid=None, pause=None):
+    if pause is not None:
+        require(grid is None and hp21 is None, "pause cannot use France or HP21 inputs")
+        require(all(p is not None for p in pause), "set SASH_CALLER and SASH_RESULTS")
     start = time.monotonic()
     require(
         (platform.system(), platform.machine()) == ("Darwin", "arm64"), "requires Apple Silicon"
@@ -330,11 +411,11 @@ def run(out, *, inputs_cache=None, model=None, heads=None, hp21=None, grid=None)
         "requires Python 3.12.12 and uv 0.9.18",
     )
     require(shutil.disk_usage(out).free >= 24 << 30, "requires 24 GiB free")
-    pins = sources()
+    pins = sources(pause is not None)
     protocol = dict(
         schema_id="hallmark/controls-plan/1",
         sources=pins,
-        sash_release=zk.MANIFEST,
+        sash_release=zk.MANIFEST if pause is None else None,
         host=platform.platform(),
         python=platform.python_version(),
         rust=verify_llm.TOOLCHAIN,
@@ -343,30 +424,40 @@ def run(out, *, inputs_cache=None, model=None, heads=None, hp21=None, grid=None)
         cost_usd=0,
         cached_heads=heads is not None,
         require_hp21=hp21 is not None,
-        supplied_grid=grid is not None,
+        supplied_grid=grid is not None or pause is not None,
+        pause=pause is not None,
     )
     json_new(out / "protocol.json", protocol)
-    case = composed_input.case()
     inputs = out / "inputs"
-    size = zk.assets(inputs, inputs_cache)
-    archive = fresh_archive(inputs, grid)
+    if pause is None:
+        caller_case = enrollment = None
+        case = composed_input.case()
+        pin_file = air.PROBE / "enrollments.json"
+    else:
+        caller_case, enrollment, policy = pause_policy(pause[0])
+        case = json.loads(caller_case)
+        pin_file = PAUSE_PINS
+    size = zk.assets(inputs, inputs_cache, reference=pause is None)
+    if pause is None:
+        archive = fresh_archive(inputs, grid)
     print("Rebuilding enrolled classifiers and probe", flush=True)
     screen, setup = screening.prepare(out / "screening", model, heads)
-    records, extraction = zk.capture(out / "extraction", inputs)
+    records, extraction = zk.capture(out / "extraction", inputs, caller_case=caller_case)
     raw = read_regular(records / "inference.u16", 131072)
     capture = json.loads(read_regular(records / "capture.json", 1 << 20))
     require(capture["inference_sha256"] == digest(raw), "changed residual input")
     binary = air.build(inputs / "source.tar.gz", out / "engine")
     exe_sha = sha(binary)
-    enrollments = json.loads(read_regular(air.PROBE / "enrollments.json", 8192))
-    fits, _, _, _ = audit.fit_all(binary, out, records, pins=enrollments)
+    enrollments = json.loads(read_regular(pin_file, 8192))
+    fits, _, _, _ = audit.fit_all(binary, out, records, pins=enrollments, enrollment=enrollment)
     manifest, weights, training = fits[2048]
-    policy = zk.schedule(out, case)
+    if pause is None:
+        policy = zk.schedule(out, case)
     compact, encoder = screen.identities()
     roster = ControlRoster(
         schema_id="hallmark/controls/1",
         model=composed_input.model_identity(case),
-        sash=air.model_id(),
+        sash=air.model_id(enrollment),
         prompt_key=bytes.fromhex(policy["prompt_key"]),
         prompt=bytes.fromhex(policy["prompt_id"]),
         probe=bytes.fromhex(enrollments["2048"]["manifest"]),
@@ -375,6 +466,11 @@ def run(out, *, inputs_cache=None, model=None, heads=None, hp21=None, grid=None)
         hp21=hp_identity() if hp21 is not None else None,
     )
     expected, opening = composed_input.request(roster)
+    if pause is not None:
+        # Same enrolled model and freshly generated salt, distinct public transcript.
+        opening = opening.model_copy(
+            update={"prompt": case["prompt"], "response": case["response"]}
+        )
     pair = ScreeningInput(schema_id="hallmark/screening-input/1", opening=opening, calls=())
     for name, artifact in [("roster", roster), ("expected", expected), ("pair", pair)]:
         write_new(out / (name + ".cbor"), artifact.encode())
@@ -389,7 +485,7 @@ def run(out, *, inputs_cache=None, model=None, heads=None, hp21=None, grid=None)
         signed_sha256=digest(signed),
         expected_sha256=digest(expected.encode()),
         pair_sha256=digest(pair.encode()),
-        case_sha256=composed_input.CASE_SHA256,
+        case_sha256=capture["case_sha256"],
         model=roster.model.hex(),
         probe=roster.probe.hex(),
         classifiers=[compact.hex(), encoder.hex()],
@@ -397,9 +493,12 @@ def run(out, *, inputs_cache=None, model=None, heads=None, hp21=None, grid=None)
     )
     json_new(out / "caller.json", caller)
     print("Checking the signed schedule and 23 linked inference proofs", flush=True)
-    root, llm = zk.verify_inference(inputs, policy)
-    llm["proof_json_bytes"] = size
-    llm["archive"] = archive
+    if pause is None:
+        root, llm = zk.verify_inference(inputs, policy)
+        llm["proof_json_bytes"] = size
+        llm["archive"] = archive
+    else:
+        root, llm = verify_pause(out / "pause", *pause, policy)
     v = llm["verification"]
     require(
         v["response"] == opening.response
@@ -429,7 +528,7 @@ def run(out, *, inputs_cache=None, model=None, heads=None, hp21=None, grid=None)
     print("Proving the residual readout and both paired decisions", flush=True)
     data, probe = air.proof_pair(binary, out / "probe", statement, raw)
     classifiers, proofs = screen.prove(out / "classifiers", pair, expected)
-    results = control_results(llm, statement, classifiers, readout)
+    results = control_results(llm, statement, classifiers, readout, enrollment=enrollment)
     before = time.monotonic()
     require(
         beta
@@ -467,7 +566,9 @@ def run(out, *, inputs_cache=None, model=None, heads=None, hp21=None, grid=None)
         "incomplete negative suite",
     )
     require(
-        pins == sources() and sha(binary) == exe_sha and time.monotonic() - start < 7200,
+        pins == sources(pause is not None)
+        and sha(binary) == exe_sha
+        and time.monotonic() - start < 7200,
         "controls run changed or timed out",
     )
     require(
@@ -486,6 +587,11 @@ def run(out, *, inputs_cache=None, model=None, heads=None, hp21=None, grid=None)
         == decision,
         "final decision changed",
     )
+    if pause is not None:
+        require(
+            pause_policy(pause[0]) == (caller_case, enrollment, policy),
+            "pause authorization changed",
+        )
     report = dict(
         schema_id="hallmark/controls-result/1",
         **decision,
@@ -513,6 +619,11 @@ def run(out, *, inputs_cache=None, model=None, heads=None, hp21=None, grid=None)
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--pause", action="store_true", help="use the independent signed training instruction"
+    )
+    args = parser.parse_args()
     (ROOT / "runs").mkdir(exist_ok=True)
     out = Path(tempfile.mkdtemp(dir=ROOT / "runs", prefix="controls-"))
     print("Outputs:", out, flush=True)
@@ -529,6 +640,7 @@ def main():
             heads=option("AI_RD_RUN"),
             hp21=option("FLASHPROVE_READOUT_CASES"),
             grid=option("SASH_GRID"),
+            pause=(option("SASH_CALLER"), option("SASH_RESULTS")) if args.pause else None,
         )
     except BaseException as exc:
         json_new(out / "failure.json", dict(type=type(exc).__name__))

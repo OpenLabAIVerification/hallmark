@@ -160,6 +160,6 @@ stage-sash-pause:
 verify-sash-pause:
 	uv run --locked --python 3.12.12 python scripts/sash_pause.py --verify "$(SASH_CALLER)" "$(SASH_RESULTS)"
 
-.PHONY: e2e-controls
-e2e-controls: circle-build
-	OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1 RAYON_NUM_THREADS=4 uv run --locked --python 3.12.12 --extra guard --extra train python scripts/run_controls.py
+.PHONY: e2e-controls e2e-pause-controls
+e2e-controls e2e-pause-controls: circle-build
+	OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1 RAYON_NUM_THREADS=4 uv run --locked --python 3.12.12 --extra guard --extra train python scripts/run_controls.py $(if $(filter e2e-pause-controls,$@),--pause)
