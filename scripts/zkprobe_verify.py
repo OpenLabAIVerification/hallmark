@@ -3,10 +3,12 @@
 import json
 import re
 import secrets
+import shutil
 import struct
 import subprocess
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 
 import flashprove as fp
@@ -105,28 +107,32 @@ def build(output, profile, controls):
     require(
         fp.source_digest(tree) == dense.PINS["verifier_source_digest"], "unexpected dense verifier"
     )
-    meta = {}
+    # Give each control its own source tree. No compiler reads a file being patched.
+    builds = {}
     if controls:
-        _, meta["h821"] = fp.build_verifier(
-            tree, output, dense.PINS["verifier_source_digest"], "h821"
-        )
+        h821 = shutil.copytree(tree, output / "h821-src")
+        builds["h821"] = (h821, dense.PINS["verifier_source_digest"])
     patch = pinned(ZK / "hz21.patch", profile["patch_sha256"], 65536)
     write_new(output / "hz21.patch", patch)
     dense.apply_patches(tree, output, [output / "hz21.patch"])
-    source = profile["verifier_source_digest"]
-    verifier, meta["hz21"] = fp.build_verifier(tree, output, source, "hz21")
+    builds["hz21"] = (tree, profile["verifier_source_digest"])
     if controls:
         # Keep the hashed input identical and change only the checked affine equation.
         # A wrapper that merely binds an externally supplied score would miss this.
-        path = tree / "verifier/src/vf_layers_check.inc"
+        shifted = shutil.copytree(tree, output / "shift-src")
+        path = shifted / "verifier/src/vf_layers_check.inc"
         text = path.read_text()
         term = "affC(eI(-blk::hz21().score))"
         require(text.count(term) == 1, "changed readout equation")
         path.write_text(text.replace(term, "affC(eI(-blk::hz21().score + 1))"))
-        _, meta["shift"] = fp.build_verifier(tree, output, fp.source_digest(tree), "shift")
-        path.write_text(text)
-        require(fp.source_digest(tree) == source, "control source leaked")
-    write_json(output / "build.json", meta)
+        builds["shift"] = (shifted, fp.source_digest(shifted))
+    with ThreadPoolExecutor(max_workers=len(builds)) as pool:
+        jobs = {
+            name: pool.submit(fp.build_verifier, src, output, digest, name)
+            for name, (src, digest) in builds.items()
+        }
+        write_json(output / "build.json", {name: job.result()[1] for name, job in jobs.items()})
+    verifier, _ = jobs["hz21"].result()
     config = output / "config"
     config.mkdir()
     write_new(config / "KL.bin", read_regular(KIT / "KL.bin", 4096))
@@ -220,6 +226,7 @@ def native(root, work, binary, model, proof, req, statement):
     write_new(work / "y.bin", bytes(4))
     start = time.monotonic()
     cmd = [binary, root / "config", root / "ivk", "request.bin", "y.bin", proof, "-id", model]
+    cmd.extend(["-j", "2"])  # Two request threads plus one each for the key and leaf.
     with (work / "native.log").open("xb") as log:
         proc = subprocess.run(
             cmd,

@@ -154,7 +154,11 @@ The [previous segmented backend and issue #196 records](https://github.com/ai-ve
 remain in history. Old proofs and parameter authorizations do not carry
 over to this protocol.
 
-## Published models
+## Models
+
+The [zkProbe model card](docs/model-cards/zkprobe.md) covers the public
+[integer head](research/probes/flashprove/zkprobe/head.json), training
+data and held-out examples. Its allow label applies only to the prompt.
 
 The seed-17 classifiers used by the Circle proofs are published on Hugging Face with model cards, JSON checkpoints, quantizations, native CBOR exports, evaluation records and hash manifests:
 

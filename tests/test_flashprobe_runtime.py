@@ -218,6 +218,37 @@ def test_run_keeps_the_original_caller_pin(monkeypatch, tmp_path):
         driver.main()
 
 
+def test_control_builds_are_isolated_and_must_all_succeed(monkeypatch, tmp_path):
+    tree = tmp_path / "main"
+    layer = Path("verifier/src/vf_layers_check.inc")
+    (tree / layer).parent.mkdir(parents=True)
+    (tree / layer).write_text("original")
+    expected = "affC(eI(-blk::hz21().score))"
+    profile, _ = zk.enrollment()
+
+    def patch(src, output, patches):
+        if patches:
+            (src / layer).write_text(expected)
+
+    def compile_one(src, output, digest, name):
+        if name == "shift":
+            raise ValueError("control compiler failed")
+        return output / name, {"source_digest": digest}
+
+    monkeypatch.setattr(zk.fp, "source_tree", lambda *a, **k: tree)
+    monkeypatch.setattr(zk.fp, "source_digest", lambda src: zk.sha(src / layer))
+    monkeypatch.setitem(zk.dense.PINS, "verifier_source_digest", zk.sha(tree / layer))
+    monkeypatch.setattr(zk.dense, "checked_patches", lambda output: [])
+    monkeypatch.setattr(zk.dense, "apply_patches", patch)
+    monkeypatch.setattr(zk.fp, "build_verifier", compile_one)
+    with pytest.raises(ValueError, match="control compiler failed"):
+        zk.build(tmp_path, profile, controls=True)
+    assert (tmp_path / "h821-src" / layer).read_text() == "original"
+    assert (tree / layer).read_text() == expected
+    assert (tmp_path / "shift-src" / layer).read_text() == "affC(eI(-blk::hz21().score + 1))"
+    assert not (tmp_path / "build.json").exists()
+
+
 def test_private_build_pin_excludes_only_fresh_caller(tmp_path):
     import runpy
     import shutil

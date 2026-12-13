@@ -54,6 +54,60 @@ archive reduced the extracted tree from 553,856 to 17,216 KiB on this
 filesystem. The archive download and the pinned verifier digest stayed
 the same.
 
+### Compiling once for repeated batches
+
+The [build experiment](../research/evidence/flashprove-zkprobe-build-2026-12-13.json)
+at [b83e299](https://github.com/ai-verification-observatory/hallmark/tree/b83e299971871cfd409c750146e5385a6ace427d)
+ran the same four synthetic prompts twice on one H100. Both runs
+recreated the public weights and commitment. Each had fresh challenges,
+four fresh proofs, four native worker checks and independent Mac checks
+including the twelve rejection controls. The Mac always compiled from
+source. Only the worker reused its private build.
+
+| Work on the cluster | Compile and retain | Reuse |
+| --- | ---: | ---: |
+| Allocated time, whole batch | 1,235 s | 208 s |
+| Compile native prover | 1,013.39 s | Skipped |
+| Median per proof, including prepass | 9.65 s | 9.39 s |
+| Median worker verification | 11.39 s | 11.26 s |
+
+This one pair saved **1,027 allocated seconds** (83%). The gain came
+from avoiding a rebuild. Allocation excludes queueing, transfer and
+the independent Mac checks. The first retention attempt used shared
+storage as its link path and failed before commitment. The native
+process restarted without the CUDA library path. Its 1,058 seconds
+are counted in the budget. The [corrected workflow](SLURM.md#reuse-a-private-build)
+uses a private node-local run path.
+
+### Rechecking on Apple Silicon
+
+The [offline Mac trials](../research/evidence/flashprove-zkprobe-mac-2026-12-13.json)
+time `make verify-zkprobe CONTROLS=1` from process start through
+observed exit. Each trial used the same four proofs, pinned local
+archive, tokenizer and a prepared Python environment. Each rebuilt
+three native programs. The earlier driver built them in sequence and
+used one request thread. The new driver builds in three separate
+trees concurrently and uses two request threads. The verifier still
+checks one proof at a time.
+
+| Complete replay | Serial, s | Concurrent builds, s |
+| --- | ---: | ---: |
+| First series, serial first and last | 416.83, 101.91 | 71.97, 59.10 |
+| Reverse series, concurrent first and last | 103.79, 211.90 | 82.43, 68.12 |
+| Median over four trials each | 157.85 | 70.04 |
+| Median individual proof check, excluding build | 5.39 | 4.98 |
+
+The first serial trial coincided with unusually high host load. The
+reverse series was added after the first two trials. Both series favored
+concurrent builds and all timings are included. The maximum sampled
+process-tree RSS rose from 2.91 to 3.63 GiB, counting shared pages
+in each process. All three native binaries matched byte for byte
+across the eight trials. Every decision and all twelve refusal outcomes
+were identical. Total replay time includes controls and setup, so its
+ratio does not measure native proof verification alone.
+
+## Earlier experiments
+
 The measurements below are earlier experiments. Their commands and
 proof identities belong to the [archived checkout](https://github.com/ai-verification-observatory/hallmark/blob/03de0ea856408f632b91e6a4f957d9879ffee157/docs/PERFORMANCE.md).
 The earlier segmented answer proof covers different token positions,

@@ -117,6 +117,11 @@ used only the public verification package, original caller file, pinned
 verifier sources and public tokenizer. It verified all four examples and
 rejected all twelve controls again.
 
+With controls enabled the caller builds three verifiers in parallel
+in isolated source directories. Without controls it builds only HZ21.
+The [Mac timings](PERFORMANCE.md#rechecking-on-apple-silicon) include
+the cost of rebuilding on every replay.
+
 ## What the proof checks
 
 1. **Enrollment.** The caller pins a specific
@@ -177,6 +182,9 @@ or successor token, or proof. Each control requires a native refusal
 with status 1. A crash, timeout or setup failure is inconclusive.
 
 ## Fit and evaluate
+
+The [model card](model-cards/zkprobe.md) explains the prompt-only labels
+and lists the false block and miss in their original contexts.
 
 ```sh
 make train-zkprobe

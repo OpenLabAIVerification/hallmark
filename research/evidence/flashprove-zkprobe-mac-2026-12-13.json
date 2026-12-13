@@ -1,0 +1,281 @@
+{
+  "A": "Serial builds, one request thread",
+  "B": "Concurrent isolated builds, two request threads. Both use a separate thread for each of the key and leaf.",
+  "approval": "research/AUTHORITY.json autonomous_execution.zkprobe_196",
+  "baseline": "b83e299971871cfd409c750146e5385a6ace427d",
+  "binaries_sha256": {
+    "h821": "1444679fb0563b5ac65fe5826208e52a1399663e03dcbad8f13091a21b1a8399",
+    "hz21": "e0d6e839dd0355653dd3356b2d0789688270898f36cc35912cb3f1a863e99f7f",
+    "shift": "d6c2d1ed4a5f17889fc6c29c9cb1e88b1bf33670b3d753ff3e2319c99a3e790c"
+  },
+  "boundary": "make start through observed exit, including source, rebuild, four verifications and twelve controls. Sum RSS of descendants and parent every 200 ms, shared pages may recur. Same host under variable load. Each arm uses a prepared locked environment. No throughput guarantee.",
+  "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+  "criterion": "Byte-identical native binaries and verified JSON apart from verification seconds. Lower median total time in B.",
+  "date": "2026-12-13",
+  "host": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "paid_jobs": 0,
+  "passed": true,
+  "prior_sha256": "2c05bd53319244ad91f8664dcd4df8afa19ba7cde64b851ec26edd25ebc720df",
+  "purpose": "Reduce replay time without changing accepted binaries or verdicts. Offline, pinned public inputs, one local make invocation at a time.",
+  "raw": [
+    {
+      "build_seconds_by_target": {
+        "h821": 102.22776983305812,
+        "hz21": 119.83632708434016,
+        "shift": 94.93311987491325
+      },
+      "cmd": [
+        "make",
+        "verify-zkprobe",
+        "CONTROLS=1"
+      ],
+      "concurrent_compilers": 1,
+      "controls": 12,
+      "driver_sha256": "e2aa9fb8ac1f2c6c5ae6c365fbc7a7bc9cba4c02bf0038517515d50d5562b4cf",
+      "mac_start": "2026-12-13T12:18:52.626763+00:00",
+      "normalized_result_sha256": "6ad12f5478d9f053c953869c45bf344d3e6b50041242897a08f29bec67031db4",
+      "prior_sha256": "005621cf417929a1064047e4149d07695ed4d6bec8d8c84891f8b5904d553870",
+      "request_threads": 1,
+      "result_sha256": "197b7a54aaeb01f97c1c83f125c7a221a4c68f37c4ad0b2d3f19c79be83788b7",
+      "sampled_peak_rss_bytes": 3098116096,
+      "seconds": 416.82562112482265,
+      "trial": "A1",
+      "verifier_sha256": "bf4e3f4c399d406a48b1bed4df1d1f97b9289513fda91bba1ff204578e96178d",
+      "verify_times": [
+        12.111007541883737,
+        10.835398165974766,
+        15.811440750025213,
+        16.990395583212376
+      ]
+    },
+    {
+      "build_seconds_by_target": {
+        "h821": 24.708262749947608,
+        "hz21": 24.805603499989957,
+        "shift": 24.746477083768696
+      },
+      "cmd": [
+        "make",
+        "verify-zkprobe",
+        "CONTROLS=1"
+      ],
+      "concurrent_compilers": 3,
+      "controls": 12,
+      "driver_sha256": "e2aa9fb8ac1f2c6c5ae6c365fbc7a7bc9cba4c02bf0038517515d50d5562b4cf",
+      "mac_start": "2026-12-13T12:46:50.315299+00:00",
+      "normalized_result_sha256": "6ad12f5478d9f053c953869c45bf344d3e6b50041242897a08f29bec67031db4",
+      "prior_sha256": "005621cf417929a1064047e4149d07695ed4d6bec8d8c84891f8b5904d553870",
+      "request_threads": 2,
+      "result_sha256": "22f28c85f41e36bfebe468c867d6d07a7cb88986891b452a9792f33110a7d0e5",
+      "sampled_peak_rss_bytes": 3880648704,
+      "seconds": 71.96923929220065,
+      "trial": "B1",
+      "verifier_sha256": "554721a8cb7da401c80908739c473c11a37c2c98c2916035607161619b75749c",
+      "verify_times": [
+        5.197033666074276,
+        5.986447916831821,
+        5.730941541027278,
+        5.941233542282134
+      ]
+    },
+    {
+      "build_seconds_by_target": {
+        "h821": 21.103094666730613,
+        "hz21": 21.14960833406076,
+        "shift": 21.092091208789498
+      },
+      "cmd": [
+        "make",
+        "verify-zkprobe",
+        "CONTROLS=1"
+      ],
+      "concurrent_compilers": 3,
+      "controls": 12,
+      "driver_sha256": "e2aa9fb8ac1f2c6c5ae6c365fbc7a7bc9cba4c02bf0038517515d50d5562b4cf",
+      "mac_start": "2026-12-13T12:48:19.534082+00:00",
+      "normalized_result_sha256": "6ad12f5478d9f053c953869c45bf344d3e6b50041242897a08f29bec67031db4",
+      "prior_sha256": "005621cf417929a1064047e4149d07695ed4d6bec8d8c84891f8b5904d553870",
+      "request_threads": 2,
+      "result_sha256": "b36d60c7148ca5a5ddc376205ef2be3323f0f72d38770f9bb18e41a8b77f6c43",
+      "sampled_peak_rss_bytes": 3868639232,
+      "seconds": 59.09503158275038,
+      "trial": "B2",
+      "verifier_sha256": "554721a8cb7da401c80908739c473c11a37c2c98c2916035607161619b75749c",
+      "verify_times": [
+        4.670309375040233,
+        4.701109292451292,
+        5.013256083242595,
+        4.9330815421417356
+      ]
+    },
+    {
+      "build_seconds_by_target": {
+        "h821": 20.398349209222943,
+        "hz21": 20.33780650002882,
+        "shift": 20.219451375305653
+      },
+      "cmd": [
+        "make",
+        "verify-zkprobe",
+        "CONTROLS=1"
+      ],
+      "concurrent_compilers": 1,
+      "controls": 12,
+      "driver_sha256": "e2aa9fb8ac1f2c6c5ae6c365fbc7a7bc9cba4c02bf0038517515d50d5562b4cf",
+      "mac_start": "2026-12-13T12:52:55.802948+00:00",
+      "normalized_result_sha256": "6ad12f5478d9f053c953869c45bf344d3e6b50041242897a08f29bec67031db4",
+      "prior_sha256": "005621cf417929a1064047e4149d07695ed4d6bec8d8c84891f8b5904d553870",
+      "request_threads": 1,
+      "result_sha256": "1278e3ba2c1623149b58d5e9d4d3e71e939643b7d54221cfc9c68a6db3d0e2c5",
+      "sampled_peak_rss_bytes": 3116220416,
+      "seconds": 101.906771666836,
+      "trial": "A2",
+      "verifier_sha256": "bf4e3f4c399d406a48b1bed4df1d1f97b9289513fda91bba1ff204578e96178d",
+      "verify_times": [
+        5.3184622917324305,
+        5.4570655836723745,
+        5.211859582923353,
+        5.297651665750891
+      ]
+    },
+    {
+      "build_seconds_by_target": {
+        "h821": 31.618454082868993,
+        "hz21": 31.870484667364508,
+        "shift": 31.58092258311808
+      },
+      "cmd": [
+        "make",
+        "verify-zkprobe",
+        "CONTROLS=1"
+      ],
+      "concurrent_compilers": 3,
+      "controls": 12,
+      "driver_sha256": "e2aa9fb8ac1f2c6c5ae6c365fbc7a7bc9cba4c02bf0038517515d50d5562b4cf",
+      "mac_start": "2026-12-13T12:54:37.734542+00:00",
+      "normalized_result_sha256": "6ad12f5478d9f053c953869c45bf344d3e6b50041242897a08f29bec67031db4",
+      "prior_sha256": "005621cf417929a1064047e4149d07695ed4d6bec8d8c84891f8b5904d553870",
+      "request_threads": 2,
+      "result_sha256": "413623fdc25a1d1dc303b1a51b5502eff5513f8800fe15870309448250d48063",
+      "sampled_peak_rss_bytes": 3892477952,
+      "seconds": 82.4338899999857,
+      "trial": "B3",
+      "verifier_sha256": "554721a8cb7da401c80908739c473c11a37c2c98c2916035607161619b75749c",
+      "verify_times": [
+        12.642719374969602,
+        6.370102417189628,
+        7.26092162495479,
+        4.895697833970189
+      ]
+    },
+    {
+      "build_seconds_by_target": {
+        "h821": 20.533144666813314,
+        "hz21": 20.44534658268094,
+        "shift": 20.388583875261247
+      },
+      "cmd": [
+        "make",
+        "verify-zkprobe",
+        "CONTROLS=1"
+      ],
+      "concurrent_compilers": 1,
+      "controls": 12,
+      "driver_sha256": "e2aa9fb8ac1f2c6c5ae6c365fbc7a7bc9cba4c02bf0038517515d50d5562b4cf",
+      "mac_start": "2026-12-13T12:56:00.202898+00:00",
+      "normalized_result_sha256": "6ad12f5478d9f053c953869c45bf344d3e6b50041242897a08f29bec67031db4",
+      "prior_sha256": "005621cf417929a1064047e4149d07695ed4d6bec8d8c84891f8b5904d553870",
+      "request_threads": 1,
+      "result_sha256": "d77b99e0d4f0b26e96850ed32a8cf5e6285996353074f50b5815fa32184ae9c0",
+      "sampled_peak_rss_bytes": 3119792128,
+      "seconds": 103.79440887505189,
+      "trial": "A3",
+      "verifier_sha256": "bf4e3f4c399d406a48b1bed4df1d1f97b9289513fda91bba1ff204578e96178d",
+      "verify_times": [
+        5.2618327918462455,
+        5.235827791038901,
+        5.259183791931719,
+        5.260645542293787
+      ]
+    },
+    {
+      "build_seconds_by_target": {
+        "h821": 21.098921000026166,
+        "hz21": 73.00890641566366,
+        "shift": 71.57537979166955
+      },
+      "cmd": [
+        "make",
+        "verify-zkprobe",
+        "CONTROLS=1"
+      ],
+      "concurrent_compilers": 1,
+      "controls": 12,
+      "driver_sha256": "e2aa9fb8ac1f2c6c5ae6c365fbc7a7bc9cba4c02bf0038517515d50d5562b4cf",
+      "mac_start": "2026-12-13T12:57:44.019047+00:00",
+      "normalized_result_sha256": "6ad12f5478d9f053c953869c45bf344d3e6b50041242897a08f29bec67031db4",
+      "prior_sha256": "005621cf417929a1064047e4149d07695ed4d6bec8d8c84891f8b5904d553870",
+      "request_threads": 1,
+      "result_sha256": "c6eb30ad1e993209f7ecd25cbdeac113e4f0c12f05f0e3e44e4c751befb2f191",
+      "sampled_peak_rss_bytes": 3080880128,
+      "seconds": 211.8976310826838,
+      "trial": "A4",
+      "verifier_sha256": "bf4e3f4c399d406a48b1bed4df1d1f97b9289513fda91bba1ff204578e96178d",
+      "verify_times": [
+        7.161962165962905,
+        6.577709458768368,
+        6.112424333579838,
+        5.258881083223969
+      ]
+    },
+    {
+      "build_seconds_by_target": {
+        "h821": 27.620483291801065,
+        "hz21": 27.617195667233318,
+        "shift": 27.69111324986443
+      },
+      "cmd": [
+        "make",
+        "verify-zkprobe",
+        "CONTROLS=1"
+      ],
+      "concurrent_compilers": 3,
+      "controls": 12,
+      "driver_sha256": "e2aa9fb8ac1f2c6c5ae6c365fbc7a7bc9cba4c02bf0038517515d50d5562b4cf",
+      "mac_start": "2026-12-13T13:01:15.940468+00:00",
+      "normalized_result_sha256": "6ad12f5478d9f053c953869c45bf344d3e6b50041242897a08f29bec67031db4",
+      "prior_sha256": "005621cf417929a1064047e4149d07695ed4d6bec8d8c84891f8b5904d553870",
+      "request_threads": 2,
+      "result_sha256": "5c965ac362c176b3a8cf041b91b9f5d232690a1d8c717a71f75b541efe0992c1",
+      "sampled_peak_rss_bytes": 3851550720,
+      "seconds": 68.11508995806798,
+      "trial": "B4",
+      "verifier_sha256": "554721a8cb7da401c80908739c473c11a37c2c98c2916035607161619b75749c",
+      "verify_times": [
+        4.940412041731179,
+        4.917135166935623,
+        4.870172708295286,
+        4.942277332767844
+      ]
+    }
+  ],
+  "schema_id": "hallmark.flashprove-zkprobe-mac/1",
+  "sensitivity": "First series ABBA. The first serial trial coincided with unusually high host load. Repeat in reverse order BAAB. Include all observations. The second series was added after the first two trials.",
+  "source": "Public FlashProve and TinyLlama Apache-2.0, original four synthetic MIT examples, pinned host caller and retained proof files.",
+  "summary": {
+    "A": {
+      "first_series_median_seconds": 259.3661963958293,
+      "max_sampled_rss_bytes": 3119792128,
+      "median_per_proof_seconds": 5.3877639377024025,
+      "median_total_seconds": 157.84601997886784,
+      "second_series_median_seconds": 157.84601997886784
+    },
+    "B": {
+      "first_series_median_seconds": 65.53213543747552,
+      "max_sampled_rss_bytes": 3892477952,
+      "median_per_proof_seconds": 4.97776670800522,
+      "median_total_seconds": 70.04216462513432,
+      "second_series_median_seconds": 75.27448997902684
+    }
+  }
+}

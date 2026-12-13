@@ -29,6 +29,7 @@ from flashprobe import Probe, request  # noqa: E402
 
 STAGE = BASE / "stage"
 KEY = BASE / "dense-proof"
+VERIFY_THREADS = 8  # The key and leaf use one additional thread each on the 16-CPU worker.
 
 
 def timed(args, work, name):
@@ -108,6 +109,8 @@ def prove(model, head, item, name, public, logs, commitment):
                 proof,
                 "-id",
                 commitment,
+                "-j",
+                str(VERIFY_THREADS),
             ],
             work,
             "verify",
@@ -146,7 +149,9 @@ def main(caller, output):
         raise ValueError("wrong enrollment")
     start = time.monotonic()
     model = load(STAGE / "weights", BASE / "cpu")
-    costs = dict(load_seconds=time.monotonic() - start, cases=[])
+    costs = dict(
+        load_seconds=time.monotonic() - start, verify_request_threads=VERIFY_THREADS, cases=[]
+    )
     public = output / "pending"
     public.mkdir()
     shutil.copyfile(KEY / "ivk/key.bin", public / "key.bin")

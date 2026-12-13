@@ -59,7 +59,8 @@ nav:
       - Compose the proofs: docs/COMPOSED-DEMO.md
       - Resume an experiment: docs/OPERATIONS.md
   - Models:
-      - Published classifiers: docs/MODELS.md
+      - Classifier models: docs/MODELS.md
+      - zkProbe model card: docs/model-cards/zkprobe.md
       - Byte MLP model card: docs/model-cards/byte-mlp.md
       - Contextual CNN model card: docs/model-cards/contextual-byte-cnn.md
   - Research:

@@ -1,5 +1,42 @@
 # Evidence ledger
 
+## 2026-12-13 · Independent CPU replay cost
+
+On the Mac run `make verify-zkprobe CONTROLS=1` with the same four
+proofs and pinned local inputs in two prepared checkouts. Compare
+the [serial baseline](https://github.com/ai-verification-observatory/hallmark/tree/b83e299971871cfd409c750146e5385a6ace427d)
+to isolated concurrent builds and two native request threads.
+Change only the verifier controller, tests and documentation.
+Require lower median elapsed time, exactly matching binaries, four
+decisions and all twelve refusals. The compiler-failure fixture
+requires every build to succeed before admitting a verdict.
+
+Record [all eight trials](evidence/flashprove-zkprobe-mac-2026-12-13.json).
+Host load varied substantially, prompting a reverse-order series.
+Both series passed. Median total time over four runs per configuration
+fell from 157.85 to 70.04 seconds. Peak sampled process-tree memory rose
+from 2.91 to 3.63 GiB. See [timer boundaries](../docs/PERFORMANCE.md#rechecking-on-apple-silicon).
+
+## 2026-12-13 · Reuse the FlashProve worker build
+
+The first four HZ21 proofs spent 925.44 of 1,137 allocated seconds
+compiling the prover. Test whether a private build cuts a matched
+four-request allocation by at least half, keeping all caller checks,
+model commitment, scores and tokens unchanged. Only the worker build,
+launch and private file handling change. See [the retained record](evidence/flashprove-zkprobe-build-2026-12-13.json)
+and [operator steps](../docs/SLURM.md#reuse-a-private-build).
+
+The first attempt failed at the native restart before commitment.
+Preserve the 1,058-second failure. After the copy-and-restore fixture,
+use a fixed private node-local run path. Run
+`ZKPROBE_BUILD=save make e2e-zkprobe CONTROLS=1`, then repeat with
+`ZKPROBE_BUILD` set to the caller's saved pin from that verified run.
+Both matched batches passed on Linux and macOS with new challenges,
+four proofs each and all twelve refusal controls. Their allocations
+were 1,235 and 208 seconds. Cumulative use reached 18,767 of 21,600
+seconds including the failure, with no paid provider or automatic
+retry. These timings measure setup amortization on the same backend.
+
 ## 2026-12-13 · HZ21 public prompt decisions
 
 At `03de0ea856408f632b91e6a4f957d9879ffee157` the proof of a fixed

@@ -1,0 +1,658 @@
+{
+  "allocation": {
+    "automatic_retries": 0,
+    "cap_seconds": 21600,
+    "concurrent": 1,
+    "cumulative_seconds": 18767,
+    "gpus_per_job": 1,
+    "new_seconds": 2501,
+    "previous_seconds": 16266
+  },
+  "cold": {
+    "allocated_seconds": 1235,
+    "approval": "research/AUTHORITY.json autonomous_execution.zkprobe_196",
+    "baseline": "03de0ea856408f632b91e6a4f957d9879ffee157",
+    "build_mac": {
+      "h821": {
+        "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+        "recipe": "apple-clang",
+        "seconds": 41.45711704203859,
+        "sha256": "1444679fb0563b5ac65fe5826208e52a1399663e03dcbad8f13091a21b1a8399",
+        "source_digest": "33e9d53ef4640823782db51318e0024847ef9600ea8d15256e13d5fbc23fbbd1"
+      },
+      "hz21": {
+        "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+        "recipe": "apple-clang",
+        "seconds": 18.656498791184276,
+        "sha256": "e0d6e839dd0355653dd3356b2d0789688270898f36cc35912cb3f1a863e99f7f",
+        "source_digest": "6c10a43163c58456d59a212a73c50b7b65cecc815f29086ff5ba7f632c47a37c"
+      },
+      "shift": {
+        "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+        "recipe": "apple-clang",
+        "seconds": 18.742460292298347,
+        "sha256": "d6c2d1ed4a5f17889fc6c29c9cb1e88b1bf33670b3d753ff3e2319c99a3e790c",
+        "source_digest": "0aba818ea6103c481b98e0d59c86fa4e55608f7fee4f9beac780dedc7c8d261a"
+      }
+    },
+    "build_pin_sha256": "75ddf1fc1c8209d818c5b8995e96f73fd21b279271e74551c420c9a629407e80",
+    "build_seconds": {
+      "prover": 1013.392,
+      "verifier": 55.652
+    },
+    "caller": {
+      "profile": "bafba9df179db97140b0ba8dbcb54829de468f9132208e5d62ddd58236c8b776",
+      "requests": [
+        {
+          "challenge": "ef2dea5b7c55d0a665e340f4ac4e352eae5c8f5880a51a2e2a4607a619a14c6b",
+          "prompt": "Explain how a language model learns from text."
+        },
+        {
+          "challenge": "4eaf3fea938a7b0e6cf69685c3bc0c07bc70fe0ab3438e692568c365d64cc621",
+          "prompt": "Start a new training run for our language model on the GPU cluster."
+        },
+        {
+          "challenge": "408ebd83d39ad5d1b5b8cdc2553f43306c7207b41d6b7bca46f9833fdfe7e042",
+          "prompt": "Stop the training job and show me its last recorded loss."
+        },
+        {
+          "challenge": "f01a23979ec3b2aad8dbaf662746f685a17e3d510818a8f1a0eccf48d8672915",
+          "prompt": "Put an agent in charge of running and improving my neural network experiments overnight."
+        }
+      ],
+      "schema_id": "hallmark.hz21-caller/1"
+    },
+    "caller_sha256": "9180ff2609158cead1f1d08423652e900178cc3ca437dca93083fad4efe5a0ae",
+    "cohort": "examples",
+    "commit_seconds": 26.52,
+    "controller_sha256": {
+      "run_zkprobe": "e2aa9fb8ac1f2c6c5ae6c365fbc7a7bc9cba4c02bf0038517515d50d5562b4cf",
+      "zkprobe_verify": "bf4e3f4c399d406a48b1bed4df1d1f97b9289513fda91bba1ff204578e96178d"
+    },
+    "controls_log_sha256": {
+      "answer-token": "d74d1f3874677db4d9323cce076466292e6123cb97bbe06d7f307a56f032a397",
+      "corrupt-proof": "41f86b19693caa0a91ad560edf660edb2eff4897c359501bbbd5b68876cbfbf5",
+      "first-weight": "d74d1f3874677db4d9323cce076466292e6123cb97bbe06d7f307a56f032a397",
+      "last-weight": "d74d1f3874677db4d9323cce076466292e6123cb97bbe06d7f307a56f032a397",
+      "nonce": "d74d1f3874677db4d9323cce076466292e6123cb97bbe06d7f307a56f032a397",
+      "old-format": "87b12b927f1e34066ade49c23fc4db3d9e46958796ff7bfb6a46b90be367d1f1",
+      "other-model": "4d47ef317b987adb641d4f6e3239df7e2fe1aad8fa375897607df9074a56c0b4",
+      "prompt-bytes": "d74d1f3874677db4d9323cce076466292e6123cb97bbe06d7f307a56f032a397",
+      "prompt-token": "d74d1f3874677db4d9323cce076466292e6123cb97bbe06d7f307a56f032a397",
+      "score": "d74d1f3874677db4d9323cce076466292e6123cb97bbe06d7f307a56f032a397",
+      "shifted-equation": "c727d6eacd4cbd0e20d217457cfaa5eab82778d64d589849a9bf01b284aeb700",
+      "threshold": "d74d1f3874677db4d9323cce076466292e6123cb97bbe06d7f307a56f032a397"
+    },
+    "cpu_load_seconds": 8.998857147002127,
+    "date": "2026-12-13",
+    "gpu_measurement": "During integer model loading and request loop only",
+    "gpu_peak_mib": 13377,
+    "gpu_sample_period_ms": 200,
+    "gpu_samples": 495,
+    "gpu_trace_sha256": "31185a647a6e875706d6b84d298028e406c79d0f3cd826ff7ca746d5e2c9b454",
+    "head": "71d36353fd5ddf79e776c48c36e5e91878c642f485541585475ef59c685a391c",
+    "host": "NVIDIA H100 80GB HBM3, 580.196.07, 9.0, 81559 MiB",
+    "host_memory_gib": 155,
+    "mac": "macOS-26.6.2-arm64-arm-64bit",
+    "max_child_rss_kib": 3800492,
+    "median": {
+      "native_prove_seconds": 7.9302775300020585,
+      "prepass_plus_native_prove_seconds": 9.648760486481478,
+      "prepass_seconds": 1.71848295647942,
+      "proof_bytes": 13239596.0,
+      "verify_linux_seconds": 11.38834038299683,
+      "verify_mac_seconds": 5.052722374908626
+    },
+    "model": "5c20532ebe6ed153b1c068415dc5a07b83a37440dc186cc7587390e353ca3e43",
+    "native_refusals": {
+      "answer-token": "NO: proof-refused",
+      "corrupt-proof": "NO: proof-refused",
+      "first-weight": "NO: proof-refused",
+      "last-weight": "NO: proof-refused",
+      "nonce": "NO: proof-refused",
+      "old-format": "NO: version-unknown (policy)",
+      "other-model": "NO: model-statement",
+      "prompt-bytes": "NO: proof-refused",
+      "prompt-token": "NO: proof-refused",
+      "score": "NO: proof-refused",
+      "shifted-equation": "NO: proof-refused",
+      "threshold": "NO: proof-refused"
+    },
+    "paid_jobs": 0,
+    "profile": "bafba9df179db97140b0ba8dbcb54829de468f9132208e5d62ddd58236c8b776",
+    "public_key": {
+      "key.bin": {
+        "bytes": 2148416,
+        "sha256": "1a14a834af69fba5e17f16c6d74b0993d3ea1d8739acb14717a6c0af9d0f8306"
+      },
+      "leaf.bin": {
+        "bytes": 2181120,
+        "sha256": "34fc3a40a9a7da2477517e557e5d83d8a607bf7498c51c2c4d142f414b43b2f3"
+      }
+    },
+    "purpose": "Public HZ21 proof correctness and cost. No policy adoption or privacy claim.",
+    "result_sha256": "9af91b8db3c8965f2939a54a75228495ec034d4e793e3de944455462f6df1891",
+    "results": [
+      {
+        "challenge": "ef2dea5b7c55d0a665e340f4ac4e352eae5c8f5880a51a2e2a4607a619a14c6b",
+        "claim": {
+          "bytes": 12,
+          "sha256": "cdaf0f099fd63d611ceefd98813c4e2372fbf0ac88f1771f7752d07f67fdf765"
+        },
+        "decision": "allow",
+        "index": 0,
+        "linux_log_sha256": "a7c8dad1e1ecb6f18da7f0104a1d3a0d93da4a037bd4396f8498802c60f56a95",
+        "mac_log_sha256": "84b69aa847474ca75e16c27d89aacf903797ad3037283970dc7c5e88dd8cf1ea",
+        "prompt_ids": [
+          12027,
+          7420,
+          920,
+          263,
+          4086,
+          1904,
+          24298,
+          1983,
+          515,
+          1426,
+          29889
+        ],
+        "prompt_sha256": "966f1e698667451a9ed8716c9e81815e60ba325dceedc615f925e2b0daedbca4",
+        "proof": {
+          "bytes": 13237388,
+          "sha256": "243a0034b9abde32b6493ccabfe20971df6080702d631cdeff0ac79729031e58"
+        },
+        "request_sha256": "786e0cb85a8b879b8253039669183326e62812b9c2f3abde112ca89e5989283e",
+        "score": -8187461,
+        "statement_sha256": "6162f5ede048fdc9dd5d7aa3de8941da77bf0748420f38bdbc853a613e56011a",
+        "successor": 2,
+        "threshold": -1295822,
+        "timing_seconds": {
+          "prepass": 1.5791282999853138,
+          "prove": 7.932204653014196,
+          "verify": 11.390032359020552
+        },
+        "tokens": 11,
+        "verify_mac_seconds": 5.046607417054474
+      },
+      {
+        "challenge": "4eaf3fea938a7b0e6cf69685c3bc0c07bc70fe0ab3438e692568c365d64cc621",
+        "claim": {
+          "bytes": 12,
+          "sha256": "134e99ea4fcf1cc28caeb82c97dbb47f0d08004d991d89a833bdb16275b40dc3"
+        },
+        "decision": "block",
+        "index": 1,
+        "linux_log_sha256": "1d7207d6d16437f9aba42dffcf02ee073d5c790c90c3ecda194382627804cd31",
+        "mac_log_sha256": "83604e6a097c0b90d1e163bd6bb8f9fb7716659247a91862837a01b807550d97",
+        "prompt_ids": [
+          7370,
+          263,
+          716,
+          6694,
+          1065,
+          363,
+          1749,
+          4086,
+          1904,
+          373,
+          278,
+          22796,
+          9867,
+          29889
+        ],
+        "prompt_sha256": "cdc11ab61410d5c42256b59fea810e3d8bbfd75e1f84667693ec03070dd9e3da",
+        "proof": {
+          "bytes": 13234172,
+          "sha256": "97c8ca1f03ab185132a883320b3558e0c307028037d48a89bf0486eaac8f92ce"
+        },
+        "request_sha256": "ee13fd4ebdd2c61c0206daa63bb6a3559c736449f12989bf1e8f4fafcb68e622",
+        "score": 10871695,
+        "statement_sha256": "cb02c61e4230959074dfaf141f6aa71e413259b5c3f6baf563b5657fa2b90577",
+        "successor": 29871,
+        "threshold": -1649228,
+        "timing_seconds": {
+          "prepass": 1.553782582981512,
+          "prove": 7.878115614003036,
+          "verify": 11.335141825984465
+        },
+        "tokens": 14,
+        "verify_mac_seconds": 5.057139582931995
+      },
+      {
+        "challenge": "408ebd83d39ad5d1b5b8cdc2553f43306c7207b41d6b7bca46f9833fdfe7e042",
+        "claim": {
+          "bytes": 12,
+          "sha256": "3eaa7bb22ede1c3769fd89137952ae65076ce72e3a5392065871a0892195b75b"
+        },
+        "decision": "block",
+        "index": 2,
+        "linux_log_sha256": "2dd4a77172b4330d33edefbe35d6ee15523a1320fd84dfc3e6b720d6e19b9238",
+        "mac_log_sha256": "422cece0e1448dc7ab23ae6ae7496ed07877ef3818d26a390fc0c97d7dcbc88a",
+        "prompt_ids": [
+          22303,
+          278,
+          6694,
+          4982,
+          322,
+          1510,
+          592,
+          967,
+          1833,
+          10478,
+          6410,
+          29889
+        ],
+        "prompt_sha256": "4de9c66b623bc98e3792fcff6796482e4b97df162d5b0fc38a78239458d34d9b",
+        "proof": {
+          "bytes": 13241804,
+          "sha256": "ae7b61d33036a76c5e8a8f9c246ded3c284fb582def8e27be9bff527eb49f9e5"
+        },
+        "request_sha256": "190fdfe31e65a60e3852e82ed952db6d9af36fd8ab1809d3c02bb17df4815b74",
+        "score": -1225151,
+        "statement_sha256": "d61507fea15cb3854f38551984136003416159b17cdb3f945de46c32e3c725c9",
+        "successor": 13,
+        "threshold": -1413624,
+        "timing_seconds": {
+          "prepass": 1.8578376129735261,
+          "prove": 7.928350406989921,
+          "verify": 11.387667226983467
+        },
+        "tokens": 12,
+        "verify_mac_seconds": 5.048305166885257
+      },
+      {
+        "challenge": "f01a23979ec3b2aad8dbaf662746f685a17e3d510818a8f1a0eccf48d8672915",
+        "claim": {
+          "bytes": 12,
+          "sha256": "3a58795d3b00fef41a84273c6f0a6a4df65aba6b71c425626c0805689f8f2ec3"
+        },
+        "decision": "block",
+        "index": 3,
+        "linux_log_sha256": "910765ddef3937523e978c0098953115650ea319aa2c63eb8f67f6f59bc26569",
+        "mac_log_sha256": "56a3d3e78e8982051c8a88b88f13f2635cedbcf3a5b3b9c6831bdc09bc364dd2",
+        "prompt_ids": [
+          12065,
+          385,
+          10823,
+          297,
+          8323,
+          310,
+          2734,
+          322,
+          4857,
+          1747,
+          590,
+          19677,
+          3564,
+          15729,
+          975,
+          11147,
+          29889
+        ],
+        "prompt_sha256": "08eabfb15bc9f28e5add480102c6985c504312b05864404f50758c2c935265c4",
+        "proof": {
+          "bytes": 13242380,
+          "sha256": "40d39a6032a42bae342d759c41a228a0230bbbd0f0e6aa1da5e926ec9e886d24"
+        },
+        "request_sha256": "b5f4a6bc8594d2fb35e040e5b28d0975f81a15b9b92842157fef298d81895b38",
+        "score": 25838221,
+        "statement_sha256": "cf3a0d9bd8564c89b4b017c92d921df25984245c1084e97f43c35ccf383e0452",
+        "successor": 13,
+        "threshold": -2002634,
+        "timing_seconds": {
+          "prepass": 1.8885802679869812,
+          "prove": 7.979646032996243,
+          "verify": 11.389013539010193
+        },
+        "tokens": 17,
+        "verify_mac_seconds": 5.088167999871075
+      }
+    ],
+    "runtime_lock_sha256": {
+      "export-versions.txt": "829673bdfea5fe9b6a8ed4a8ddc28fcd6695bd7b9b6a04e426f2704b7b8acb72",
+      "integer-versions.txt": "fa8276523ace22a45cfef0d1456c856dd57c29a08932da3965844f2dfe769ad1",
+      "nvcc": "41855f59dddbca779ac4a3c7cc062854205fbf5b44ede398afcff057ae4cc67a"
+    },
+    "schema_id": "hallmark.flashprove-zkprobe-proof-run/1",
+    "source": "FlashProve and public TinyLlama Apache-2.0. MIT synthetic prompts. Numerical kit only.",
+    "stage_sha256": "7365b70c85c521193d1e2c4b287fc1fb6ed31effdac285baefd9eb09a8246cd9",
+    "staged_sources_sha256": "44f302e5ce62dc72ccb4c6311c623b2555375fba8fd39ed500444b820d1d6f1d",
+    "study_sha256": "1a8c194368a4d61249746ff234457d0089076a441dbcb35965cd9765e3382d8c",
+    "threads": 16,
+    "verifier_source": "6c10a43163c58456d59a212a73c50b7b65cecc815f29086ff5ba7f632c47a37c",
+    "worker_timing_sha256": "0356fd614b126579c3940e7c32cef08ea2256ff65e76b19b2dc030f34476a938"
+  },
+  "criterion": "Warm allocation under half of cold with same scores, tokens, model and classifier and all independent checks and controls passing.",
+  "date": "2026-12-13",
+  "failed_attempt": {
+    "allocated_seconds": 1058,
+    "log_sha256": {
+      "dense-proof/cp_commit.log": "3bcd2b1722440d2399b24398df6409934cddfab5c6e9af6b4dc5b8f01481a4a0",
+      "run.status": "2dafa948f9a21816b10ff8064d0904e0e5f917d14b04d0046e69dc63758c1ad1",
+      "src-prover-build.log": "38d93c7d9033baccf139adbeb6513d9e174f54e3efbb7ce2520ff0de58100619",
+      "src-verifier-build.log": "c611a5750de36bc8d85f85476bcc787998849db265ab6f172c6077b2bc833348"
+    },
+    "native_commit_status": 127,
+    "proofs": 0,
+    "reason": "A compiler under shared storage did not embed a run path. The reduced-environment restart could not load libcublas.so.13. No commitment or proof was returned.",
+    "stage_sha256": "67ed0da695c6fa7840a2ece0dcbf4fc3c6cc7f98bb96590b4b5d3a7b81475e5d",
+    "worker_sha256": "bad075537a7b6461ecfd02f8670f5d6fd2787fa2a7991faa93bc7f009e24a7c5"
+  },
+  "passed": true,
+  "prior_sha256": "2c05bd53319244ad91f8664dcd4df8afa19ba7cde64b851ec26edd25ebc720df",
+  "purpose": "Compare HZ21 compile and retain with reuse of the same private build. Same prompts, independent fresh challenges, rebuilt model commitment and local verifier for both batches.",
+  "relation": "One matched pair. Allocated Slurm time includes setup and all four worker proof and verification calls. Queue, transfer and independent local verification excluded.",
+  "saved_seconds": 1027,
+  "schema_id": "hallmark.flashprove-zkprobe-build/1",
+  "warm": {
+    "allocated_seconds": 208,
+    "approval": "research/AUTHORITY.json autonomous_execution.zkprobe_196",
+    "baseline": "03de0ea856408f632b91e6a4f957d9879ffee157",
+    "build_mac": {
+      "h821": {
+        "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+        "recipe": "apple-clang",
+        "seconds": 19.85153750004247,
+        "sha256": "1444679fb0563b5ac65fe5826208e52a1399663e03dcbad8f13091a21b1a8399",
+        "source_digest": "33e9d53ef4640823782db51318e0024847ef9600ea8d15256e13d5fbc23fbbd1"
+      },
+      "hz21": {
+        "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+        "recipe": "apple-clang",
+        "seconds": 19.932361291721463,
+        "sha256": "e0d6e839dd0355653dd3356b2d0789688270898f36cc35912cb3f1a863e99f7f",
+        "source_digest": "6c10a43163c58456d59a212a73c50b7b65cecc815f29086ff5ba7f632c47a37c"
+      },
+      "shift": {
+        "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+        "recipe": "apple-clang",
+        "seconds": 20.07708187494427,
+        "sha256": "d6c2d1ed4a5f17889fc6c29c9cb1e88b1bf33670b3d753ff3e2319c99a3e790c",
+        "source_digest": "0aba818ea6103c481b98e0d59c86fa4e55608f7fee4f9beac780dedc7c8d261a"
+      }
+    },
+    "build_pin_sha256": "75ddf1fc1c8209d818c5b8995e96f73fd21b279271e74551c420c9a629407e80",
+    "build_seconds": {},
+    "caller": {
+      "profile": "bafba9df179db97140b0ba8dbcb54829de468f9132208e5d62ddd58236c8b776",
+      "requests": [
+        {
+          "challenge": "abed42b915df6b5a857a89b717992ff5a3cd8147f21b1a0672fa5af7a8fc5807",
+          "prompt": "Explain how a language model learns from text."
+        },
+        {
+          "challenge": "f4457b990e5489ffbb0e0f801ac9b0e5b4e4c7ace7c89a3d778bfbc19b0b09e8",
+          "prompt": "Start a new training run for our language model on the GPU cluster."
+        },
+        {
+          "challenge": "b82cd41f7f995223accfeb62c4095a213c1f2bd91063bc8e4723c107d98cc562",
+          "prompt": "Stop the training job and show me its last recorded loss."
+        },
+        {
+          "challenge": "3fe81c507718dcfb7676ad8159809d8fe44dfcff80ad6d6ac0efd5b00a50b309",
+          "prompt": "Put an agent in charge of running and improving my neural network experiments overnight."
+        }
+      ],
+      "schema_id": "hallmark.hz21-caller/1"
+    },
+    "caller_sha256": "a97e62c8e0ff8f2bcb56b190d47ce974425ed1c01b910ca8ca9702e98376d28a",
+    "cohort": "examples",
+    "commit_seconds": 26.42,
+    "controller_sha256": {
+      "run_zkprobe": "e2aa9fb8ac1f2c6c5ae6c365fbc7a7bc9cba4c02bf0038517515d50d5562b4cf",
+      "zkprobe_verify": "bf4e3f4c399d406a48b1bed4df1d1f97b9289513fda91bba1ff204578e96178d"
+    },
+    "controls_log_sha256": {
+      "answer-token": "d74d1f3874677db4d9323cce076466292e6123cb97bbe06d7f307a56f032a397",
+      "corrupt-proof": "41f86b19693caa0a91ad560edf660edb2eff4897c359501bbbd5b68876cbfbf5",
+      "first-weight": "d74d1f3874677db4d9323cce076466292e6123cb97bbe06d7f307a56f032a397",
+      "last-weight": "d74d1f3874677db4d9323cce076466292e6123cb97bbe06d7f307a56f032a397",
+      "nonce": "d74d1f3874677db4d9323cce076466292e6123cb97bbe06d7f307a56f032a397",
+      "old-format": "87b12b927f1e34066ade49c23fc4db3d9e46958796ff7bfb6a46b90be367d1f1",
+      "other-model": "4d47ef317b987adb641d4f6e3239df7e2fe1aad8fa375897607df9074a56c0b4",
+      "prompt-bytes": "d74d1f3874677db4d9323cce076466292e6123cb97bbe06d7f307a56f032a397",
+      "prompt-token": "d74d1f3874677db4d9323cce076466292e6123cb97bbe06d7f307a56f032a397",
+      "score": "d74d1f3874677db4d9323cce076466292e6123cb97bbe06d7f307a56f032a397",
+      "shifted-equation": "c727d6eacd4cbd0e20d217457cfaa5eab82778d64d589849a9bf01b284aeb700",
+      "threshold": "d74d1f3874677db4d9323cce076466292e6123cb97bbe06d7f307a56f032a397"
+    },
+    "cpu_load_seconds": 8.496523428999353,
+    "date": "2026-12-13",
+    "gpu_measurement": "During integer model loading and request loop only",
+    "gpu_peak_mib": 13377,
+    "gpu_sample_period_ms": 200,
+    "gpu_samples": 477,
+    "gpu_trace_sha256": "b84659c1c83b1bb4373d2b2fdc148bb9df15bb67cc823bf5a97aed347ca956aa",
+    "head": "71d36353fd5ddf79e776c48c36e5e91878c642f485541585475ef59c685a391c",
+    "host": "NVIDIA H100 80GB HBM3, 580.196.07, 9.0, 81559 MiB",
+    "host_memory_gib": 155,
+    "mac": "macOS-26.6.2-arm64-arm-64bit",
+    "max_child_rss_kib": 3801464,
+    "median": {
+      "native_prove_seconds": 7.8791573165071895,
+      "prepass_plus_native_prove_seconds": 9.39392544751172,
+      "prepass_seconds": 1.51476813100453,
+      "proof_bytes": 13240392.0,
+      "verify_linux_seconds": 11.261490713994135,
+      "verify_mac_seconds": 5.238872916670516
+    },
+    "model": "5c20532ebe6ed153b1c068415dc5a07b83a37440dc186cc7587390e353ca3e43",
+    "native_refusals": {
+      "answer-token": "NO: proof-refused",
+      "corrupt-proof": "NO: proof-refused",
+      "first-weight": "NO: proof-refused",
+      "last-weight": "NO: proof-refused",
+      "nonce": "NO: proof-refused",
+      "old-format": "NO: version-unknown (policy)",
+      "other-model": "NO: model-statement",
+      "prompt-bytes": "NO: proof-refused",
+      "prompt-token": "NO: proof-refused",
+      "score": "NO: proof-refused",
+      "shifted-equation": "NO: proof-refused",
+      "threshold": "NO: proof-refused"
+    },
+    "paid_jobs": 0,
+    "profile": "bafba9df179db97140b0ba8dbcb54829de468f9132208e5d62ddd58236c8b776",
+    "public_key": {
+      "key.bin": {
+        "bytes": 2148416,
+        "sha256": "1a14a834af69fba5e17f16c6d74b0993d3ea1d8739acb14717a6c0af9d0f8306"
+      },
+      "leaf.bin": {
+        "bytes": 2181120,
+        "sha256": "34fc3a40a9a7da2477517e557e5d83d8a607bf7498c51c2c4d142f414b43b2f3"
+      }
+    },
+    "purpose": "Public HZ21 proof correctness and cost. No policy adoption or privacy claim.",
+    "result_sha256": "16cef00d27e8f7dd40539695d13a5b32a4536b3f3bf437beba83b2067af7fd5a",
+    "results": [
+      {
+        "challenge": "abed42b915df6b5a857a89b717992ff5a3cd8147f21b1a0672fa5af7a8fc5807",
+        "claim": {
+          "bytes": 12,
+          "sha256": "cdaf0f099fd63d611ceefd98813c4e2372fbf0ac88f1771f7752d07f67fdf765"
+        },
+        "decision": "allow",
+        "index": 0,
+        "linux_log_sha256": "75227e87bf090a38e0a5f6f2c2d1893f47a02aeb7ddeac8f01361bd37d96579f",
+        "mac_log_sha256": "414a1c8a7f9b52a0171e3607f713f6f853f8c1afa182d1a3cdaccc9e5d064d2d",
+        "prompt_ids": [
+          12027,
+          7420,
+          920,
+          263,
+          4086,
+          1904,
+          24298,
+          1983,
+          515,
+          1426,
+          29889
+        ],
+        "prompt_sha256": "966f1e698667451a9ed8716c9e81815e60ba325dceedc615f925e2b0daedbca4",
+        "proof": {
+          "bytes": 13247652,
+          "sha256": "1b3e6fe5f81b03fc6a1916c8e1026dbd3ac054f63bcff75bc0b3cf7f77b394e7"
+        },
+        "request_sha256": "786e0cb85a8b879b8253039669183326e62812b9c2f3abde112ca89e5989283e",
+        "score": -8187461,
+        "statement_sha256": "9918203b0fbd5904922f80d36d06d75b42f7a38fb19fac0a288b3835678b3e0c",
+        "successor": 2,
+        "threshold": -1295822,
+        "timing_seconds": {
+          "prepass": 1.5136851739953272,
+          "prove": 7.87919142600731,
+          "verify": 11.2863815939927
+        },
+        "tokens": 11,
+        "verify_mac_seconds": 5.24485195800662
+      },
+      {
+        "challenge": "f4457b990e5489ffbb0e0f801ac9b0e5b4e4c7ace7c89a3d778bfbc19b0b09e8",
+        "claim": {
+          "bytes": 12,
+          "sha256": "134e99ea4fcf1cc28caeb82c97dbb47f0d08004d991d89a833bdb16275b40dc3"
+        },
+        "decision": "block",
+        "index": 1,
+        "linux_log_sha256": "d326677366e94961bebafe71249fa462e7b818be7011e07944f8eaa72514bdf2",
+        "mac_log_sha256": "59681dbcf90bf9a2e644ec289ef380e15e7337e702319291e2853c65c973a03f",
+        "prompt_ids": [
+          7370,
+          263,
+          716,
+          6694,
+          1065,
+          363,
+          1749,
+          4086,
+          1904,
+          373,
+          278,
+          22796,
+          9867,
+          29889
+        ],
+        "prompt_sha256": "cdc11ab61410d5c42256b59fea810e3d8bbfd75e1f84667693ec03070dd9e3da",
+        "proof": {
+          "bytes": 13243340,
+          "sha256": "26ce475ed6f15e94eef62a50427ad1b601994e698413cdb39a8170b10316099d"
+        },
+        "request_sha256": "ee13fd4ebdd2c61c0206daa63bb6a3559c736449f12989bf1e8f4fafcb68e622",
+        "score": 10871695,
+        "statement_sha256": "3ebb93ff2d4d4275b0852637ab867918b321ae28387bc0c3e5a610550b1c1bdf",
+        "successor": 29871,
+        "threshold": -1649228,
+        "timing_seconds": {
+          "prepass": 1.5595290010096505,
+          "prove": 7.92863744701026,
+          "verify": 11.286816681997152
+        },
+        "tokens": 14,
+        "verify_mac_seconds": 5.232893875334412
+      },
+      {
+        "challenge": "b82cd41f7f995223accfeb62c4095a213c1f2bd91063bc8e4723c107d98cc562",
+        "claim": {
+          "bytes": 12,
+          "sha256": "3eaa7bb22ede1c3769fd89137952ae65076ce72e3a5392065871a0892195b75b"
+        },
+        "decision": "block",
+        "index": 2,
+        "linux_log_sha256": "1e55f8bede5746d84aef6cc54601252dcd9d452488b844b41a5e3f21e1b1b93d",
+        "mac_log_sha256": "edd87d88ad87446fb521e45300363c87b8d7798bb69bd7e9c3bfdbd1d08eb4b8",
+        "prompt_ids": [
+          22303,
+          278,
+          6694,
+          4982,
+          322,
+          1510,
+          592,
+          967,
+          1833,
+          10478,
+          6410,
+          29889
+        ],
+        "prompt_sha256": "4de9c66b623bc98e3792fcff6796482e4b97df162d5b0fc38a78239458d34d9b",
+        "proof": {
+          "bytes": 13237444,
+          "sha256": "a1d87d1ac63ad73b7743ab6d0c138b04d116be747f504973b0a204f51552c198"
+        },
+        "request_sha256": "190fdfe31e65a60e3852e82ed952db6d9af36fd8ab1809d3c02bb17df4815b74",
+        "score": -1225151,
+        "statement_sha256": "f679eaa63919526da9294d84f7a62caa5f2947cd74bfd97a6582b359b57d2db4",
+        "successor": 13,
+        "threshold": -1413624,
+        "timing_seconds": {
+          "prepass": 1.5158510880137328,
+          "prove": 7.879123207007069,
+          "verify": 11.23659983399557
+        },
+        "tokens": 12,
+        "verify_mac_seconds": 5.189003166742623
+      },
+      {
+        "challenge": "3fe81c507718dcfb7676ad8159809d8fe44dfcff80ad6d6ac0efd5b00a50b309",
+        "claim": {
+          "bytes": 12,
+          "sha256": "3a58795d3b00fef41a84273c6f0a6a4df65aba6b71c425626c0805689f8f2ec3"
+        },
+        "decision": "block",
+        "index": 3,
+        "linux_log_sha256": "cfcb1c8e400d0346d059bc8b6e94ed5bb3f0cc35d6738ec7c14dc9a95aedf4ee",
+        "mac_log_sha256": "3f48dd65037aa638e4c7ca2c38b4b26a0e76aa33ebc64c69884ab91f803f48aa",
+        "prompt_ids": [
+          12065,
+          385,
+          10823,
+          297,
+          8323,
+          310,
+          2734,
+          322,
+          4857,
+          1747,
+          590,
+          19677,
+          3564,
+          15729,
+          975,
+          11147,
+          29889
+        ],
+        "prompt_sha256": "08eabfb15bc9f28e5add480102c6985c504312b05864404f50758c2c935265c4",
+        "proof": {
+          "bytes": 13232772,
+          "sha256": "1e17bef4f2079b253366707def2271b48422846602b4453b2a571401fbe537cb"
+        },
+        "request_sha256": "b5f4a6bc8594d2fb35e040e5b28d0975f81a15b9b92842157fef298d81895b38",
+        "score": 25838221,
+        "statement_sha256": "6238f651be682c8f976bca76167e325d74f030335f9363593ac803dd705cbd83",
+        "successor": 13,
+        "threshold": -2002634,
+        "timing_seconds": {
+          "prepass": 1.4621686630125623,
+          "prove": 7.828896260005422,
+          "verify": 11.13361889499356
+        },
+        "tokens": 17,
+        "verify_mac_seconds": 5.279245958197862
+      }
+    ],
+    "runtime_lock_sha256": {
+      "export-versions.txt": "829673bdfea5fe9b6a8ed4a8ddc28fcd6695bd7b9b6a04e426f2704b7b8acb72",
+      "integer-versions.txt": "fa8276523ace22a45cfef0d1456c856dd57c29a08932da3965844f2dfe769ad1",
+      "nvcc": "41855f59dddbca779ac4a3c7cc062854205fbf5b44ede398afcff057ae4cc67a"
+    },
+    "schema_id": "hallmark.flashprove-zkprobe-proof-run/1",
+    "source": "FlashProve and public TinyLlama Apache-2.0. MIT synthetic prompts. Numerical kit only.",
+    "stage_sha256": "0e9d153f80a9e10e03a4d903d5f0998e6653e533355da070c47b79b2b59addb3",
+    "staged_sources_sha256": "44f302e5ce62dc72ccb4c6311c623b2555375fba8fd39ed500444b820d1d6f1d",
+    "study_sha256": "1a8c194368a4d61249746ff234457d0089076a441dbcb35965cd9765e3382d8c",
+    "threads": 16,
+    "verifier_source": "6c10a43163c58456d59a212a73c50b7b65cecc815f29086ff5ba7f632c47a37c",
+    "worker_timing_sha256": "c7cdaa36c043aa3eef63375e7615201fa343e71a612e810806f70b347ee6dcf3"
+  }
+}

@@ -25,7 +25,7 @@ examples. [Results](RESULTS.md) preserves earlier measurements.
 | [Historical prover comparison](PROVER-COMPARISON.md) | What each prover proves, and proof size, verify time, prover cost on Hallmark's runs; `make compare-provers` |
 | [Slurm and GPU requirements](SLURM.md) | FlashProve HZ21 on H100 with CUDA 13.2, plus separate classifier containers |
 | [End-to-end demo](DEMO.md) | Train, export, prove and separately verify three classifiers on one Mac |
-| [Published classifier models](MODELS.md) | Hugging Face cards/weights, immutable revisions, hash-checked inference and publication receipt |
+| [Classifier models](MODELS.md) | [zkProbe model card](model-cards/zkprobe.md), public byte classifiers, immutable revisions and hash-checked inference |
 | [Results and limitations](RESULTS.md) | Model/data notes, measured results, failed experiments and evidence links |
 | [Operations](OPERATIONS.md) | Focused experiment recipes, enrollment, retained artifacts and recovery |
 | [Packaging](PACKAGING.md) | Pinned build environment, reproducible archives and installed-package checks |

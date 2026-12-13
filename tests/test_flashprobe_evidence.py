@@ -6,6 +6,8 @@ from dataclasses import asdict
 from pathlib import Path
 from statistics import median
 
+import pytest
+
 from hallmark._worker import digest
 from hallmark.flashprobe import prompt_digest, request
 
@@ -24,6 +26,25 @@ def identity(value):
     return digest((json.dumps(value, sort_keys=True, indent=2) + "\n").encode())
 
 
+@pytest.mark.train
+def test_model_card_counts_and_normalized_prompt_separation(monkeypatch):
+    pytest.importorskip("numpy")
+    import zkprobe_study as study
+
+    # Exercise the actual group and collision checks with a second view of the text.
+    def normalized(_, prompt):
+        return tuple(" ".join(prompt.casefold().split()).encode())
+
+    monkeypatch.setattr(study, "encode", normalized)
+    samples = study.dataset(None)
+    train = [x for x in samples if x.split == "train"]
+    assert len(train) == 210 and sum(x.label for x in train) == 86
+    for split, rows in record("study")["rows"].items():
+        assert {x.name: x.label for x in samples if x.split == split} == {
+            row["id"]: row["label"] for row in rows
+        }
+
+
 def test_calibrated_model_and_untouched_results():
     data = record("study")
     profile, head = zk.enrollment()
@@ -32,6 +53,7 @@ def test_calibrated_model_and_untouched_results():
     assert data["protocol_sha256"] == profile["protocol_sha256"]
     assert data["head_sha256"] == profile["head_sha256"]
     assert data["l1"] == sum(map(abs, head.coefficients))
+    assert sum(bool(w) for w in head.coefficients) == 2032
     assert data["independent_enrollment"]["model"] == profile["commitment_id"]
     assert data["independent_enrollment"]["proof_count"] == 0
     files = data["matching_files_sha256"]
@@ -67,7 +89,7 @@ def test_calibrated_model_and_untouched_results():
     assert data["metrics"]["examples"]["block"]["errors"] == ["pause"]
 
 
-def test_reconstruct_both_batches_from_independent_records():
+def test_reconstruct_all_batches_from_independent_records():
     profile, head = zk.enrollment()
     demo = record("proofs")
     edge = record("boundary")
@@ -77,9 +99,14 @@ def test_reconstruct_both_batches_from_independent_records():
     assert [i["prompt"] for i in caller["requests"]] == [i["prompt"] for i in examples]
     assert identity(caller) == zk.DEMO_SHA256
     seen = set()
+    proofs = set()
+    build = record("build")
+    predictions = record("study")["rows"]["examples"]
     for batch, source, cpu in [
-        (demo, caller, record("study")["rows"]["examples"]),
+        (demo, caller, predictions),
         (edge, edge["caller"], edge["independent_check"]["cpu"]),
+        (build["cold"], build["cold"]["caller"], predictions),
+        (build["warm"], build["warm"]["caller"], predictions),
     ]:
         assert batch["caller_sha256"] == identity(source)
         assert batch["model"] == profile["commitment_id"]
@@ -92,6 +119,7 @@ def test_reconstruct_both_batches_from_independent_records():
             assert row["index"] == i and row["challenge"] == item["challenge"]
             assert item["challenge"] not in seen
             seen.add(item["challenge"])
+            proofs.add(row["proof"]["sha256"])
             prompt = prompt_digest(item["prompt"])
             assert row["prompt_sha256"] == prompt.hex()
             r = row["tokens"]
@@ -109,7 +137,7 @@ def test_reconstruct_both_batches_from_independent_records():
         assert batch["median"]["prepass_plus_native_prove_seconds"] == median(
             t["prove"] + t["prepass"] for t in times
         )
-    assert len(seen) == 9
+    assert len(seen) == len(proofs) == 17
     assert [r["tokens"] for r in edge["results"]][:2] == [1, 62]
     a, b = edge["results"][-2:]
     assert a["request_sha256"] == b["request_sha256"] and a["score"] == b["score"]
@@ -146,3 +174,47 @@ def test_replay_and_performance_headlines():
     assert f"**{times['prepass_plus_native_prove_seconds']:.2f} s**" in readme
     assert f"**{median(sizes):,.0f} bytes**" in readme
     assert f"{shared:,} bytes" in readme
+
+
+def test_private_build_reuse_and_accounting():
+    data = record("build")
+    demo, replay = record("proofs"), record("replay")
+    cold, warm, failure = data["cold"], data["warm"], data["failed_attempt"]
+    assert data["prior_sha256"] == identity(replay)
+    for key in ("staged_sources_sha256", "build_pin_sha256", "host", "runtime_lock_sha256"):
+        assert cold[key] == warm[key]
+    for key in ("public_key", "native_refusals"):
+        assert cold[key] == warm[key] == demo[key]
+    assert cold["build_seconds"]["prover"] > 0 and not warm["build_seconds"]
+    assert failure["proofs"] == 0 and failure["native_commit_status"] == 127
+    a, b = cold["allocated_seconds"], warm["allocated_seconds"]
+    assert data["saved_seconds"] == a - b
+    assert data["passed"] is (b * 2 < a)
+    cost = data["allocation"]
+    assert cost["previous_seconds"] == replay["allocation"]["cumulative_seconds"]
+    assert cost["new_seconds"] == a + b + failure["allocated_seconds"]
+    assert cost["cumulative_seconds"] == cost["previous_seconds"] + cost["new_seconds"]
+    assert cost["cumulative_seconds"] <= cost["cap_seconds"] == 21600
+
+
+def test_mac_replay_timings():
+    data = record("mac")
+    replay = record("replay")
+    assert data["prior_sha256"] == identity(replay)
+    assert data["binaries_sha256"] == {
+        name: row["sha256"] for name, row in replay["local"]["build"].items()
+    }
+    raw = data["raw"]
+    assert [r["trial"] for r in raw] == ["A1", "B1", "B2", "A2", "B3", "A3", "A4", "B4"]
+    assert len({r["normalized_result_sha256"] for r in raw}) == 1
+    assert all(len(r["verify_times"]) == 4 and r["controls"] == 12 for r in raw)
+    for arm, box in data["summary"].items():
+        runs = [r for r in raw if r["trial"].startswith(arm)]
+        assert box["first_series_median_seconds"] == median(r["seconds"] for r in runs[:2])
+        assert box["second_series_median_seconds"] == median(r["seconds"] for r in runs[2:])
+        assert box["median_total_seconds"] == median(r["seconds"] for r in runs)
+        assert box["median_per_proof_seconds"] == median(t for r in runs for t in r["verify_times"])
+        assert box["max_sampled_rss_bytes"] == max(r["sampled_peak_rss_bytes"] for r in runs)
+    a, b = (data["summary"][arm] for arm in "AB")
+    gates = ("median_total_seconds", "first_series_median_seconds", "second_series_median_seconds")
+    assert data["passed"] is all(b[key] < a[key] for key in gates)

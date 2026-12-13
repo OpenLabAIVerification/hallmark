@@ -2,6 +2,31 @@
 
 ## Unreleased
 
+### FlashProve-only LLM proofs and a learned prompt classifier
+
+The new [zkProbe workflow](docs/ZKPROBE.md) proves a learned score
+over the input to layer 12 of TinyLlama and one greedy successor.
+The [model card](docs/model-cards/zkprobe.md) reports the synthetic
+evaluation, including the missed false-positive target. All inputs
+and decisions are public.
+
+- **Breaking change.** `make e2e` now runs HZ21 on an explicitly
+  configured Slurm runner. Use `make e2e-circle` for the separate
+  rule, MLP and CNN comparison. The composed demo requires the
+  FlashProve H821 public directory.
+- `make train-zkprobe`, `make stage-zkprobe` and `make verify-zkprobe`
+  separate fitting, request preparation and CPU verification. The
+  [workbench](docs/WORKBENCH.md) checks retained proofs locally.
+- [Decision 0113](docs/decisions/0113-flashprove-only.md) retires the
+  SASH runtime, patches, launchers and companion proof reader. The
+  software control roster uses version 2. Earlier proof packages,
+  parameter signatures and verifier identities do not transfer.
+
+### Earlier work in this development cycle
+
+The entries below record earlier defaults and experiments. For those
+commands use the [archived checkout](https://github.com/ai-verification-observatory/hallmark/tree/03de0ea856408f632b91e6a4f957d9879ffee157).
+
 Propose dense TinyLlama-1.1B on pinned FlashProve
 ([decision 0094](docs/decisions/0094-flashprove-tinyllama.md), proposed): four pinned patches
 under `research/probes/flashprove/tinyllama/` and a TinyLlama kit fitted by upstream's route at
@@ -26,7 +51,7 @@ request's token ids to the pinned tokenizer and chat template
 proofs, again at the contributor's cost and under no owner's cap. `make verify-flashprove-tinyllama-proof` is the free
 check of such a proof, and `make e2e-composed LLM_BACKEND=flashprove FLASHPROVE_TINYLLAMA_CASE=…` takes one in place of
 SASH's proofs, with its own model identity in the classifier proofs; one composed run with it has
-passed, on the contributor's Mac with the reference records' frozen classifier quantizations. SASH stays the default of the composed demo. The answer target also holds the kit to the ranges
+passed, on the contributor's Mac with the reference records' frozen classifier quantizations. SASH was then the default of the composed demo. The answer target also holds the kit to the ranges
 of the layers' scale words and to the column rule of attention's committed matrices, as `cp_prove`
 does at its start, and the caller's check requires each altered copy's own refusal. `make verify-flashprove` (decision 0093) is
 unchanged.
