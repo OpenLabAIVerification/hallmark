@@ -110,6 +110,17 @@ def test_study_plan_matches_the_independent_pin():
         assert audit.plan(rows, d).identity().hex() == pins[str(d)]["plan"]
 
 
+def rounding_boundary_cases():
+    # Test the two ties at ±2.5 and one unit past each. The selected feature
+    # is negative at position 1 and positive at position 32.
+    for shift in range(1, 13):
+        half = 1 << (shift - 1)
+        yield 1, 1, 1 - 5 * half, shift, -2
+        yield 1, 1, -5 * half, shift, -3
+        yield 32, 1, 5 * half - 1, shift, 2
+        yield 32, 1, 5 * half, shift, 3
+
+
 @pytest.mark.skipif(
     "ZKPROBE_PARITY_BINARY" not in os.environ, reason="needs the pinned Rust worker"
 )
@@ -122,6 +133,7 @@ def test_study_plan_matches_the_independent_pin():
         (1, -128, 0, 0, 128),
         (32, 1, -2049, 12, 0),
         (32, 1, 6143, 12, 2),
+        *rounding_boundary_cases(),
     ],
 )
 def test_real_air_matches_integer_ties_and_endpoints(tmp_path, active, weight, bias, shift, score):
@@ -215,3 +227,57 @@ def test_full_width_native_probe_binds_unscored_rows_and_canonicalizes_zero(tmp_
         binary, tmp_path / "other", "prove", statement=statement, raw=other, reject=True
     )
     assert "wrong residual opening" in failed["error"]
+
+
+@pytest.mark.skipif(
+    "ZKPROBE_PARITY_BINARY" not in os.environ, reason="needs the pinned Rust worker"
+)
+@pytest.mark.parametrize("sign", [-1, 1])
+def test_native_accumulator_extrema_and_strict_threshold(tmp_path, sign):
+    binary = Path(os.environ["ZKPROBE_PARITY_BINARY"]).resolve(strict=True)
+    raw = struct.pack("<H", 0xBF80 if sign > 0 else 0x3F80) * (32 * 2048)
+    root = air.worker(binary, tmp_path / "commit", "commit", raw=raw)
+    w = ProbeWeights(
+        schema_id="hallmark/linear-probe/1",
+        coefficients=(-128,) * 2048,
+        bias=sign * (1 << 24),
+        shift=0,
+    )
+    score = sign * ((1 << 24) + 128 * 2048)
+    manifest = ProbeManifest(
+        schema_id="hallmark/zkprobe/1",
+        model_id=b"m" * 32,
+        quantization_profile="sash-bf16-sign/1",
+        layer_index=11,
+        pooling_mode="last",
+        width=2048,
+        probe_weights_digest=w.identity(),
+        threshold=score,
+        probe_training_audit_ref=b"a" * 32,
+    )
+    proofs = []
+    for bit in (0, 1):
+        m = manifest.model_copy(update={"threshold": score + bit})
+        assert evaluate_probe(m, w, raw, 32) == (score, bit)
+        statement = probe_statement(
+            m,
+            w,
+            enrolled=m.identity(),
+            model_id=m.model_id,
+            beta=b"b" * 32,
+            root=root,
+            active=32,
+            score=score,
+            allow=bit,
+        )
+        data, _ = air.proof_pair(binary, tmp_path / str(bit), statement, raw)
+        proofs.append((statement, data))
+    for i, (statement, _) in enumerate(proofs):
+        air.worker(
+            binary,
+            tmp_path / f"swapped-{i}",
+            "verify",
+            statement=statement,
+            proof=proofs[1 - i][1],
+            reject=True,
+        )

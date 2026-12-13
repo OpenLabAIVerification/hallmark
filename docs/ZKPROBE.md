@@ -8,6 +8,21 @@ On macOS arm64 with uv 0.9.18, CPython 3.12.12 and Rust nightly-2025-07-14, run 
 
 The [SASH companion](decisions/0100-circle-residual-proof.md) proves a signed integer linear readout of the last prompt position on the shared B0L11 → B0L12 boundary. The caller first checks the signed absolute token schedule and the native proof chain. It checks the new proof in a process with no activation file. In the [recorded run](../research/evidence/zkprobe-2026-12-12.json), the score was −481 and the threshold 378. Equality would block. All 20 negative controls failed as required. The fixture uses a template prefix and newline reminder. It contains no pause instruction. See [the signed prompt decision](decisions/0096-mandatory-prompt-enforcement.md).
 
+To exercise the arithmetic at all 13 shifts, set `RUN` to the directory
+printed by your own `make e2e-zkprobe`. Use the worker built locally from
+the pinned source. A proof supplier does not supply the executable.
+
+```sh
+ZKPROBE_PARITY_BINARY="$RUN/engine/target/release/zkprobe" \
+  uv run --locked --python 3.12.12 pytest -q tests/test_probe_circuit.py
+```
+
+The [native cases](../tests/test_probe_circuit.py) compare the integer
+oracle and proof-only verification at exact ties and the adjacent
+integers, at both 2,048-channel accumulator extrema and after swapping
+proofs between adjacent thresholds. Without the variable, ordinary unit
+tests skip these native cases.
+
 ## Verify all controls on one request
 
 Use `make e2e-controls` on an Apple Silicon Mac with at least 24 GiB free
