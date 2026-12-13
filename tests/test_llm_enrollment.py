@@ -22,7 +22,8 @@ from hallmark.llm_enrollment import (
 from hallmark.wire import WireError, encode
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-native = importlib.import_module("verify_llm")
+native = importlib.import_module("flashprove_composed")
+controller = importlib.import_module("run_circle_composed")
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -145,21 +146,23 @@ def test_malformed_and_extra_fields_fail_closed(authorization):
 
 @pytest.mark.parametrize("case", ["missing-key", "missing-enrollment", "wrong-key", "expired"])
 def test_invalid_authorization_never_starts_a_compiler(tmp_path, monkeypatch, case):
-    monkeypatch.setattr(native.platform, "system", lambda: "Darwin")
-    monkeypatch.setattr(native.platform, "machine", lambda: "arm64")
-    monkeypatch.setattr(native.shutil, "which", lambda _: "cargo")
-    monkeypatch.setattr(native.shutil, "disk_usage", lambda _: SimpleNamespace(free=9 * 1024**3))
-    monkeypatch.setattr(native, "ROOT", tmp_path)
+    monkeypatch.setattr(controller, "ROOT", tmp_path)
+    monkeypatch.setattr(controller.run_e2e, "source_pins", lambda: {})
+    monkeypatch.setattr(
+        controller.shutil, "disk_usage", lambda _: SimpleNamespace(free=20 * 1024**3)
+    )
     inventory = {"case": "c" * 64}
     monkeypatch.setattr(native, "source_inventory", lambda: inventory)
-    monkeypatch.setattr(native, "bounded", lambda *a, **k: pytest.fail("compiler was started"))
+    monkeypatch.setattr(native, "verify", lambda *a, **k: pytest.fail("compiler was started"))
     previous = tmp_path / "submitted"
     previous.mkdir()
     (previous / "proofs.tar.gz").write_bytes(b"not processed before authorization")
     key = Ed25519PrivateKey.generate()
     body = LlmEnrollment(
         schema_id="hallmark/llm-enrollment/1",
-        case_sha256=hashlib.sha256((native.PROBE / "response-case.json").read_bytes()).digest(),
+        case_sha256=hashlib.sha256(
+            (controller.llm_authority.PROBE / "response-case.json").read_bytes()
+        ).digest(),
         verifier=native.verifier_identity(inventory),
         not_before=0,
         expires_at=1 if case == "expired" else 2**64 - 1,
@@ -170,11 +173,9 @@ def test_invalid_authorization_never_starts_a_compiler(tmp_path, monkeypatch, ca
     if case == "wrong-key":
         public = Ed25519PrivateKey.generate().public_key().public_bytes_raw().hex()
     with pytest.raises((ValueError, HallmarkError)):
-        native.run(
-            previous,
+        controller.run(
+            flashprove_case=previous,
             enrollment=None if case == "missing-enrollment" else path,
             trusted_key=None if case == "missing-key" else public,
         )
-    failures = list((tmp_path / "runs").glob("llm-verify-*/failure.json"))
-    assert len(failures) == 1
-    assert json.loads(failures[0].read_text())["type"] in {"ValueError", "HallmarkError"}
+    assert not list((tmp_path / "runs").glob("flashprove-composed-*"))

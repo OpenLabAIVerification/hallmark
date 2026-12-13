@@ -2,7 +2,10 @@
 
 import hashlib
 import json
+import os
+import platform
 import shutil
+import stat
 import struct
 import subprocess
 import sys
@@ -24,6 +27,38 @@ def check(path, pin):
         raise ValueError(f"{path.name} differs from its pin")
 
 
+def build_pin(folder, manifest, gpu):
+    """Only reuse an owner-built toolchain. Never consult a proof bundle for this pin."""
+    # Include every staged input except the fresh requests. Keep the absolute location
+    # because CUDA's linker may have recorded the original library directory.
+    if folder.is_symlink() or folder.stat().st_mode & 0o077:
+        raise ValueError("expected private build directory")
+    inputs = [x for x in manifest.read_text().splitlines() if not x.endswith("  caller")]
+    if {p.name for p in folder.iterdir()} != {"cuda", "hc"}:
+        raise ValueError("unexpected build contents")
+    if not all((folder / "hc" / p).is_file() for p in ("cp_prove", "cp_verify", "cp_commit")):
+        raise ValueError("incomplete serving build")
+    files = []
+    for path in [folder, *sorted(folder.rglob("*"))]:
+        info = path.lstat()
+        name = path.relative_to(folder).as_posix()
+        if info.st_uid != os.getuid() or (info.st_mode & 0o022 and not path.is_symlink()):
+            raise ValueError("expected private build files")
+        if stat.S_ISLNK(info.st_mode):
+            if not path.resolve(strict=True).is_relative_to(folder):
+                raise ValueError("external build link")
+            value = str(path.readlink())
+        elif stat.S_ISDIR(info.st_mode):
+            value = None
+        elif stat.S_ISREG(info.st_mode):
+            value = digest(path)
+        else:
+            raise ValueError("expected regular build input")
+        files.append((name, info.st_mode, value))
+    data = ["hz21-build/1", str(folder), platform.libc_ver(), gpu.read_text(), inputs, files]
+    return hashlib.sha256(json.dumps(data, separators=(",", ":")).encode()).hexdigest()
+
+
 def download(url, path, pin):
     subprocess.run(
         ["curl", "-qfsSL", "--proto", "=https", "--max-time", "480", "-o", path, url],
@@ -35,11 +70,15 @@ def download(url, path, pin):
 PROFILE = FLASH / "readout/profile.json"
 
 
-def patch_readout():
-    profile = json.loads(PROFILE.read_bytes())
-    patch = PROFILE.with_name("hp21.patch")
+ZKPROBE = FLASH / "zkprobe"
+
+
+def patch_readout(name="hp21"):
+    base = ZKPROBE if name == "hz21" else PROFILE.parent
+    profile = json.loads((base / "profile.json").read_bytes())
+    patch = base / (name + ".patch")
     if digest(patch) != profile["patch_sha256"]:
-        raise ValueError("unexpected HP21 patch")
+        raise ValueError("unexpected readout patch")
     subprocess.run(["git", "apply", "--whitespace=nowarn", patch], cwd="src", check=True)
 
 
@@ -80,7 +119,7 @@ def inputs():
     enrollment = json.loads((DENSE / "enrollment.json").read_bytes())
     kit_path = DENSE / "kit.json"
     kit = json.loads(kit_path.read_bytes())
-    case_path = PROBES / "sash/response-case.json"
+    case_path = DENSE / "response-case.json"
     if (
         digest(case_path) != enrollment["case_sha256"]
         or digest(kit_path) != enrollment["kit_json_sha256"]
@@ -124,10 +163,15 @@ def inputs():
 
 
 def layout(case, tree, config, verifier):
-    """Derive the new layout from the planner. Compare all bytes to the Mac enrollment."""
-    pins = json.loads(PROFILE.read_bytes())[case]
+    """Derive the new layout from the planner. Compare all bytes to the CPU enrollment."""
+    if case == "hz21":
+        pins = json.loads((ZKPROBE / "profile.json").read_bytes())
+        version = "HZ21"
+    else:
+        pins = json.loads(PROFILE.read_bytes())[case]
+        version = "HP21"
     path = config / "policy.txt"
-    spec = path.read_text().replace("version H821\n", "version HP21\n")
+    spec = path.read_text().replace("version H821\n", f"version {version}\n")
     path.write_text(spec)
     log = next(s.split()[4] for s in spec.splitlines() if s.startswith("group link "))
     arrays = config.parent / "arrays.txt"
@@ -148,7 +192,7 @@ def layout(case, tree, config, verifier):
     ]
     (config / "layout.txt").write_bytes(subprocess.check_output(command))
     if any(digest(config / n) != h for n, h in pins["configuration"].items()):
-        raise ValueError("HP21 compilation differs from the caller")
+        raise ValueError("compiled configuration differs from the caller")
     return pins
 
 
@@ -180,7 +224,28 @@ def hp21():
         (stage / "caller-id").write_text(pins["commitment_id"] + "\n")
 
 
+def hz21():
+    stage = Path("stage")
+    pins = layout("hz21", Path("src"), stage / "config", Path("src/bin/cp_verify"))
+    if "commitment_id" in pins:
+        (stage / "caller-id").write_text(pins["commitment_id"] + "\n")
+    expected = stage / "expected.sha256"
+    files = {n: h for h, n in (line.split() for line in expected.read_text().splitlines())}
+    files.update({"config/" + name: h for name, h in pins["configuration"].items()})
+    expected.write_text("".join(f"{h}  {n}\n" for n, h in files.items()))
+
+
 if __name__ == "__main__":
-    {"laya": laya, "source": source, "inputs": inputs, "patch": patch_readout, "hp21": hp21}[
-        sys.argv[1]
-    ]()
+    if sys.argv[1] == "build-pin":
+        print(build_pin(*(Path(x).absolute() for x in sys.argv[2:])))
+        sys.exit(0)
+    commands = {
+        "laya": laya,
+        "source": source,
+        "inputs": inputs,
+        "patch": patch_readout,
+        "hp21": hp21,
+        "patch-hz21": lambda: patch_readout("hz21"),
+        "hz21": hz21,
+    }
+    commands[sys.argv[1]]()

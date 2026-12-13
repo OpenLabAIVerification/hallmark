@@ -1,6 +1,11 @@
 # TinyLlama-1.1B on pinned FlashProve: dense-model patches
 
-Status: **proposed** ([#186](https://github.com/AbdelStark/hallmark/issues/186),
+> This is the H821 contributor record. Its commands, costs and
+> comparisons describe the original runs. Use [the current guide](../../../../docs/LLM-PROOF.md)
+> for the eight-token case and [zkProbe](../../../../docs/ZKPROBE.md) for the HZ21
+> safety classifier. Both now use FlashProve exclusively.
+
+Status: **proposed** ([#186](https://github.com/ai-verification-observatory/hallmark/issues/186),
 option 3; decision draft [0094](../../../../docs/decisions/0094-flashprove-tinyllama.md)). One dense
 commitment and four proofs of SASH's request have been made with these patches on a rented H100, on
 the contributor's own account and at the contributor's cost, with no owner-approved budget
@@ -18,9 +23,7 @@ pinned source prove and verify a dense model of TinyLlama's shape natively, so t
 provers on the same model. One request has gone through commit, prove and verify; what that does
 not show is in "Not checked". They are applied
 with `git apply`, in the order of [`patches.json`](patches.json); each file's SHA-256 and size are
-pinned there. That is the mechanism of Hallmark's SASH patches and no more
-([ARCHITECTURE](../../../../docs/ARCHITECTURE.md#how-sash-is-integrated) says what each of those
-does): `verifier.patch` here widens what the verifier admits. A fourth patch, for upstream's scale tools,
+pinned there. `verifier.patch` widens the verifier's admitted model family. A fourth patch, for upstream's scale tools,
 and a TinyLlama kit fitted with them are in "The TinyLlama kit and the answer check" below: on a
 CPU, upstream's integer model with the kit gives SASH's eight answer tokens.
 
@@ -249,7 +252,7 @@ the answer check applies it), lets upstream's scale tools fit a dense
   unsupported.
 
 [`export_gguf.py`](export_gguf.py) writes TinyLlama-1.1B-Chat-v1.0 (the revision and file pins of
-Hallmark's SASH path, [`response-case.json`](../../sash/response-case.json)) as one GGUF file: the
+the [dense profile](response-case.json)) as one GGUF file: the
 BF16 matrices' bits unchanged, the norm gains in F32, the query and key rows permuted as llama.cpp's
 converter does for `llama`, and `llama.attention.key_length 64`. `kit/` (pinned in [`kit.json`](kit.json)) holds the kit that
 upstream's route (its `scales/README.md`, "A real model", steps 1 to 5) makes from that file, with
@@ -689,22 +692,13 @@ on six hosts, seven times, shows that `cp_commit` repeats itself, not that the I
 
 ## In the composed demo
 
-`make e2e-composed LLM_BACKEND=flashprove FLASHPROVE_TINYLLAMA_CASE=DIR` takes a FlashProve proof of the LLM answer in
-place of SASH's 23 proofs ([`scripts/flashprove_composed.py`](../../../../scripts/flashprove_composed.py),
-`--llm-backend flashprove` of `scripts/run_circle_composed.py`). `DIR` holds the eight public
-files of one dense proof. The controller then:
-
-- checks the text against the ids and the proof under the enrolled commitment ID, both afresh
-  (the two checks above; a saved result is not read);
-- has the three classifier proofs bind **this path's model identity**
-  (`hallmark/flashprove-research-model/1`: the checkpoint, the commitment ID, `h_par`, the
-  configuration digest and the patched verifier's digest) instead of SASH's, so that classifier
-  proofs made for one LLM proof system do not join the other's proof;
-- runs the same host join and the same 16 changed bindings as with SASH.
-
-SASH stays the default: its composed run's `protocol.json` now also names the backend
-(`llm_backend`), and `composed_input.py`'s functions take the backend as an argument that
-defaults to SASH.
+`make e2e-composed FLASHPROVE_TINYLLAMA_CASE=DIR` accepts a single
+FlashProve proof of the fixed answer. The [controller](../../../../scripts/flashprove_composed.py)
+rechecks the text, token IDs and proof under the independently enrolled model.
+It binds the classifier statements to the checkpoint, commitment ID, `h_par`,
+configuration digest and patched verifier. The [workflow](../../../../docs/COMPOSED-DEMO.md)
+includes 16 checks of changed bindings. The following measurements predate the
+FlashProve-only interface.
 
 **What ran, and what did not.** On Linux x86-64 the FlashProve side ran for real on the second
 capped run's files (741 s by its own clock, beside another job on that host: text, patched `YES`, unpatched `NO: policy-tables`, eight refusals). The join itself is tested with real bindings and stand-in proof

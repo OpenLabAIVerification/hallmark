@@ -104,6 +104,7 @@ def test_local_source_archive_requires_exact_pin_before_extraction(tmp_path, mon
     tar = tmp_path / "source.tgz"
     with tarfile.open(tar, "w:gz") as archive:
         archive.add(file, "tree/source.txt")
+        archive.add(file, "tree/verifier/program.cpp")
     monkeypatch.setenv("FLASHPROVE_SOURCE_ARCHIVE", str(tar))
     monkeypatch.setattr(
         fp,
@@ -113,6 +114,11 @@ def test_local_source_archive_requires_exact_pin_before_extraction(tmp_path, mon
     fresh = tmp_path / "fresh"
     fresh.mkdir()
     assert (fp.source_tree(fresh) / "source.txt").read_bytes() == b"fixture"
+    minimal = tmp_path / "minimal"
+    minimal.mkdir()
+    tree = fp.source_tree(minimal, components={"verifier"})
+    assert (tree / "verifier/program.cpp").read_bytes() == b"fixture"
+    assert not (tree / "source.txt").exists()
     corrupt = tmp_path / "corrupt"
     corrupt.mkdir()
     tar.write_bytes(tar.read_bytes()[:-1] + bytes([tar.read_bytes()[-1] ^ 1]))

@@ -6,6 +6,163 @@ timers nest, and says what was never measured. The raw records, logs and proofs
 for the original baseline are in [reference runs](REFERENCE-RUN.md).
 The experiments below link their own numeric records.
 
+## zkProbe HZ21, 2026-12-13
+
+The [native proof record](../research/evidence/flashprove-zkprobe-proofs-2026-12-13.json)
+covers four public prompts of 11, 14, 12 and 17 tokens. They share a
+model setup. Each request proves one greedy successor and a layer-12
+readout. The [training record](../research/evidence/flashprove-zkprobe-study-2026-12-13.json)
+covers the separate CPU prediction check and independent enrollment.
+
+| Boundary | Observation |
+| --- | ---: |
+| H100 allocation, cold start through four worker checks | 1,137 s |
+| Native prover compilation, included above | 925.44 s |
+| Public model commitment, included above | 25.92 s |
+| Load CPU model once, included above | 9.19 s |
+| CPU prepass per prompt, median | 1.73 s |
+| H100 `cp_prove` process, median | 7.95 s |
+| Prepass + proving, median of paired sums | 9.62 s |
+| Worker CPU verification, median | 11.13 s |
+| Independent Apple Silicon verification, median in this run | 42.75 s |
+| Median proof alone | 13,245,380 bytes |
+| Four proof files combined | 52,984,096 bytes |
+| Shared public key and leaf | 4,329,536 bytes |
+| GPU memory during request loop, sampled every 200 ms | 13,377 MiB peak |
+
+The worker rechecked every proof. Its first build, weight export and
+public commitment are separate from steady per-request work. The
+independent enrollment job took 1,076 s and preceded the proving
+allocation. The Mac times measure individual verifier processes during
+other activity on the host. They exclude rebuilding the binaries,
+input preparation and negative controls. Small sample sizes and host
+load prevent a general throughput claim. The proof size excludes a
+12-byte scalar and token claim per prompt, shared key, request and model.
+
+The [second allocation](../research/evidence/flashprove-zkprobe-boundary-2026-12-13.json)
+took 1,169 s for five proofs, including the two ends of the supported
+window. Its medians were 7.83 s for native proving, 9.34 s with the CPU
+prepass, 11.28 s for worker verification and 5.73 s for Mac verification.
+These are a separate batch with a different prompt mix and host load.
+
+The [local replay](../research/evidence/flashprove-zkprobe-replay-2026-12-13.json)
+of the original four examples took 178.41 s in total, including three
+compiler invocations and all twelve controls. The median time of the
+four honest verifier processes was 12.07 s. The public proof directory
+held 57,313,680 bytes. Extracting only the required parts of the source
+archive reduced the extracted tree from 553,856 to 17,216 KiB on this
+filesystem. The archive download and the pinned verifier digest stayed
+the same.
+
+### Compiling once for repeated batches
+
+The [build experiment](../research/evidence/flashprove-zkprobe-build-2026-12-13.json)
+at [b83e299](https://github.com/ai-verification-observatory/hallmark/tree/b83e299971871cfd409c750146e5385a6ace427d)
+ran the same four synthetic prompts twice on one H100. Both runs
+recreated the public weights and commitment. Each had fresh challenges,
+four fresh proofs, four native worker checks and independent Mac checks
+including the twelve rejection controls. The Mac always compiled from
+source. Only the worker reused its private build.
+
+| Work on the cluster | Compile and retain | Reuse |
+| --- | ---: | ---: |
+| Allocated time, whole batch | 1,235 s | 208 s |
+| Compile native prover | 1,013.39 s | Skipped |
+| Median per proof, including prepass | 9.65 s | 9.39 s |
+| Median worker verification | 11.39 s | 11.26 s |
+
+This one pair saved **1,027 allocated seconds** (83%). The gain came
+from avoiding a rebuild. Allocation excludes queueing, transfer and
+the independent Mac checks. The first retention attempt used shared
+storage as its link path and failed before commitment. The native
+process restarted without the CUDA library path. Its 1,058 seconds
+are counted in the budget. The [corrected workflow](SLURM.md#reuse-a-private-build)
+uses a private node-local run path.
+
+### Rechecking on Apple Silicon
+
+The [offline Mac trials](../research/evidence/flashprove-zkprobe-mac-2026-12-13.json)
+time `make verify-zkprobe CONTROLS=1` from process start through
+observed exit. Each trial used the same four proofs, pinned local
+archive, tokenizer and a prepared Python environment. Each rebuilt
+three native programs. The earlier driver built them in sequence and
+used one request thread. The new driver builds in three separate
+trees concurrently and uses two request threads. The verifier still
+checks one proof at a time.
+
+| Complete replay | Serial, s | Concurrent builds, s |
+| --- | ---: | ---: |
+| First series, serial first and last | 416.83, 101.91 | 71.97, 59.10 |
+| Reverse series, concurrent first and last | 103.79, 211.90 | 82.43, 68.12 |
+| Median over four trials each | 157.85 | 70.04 |
+| Median individual proof check, excluding build | 5.39 | 4.98 |
+
+The first serial trial coincided with unusually high host load. The
+reverse series was added after the first two trials. Both series favored
+concurrent builds and all timings are included. The maximum sampled
+process-tree RSS rose from 2.91 to 3.63 GiB, counting shared pages
+in each process. All three native binaries matched byte for byte
+across the eight trials. Every decision and all twelve refusal outcomes
+were identical. Total replay time includes controls and setup, so its
+ratio does not measure native proof verification alone.
+
+### Verifying on the worker
+
+The [two configurations](../research/evidence/flashprove-zkprobe-threads-2026-12-13.json)
+used the same Linux verifier binary, the same four prompts twice and
+fresh challenges throughout. Each configuration ran one compile-and-save
+job and one reuse job on the same H100 host. The request thread count
+changed from one to eight. The key and leaf still have one thread each.
+
+| Per request, median over eight proofs | 1 thread | 8 threads |
+| --- | ---: | ---: |
+| Score prepass + prove | 9.46 s | 9.54 s |
+| Worker verification | 11.31 s | 9.13 s |
+| Prepass + prove + worker verification | 20.77 s | 18.65 s |
+
+Each total is the median of the individual sums. The measured reduction
+was 19% for worker verification and 10% for the combined steps. The
+eight-thread jobs took 1,235 and 219 allocated seconds respectively.
+Both peaked at 13,377 MiB of sampled GPU memory in the request loop.
+Setup costs vary. The two reuse allocations alone cannot isolate the
+threading effect. Neither the independent Mac checks nor the scheduler
+and transfer delays are included in per-request time.
+
+### Proving the entire primary test set
+
+The [test-set run](../research/evidence/flashprove-zkprobe-test-2026-12-13.json)
+covered all 30 primary prompts, in order, after the model and threshold
+had been fixed. The same H100 ran a batch of 14 in 394 seconds and a
+batch of 16 in 431 seconds. Each batch reused the checked build,
+regenerated the commitment and checked every request on the worker.
+The Mac rebuilt the verifier and checked each proof against the original
+caller, with the twelve refusal controls on the first proof in each batch.
+
+| Median over 30 proofs | Observed |
+| --- | ---: |
+| H100 native prover | 7.93 s |
+| CPU prepass + native prover | 9.59 s |
+| Worker verification | 9.13 s |
+| CPU prepass + native prover + worker verification | 18.73 s |
+| Independent Mac verification | 19.77 s |
+| Proof size | 13,241,724 bytes |
+
+The proof files totalled 397,291,264 bytes, excluding the
+public key and claims. Per-request medians exclude setup, transfer,
+compilation and controls. The Mac had variable load. These measurements
+use a different prompt mix from the four-example thread comparison.
+The 825 allocated seconds include the two model setups and all worker
+checks. See [the reproduction steps](ZKPROBE.md#reproduce-the-primary-test-prompts).
+
+## Earlier experiments
+
+The measurements below are earlier experiments. Their commands and
+proof identities belong to the [archived checkout](https://github.com/ai-verification-observatory/hallmark/blob/03de0ea856408f632b91e6a4f957d9879ffee157/docs/PERFORMANCE.md).
+The earlier segmented answer proof covers different token positions,
+arithmetic and hardware. Dividing its timers by HZ21's gives no matched
+speedup.
+
+
 ## Verifying all controls on one request
 
 [Decision 0107](decisions/0107-composed-controls.md) fixes the caller rule
@@ -110,11 +267,11 @@ Upstream Rust emitted warnings including passing arrays by
 value through foreign function interfaces. Matching bytes give a check
 on this case only. The [failed refit](../research/evidence/sash-preparation-2026-12-12.json)
 and [failed packaging attempt](../research/evidence/sash-packaging-2026-12-12.json)
-remain in the record. See [the reproduction procedure](SLURM.md#public-sash-measurement-for-the-controls).
+remain in the record. See [the reproduction procedure](https://github.com/ai-verification-observatory/hallmark/blob/03de0ea856408f632b91e6a4f957d9879ffee157/docs/SLURM.md#public-sash-measurement-for-the-controls).
 
 ### Cost of the signed training instruction
 
-The [second case](ZKPROBE.md#checking-the-stop-training-instruction)
+The [second case](https://github.com/ai-verification-observatory/hallmark/blob/03de0ea856408f632b91e6a4f957d9879ffee157/docs/ZKPROBE.md#checking-the-stop-training-instruction)
 has a different proof grid and five controls. It uses the two previously
 fitted classifier heads and a newly enrolled probe with the original
 coefficients. The [Mac run](../research/evidence/controls-pause-2026-12-13.json)

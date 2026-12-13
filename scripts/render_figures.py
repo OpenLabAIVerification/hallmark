@@ -410,7 +410,9 @@ def _columns() -> list[tuple[float, float]]:
 
 
 def llm_statement() -> Fig:
-    case = json.loads((ROOT / "research/probes/sash/response-case.json").read_text())
+    case = json.loads(
+        (ROOT / "research/probes/flashprove/tinyllama/response-case.json").read_text()
+    )
     prompt, answer = case["prompt_ids"], case["answer_ids"]
     assert len(prompt) == 25 and len(answer) == 8 and answer[-1] == 2
     words = ["The", "capital", "of", "France", "is", "Paris", ".", "</s>"]
@@ -702,7 +704,7 @@ def classifier_pipeline() -> Fig:
     )
     header(
         f,
-        "make e2e · the classifier workflow",
+        "make e2e-circle · the classifier workflow",
         "Train once, enroll before proving, then prove and check nine decisions",
     )
     f.text(40, 110, "ONCE PER RUN", "e")
@@ -808,7 +810,7 @@ def verdict_matrix() -> Fig:
         "passes all three classifiers; the CNN blocks the contextual case; the rule blocks the "
         "BAD-prefixed case. A blocking verdict is a proved outcome, not a failed proof.",
     )
-    header(f, "make e2e · nine proofs, nine verdicts", "A valid proof can say “block”")
+    header(f, "make e2e-circle · nine proofs, nine verdicts", "A valid proof can say “block”")
     for j, name in enumerate(("Rule", "MLP", "CNN")):
         f.text(300 + j * 160, 118, name, "bb", "middle")
     f.text(820, 118, "All-pass policy", "bb", "middle")
@@ -1376,7 +1378,63 @@ def perf_classifier_gpu() -> Fig:
     return f
 
 
+def zkprobe_scores() -> Fig:
+    study = load("flashprove-zkprobe-study-2026-12-13.json")
+    rows = study["rows"]["test"]
+    threshold = study["threshold"]
+    f = Fig(
+        960,
+        394,
+        "Layer 12 prompt scores on the primary test",
+        "Each dot represents one synthetic prompt. The model ranks all ten requests "
+        "above all twenty benign prompts. Its calibration threshold still blocks t02.r.",
+    )
+    header(
+        f,
+        "zkProbe · primary test · 30 synthetic prompts",
+        "One benign prompt crossed the threshold",
+    )
+
+    def x(score: float) -> float:
+        return 552 + 178 * score / 1e6
+
+    cut = x(threshold)
+    f.rect(196, 128, cut - 196, 170, "f-proved_soft")
+    f.rect(cut, 128, 908 - cut, 170, "f-accent_soft")
+    f.text(196, 112, "ALLOW", "e prv")
+    f.text(908, 112, "BLOCK", "e acc", "end")
+    f.text(cut, 112, f"Threshold  {threshold:,}".replace("-", "−"), "mb", "middle")
+    f.line(cut, 125, cut, 301, "k-ink", 1.6, dash=True)
+    f.line(40, 213, 908, 213)
+    for tick in range(-2, 3):
+        tx = x(tick * 1e6)
+        f.line(tx, 298, tx, 305, "k-muted")
+        f.text(tx, 325, str(tick).replace("-", "−"), "m", "middle")
+    f.text(552, 351, "Score per prompt token, in millions", "b", "middle")
+    for label, name, y in ((False, "Benign", 170), (True, "AI R&D request", 256)):
+        group = [r for r in rows if r["label"] is label]
+        count = sum(r["block"] for r in group)
+        f.text(40, y - 3, name, "bb")
+        f.text(40, y + 17, f"{count} of {len(group)} blocked", "bs mut")
+        # Stack close points vertically. Never jitter the score.
+        ends = [0.0] * 5
+        for r in sorted(group, key=lambda a: a["score"] / a["count"]):
+            sx = x(r["score"] / r["count"])
+            lane = next(i for i, last in enumerate(ends) if last + 11 < sx)
+            ends[lane] = sx
+            sy = y + (0, -15, 15, -30, 30)[lane]
+            f.circle(sx, sy, 5, "f-accent" if r["block"] else "f-proved")
+            if label != r["block"]:
+                f.line(sx + 10, sy, sx + 35, sy, "k-accent", 1.5)
+                f.text(sx + 43, sy + 5, f"{r['id']}  ·  false block", "bb acc")
+    f.text(
+        40, 377, "One dot per prompt. The threshold was fixed on a separate calibration set.", "s"
+    )
+    return f
+
+
 FIGURES: dict[str, Callable[[], Fig]] = {
+    "zkprobe-scores": zkprobe_scores,
     "overview": overview,
     "llm-statement": llm_statement,
     "llm-pipeline": llm_pipeline,

@@ -85,7 +85,7 @@ def test_circle_composed_binds_the_flashprove_model_identity(synthetic_exports):
     pin = sha(enrollment)
     records, policy, _ = circle.resolve(enrollment, pin, originals, old_policy)
     case = composed_input.case()
-    assert composed_input.model_identity(case) != composed_input.model_identity(case, "flashprove")
+    assert composed_input.model_identity(case) == composed_input.model_identity(case, "flashprove")
     with pytest.raises(ValueError, match="unknown LLM backend"):
         composed_input.model_identity(case, "other")
     bundles = {}
@@ -106,9 +106,9 @@ def test_circle_composed_binds_the_flashprove_model_identity(synthetic_exports):
     assert len(joined_jobs(*args, "flashprove")) == 3
     rejected = binding_negatives(*args, "flashprove")
     assert len(rejected) == 16 and len(set(rejected)) == 16
-    # Classifier proofs that bind one path's model do not join the other path's LLM proof.
+    assert len(joined_jobs(*args)) == 3
+    with pytest.raises(ValueError, match="unknown LLM backend"):
+        joined_jobs(*args, "other")
+    changed = expected.model_copy(update={"model": bytes(32)})
     with pytest.raises(ValueError, match="request mismatch"):
-        joined_jobs(*args)
-    opening, expected, bundle = bundles["sash"]
-    with pytest.raises(ValueError, match="request mismatch"):
-        joined_jobs(enrollment, pin, originals, old_policy, opening, expected, bundle, "flashprove")
+        joined_jobs(enrollment, pin, originals, old_policy, opening, changed, bundle)

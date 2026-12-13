@@ -3,7 +3,16 @@
 set -euo pipefail
 umask 077
 profile=${1:-dense}
-[[ $profile == dense || $profile == hp21 || $profile == paired ]] || exit 2
+build_request=${2:-}
+if [[ -n $build_request ]]; then
+  [[ $profile == hz21 ]] || exit 2
+  [[ $build_request == save || $build_request =~ ^[1-9][0-9]{0,19}:[0-9a-f]{64}$ ]] || exit 2
+fi
+case $profile in
+  dense|hp21|paired|hz21-enroll|hz21) ;;
+  *) exit 2 ;;
+esac
+stage_root=$PWD
 here=$(cd -- "$(dirname -- "$0")" && pwd)
 dense=$here/../tinyllama
 out=$PWD/results/${SLURM_JOB_ID:?Slurm allocation required}
@@ -13,10 +22,12 @@ root=$(mktemp -d /tmp/flashprove.XXXXXXXX)
 cd "$root"
 export HOME=$root/home TMPDIR=$root/tmp OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1
 mkdir "$HOME" "$TMPDIR"
+private_build=
 finish() {
   rc=$?
   set +e
   [[ -z ${monitor:-} ]] || kill "$monitor"
+  if [[ -n $private_build ]]; then rm -rf -- "$private_build"; fi
   for work in small-proof dense-proof base-small base-dense; do
     if [[ -d $work ]]; then
       mkdir -p "$out/$work"
@@ -34,17 +45,45 @@ grep -q '9.0,' "$out/host"
 g++ --version | head -1
 python3 -I "$here/prepare.py" source
 if [[ $profile == paired ]]; then cp -r src control; fi
-if [[ $profile != dense ]]; then python3 -I "$here/prepare.py" patch; fi
+case $profile in
+  hz21*) python3 -I "$here/prepare.py" patch-hz21 ;;
+  hp21|paired) python3 -I "$here/prepare.py" patch ;;
+esac
 cuda=$HOME/cuda-13.2.86
-python3 -I -m pip --isolated install --disable-pip-version-check --no-cache-dir --quiet \
-  --target "$cuda" --require-hashes --no-deps --only-binary=:all: -r "$here/cuda13-linux.lock"
+reuse=0
+build_pin() {
+  python3 -I "$here/prepare.py" build-pin "$private_build" "$stage_root/stage.sha256" "$out/host"
+}
+if [[ -n $build_request ]]; then
+  id=${build_request%%:*}
+  if [[ $id == save ]]; then id=$SLURM_JOB_ID; else reuse=1; fi
+  [[ $id =~ ^[1-9][0-9]{0,19}$ ]] || exit 2
+  cache="$(dirname "$stage_root")/.hz21-build-$id"
+  # The serving programs restart without LD_LIBRARY_PATH. Restore the exact
+  # node-local run path chosen at link time, and hash the copy we execute.
+  mkdir -m 700 "/tmp/hz21-$UID-$id"
+  private_build="/tmp/hz21-$UID-$id"
+  cuda=$private_build/cuda
+  if (( reuse )); then
+    [[ -d $cache && ! -L $cache && -O $cache && $(stat -c %a "$cache") == 700 ]] || exit 2
+    cp -a -- "$cache/." "$private_build/"
+    [[ "$id:$(build_pin)" == "$build_request" ]] || { echo "Private build mismatch" >&2; exit 2; }
+    echo "Reusing checked HZ21 build ($SECONDS s)"
+  else
+    mkdir -m 700 "$cache"
+  fi
+fi
 lib=$cuda/nvidia/cu13/lib
-for n in cublasLt cublas cudart; do ln -s "lib$n.so.13" "$lib/lib$n.so"; done
-driver=$(/sbin/ldconfig -p | awk '/libcuda\.so\.1 .*x86-64/ {if (!found++) print $NF}')
-test -f "$driver"
-mkdir -p "$lib/stubs"
-ln -s "$driver" "$lib/stubs/libcuda.so"
-chmod -R go-w "$cuda"
+if (( !reuse )); then
+  python3 -I -m pip --isolated install --disable-pip-version-check --no-cache-dir --quiet \
+    --target "$cuda" --require-hashes --no-deps --only-binary=:all: -r "$here/cuda13-linux.lock"
+  for n in cublasLt cublas cudart; do ln -s "lib$n.so.13" "$lib/lib$n.so"; done
+  driver=$(/sbin/ldconfig -p | awk '/libcuda\.so\.1 .*x86-64/ {if (!found++) print $NF}')
+  test -f "$driver"
+  mkdir -p "$lib/stubs"
+  ln -s "$driver" "$lib/stubs/libcuda.so"
+  chmod -R go-w "$cuda"
+fi
 export PATH=$cuda/nvidia/cu13/bin:$PATH
 nvcc --version | tee "$out/nvcc"
 grep -q V13.2.86 "$out/nvcc"
@@ -56,6 +95,13 @@ prepare_weights() {
     --extra-index-url https://pypi.org/simple --index-strategy unsafe-best-match
   "$uv" pip freeze -p venv/bin/python > "$out/export-versions.txt"
   python3 -I "$here/prepare.py" inputs
+  if [[ $profile == hz21 ]]; then
+    "$uv" venv -q -p 3.13 integer
+    "$uv" pip install -q -p integer/bin/python --require-hashes --no-deps --only-binary=:all: \
+      -r "$dense/requirements/integer_model-linux-x86_64.txt" --index-url https://download.pytorch.org/whl/cpu \
+      --extra-index-url https://pypi.org/simple --index-strategy unsafe-best-match
+    "$uv" pip freeze -p integer/bin/python > "$out/integer-versions.txt"
+  fi
 }
 prepare_weights > "$out/export.log" 2>&1 &
 weights=$!
@@ -86,10 +132,46 @@ repeat=1
 if [[ $profile == paired ]]; then
   repeat=3
   build control
+elif (( reuse )); then
+  mkdir -p src/bin src/prover/build
+  cp "$private_build/hc/cp_verify" src/bin/
+  cp -r "$private_build/hc" src/prover/build/
 else
   build src
 fi
 wait "$weights" || { tail "$out/export.log"; exit 1; }
+if [[ $profile == hz21* ]]; then
+  if [[ $build_request == save ]]; then
+    grep -Fq "cp_prove and cp_commit carry a run path to $lib:" "$out/src-prover-build.log"
+    # The driver stub is used only for linking. No external symlinks in a saved build.
+    unlink "$lib/stubs/libcuda.so"
+    cp -r src/prover/build/hc "$private_build/"
+    chmod -R go-w "$private_build/hc"
+    pin=$(build_pin)
+    build_request="$id:$pin"
+  fi
+  python3 -I "$here/prepare.py" hz21
+  cp -r src/prover/build/hc stage/
+  unset EXPECTED_COMMITMENT_ID
+  if [[ $profile == hz21 ]]; then
+    export EXPECTED_COMMITMENT_ID
+    EXPECTED_COMMITMENT_ID=$(cat stage/caller-id)
+    [[ $EXPECTED_COMMITMENT_ID =~ ^[0-9a-f]{64}$ ]] || exit 2
+  fi
+  # The enrollment job produces no request proof. It commits the checked public weights.
+  bash "$dense/gpu_job.sh" stage dense-proof 0 dense
+  if [[ $profile == hz21 ]]; then
+    mkdir cpu
+    nvidia-smi --query-gpu=timestamp,memory.used,utilization.gpu --format=csv,noheader,nounits -lms 200 > "$out/gpu.csv" &
+    monitor=$!
+    integer/bin/python -IB "$here/../zkprobe/prove.py" "$stage_root/caller" "$out"
+    if [[ -n $build_request ]] && (( !reuse )); then
+      cp -a -- "$private_build/." "$cache/"
+    fi
+    if [[ -n $build_request ]]; then printf '%s\n' "$build_request" > "$out/build-pin.txt"; fi
+  fi
+  exit 0
+fi
 cp caller-id stage/
 if [[ $profile == paired ]]; then
   kit=control/prover/examples/target_small_f2_roomy

@@ -19,9 +19,8 @@ from hallmark.mandatory_prompt import (
 )
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "research/probes/sash")]
-check_response = importlib.import_module("check_response")
-verify_llm = importlib.import_module("verify_llm")
+sys.path[:0] = [str(ROOT / "scripts")]
+authority = importlib.import_module("llm_authority")
 
 X = [7, 9, 2, 0, 3, 5, 6, 8, 3, 5, 1]
 
@@ -96,9 +95,9 @@ def test_every_mandatory_token_binds_in_both_checks(index):
     with pytest.raises(HallmarkError, match="INPUT_BINDING_FAILED"):
         verify(body, edited)
     slices = json.loads(json.dumps(body.slices(len(X))))
-    check_response.check_prompt_slices(X, slices)
+    authority.check_prompt_slices(X, slices)
     with pytest.raises(ValueError, match="mandatory prompt"):
-        check_response.check_prompt_slices(edited, slices)
+        authority.check_prompt_slices(edited, slices)
 
 
 @pytest.mark.parametrize(
@@ -160,19 +159,19 @@ def test_invalid_policy(changes):
 def test_no_signed_downgrade_and_no_implicit_authority(monkeypatch):
     key = Ed25519PrivateKey.generate()
     public = key.public_key().public_bytes_raw()
-    case = json.loads((verify_llm.PROBE / "response-case.json").read_text())
-    body = policy(tokenizer=verify_llm.tokenizer_pin(case))
+    case = json.loads((authority.PROBE / "response-case.json").read_text())
+    body = policy(tokenizer=authority.tokenizer_pin(case))
     signed = sign_mandatory_prompt(body, key)
     changed = signed.model_copy(update={"body": policy(stride=0, reminder=())})
     with pytest.raises(HallmarkError, match="SIGNATURE_INVALID"):
         verify(body, raw=changed.encode(limits=LIMITS), trusted_key=public)
     raw, pin = signed.encode(limits=LIMITS), body.identity().hex()
-    monkeypatch.setattr(verify_llm.time, "time", lambda: 101)
+    monkeypatch.setattr(authority.time, "time", lambda: 101)
     case["prompt_ids"] = X
-    assert verify_llm.prompt_authority(raw, public, pin, case) == body
+    assert authority.prompt_authority(raw, public, pin, case) == body
     for args in [(None, public, pin), (raw, None, pin), (raw, public, None), (raw, public, "")]:
         with pytest.raises(ValueError):
-            verify_llm.prompt_authority(*args, case)
+            authority.prompt_authority(*args, case)
     case["model"]["files"]["tokenizer_config.json"]["sha256"] = "0" * 64
     with pytest.raises(HallmarkError, match="REQUEST_MISMATCH"):
-        verify_llm.prompt_authority(raw, public, pin, case)
+        authority.prompt_authority(raw, public, pin, case)

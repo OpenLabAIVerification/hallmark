@@ -214,3 +214,23 @@ def test_paired_verifier_enrollment_and_context(tmp_path):
         assert head.request(pair, expected, model.tokenize) != head.request(
             alt, exp, model.tokenize
         )
+
+
+def test_paired_fit_reproduces_numeric_heads_under_new_enrollment():
+    import prove_screening as runner
+
+    pins = json.loads(runner.PINS.read_bytes())
+    record = json.loads(
+        (data.ROOT / "research/evidence/paired-fit-flashprove-2026-12-13.json").read_bytes()
+    )
+    protocol = data.STUDY / "flashprove-protocol.json"
+    previous = json.loads((data.STUDY / "reproduction.json").read_bytes())
+    assert record["protocol_sha256"] == pins["protocol"] == runner.sha(protocol)
+    assert record["enrollment_sha256"] == runner.sha(runner.PINS)
+    assert record["numeric_digest"] == previous["numeric_digest"]
+    assert record["frozen"]["fit_sha256"] != record["failed_fit"]["fit_sha256"]
+    assert record["test_evaluated"] is False
+    for name in ("training", "compact", "laya"):
+        assert pins[name] == record["frozen"][name]
+    for name, expected in json.loads(protocol.read_bytes())["files"].items():
+        assert runner.sha(data.ROOT / name) == expected, name

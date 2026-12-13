@@ -7,8 +7,8 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Literal
 
+from proof_io import require
 from pydantic import Field, model_validator
-from run_llm_e2e import require
 
 from hallmark._worker import digest, read_regular
 from hallmark.ai_rd import ScreeningInput, ToolCall

@@ -1,33 +1,32 @@
 # Run and resume guide
 
-For [the AI R&D controls](ZKPROBE.md#verify-all-controls-on-one-request)
-on Apple Silicon, start with `make e2e-controls`. This path verifies
-the public SASH grid locally and proves the residual readout and two
-paired classifiers. It needs no paid job. The [issue and evidence map](ZKPROBE.md#epic-tracker-and-roadmap)
-points to the individual checks and limits.
+Start with [zkProbe](ZKPROBE.md) for a learned prompt classifier.
+`make e2e` and `make e2e-zkprobe` use only FlashProve. Neither discovers
+a paid provider. For a new proof configure the [Slurm runner](SLURM.md).
+Use `make stage-zkprobe` to prepare public inputs without submitting.
 
-The [literal instruction](decisions/0109-training-pause-example.md#reproduction)
-requires its own signed caller and proof grid. To resume, check the
-caller's six-hour validity window and retain the original independent
-caller directory. With the new results on the Mac, run
-`make e2e-pause-controls SASH_CALLER="$CALLER" SASH_RESULTS="$RESULTS"`.
-Do not take caller keys from the GPU output, extend a signature in place
-or substitute the France proofs.
+Set `RUN` to the private working directory printed by the driver. Retain
+`caller.json` and the `caller_sha256` from your local `stage.json` as
+`CALLER_PIN` before submission. If disconnected, read `job.json` and check that job
+with the scheduler. Retrieve its original `results/<id>/proofs` on
+success. No automatic retries. Rebuild and verify from the caller host.
 
-For both proof relations over one opened request, use the
-[composed LLM/classifier workflow](COMPOSED-DEMO.md): `make e2e-composed`.
-Supplying caller-owned `LLM_RUN` and `CLASSIFIER_RUN` preparation avoids new cloud
-jobs while retaining fresh LLM verification and classifier proofs.
+```sh
+make verify-zkprobe CALLER="$RUN/caller.json" CALLER_SHA256="$CALLER_PIN" \
+  PROOFS="$RUN/worker/proofs" CONTROLS=1
+```
 
-For the complete current training/proof path, start with the [demo walkthrough](DEMO.md).
-This guide retains focused commands and historical experiments; their capacities
-and evidence boundaries differ. See [results](RESULTS.md) for current measurements.
-For pretrained LLM inference, use [the `make e2e-llm` guide](LLM-PROOF.md#run-it):
-local witness preparation, bounded HF CPU jobs and retained proof-only verification.
-To verify a retained proof bundle locally, use
-`make verify-llm LLM_RUN=runs/llm-e2e-...`; see the [native verifier prerequisites and enrollment boundary](LLM-PROOF.md#verify-retained-proofs-on-your-mac).
-For a separately authorized case/source inventory, provide `LLM_ENROLLMENT` and
-`LLM_TRUST_KEY` as described in [signed LLM enrollment](LLM-PROOF.md#verify-a-signed-parameter-enrollment).
+Read `result.json` in the new verifier directory, or `check/result.json`
+after an integrated run. Do not recover a caller, model ID or classifier
+from a worker. Missing caller state requires a fresh challenge. Preserve
+failed directories and accounting. Treat missing checks as no decision.
+Public examples are for replay only.
+
+For the fixed full response use [H821](LLM-PROOF.md). For three independent
+classifiers use [the Circle demo](DEMO.md) and `make e2e-circle`.
+[Composition](COMPOSED-DEMO.md) accepts an enrolled H821 public directory.
+The [archived operations](https://github.com/ai-verification-observatory/hallmark/blob/03de0ea856408f632b91e6a4f957d9879ffee157/docs/OPERATIONS.md)
+apply only to the earlier segmented proofs.
 
 Read `AGENTS.md`, `research/STATE.md`, this guide, then the task's spec. Inspect branch, remote and `git status --short` before edits. Preserve other work. Do not use an old agent summary as evidence that a run passed.
 
@@ -37,6 +36,8 @@ Read `AGENTS.md`, `research/STATE.md`, this guide, then the task's spec. Inspect
 uv sync --locked --extra train
 make check
 make check-train
+make check-llm
+make check-demo
 make package-check
 make package-check-train
 ```
@@ -47,8 +48,10 @@ Core tests do not require scikit-learn; the training marker may skip if the extr
 at least one selected training test and successful setup, call and teardown for
 every selected training test; skips, xfails/xpasses and collection/setup-only
 runs cannot pass. Plain `make check` retains the optional-training boundary.
-`make check-llm` runs the offline LLM fixture tests with the locked llm extra, as
-the CI LLM fixture job does.
+`make check-llm` runs the offline FlashProve, zkProbe and enrollment
+fixtures with the locked `llm` and `zkprobe` extras. `make check-demo`
+uses the app's separate environment. These are software checks. Use
+`make verify-zkprobe CONTROLS=1` for the native proof checks.
 
 The supported interpreter matrix is CPython 3.12, 3.13 and 3.14, with 3.12 as
 the default local pin. Linux and macOS run core/package and required-train/installed

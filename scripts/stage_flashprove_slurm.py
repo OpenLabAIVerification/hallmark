@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 FLASH = Path("research/probes/flashprove")
 FILES = (
     Path("Makefile"),
-    Path("research/probes/sash/response-case.json"),
+    Path("research/probes/flashprove/tinyllama/response-case.json"),
     FLASH / "source.json",
     *(FLASH / "slurm" / n for n in ("prepare.py", "run.sh", "cuda13-linux.lock")),
     *(FLASH / "readout" / n for n in ("hp21.patch", "profile.json")),
@@ -54,6 +54,24 @@ def stage(folder, files=FILES, *, request=None):
     data = "".join(pins).encode()
     write_new(folder / "stage.sha256", data)
     return hashlib.sha256(data).hexdigest()
+
+
+def stage_zkprobe(folder, request=None):
+    """Stage public code only for enrollment. A proving stage also binds the caller inputs."""
+    files = [p for p in FILES if p.name != "Makefile" and "readout" not in p.parts]
+    probe = FLASH / "zkprobe"
+    files.extend([probe / "profile.json", probe / "hz21.patch"])
+    if request is not None:
+        files.extend(
+            [
+                probe / "prove.py",
+                probe / "head.json",
+                probe / "activations.py",
+                Path("src/hallmark/flashprobe.py"),
+                FLASH / "tinyllama/requirements/integer_model-linux-x86_64.txt",
+            ]
+        )
+    return stage(folder, files, request=request)
 
 
 if __name__ == "__main__":

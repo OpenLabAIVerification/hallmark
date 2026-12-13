@@ -353,7 +353,7 @@ def test_pause_shape_enrollment_preserves_model_and_records_the_failed_bound():
     for name in ("preparation", "refusal"):
         path = evidence_path(f"sash-pause-{name}")
         assert hashlib.sha256(path.read_bytes()).hexdigest() == shapes[f"{name}_sha256"]
-    root = RESEARCH / "probes/sash"
+    root = RESEARCH / "evidence/companion-archive"
     for name in ("pause-plan.txt", "pause-shapes.json", "pause-enrollments.json"):
         actual = hashlib.sha256((root / name).read_bytes()).hexdigest()
         assert actual == shapes["sources"][f"research/probes/sash/{name}"]
@@ -384,7 +384,7 @@ def test_pause_shape_enrollment_preserves_model_and_records_the_failed_bound():
     assert hashlib.sha256(raw).hexdigest() == shapes["case_sha256"]
     fits = json.loads((root / "pause-enrollments.json").read_bytes())
     assert fits == shapes["probe_enrollments"]
-    base = json.loads((RESEARCH / "probes/circle/zkprobe/enrollments.json").read_bytes())
+    base = json.loads((RESEARCH / "evidence/companion-archive/enrollments.json").read_bytes())
     for width, prior in base.items():
         assert prior["probe"] == fits[width]["probe"]
         assert all(prior[x] != fits[width][x] for x in ("plan", "manifest", "result"))
@@ -417,7 +417,7 @@ def test_signed_instruction_is_bound_to_the_new_proof_grid():
     for path in actual["inventory"]:
         if path.endswith(".proof.json"):
             assert actual["inventory"][path]["sha256"] != original["inventory"][path]["sha256"]
-    fixture = RESEARCH / "probes/sash/pause.json"
+    fixture = RESEARCH / "evidence/companion-archive/pause.json"
     assert hashlib.sha256(fixture.read_bytes()).hexdigest() == record["fixture_sha256"]
     case = json.loads(fixture.read_bytes())
     passed, replay = record["verified"], record["replay"]

@@ -2,8 +2,8 @@
 
 usage: python scripts/flashprove_tinyllama_request.py
 
-FlashProve proves a statement about token ids. This check ties the ids of SASH's pinned case to
-its text, as SASH's own preparation does: the pinned tokenizer with its chat template must turn
+FlashProve proves a statement about token ids. This check ties the ids of the pinned case to
+its text. The pinned tokenizer with its chat template must turn
 the case's prompt into the case's prompt ids, the answer ids must decode to the case's response,
 and the answer's last id must be the tokenizer's end token. The tokenizer's files are those that
 the case pins (SHA-256 and size), fetched from the model's public repository at the pinned
@@ -15,8 +15,8 @@ import tempfile
 from pathlib import Path
 
 import flashprove_tinyllama_answer as answer
+from proof_io import require
 from run_e2e import write_json
-from run_llm_e2e import require
 
 ROOT, PROBE, CASE = answer.ROOT, answer.PROBE, answer.CASE
 FILES = (

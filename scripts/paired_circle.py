@@ -7,8 +7,7 @@ from pathlib import Path
 import circle_backend
 from check_circle_engine import encode
 from circle_circuit import Circuit, P
-from probe_circuit import summary
-from run_llm_e2e import require
+from proof_io import require, summary
 
 from hallmark._worker import digest, invoke, json_new, read_regular, write_new
 from hallmark.ai_rd import ROLE_BYTES

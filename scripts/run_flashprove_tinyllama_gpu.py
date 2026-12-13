@@ -57,8 +57,8 @@ import flashprove as fp
 import flashprove_tinyllama as ft
 import flashprove_tinyllama_proof as proof
 import flashprove_tinyllama_request as request_text
+from proof_io import require
 from run_e2e import sha, write_json
-from run_llm_e2e import require
 
 ROOT, PROBE = ft.ROOT, ft.PROBE
 RUNS = ROOT / "runs"

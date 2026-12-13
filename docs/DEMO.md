@@ -6,19 +6,19 @@ Its instrumented controller takes 302.96 s; older acceptance observations below
 retain their original commands and timing boundaries.
 
 ```sh
-make e2e
+make e2e-circle
 ```
 
-The default trains the MLP and contextual byte CNN on frozen synthetic data,
+This target trains the MLP and contextual byte CNN on frozen synthetic data,
 exports their exact integer graphs, builds the locked STWO prover and proof-only
 verifier, and proves the rule, MLP and CNN on three fixed requests. **Nine real
 Circle STARK proofs** are freshly verified. No GPU,
 API token, cloud account, pretrained checkpoint or hardware attestation is needed.
 
-This command proves **classifiers only**. Use [`make e2e-llm`](LLM-PROOF.md) for
-actual TinyLlama inference, or [`make e2e-composed`](COMPOSED-DEMO.md) to bind its
-23 SASH proofs to three new Circle classifier proofs. See the
-[architecture](ARCHITECTURE.md) and [proof statement](PROOFS.md).
+This separate workflow covers **classifiers only**. See
+[zkProbe](ZKPROBE.md) for the learned classifier inside the inference
+proof. For the fixed dialogue, [composition](COMPOSED-DEMO.md) joins
+one FlashProve proof and three independent classifier proofs.
 
 ## Prerequisites
 
@@ -38,7 +38,7 @@ With an existing Rust installation:
 rustup toolchain install nightly-2025-07-14 --profile minimal
 git clone https://github.com/ai-verification-observatory/hallmark.git
 cd hallmark
-make e2e
+make e2e-circle
 ```
 
 The Make target prepares the locked Python training extra. The controller trains
@@ -100,7 +100,7 @@ block controls. These synthetic models do not establish a useful safety policy.
 Reuse only the exact hash-pinned quantizations from a caller-owned run:
 
 ```sh
-make e2e CLASSIFIER_RUN=runs/e2e-circle-<your-run>
+make e2e-circle CLASSIFIER_RUN=runs/e2e-circle-<your-run>
 ```
 
 This still creates new requests, enrollment, proofs and fresh verifications.
@@ -140,7 +140,7 @@ No hiding, independent security qualification or hardware provenance is claimed.
 
 ## Recorded acceptance
 
-The actual bare `make e2e` command passes with fresh training:
+The archived `make e2e` command used fresh training. The equivalent target is now `make e2e-circle`.
 nine proofs, 63 public-input rejections, 18 substitutions and three
 invalid rosters. The complete local controller took **320.68 s** on the recorded
 M4 Max with populated dependency caches. A browser-launched run reusing only the

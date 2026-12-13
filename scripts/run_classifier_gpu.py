@@ -12,12 +12,12 @@ from pathlib import Path
 import circle_backend
 import circle_inputs
 import classifier_comparison as comparison
-import run_llm_e2e as cloud
+import proof_jobs as cloud
 import trained_common_input as common
 from check_circle_engine import encode
 from prepare_classifier_gpu import PROBE
+from proof_jobs import credit_guard
 from run_e2e import sha, write_json
-from run_llm_gpu import credit_guard
 
 ROOT = Path(__file__).resolve().parents[1]
 PHASES = {"build": ("cpu-upgrade", 1800, 4, 28), "prove": ("h200", 1800, 4, 210)}
@@ -183,8 +183,8 @@ def run(
         Path(__file__),
         ROOT / "scripts/reference_files.py",
         ROOT / "scripts/prepare_classifier_gpu.py",
-        ROOT / "scripts/run_llm_e2e.py",
-        ROOT / "scripts/run_llm_gpu.py",
+        ROOT / "scripts/proof_jobs.py",
+        ROOT / "scripts/proof_io.py",
         ROOT / "scripts/run_e2e.py",
         ROOT / "scripts/circle_inputs.py",
         ROOT / "scripts/classifier_comparison.py",
@@ -226,7 +226,10 @@ def run(
             ),
         )
         # Hardware transport and retention use the existing foreground job controller.
-        case = json.loads((ROOT / "research/probes/sash/response-case.json").read_text())
+        case = {
+            "image": "nvidia/cuda@sha256:"
+            "e542739fcaa4f45da5add8c4cf5769783a61628b2518304a5bbe4ace468b8c8f"
+        }
         case["source"] = {
             "revision": subprocess.check_output(
                 ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True

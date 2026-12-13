@@ -10,14 +10,13 @@ from hallmark.policy import RequestExpectation
 from hallmark.wire import H
 
 ROOT = Path(__file__).resolve().parents[1]
-CASE_SHA256 = "2ca533976d119b656a987bd1750472132b22abb71eb59593b64f53413eb70075"
-# The LLM proof systems that can stand behind the case: SASH (the default) or FlashProve.
-BACKENDS = ("sash", "flashprove")
+CASE_SHA256 = "acd57d70ba5f678c69c6788adb2ae947c1f5b1728f91f4c0ddac1c189e4a80a9"
+BACKENDS = ("flashprove",)
 FLASHPROVE_ENROLLMENT = ROOT / "research/probes/flashprove/tinyllama/enrollment.json"
 
 
 def case():
-    raw = read_regular(ROOT / "research/probes/sash/response-case.json", 1024**2)
+    raw = read_regular(ROOT / "research/probes/flashprove/tinyllama/response-case.json", 1024**2)
     if digest(raw) != CASE_SHA256:
         raise ValueError("composed LLM case changed")
     return parse_json(raw.decode())
@@ -43,24 +42,13 @@ def flashprove_identity(value):
     )
 
 
-def model_identity(value, backend="sash"):
-    if backend == "flashprove":
-        return flashprove_identity(value)
-    if backend != "sash":
+def model_identity(value, backend="flashprove"):
+    if backend != "flashprove":
         raise ValueError("unknown LLM backend")
-    return H(
-        "model",
-        dict(
-            schema_id="hallmark/sash-research-model/1",
-            checkpoint=value["model"],
-            quantization=value["spec"],
-            calibration_sha256=value["calibration_sha256"],
-            source=value["source"],
-        ),
-    )
+    return flashprove_identity(value)
 
 
-def request(policy, backend="sash"):
+def request(policy, backend="flashprove"):
     value = case()
     expected = RequestExpectation(
         schema_id="hallmark/request-expectation/1",
@@ -81,7 +69,7 @@ def request(policy, backend="sash"):
     return expected, opening
 
 
-def check_request(opening, expected, backend="sash"):
+def check_request(opening, expected, backend="flashprove"):
     """Bind opened text to the enrolled tokens; tokenization was enrolled separately."""
     value = case()
     opening, expected = opening._validated(), expected._validated()

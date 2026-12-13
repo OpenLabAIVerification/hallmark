@@ -1,3 +1,4 @@
 tests/vectors/v1/objects/* binary
 # Unified-diff context includes original tabs and empty context lines.
 research/probes/circle-gpu/*.patch whitespace=-blank-at-eol,-space-before-tab
+research/probes/flashprove/zkprobe/*.patch whitespace=-blank-at-eol

@@ -2,7 +2,7 @@
 
 Usage: python float_reference.py SCALES_DIR GGUF_DIR MODEL_DIR CASE_JSON OUT_JSON OUT_LOGITS_NPY
 
-It runs SASH's prompt (CASE_JSON's prompt_ids, then answer_ids but the last) through two float32
+It runs the prompt (CASE_JSON's prompt_ids, then answer_ids but the last) through two float32
 evaluations of TinyLlama-1.1B-Chat:
 
 - upstream FlashProve's float pass (scales/float_forward.py, with the patched scales/gguf_weights.py

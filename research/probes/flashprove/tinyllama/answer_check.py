@@ -6,11 +6,11 @@ MODEL_DIR holds integer_model.json, policy.txt and KL.bin for upstream FlashProv
 (integrations/vllm/integer_model, with Hallmark's patches); DIGESTS_JSON pins those three files and
 wsums.txt and fold.txt, and integer_model.json sets "verify_sums": true, so the weights'
 integers are checked against wsums.txt. The program feeds one whole request window of T tokens:
-SASH's prompt ids, SASH's answer ids, then the filler token 0 up to T, as the shipped tools pad.
+the prompt and answer ids, then the filler token 0 up to T, as the shipped tools pad.
 It records:
 
 - the greedy choice after each position; at positions r .. e - 1 (r = len(prompt) - 1, e = r +
-  len(answer)) they must be SASH's answer, which is what a proof of this request would cover;
+  len(answer)) they must be the enrolled answer, which is what a proof of this request would cover;
 - that no range condition fails at any of the T positions (the integer model raises
   RangeConditionFailed otherwise, and the prover would make no proof);
 - the largest absolute value of each named integer, the gate's lookup key among them (without the
@@ -19,8 +19,7 @@ It records:
 - at the checked positions, the margin of the top logit over the second, and the slope and
   correlation of the integer logits (divided by 2^s) against the float reference's logits.
 
-Equal tokens are a smoke test that the integer model is TinyLlama, not a proof that FlashProve's and
-SASH's integer functions are equal.
+Token agreement on this request is a smoke test for the integer conversion.
 """
 
 import collections

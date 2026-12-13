@@ -1,4 +1,13 @@
-# Published classifier models
+# Classifier models
+
+## FlashProve zkProbe
+
+The [HZ21 model card](model-cards/zkprobe.md) describes the default
+prompt classifier, its learned integer head and the errors on held-out
+requests. The head and threshold are public inputs in this checkout.
+Use [the zkProbe workflow](ZKPROBE.md) to prove or verify a decision.
+
+## Published byte classifiers
 
 The exact **seed-17 MLP and contextual CNN used in Hallmark's proved demo** are
 public on Hugging Face. Both were trained from scratch on authored synthetic
@@ -71,7 +80,7 @@ The [loader](../scripts/predict_published_classifier.py) admits only the exact
 two released quantizations, hash-checking bytes before parsing. It rejects
 symlinks, modified weights and inputs over **96 UTF-8 bytes**, without truncation.
 Output is native inference, not a proof. To generate and separately check
-dedicated classifier proofs, use `make e2e`.
+dedicated classifier proofs, use `make e2e-circle`.
 
 ## Immutable identities
 
@@ -90,7 +99,7 @@ original `v1.0.0` tag remain unchanged. The
 [clarification receipt](../research/evidence/mlp-model-card-clarification-2026-10-27.json)
 records anonymous file verification and the old/new revision identities.
 
-Both current model cards now describe Circle STARK as the default, at
+The two published byte classifier cards describe their Circle STARK proofs at
 [MLP card revision `5309557`](https://huggingface.co/abdelstark/hallmark-byte-mlp/commit/53095579fdad5ca1ebeb3754ff3317ca6484a281)
 and [CNN card revision `810059e`](https://huggingface.co/abdelstark/hallmark-contextual-byte-cnn/commit/810059ec5fa6c7e43602af119f014ed56029ee25).
 Only `README.md` and its manifest hash entry changed. Weights, thresholds and the

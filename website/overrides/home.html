@@ -1,28 +1,24 @@
 {% extends "main.html" %}
 {% block content %}
 <section class="hm-hero" aria-labelledby="hm-title">
-  <p class="hm-eyebrow">Hallmark / Circle STARK verifiable inference</p>
+  <p class="hm-eyebrow">Hallmark / zkProbe · FlashProve</p>
   <div class="hm-hero-grid">
     <div class="hm-hero-copy">
-      <h1 id="hm-title">Prove<br><em>LLM inference.</em></h1>
-      <p class="hm-deck">A pinned TinyLlama-1.1B answers a question; 23 linked Circle STARK proofs show it computed every token. Three classifier verdicts on the same prompt get proofs of their own.</p>
+      <h1 id="hm-title">Verify a<br><em>safety score.</em></h1>
+      <p class="hm-deck">One proof connects a classifier’s decision to the activations inside TinyLlama. A caller can check the computation on a CPU without the model weights.</p>
       <div class="hm-actions">
-        <a class="hm-button" href="{{ 'docs/START/' | url }}">Run a workflow <span aria-hidden="true">↗</span></a>
-        <a class="hm-text-link" href="{{ 'docs/learn/' | url }}">Understand the proof <span aria-hidden="true">→</span></a>
+        <a class="hm-button" href="{{ 'docs/START/' | url }}">Run the example <span aria-hidden="true">↗</span></a>
+        <a class="hm-text-link" href="{{ 'docs/ZKPROBE/' | url }}">Read the statement <span aria-hidden="true">→</span></a>
       </div>
-      <p class="hm-scope">Fixed model and prompt · Public witnesses<br>Research software · MIT licensed</p>
+      <p class="hm-scope">Public prompts and scores · Synthetic evaluations<br>Research software · MIT licensed</p>
     </div>
-    <dl class="hm-stats" aria-label="Recorded reference measurements">
-      <div><dt>GPU proving session</dt><dd>53.94 s</dd><p>23 TinyLlama segments on one H200; 547.75 s on CPU</p></div>
-      <div><dt>LLM bundle check</dt><dd>3.40 s</dd><p>Native Mac verifier, roots compiled in; 3.40–3.53 s</p></div>
-      <div><dt>Nine classifier proofs</dt><dd>24.06 s</dd><p>Final STWO proving calls on an Apple M4 Max</p></div>
-      <div><dt>Nine verifications</dt><dd>0.807 s</dd><p>Fresh proof-only processes, same Mac</p></div>
+    <dl class="hm-stats" aria-label="Four public proof examples">
+      <div><dt>Native proving</dt><dd>7.95 s</dd><p>Median on one H100 after setup</p></div>
+      <div><dt>With scoring</dt><dd>9.62 s</dd><p>Median including the CPU prepass</p></div>
+      <div><dt>One proof</dt><dd>13.25 MB</dd><p>Median payload, shared keys excluded</p></div>
+      <div><dt>Independent checks</dt><dd>4 of 4</dd><p>Accepted on CPU, including a false block</p></div>
     </dl>
   </div>
-  <figure class="hm-wide-figure">
-    <img src="{{ 'docs/assets/figures/overview.svg' | url }}" width="960" height="452" alt="The caller pins roots, programs and the request; SASH proves the TinyLlama answer as 23 linked segments and STWO proves three classifier verdicts; the verifier checks every proof and that both name the same request.">
-    <figcaption>One request, two proved computations. Each number above has its own run and timer boundary: <a href="{{ 'docs/PERFORMANCE/' | url }}">read them in context</a>.</figcaption>
-  </figure>
 </section>
 {{ page.content }}
 {% endblock %}

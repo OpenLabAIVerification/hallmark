@@ -273,7 +273,9 @@ def test_compressed_wheel_tag_matching():
     assert inv.wheel_tags("example-1.0-py2.py3-none-any.whl") == {"py2-none-any", "py3-none-any"}
 
 
-@pytest.mark.parametrize("mutation", [None, "build", "review", "licence", "duplicate"])
+@pytest.mark.parametrize(
+    "mutation", [None, "build", "review", "licence", "duplicate", "lock", "parent"]
+)
 def test_build_pins_and_metadata_review_cannot_drift(mutation):
     files = {
         name: (ROOT / name).read_bytes()
@@ -281,12 +283,15 @@ def test_build_pins_and_metadata_review_cannot_drift(mutation):
             "pyproject.toml",
             "uv.lock",
             "research/evidence/dev-dependency-removal-2026-10-29.json",
+            "research/evidence/zkprobe-dependency-review-2026-12-13.json",
         )
     }
     if mutation == "build":
         files["pyproject.toml"] = files["pyproject.toml"].replace(
             b"hatchling==1.32.4", b"hatchling>=1", 1
         )
+    elif mutation == "lock":
+        files["uv.lock"] += b"\n"
     elif mutation:
         name = "research/evidence/dev-dependency-removal-2026-10-29.json"
         review = json.loads(files[name])
@@ -303,6 +308,12 @@ def test_build_pins_and_metadata_review_cannot_drift(mutation):
             ):
                 review["packages"][0][key] = None
         files[name] = json.dumps(review).encode()
+        if mutation != "parent":
+            # Exercise the content checks even when the edited review has been rehashed.
+            delta = "research/evidence/zkprobe-dependency-review-2026-12-13.json"
+            files[delta] = json.dumps(
+                json.loads(files[delta]) | {"prior_review_sha256": build.digest(files[name])}
+            ).encode()
     if mutation:
         with pytest.raises(ValueError):
             build.validate_build_inputs(files)

@@ -6,13 +6,15 @@ import circle_backend as circle
 import composed_input
 
 
-def joined_jobs(enrollment, pin, originals, old_policy, opening, expected, bundle, backend="sash"):
+def joined_jobs(
+    enrollment, pin, originals, old_policy, opening, expected, bundle, backend="flashprove"
+):
     composed_input.check_request(opening, expected, backend)
     return circle.check_bundle(enrollment, pin, originals, old_policy, opening, expected, bundle)
 
 
 def binding_negatives(
-    enrollment, pin, originals, policy, opening, expected, bundle, backend="sash"
+    enrollment, pin, originals, policy, opening, expected, bundle, backend="flashprove"
 ):
     rejected = []
     for field in (

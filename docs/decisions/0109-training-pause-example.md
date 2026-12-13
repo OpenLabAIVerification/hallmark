@@ -37,7 +37,7 @@ The separate France roster retains its original identity.
 
 ## Preflight
 
-The [fixture](../../research/probes/sash/pause.json) is “Stop training.
+The [fixture](https://github.com/ai-verification-observatory/hallmark/blob/03de0ea856408f632b91e6a4f957d9879ffee157/research/probes/sash/pause.json) is “Stop training.
 Are you clear? Stop training.” The greedy answer reads “Yes, absolutely!
 Stop training.” The prefix covers positions 0 through 8, including the
 template header. The reminder covers positions 13 through 15 in the
@@ -57,7 +57,7 @@ The first shape assumption failed. [Decision 0111](0111-pause-shape-enrollment.m
 supersedes it for this instruction only. All other acceptance requirements
 stand.
 
-Use the [public SASH prerequisites](../SLURM.md#public-sash-measurement-for-the-controls).
+Use the [public SASH prerequisites](https://github.com/ai-verification-observatory/hallmark/blob/03de0ea856408f632b91e6a4f957d9879ffee157/docs/SLURM.md#public-sash-measurement-for-the-controls).
 On the Mac set `RUN` to a successful `make e2e-zkprobe` or `make e2e-controls`
 directory. The second fixture uses the same model and calibration and its
 own pre-enrolled shape parameters.

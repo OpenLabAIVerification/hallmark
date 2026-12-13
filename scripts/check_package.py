@@ -113,6 +113,7 @@ def main() -> None:
         assert "hallmark/cli.py" in names
         assert "hallmark/manifests.py" in names
         assert "hallmark/classifier_manifest.py" in names
+        assert "hallmark/flashprobe.py" in names
         assert "hallmark/policy.py" in names
         assert "hallmark/openings.py" in names
         assert "hallmark/receipts.py" in names
@@ -152,6 +153,11 @@ def main() -> None:
             "docs/roadmap/IMPLEMENTATION.md",
             "scripts/check_docs.py",
             "scripts/check_spec.py",
+            "scripts/run_zkprobe.py",
+            "scripts/zkprobe_verify.py",
+            "research/probes/flashprove/zkprobe/hz21.patch",
+            "research/probes/flashprove/zkprobe/profile.json",
+            "research/probes/flashprove/zkprobe/head.json",
             "docs/roadmap/coverage.json",
             "scripts/build_conformance.py",
             "scripts/check_conformance.py",
@@ -315,6 +321,32 @@ def main() -> None:
         check=True,
     )
     subprocess.run([str(env / "bin/hallmark"), "--help"], cwd=directory, check=True)
+    # The installed core statement encoder must match the public native proof inputs.
+    subprocess.run(
+        [str(python), "-I", "-", str(root)],
+        input="""
+import hashlib, json, sys
+from pathlib import Path
+from hallmark.flashprobe import request
+root = Path(sys.argv[1])
+sys.path.insert(0, str(root / "scripts"))
+from zkprobe_verify import enrollment
+profile, head = enrollment()
+source = root / "research/evidence/flashprove-zkprobe-proofs-2026-12-13.json"
+record = json.loads(source.read_bytes())
+assert record["model"] == profile["commitment_id"] and len(record["results"]) == 4
+for row in record["results"]:
+    req = request(tuple(row["prompt_ids"]), row["successor"])
+    statement = head.statement(row["tokens"], row["score"], bytes.fromhex(row["challenge"]),
+                               bytes.fromhex(row["prompt_sha256"]))
+    assert hashlib.sha256(req).hexdigest() == row["request_sha256"]
+    assert hashlib.sha256(statement).hexdigest() == row["statement_sha256"]
+""",
+        cwd=directory,
+        text=True,
+        check=True,
+        timeout=15,
+    )
     subprocess.run(
         [
             str(python),

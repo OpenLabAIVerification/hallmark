@@ -83,4 +83,9 @@ def test_make_keeps_validation_as_default():
     explicit = e2e.subprocess.check_output(
         ["make", "--no-print-directory", "-n", "e2e"], cwd=e2e.ROOT, text=True
     )
-    assert "scripts/run_circle_e2e.py" in explicit
+    assert "scripts/run_zkprobe.py run" in explicit
+    assert "--extra zkprobe" in explicit
+    standalone = e2e.subprocess.check_output(
+        ["make", "--no-print-directory", "-n", "e2e-circle"], cwd=e2e.ROOT, text=True
+    )
+    assert "scripts/run_circle_e2e.py" in standalone

@@ -1,0 +1,13 @@
+{
+  "baseline": "03de0ea856408f632b91e6a4f957d9879ffee157",
+  "date": "2026-12-13",
+  "limitations": "Root project dependency metadata only. Separate native and model inputs remain separately pinned. No package release or deployment approval.",
+  "lock_sha256": "43bb55251673399ba8ad40b63d76b47de7a07de231127eb680bc104bd0710edc",
+  "prior_lock_sha256": "5484416cb6b3430a886a312957b083ab02e4d6f613befd5497da3c1b715a92c8",
+  "prior_review": "dev-dependency-removal-2026-10-29.json",
+  "prior_review_sha256": "f249400cd3cd950ff44010d40d04f0c056cb6fa882a186b9d3efd27b71b0f7c0",
+  "schema_id": "hallmark/lock-delta/1",
+  "scope": "The zkprobe extra selects the existing tokenizers 0.23.3 independently of guard. All non-project lock entries, including distributions, hashes and resolution rules, are unchanged.",
+  "unchanged_artifacts": 620,
+  "unchanged_packages": 50
+}

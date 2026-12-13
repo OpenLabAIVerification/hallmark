@@ -339,6 +339,22 @@ function results(run) {
     );
     root.append(quote);
   }
+  if (summary.decisions?.length)
+    root.append(
+      resultTable(
+        ["Prompt", "Score", "Threshold", "Decision", "Fixture label"],
+        summary.decisions.map((row) => [
+          row.name,
+          row.score,
+          row.threshold,
+          {
+            text: row.decision,
+            cls: !row.expected ? "" : row.decision === row.expected ? "pass" : "block",
+          },
+          row.expected ?? "—",
+        ]),
+      ),
+    );
   if (summary.cases.length)
     root.append(
       resultTable(
@@ -442,7 +458,7 @@ function render(run) {
       ? "—"
       : `${last.cpu_percent.toFixed(0)}%`;
   $("processes").textContent = last
-    ? `${last.processes} observed processes`
+    ? `${last.processes} observed ${last.processes === 1 ? "process" : "processes"}`
     : "Waiting for process samples";
   chart(run.samples);
   $("jobs").hidden = !run.jobs.length;

@@ -1,5 +1,12 @@
 # Circle STARK reference runs and proof downloads
 
+**Historical record.** This page preserves measurements and commands
+from the [previous proof system](https://github.com/ai-verification-observatory/hallmark/blob/03de0ea856408f632b91e6a4f957d9879ffee157/docs/REFERENCE-RUN.md).
+Use the recorded source revision for that experiment. The current
+checkout uses FlashProve for [zkProbe](ZKPROBE.md) and
+[the dense response](LLM-PROOF.md). Old proof files and verifier pins
+do not apply to either profile.
+
 This collection contains **23 TinyLlama proofs + three composed classifier
 proofs**, plus **nine classifier control proofs**. Every proof is a real serialized
 proof. The manifest lists every file’s byte count and SHA-256. CPU/GPU logs,

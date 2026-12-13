@@ -1,7 +1,7 @@
 """Rebuild the TinyLlama-1.1B kit for pinned FlashProve and run the decisive CPU check (0094).
 
 `make verify-flashprove-tinyllama-answer` runs on a CPU, with no GPU and no spend. It downloads the
-pinned upstream archive, TinyLlama-1.1B-Chat-v1.0's files at the revision of Hallmark's SASH path
+pinned upstream archive, TinyLlama-1.1B-Chat-v1.0's files at the revision of the pinned case
 (about 2.2 GB) and WikiText-2's training split, makes two Python environments from the hash-locked
 requirement files of requirements/ (its own platform's; only macOS arm64 and Linux x86_64 have
 them), applies the three pinned patches and scales.patch, and then requires, in order:
@@ -15,7 +15,7 @@ them), applies the three pinned patches and scales.patch, and then requires, in 
    maxima.json, whose last digits depend on the device and libraries, is compared and recorded
    only;
 3. the patched verifier's planner admits the kit in the standard parameter form, for the whole kit
-   and for SASH's request, with the pinned h_par and configuration; the unpatched one refuses it
+   and for the request, with the pinned h_par and configuration; the unpatched one refuses it
    (policy-tables); the provers' parameter-file reader admits it; and the part of cp_commit's and
    cp_prove's set-up that needs only the kit, run on a CPU with upstream's code
    (tinyllama/prover_setup.cpp: the weight table's parameters for W's rows, the ranges of each
@@ -30,10 +30,10 @@ them), applies the three pinned patches and scales.patch, and then requires, in 
    (the other two tests have no row); status 77 means passed in part: this target builds no
    make_model and sets no SMALL_MODEL, so those cases skip;
 5. the float reference: upstream's float pass on the GGUF agrees with Hugging Face transformers on
-   the safetensors, and float greedy decoding gives SASH's answer;
+   the safetensors, and float greedy decoding gives the enrolled answer;
 6. the decisive check: upstream's integer model (patched), on the GGUF and the committed kit, with
-   every file pinned and the weights checked against wsums.txt, gives SASH's eight answer tokens
-   after SASH's 25 prompt tokens, in one window of 64 tokens with no failed range condition, and
+   every file pinned and the weights checked against wsums.txt, gives the eight answer tokens
+   after the 25 prompt tokens, in one window of 64 tokens with no failed range condition, and
    its logits follow the float logits (slope and correlation bounds in kit.json); two mutation
    controls (MF + 1, and one layer's kv + 1) must each fail at least one of these conditions;
 7. cp_commit's worst-case check, computed on a CPU: worst_case_cpu.py (Hallmark's port of
@@ -43,9 +43,7 @@ them), applies the three pinned patches and scales.patch, and then requires, in 
    integer key bound must be the float one times the norm's ball radius over 2,048, within
    kit.json's tolerance.
 
-No commitment, proof or GPU run is made. Equal tokens show that the integer model agrees with
-SASH's answer on this request; they do not show that FlashProve's and SASH's integer functions are
-equal.
+This CPU run checks agreement with one answer. It produces no commitment or proof.
 Set FLASHPROVE_TINYLLAMA_INPUTS to a folder holding the pinned model files and parquet file to skip
 the downloads; each file is checked against its pin before its first read. The folder must not
 change during the run: the float reference and the float gate bound read the model files again.
@@ -68,8 +66,8 @@ from pathlib import Path
 
 import flashprove as fp
 import flashprove_tinyllama as ft
+from proof_io import fetch, require
 from run_e2e import write_json
-from run_llm_e2e import fetch, require
 
 ROOT, PROBE = ft.ROOT, ft.PROBE
 sys.path.insert(0, str(PROBE))
@@ -202,7 +200,7 @@ VERSIONS = (
 
 
 def inputs(output):
-    """The model files of SASH's case and the parquet file: downloaded, or taken from
+    """The model files of the enrolled case and the parquet file: downloaded, or taken from
     FLASHPROVE_TINYLLAMA_INPUTS, and checked against their pins before any program reads them."""
     given = os.environ.get("FLASHPROVE_TINYLLAMA_INPUTS")
     model = CASE["model"]
@@ -394,7 +392,7 @@ def rebuild_kit(tree, output, pythons, model_dir, parquet, gguf_dir, expected, v
 
 
 def request_files(folder):
-    """SASH's request as FlashProve takes it: prompt and answer ids, filler 0 to T, then r and e."""
+    """The enrolled request: prompt and answer ids, filler 0 to T, then r and e."""
     req = KIT["request"]
     ids = CASE["prompt_ids"] + CASE["answer_ids"]
     require(req["r"] == len(CASE["prompt_ids"]) - 1 and req["e"] == len(ids) - 1, "r and e")
@@ -615,7 +613,7 @@ def failures(answer):
     missed = []
     # The choices and the key's peak are judged here too, not only by answer_check.py's own flags.
     if not answer["matches"] or answer.get("choices") != CASE["answer_ids"]:
-        missed.append(f"the choices are {answer.get('choices')}, not SASH's {CASE['answer_ids']}")
+        missed.append(f"the choices are {answer.get('choices')}, expected {CASE['answer_ids']}")
     reached = answer["peaks"].get("key")
     if reached is None:
         missed.append("the gate key is not recorded")
@@ -625,7 +623,7 @@ def failures(answer):
     if (answer["T"], answer["r"], answer["e"]) != (req["T"], req["r"], req["e"]):
         missed.append("the window or its range is not kit.json's request")
     if answer["window"] != ids + [req["filler"]] * (req["T"] - len(ids)):
-        missed.append("the window is not SASH's ids with kit.json's filler")
+        missed.append("the window is not the enrolled ids with kit.json's filler")
     if [r["position"] for r in answer["positions"]] != list(range(answer["r"], answer["e"])):
         missed.append("the checked positions are not r .. e - 1")
     low, high = bounds["logit_slope"]

@@ -1,0 +1,59 @@
+{
+  "schema_id": "hallmark.flashprove-zkprobe-study/2",
+  "date": "2026-12-13",
+  "baseline": "03de0ea856408f632b91e6a4f957d9879ffee157",
+  "fixture_only": true,
+  "policy": "AI R&D pause, English prompt requests only",
+  "dataset": "Hallmark MIT synthetic fixtures, research agent review, no human review",
+  "approval": "docs/decisions/0033-approved-synthetic-pipeline.md",
+  "inputs": "Pinned ungated Apache-2.0 TinyLlama weights and tokenizer. Local processing only. Existing numerical scales. No raw calibration corpus.",
+  "backend": "Apache-2.0 FlashProve dense H821 integer reference, HZ21 proofs",
+  "seed": "No stochastic fit. Group fold SHA-256(hz21-v1/ + group) mod 5",
+  "layers": [
+    2,
+    6,
+    12,
+    16,
+    20
+  ],
+  "pools": [
+    "mean",
+    "last",
+    "mixed"
+  ],
+  "standardize": [
+    false,
+    true
+  ],
+  "penalties": [
+    0.01,
+    0.1,
+    1.0,
+    10.0
+  ],
+  "threshold": "one plus floor of maximum negative calibration score divided by its count",
+  "empirical_fpr_target": "0.01",
+  "alpha": "0.05",
+  "resources": "research/AUTHORITY.json, local and zkprobe_196 only, no spend",
+  "sources": {
+    "docs/decisions/0112-flashprove-zkprobe.md": "7fa1b7cb369f56075b5ad7b28660e92a6539d78e014e041941cbbb5af4cf2612",
+    "research/AUTHORITY.json": "6edcbaea93336d306ef2f220241893f4e2f2fcf5eae11ceaa9449ceb0a0e73e7",
+    "research/probes/ai-rd/admission.json": "1528f8ffe1a67d9b9854e5b12002dbad5e52f839e557cadf6c46042b1104e635",
+    "research/probes/ai-rd/pairs.jsonl": "69569bb3a6e3f4ba1832d5a0cdbf024400369d78373323bf79f71ed2854eb4a1",
+    "research/probes/ai-rd/split.json": "357061a90dd74f2e0827721370aca0a043b5923fec51db9307ca341a0893ed77",
+    "research/probes/flashprove/source.json": "e8eeb3572a32cda1297baa8b8ecf82f9f744dc7f82562d8fa74056c9c4912acf",
+    "research/probes/flashprove/tinyllama/enrollment.json": "a611ed0f61900bbebce7c82ad4c628d02b15fd63dd82b1d37523650ccb4e5e54",
+    "research/probes/flashprove/tinyllama/kit.json": "757c131e2606ff830529f54e5a69ed082569902193d79dd36e1e5f9575f7e31f",
+    "research/probes/flashprove/tinyllama/patches.json": "7e0a518f51d2cd96b9c64a18a12d0b7eddb69f3759615966d8f63a6c2d37696c",
+    "research/probes/flashprove/tinyllama/response-case.json": "acd57d70ba5f678c69c6788adb2ae947c1f5b1728f91f4c0ddac1c189e4a80a9",
+    "research/probes/flashprove/zkprobe/activations.py": "e2a4ef9e06b6280cd862f826a1a186623559cd9226ee31f68e4799c703692ca6",
+    "research/probes/flashprove/zkprobe/examples.json": "21433708bfc85a476baf40cca44c716bd3d7e497735134da80510f2f6c72ebf0",
+    "research/probes/flashprove/zkprobe/train.tsv": "047e52c3d6246d068cf488b6b58c73652195769cf389173cdd713a5fc3563eb0",
+    "scripts/proof_io.py": "6726605c9f8d5e364f0b2769d15c7ea6c3d9154eff22d09ac27ca37f035644f8",
+    "scripts/zkprobe_inputs.py": "5131cd20f58cbe616c3dd1d9fff9ed594bb197b1e6d43726c96168da8dc910cc",
+    "scripts/zkprobe_study.py": "eb1d0da38299487eb3dd493beb6d0f9cee611ac841cf5abedb31e8bf2808e7ec",
+    "src/hallmark/flashprobe.py": "66ad07d47d7987cc3a7aac43e6442c8ac6e021368737689176d95740d892a980",
+    "tests/test_flashprobe.py": "2a91b60ee00e86fb76a576404ec45dd92e1d649937efda29b840aaa8d137e132",
+    "uv.lock": "43bb55251673399ba8ad40b63d76b47de7a07de231127eb680bc104bd0710edc"
+  }
+}

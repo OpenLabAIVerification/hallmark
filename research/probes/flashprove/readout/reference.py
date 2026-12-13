@@ -39,7 +39,7 @@ def reference(tree, out, weights=None):
         )
         config = dict(weights="blocks", weight_settings=settings)
         digests = {name: pins["files"][name] for name in ["wsums.txt", "fold.txt"]}
-        case = json.loads((DENSE.parents[1] / "sash/response-case.json").read_bytes())
+        case = json.loads((DENSE / "response-case.json").read_bytes())
         r = len(case["prompt_ids"]) - 1
         ids = case["prompt_ids"] + case["answer_ids"]
         e = len(ids) - 1

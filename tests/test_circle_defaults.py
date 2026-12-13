@@ -59,7 +59,8 @@ def test_circle_unsupported_host_stops_before_output(monkeypatch):
 
 
 @pytest.mark.parametrize(
-    "target,driver", [("e2e", "run_circle_e2e.py"), ("e2e-composed", "run_circle_composed.py")]
+    "target,driver",
+    [("e2e-circle", "run_circle_e2e.py"), ("e2e-composed", "run_circle_composed.py")],
 )
 def test_make_targets_run_circle(target, driver):
     root = Path(__file__).resolve().parents[1]
@@ -79,9 +80,9 @@ def test_composition_rejects_authority_or_incomplete_llm_before_classifier_provi
     monkeypatch.setattr(
         composed.shutil, "disk_usage", lambda _: SimpleNamespace(free=128 * 1024**3)
     )
-    monkeypatch.setattr(composed.verify_llm, "read_enrollment", lambda *a: (None, None))
-    monkeypatch.setattr(composed.verify_llm, "source_inventory", lambda: {})
-    monkeypatch.setattr(composed.verify_llm, "verifier_identity", lambda _: bytes(32))
+    monkeypatch.setattr(composed.llm_authority, "read_enrollment", lambda *a: (None, None))
+    monkeypatch.setattr(composed.llm_side, "source_inventory", lambda: {})
+    monkeypatch.setattr(composed.llm_side, "verifier_identity", lambda _: bytes(32))
     monkeypatch.setattr(composed.run_e2e, "source_pins", lambda: {})
     invoked = []
 
@@ -90,14 +91,14 @@ def test_composition_rejects_authority_or_incomplete_llm_before_classifier_provi
             raise ValueError("invalid authority")
         return {"kind": "checkout-case"}
 
-    monkeypatch.setattr(composed.verify_llm, "parameter_authority", authority)
+    monkeypatch.setattr(composed.llm_authority, "parameter_authority", authority)
     verification = tmp_path / "native"
     verification.mkdir()
-    (verification / "result.json").write_text('{"passed": true, "proofs": 22}')
-    monkeypatch.setattr(composed.verify_llm, "run", lambda *a, **k: verification)
+    (verification / "result.json").write_text('{"passed": true, "proofs": 0}')
+    monkeypatch.setattr(composed.llm_side, "verify", lambda *a, **k: verification)
     monkeypatch.setattr(composed.run_circle_e2e, "run", lambda *a, **k: invoked.append("prove"))
     with pytest.raises(ValueError, match="invalid authority|incomplete fresh LLM"):
-        composed.run(llm_run=tmp_path)
+        composed.run(flashprove_case=tmp_path)
     assert invoked == []
     assert len(list((tmp_path / "runs").glob("composed-circle-*/failure.json"))) == 1
 
@@ -114,7 +115,7 @@ def test_flashprove_composition_stops_on_an_incomplete_check_before_classifier_p
     monkeypatch.setattr(
         composed.shutil, "disk_usage", lambda _: SimpleNamespace(free=128 * 1024**3)
     )
-    monkeypatch.setattr(composed.verify_llm, "read_enrollment", lambda *a: (None, None))
+    monkeypatch.setattr(composed.llm_authority, "read_enrollment", lambda *a: (None, None))
     monkeypatch.setattr(composed.run_e2e, "source_pins", lambda: {})
     invoked = []
 
@@ -142,13 +143,11 @@ def test_flashprove_composition_stops_on_an_incomplete_check_before_classifier_p
     "arguments",
     [
         dict(llm_backend="flashprove"),
-        dict(flashprove_case=Path("x")),
-        dict(llm_backend="flashprove", flashprove_case=Path("x"), llm_run=Path("y")),
         dict(llm_backend="other"),
     ],
 )
 def test_composition_refuses_a_mixed_choice_of_llm_backend(arguments):
     import run_circle_composed as composed
 
-    with pytest.raises(ValueError, match="FlashProve backend takes|unknown LLM backend"):
+    with pytest.raises(ValueError, match="FlashProve backend requires|unknown LLM backend"):
         composed.run(**arguments)

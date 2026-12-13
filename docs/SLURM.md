@@ -1,20 +1,132 @@
-# Running Hallmark on Slurm with Apptainer
+# Prove a public safety decision on Slurm
 
-The [public SASH worker](#public-sash-measurement-for-the-controls) and
-the FlashProve workers below use one existing Slurm allocation. They
-require no cloud account or Apptainer container.
+The FlashProve worker runs inside a single allocation. It needs no cloud
+account, system CUDA toolkit or container. Check the
+[run authority](../research/AUTHORITY.json) and remaining allocation
+before each submission. Keep prompts public and synthetic. The stage
+contains token IDs, a prompt digest and a fresh challenge per request.
+The IDs can reveal the text.
 
-**Cost warning.** The older Apptainer commands `submit-llm` and
-`submit-classifier` invoke paid HF Jobs launchers. Do not use either
-command for allocation-only work or the #196 experiments.
+## zkProbe on one H100
+
+Use a Linux x86-64 compute node with SHA instructions, an H100 (sm_90),
+a 580 driver, C++17 compiler compatible with CUDA 13.2 Update 2, GNU
+build tools, Git, Python 3.12+, pip, a private executable temporary
+directory and outbound access to the pinned public sources. The worker
+checks its compiler numerically and rebuilds the public model commitment
+before it accepts any proof request. The caller needs Python 3.12.12,
+uv 0.9.18, Make, Git and a native C++ compiler. Keep both machines
+under your control during enrollment.
+
+For a configured foreground job adapter, `make e2e-zkprobe CONTROLS=1`
+runs the full round trip. Set `ZKPROBE_RUNNER` to its executable path.
+[The driver](../scripts/run_zkprobe.py) uses `sync DIR` to copy only
+that directory to `work/<basename>`, then `submit --gpu h100 --gpus 1
+--cpus 16 --mem 155G --time 0:36:00 --name NAME --dir DIR -- COMMAND...`
+to obtain a decimal job ID. It calls `status ID` (Slurm JobState or
+accounting output), `logs ID` and `fetch SOURCE DEST`. This interface
+has no cloud fallback, retry or automatic top-up. If monitoring is
+interrupted, use `job.json` and retrieve the original results.
+
+The worker processes one request at a time. Its verifier uses eight
+threads for the request (`-j 8`), one for the key and one for the leaf
+within the 16-CPU allocation. The independent caller uses two request
+threads and the same two key and leaf threads. Both sides check every
+proof even when a batch shares the model and public key.
+
+### Reuse a private build
+
+Compilation is the slowest part of a cold job. The default builds from
+source in a new temporary directory. To retain the three compiled programs,
+their build records and hash-locked CUDA toolkit on a trusted cluster, use
+the following commands in separate runs. Use your **own** first run for
+the pin, after its local verification succeeds.
+
+```sh
+ZKPROBE_BUILD=save make e2e-zkprobe CONTROLS=1
+# Set RUN to the working directory printed by that invocation.
+ZKPROBE_BUILD="$(cat "$RUN/worker/build-pin.txt")" make e2e-zkprobe CONTROLS=1
+```
+
+The worker stores the build in a private `.hz21-build-<job-id>` directory
+next to the staged directory. Allow several GiB there. The native programs
+restart with a reduced environment, so `LD_LIBRARY_PATH` alone cannot
+locate the CUDA runtime. Build and reuse require a private, executable
+`/tmp` whose ancestors satisfy the upstream linker checks. On reuse,
+the worker recreates the original node-local path exclusively, copies
+the saved build and hashes that local copy before execution.
+
+The pin covers the absolute run path, toolchain files, programs,
+permissions, GPU and driver description, libc and staged sources.
+Only the request line is omitted from the source manifest. Each request
+still gets a fresh challenge. A collision or mismatch stops the job.
+The warm allocation limit is 15 minutes. A failed reuse never triggers
+another submission.
+
+Never take a build pin from a proof supplier. This cache is an optimization
+for an owner-operated worker, with the same trust assumptions as its local
+compiler and filesystem. It contains no model, prompt or provider keys.
+The worker checks the source, recreates the model and commitment and
+verifies each proof. The independent CPU verifier always builds from the
+caller's own pinned sources.
+
+### Plain Slurm
+
+1. On the caller run `make stage-zkprobe` or the
+   [custom prompt command](ZKPROBE.md). Retain `caller.json` and the
+   printed `sha256` and `caller_sha256` separately. Copy only the generated `public-*`
+   directory to a fresh directory on the cluster.
+2. Inside that directory request one H100, 16 CPUs, 155 GiB of host
+   memory and 36 minutes. Use your site's normal partition and account.
+   Run the following in the allocation with `EXPECTED` set to the
+   original stage digest from the caller.
+
+```sh
+set -eu
+printf '%s  stage.sha256\n' "$EXPECTED" | sha256sum --strict -c -
+sha256sum --strict --quiet -c stage.sha256
+bash research/probes/flashprove/slurm/run.sh hz21
+```
+
+3. Bring back `results/<job-id>/proofs/`. Keep logs and `timing.json`
+   separately for measurements. A partial `pending/` directory is a
+   failed job. Never export the provider key, activations or model.
+4. On the Mac or CPU host run the verifier with the caller file you kept
+   in step 1. Set `CALLER_PIN` to the original `caller_sha256`.
+   The verifier uses the caller's pinned archive. It never loads
+   a binary or configuration from the worker.
+
+```sh
+make verify-zkprobe CALLER="$RUN/caller.json" CALLER_SHA256="$CALLER_PIN" \
+  PROOFS="$RESULTS/proofs" CONTROLS=1
+```
+
+A fresh installation can repeat trusted enrollment first. From the
+checkout run the following. Preserve the digest and use the same
+two manifest checks and resources on a trusted node, with `hz21-enroll`
+instead of `hz21`. No proof request or classifier file is staged.
+Compare `dense-proof/inputs.sha256` and `dense-proof/commitment-id.txt`
+to the [independent enrollment](../research/evidence/flashprove-zkprobe-study-2026-12-13.json).
+Stop on any difference. Never update the caller's expected ID from a
+proof supplier's results.
+
+```sh
+uv run --locked --python 3.12.12 python - <<'PY'
+import sys
+sys.path.insert(0, "scripts")
+from stage_flashprove_slurm import stage_zkprobe
+from zkprobe_inputs import scratch
+stage = scratch("hz21-enrollment")
+print(stage, stage_zkprobe(stage))
+PY
+```
 
 ## FlashProve without a system CUDA toolkit
 
 The [dense reproduction](decisions/0103-dense-slurm-reproduction.md) targets a
 single H100 (sm_90), x86-64 CPU with SHA instructions, 580 driver, C++17
 compiler compatible with CUDA 13.2 Update 2, GNU build tools, Python 3.12+
-and pip. It runs as an ordinary user. It does not use either CUDA 12 profile
-below. No external paid service is part of this recipe.
+and pip. It runs as an ordinary user. The CUDA 12 container profiles below are separate.
 
 Run `make stage-flashprove-slurm` on the Mac. It prints a new directory and
 the digest of `stage.sha256`. Transfer only that directory to a fresh private
@@ -55,7 +167,7 @@ corpus is fetched. Only public proof material, build files and logs go under
 Copy the public directories from the job result to the Mac. For the dense
 base set `FLASHPROVE_TINYLLAMA_CASE` to the absolute path of
 `dense-proof/public` and run `make verify-flashprove-tinyllama-proof`. For
-the host join, use that variable with `make e2e-composed LLM_BACKEND=flashprove`
+the host join, use that variable with `make e2e-composed`
 and an already prepared `CLASSIFIER_RUN` as in the
 [composed guide](COMPOSED-DEMO.md). For HP21 keep
 `small-proof/public` and `dense-proof/public` under one directory. Set
@@ -72,66 +184,12 @@ check the stage manifest against the Mac digest before running code. Use
 CPUs, 32 GiB host RAM and a 15 minute bound. Fetch `results/<job-id>/proof`
 and check with `make verify-flashprove-laya LAYA_PROOF=<file>` on the Mac.
 
-### Public SASH measurement for the controls
+## Separate classifier containers
 
-This separate native worker uses the pinned CUDA 13.2 Update 2 wheels on
-Linux x86-64, a 580 driver, C++ compiler, pip, git, curl, make and GNU time.
-The 12.x Apptainer recipes below have a different build identity.
-First run [the Mac residual example](ZKPROBE.md) with `make e2e-zkprobe`
-or run `make e2e-controls`. Set `RUN` to that successful Mac run directory.
-
-```sh
-make stage-sash-controls ZKPROBE_INPUTS="$RUN/inputs" \
-  SASH_CALIBRATION="$RUN/extraction/worker/capture/attn-ranges.json"
-```
-
-Staging checks the public proof digest, extracts fixed kernel parameters
-and requires the original case digest for the Mac-fitted numeric attention
-ranges. An initial x86-64 refit failed that check. See
-[the preparation amendment](decisions/0107-composed-controls.md#cross-platform-preparation-amendment).
-The stage contains no model, witness or secret key. Transfer it separately.
-The node builds in a fresh private directory and fetches the pinned public
-TinyLlama files directly. The node checks the ranges again before inference.
-It runs an aligned synthetic example before the 23 production-sized
-segments and requires matching SIMD and CUDA proof inventories.
-
-Within one authorized H100 allocation with 24 CPUs, 192 GiB host memory,
-a 70 minute upper bound and sufficient executable temporary space, set
-`EXPECTED` to the Mac's printed digest and run
-
-```sh
-printf '%s  stage.sha256\n' "$EXPECTED" | sha256sum --strict -c - &&
-  make e2e-sash-controls
-```
-
-Check the job exit status and the full result inventory. Use only the
-`cuda-0-proofs.tar.gz` file from `results/<job-id>` as `SASH_GRID` for
-`make e2e-controls` on the Mac. It must reproduce all 69 enrolled member
-hashes, then pass the native verifier again. Neither timing logs nor job
-exit status can replace these checks. Keep raw logs, proof files and build
-products out of git. No job launcher or retry is part of these targets.
-
-### Proving the training pause example
-
-[Decision 0109](decisions/0109-training-pause-example.md#reproduction)
-gives the commands for the separate “Stop training.” case. Use the same
-allocation limits and enrolled ranges. Keep the new caller on the Mac
-and transfer only its public stage. The six-hour validity window starts
-at staging and must cover verification. The composed France example
-still requires its own 69 pinned files.
-
-The [first attempt](../research/evidence/sash-pause-refusal-2026-12-12.json)
-failed at layer 4. Equal token counts do not guarantee equal lookup
-bounds. The [new shape enrollment](decisions/0111-pause-shape-enrollment.md)
-keeps every model root and binds the plan before proving. With the new
-plan, the [paired run](../research/evidence/sash-pause-pair-2026-12-13.json)
-used 2,305 seconds on one H100. Both inventories matched.
-
-For the whole #196 campaign the [allocation record](../research/evidence/controls-allocation-2026-12-13.json)
-counts 12,883 of 21,600 seconds across 14 non-overlapping jobs. This
-includes 3,685 seconds across five failures, CPU work during reservations
-and compilation. Queue time and Mac work are excluded. Incremental spend
-and the cap were both USD 0. No commercial job or confidential VM ran.
+The older `submit-classifier` Apptainer command invokes a paid HF Jobs
+launcher. It is outside the allocation-only zkProbe workflow. The
+container instructions below concern that comparison and the CPU smoke
+test only.
 
 ## Requirements
 
@@ -276,15 +334,6 @@ a USD 10 balance. This is not a live credit check. Do not use this wrapper
 for a measurement. See the [classifier results](PERFORMANCE.md) for the
 separately recorded CPU and GPU campaigns.
 
-### 3. LLM GPU Job
-
-The historical [LLM wrapper](https://github.com/ai-verification-observatory/hallmark/blob/461f605e5f7ef6aefd309052df67aa17373348cf/slurm/sbatch-llm-gpu.sh) passes
-`--credit-balance` and `--max-cost` to
-[the HF Jobs driver](../scripts/run_llm_gpu.py). Paid runs require separate
-authority and a checked live prepaid balance in USD. Use the
-[public SASH worker](#public-sash-measurement-for-the-controls) to build
-and execute the SIMD and CUDA provers on the allocated node.
-
 ## Reading Results
 
 ### Job Output Files
@@ -325,18 +374,6 @@ After a successful GPU job, verify proofs independently:
 research/probes/circle/target/release/circle-verify \
   <enrollment.json> <enrollment-sha256> \
   <public.json> <proof.json>
-
-# LLM proofs (grid verification)
-<output-dir>/build/retained/zk-prover-simd boundary-grid \
-  --dir <proofs-dir> \
-  --tags <comma-separated-tags> \
-  --verify \
-  --prompt <prompt_ids.json> \
-  --verify-calibration <roots.json> \
-  --expect-model-roots <roots.json> \
-  --expect-pre-roots <roots.json> \
-  --expect-layer-links 22 \
-  --expect-token-links 0
 ```
 
 ### Monitoring Jobs

@@ -11,10 +11,8 @@ from pathlib import Path
 
 import composed_input
 import flashprove as fp
-from probe_circuit import summary
+from proof_io import bounded, fetch, require, summary
 from run_e2e import sha
-from run_llm_e2e import fetch, require
-from verify_llm import bounded
 
 from hallmark._worker import digest, invoke, json_new, read_regular, stream_regular, write_new
 from hallmark.ai_rd import NATIVE, LayaReadout, ScreeningInput

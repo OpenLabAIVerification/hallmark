@@ -7,8 +7,9 @@ import subprocess
 import tarfile
 from pathlib import Path
 
+from proof_io import fetch, require
+from proof_jobs import archive
 from run_e2e import sha, write_json
-from run_llm_e2e import archive, fetch, require
 
 ROOT = Path(__file__).resolve().parents[1]
 PROBE = ROOT / "research/probes/circle-gpu"

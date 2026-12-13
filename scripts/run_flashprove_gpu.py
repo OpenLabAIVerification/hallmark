@@ -17,9 +17,9 @@ import time
 from pathlib import Path
 
 import flashprove as fp
-import run_llm_e2e as cloud
+import proof_jobs as cloud
+from proof_jobs import credit_guard
 from run_e2e import sha, write_json
-from run_llm_gpu import credit_guard
 
 ROOT = fp.ROOT
 PHASES = {"build": ("cpu-xl", 3600, 16, 100), "prove": ("h200", 900, 23, 200)}

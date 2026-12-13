@@ -9,8 +9,11 @@ Anyone can check the proof on a CPU in seconds, without the weights.
 
 Hallmark keeps upstream commit `9e2bdd8` (v0.16.0, Apache-2.0) unchanged
 for the MoE examples in [0093](decisions/0093-flashprove-backend.md).
-Three isolated research profiles have their own enrollment and verification.
+Four isolated research profiles have their own enrollment and verification.
 
+- [HZ21 zkProbe](ZKPROBE.md) is the default. It checks a learned
+  classifier and one greedy successor in a single dense proof. The
+  caller owns the prompt, fresh challenge, model commitment and head.
 - [Dense TinyLlama](decisions/0103-dense-slurm-reproduction.md) uses the patches
   contributed in [0094](decisions/0094-flashprove-tinyllama.md). The fresh
   [H100 result](../research/evidence/flashprove-tinyllama-reproduction-2026-12-12.json)
@@ -26,14 +29,16 @@ Three isolated research profiles have their own enrollment and verification.
   and challenge code with a separate opened product check. Its verifier
   needs the table. The LLM verifier does not understand HLY1.
 
-[SASH](LLM-PROOF.md) remains the default. Read the
-[comparison](PROVER-COMPARISON.md) for what differs between the provers.
+The [historical comparison](PROVER-COMPARISON.md) keeps earlier
+measurements separate from this backend.
 
 | Command | What it does | Needs |
 |---|---|---|
+| `make e2e-zkprobe` | Prove fresh safety decisions, then verify on CPU | Configured [Slurm adapter](SLURM.md), H100, no paid jobs |
+| `make verify-zkprobe CALLER=… CALLER_SHA256=… PROOFS=… CONTROLS=1` | Rebuild and check HZ21, including native refusals | Mac or Linux CPU, Git, C++17 and pinned tokenizer |
 | `make verify-flashprove` | Builds `cp_verify`, checks the two stored upstream proofs, runs 99 rejection cases | Mac or Linux, a C++17 compiler, about 5 GB RAM, no GPU, no spend |
 | `make verify-flashprove-tinyllama` | Proposed (decision 0094): builds the unpatched and the patched `cp_verify` and checks the TinyLlama patches against upstream's proofs and tests ([details](../research/probes/flashprove/tinyllama/README.md#checks)) | Mac or Linux, a C++17 compiler, git, about 5 GB RAM and 1 GB of disk, no GPU, no spend |
-| `make verify-flashprove-tinyllama-answer` | Proposed (decision 0094): rebuilds TinyLlama-1.1B's GGUF file and fitted kit from pinned inputs (every required file byte for byte), in environments from hash-locked requirement files, plans them with both verifiers, runs the part of `cp_prove`'s set-up that needs only the kit on a CPU, and requires that upstream's integer model gives SASH's eight answer tokens on SASH's prompt; and that `cp_commit`'s worst-case check, computed on a CPU, finds every site within its limit ([details](../research/probes/flashprove/tinyllama/README.md#the-tinyllama-kit-and-the-answer-check)) | macOS arm64 or Linux x86_64, a C++17 compiler, git, `uv`, about 8 GB of disk; downloads the pinned model (2.2 GB), the upstream archive and the locked Python packages; no GPU, no spend |
+| `make verify-flashprove-tinyllama-answer` | Proposed (decision 0094): rebuilds TinyLlama-1.1B's GGUF file and fitted kit from pinned inputs (every required file byte for byte), in environments from hash-locked requirement files, plans them with both verifiers, runs the part of `cp_prove`'s set-up that needs only the kit on a CPU, and requires that upstream's integer model gives the eight enrolled answer tokens on the fixed prompt; and that `cp_commit`'s worst-case check, computed on a CPU, finds every site within its limit ([details](../research/probes/flashprove/tinyllama/README.md#the-tinyllama-kit-and-the-answer-check)) | macOS arm64 or Linux x86_64, a C++17 compiler, git, `uv`, about 8 GB of disk; downloads the pinned model (2.2 GB), the upstream archive and the locked Python packages; no GPU, no spend |
 | `python scripts/flashprove_tinyllama_proof.py --case DIR --commitment-id ID` | Proposed (decision 0094): checks a dense TinyLlama proof from [`gpu_job.sh`](../research/probes/flashprove/tinyllama/gpu_job.sh) with caller-held values under the patched `cp_verify`, requires the unpatched one's refusal and, of eight altered copies, each one's own refusal | The public files of a GPU run (the first proof's: [download and commands](../research/probes/flashprove/tinyllama/README.md#to-repeat-the-callers-check)); Mac or Linux, a C++17 compiler, git, about 3 GB RAM; no GPU, no spend |
 | `make verify-flashprove-tinyllama-request` | Proposed (decision 0094): requires that the pinned tokenizer and chat template give the request's token ids for the case's prompt, that the answer ids decode to the case's response and that the answer ends at the end token | macOS arm64 or Linux x86_64, `uv`; no GPU, no spend |
 | `make verify-flashprove-tinyllama-proof FLASHPROVE_TINYLLAMA_CASE=DIR` | Proposed (decision 0094): the same check of a dense proof as the script above, under the enrolled commitment ID. The free local verify target of #186 | As the script above |
