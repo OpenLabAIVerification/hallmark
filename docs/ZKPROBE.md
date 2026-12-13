@@ -271,18 +271,26 @@ These external works inform the design of Layer 4 and the mutual-privacy threat 
 
 ## Epic tracker and roadmap
 
-[Epic #196](https://github.com/ai-verification-observatory/hallmark/issues/196) coordinates nine bounded sub-issues across three waves. It complements [FlashProve epic #184](https://github.com/ai-verification-observatory/hallmark/issues/184) (`#185` to `#189`) rather than duplicating it.
+[#196](https://github.com/ai-verification-observatory/hallmark/issues/196) covers nine research tasks. The first three rows below
+are inputs from the [FlashProve track](https://github.com/ai-verification-observatory/hallmark/issues/184).
+The links distinguish the statements under review from the evidence for
+each one. A passing fixture does not establish a proof result.
 
-| Wave | Issue | Scope | Dependencies |
-|---|---|---|---|
-| 1 | [#197](https://github.com/ai-verification-observatory/hallmark/issues/197) | Threat model, AI R&D automation policy taxonomy, evaluation rubric and trust-set map | None |
-| 1 | [#198](https://github.com/ai-verification-observatory/hallmark/issues/198) | Mandatory prompt prefix and periodic reminder enforcement in LLM inference proofs | None |
-| 1 | [#199](https://github.com/ai-verification-observatory/hallmark/issues/199) | `zkProbe` residual-stream commitment binding and exact integer probe specification | None |
-| 2 | [#200](https://github.com/ai-verification-observatory/hallmark/issues/200) | `zkProbe` prototype on TinyLlama layer-`l` residual activations (SASH + STWO) | [#199](https://github.com/ai-verification-observatory/hallmark/issues/199) |
-| 2 | [#201](https://github.com/ai-verification-observatory/hallmark/issues/201) | `zkProbe` evaluation and prototype on FlashProve MoE backend | [#199](https://github.com/ai-verification-observatory/hallmark/issues/199), [#186](https://github.com/ai-verification-observatory/hallmark/issues/186) |
-| 2 | [#202](https://github.com/ai-verification-observatory/hallmark/issues/202) | Provable AI R&D classifiers covering prompts and responses (STWO + FlashProve) | [#197](https://github.com/ai-verification-observatory/hallmark/issues/197), [#185](https://github.com/ai-verification-observatory/hallmark/issues/185) |
-| 2 | [#203](https://github.com/ai-verification-observatory/hallmark/issues/203) | Double-blind TEE probe training and evaluation protocol for closed-weight models | [#197](https://github.com/ai-verification-observatory/hallmark/issues/197), [#199](https://github.com/ai-verification-observatory/hallmark/issues/199) |
-| 3 | [#204](https://github.com/ai-verification-observatory/hallmark/issues/204) | Cryptographic ZK-audited probe training and evaluation without TEEs | [#199](https://github.com/ai-verification-observatory/hallmark/issues/199), [#200](https://github.com/ai-verification-observatory/hallmark/issues/200) |
-| 3 | [#205](https://github.com/ai-verification-observatory/hallmark/issues/205) | Composed mandatory prompt, LLM, `zkProbe` and classifier workflow and overhead benchmark | [#198](https://github.com/ai-verification-observatory/hallmark/issues/198), [#200](https://github.com/ai-verification-observatory/hallmark/issues/200), [#202](https://github.com/ai-verification-observatory/hallmark/issues/202) |
+| Wave | Issue | Uses | Decision | Evidence and limits |
+|---|---|---|---|---|
+| Input | [#185](https://github.com/ai-verification-observatory/hallmark/issues/185) | — | [Classifier choice](decisions/0098-flashprove-classifier-choice.md) | [Model pins](../research/probes/flashprove/laya/model.json) and [export tests](../tests/test_flashprove_laya.py). Both encoders need new constraints. |
+| Input | [#186](https://github.com/ai-verification-observatory/hallmark/issues/186) | — | [Dense TinyLlama](decisions/0103-dense-slurm-reproduction.md) | [H100 run and Mac join](../research/evidence/flashprove-tinyllama-reproduction-2026-12-12.json), [proof tests](../tests/test_flashprove_tinyllama_proof.py) and [unchanged upstream check](../research/evidence/flashprove-original-2026-12-12.json). |
+| Input | [#188](https://github.com/ai-verification-observatory/hallmark/issues/188) | #185 | [Opened Laya encoder](decisions/0104-opened-laya.md) | [Independent reproduction](../research/evidence/laya-reproduction-2026-12-12.json) and [float comparison](decisions/0108-screening-results.md). All products are public. |
+| 1 | [#197](https://github.com/ai-verification-observatory/hallmark/issues/197) | — | [Threat model](decisions/0095-ai-rd-verification-threat-model.md) | [Rubric proposal](../research/proposals/ai-rd-v1/README.md) and [admission dossier](../research/probes/ai-rd/README.md). Synthetic research data only. |
+| 1 | [#198](https://github.com/ai-verification-observatory/hallmark/issues/198) | — | [Mandatory schedule](decisions/0096-mandatory-prompt-enforcement.md) | [Signature and slice tests](../tests/test_mandatory_prompt.py), [reference checks](../research/evidence/mandatory-prompt-2026-12-12.json) and [separate instruction enrollment](decisions/0111-pause-shape-enrollment.md). |
+| 1 | [#199](https://github.com/ai-verification-observatory/hallmark/issues/199) | — | [Activation binding](decisions/0097-zkprobe-activation-binding.md) | [Manifest schema](schemas/zkprobe-manifest-v1.json) and [integer tests](../tests/test_zkprobe.py). The proved residual link is required. |
+| 2 | [#200](https://github.com/ai-verification-observatory/hallmark/issues/200) | #199 | [Residual proof](decisions/0100-circle-residual-proof.md) | [Measurements](../research/evidence/zkprobe-2026-12-12.json) and [native parity cases](../tests/test_probe_circuit.py). The verifier has no activation file. |
+| 2 | [#201](https://github.com/ai-verification-observatory/hallmark/issues/201) | #199, #186 | [FlashProve readout](decisions/0102-flashprove-residual-readout.md) | [Base and HP21 costs](../research/evidence/flashprove-readout-2026-12-12.json) for the small kit and dense TinyLlama. Fixed public coefficients. |
+| 2 | [#202](https://github.com/ai-verification-observatory/hallmark/issues/202) | #197, #185, #188 | [Paired classifiers](decisions/0105-paired-screening.md) | [Quality](decisions/0108-screening-results.md), [proof costs](../research/evidence/screening-cost-2026-12-12.json) and [independent summary checks](../tests/test_ai_rd_evidence.py). Both missed 1% FPR. |
+| 2 | [#203](https://github.com/ai-verification-observatory/hallmark/issues/203) | #197, #199 | [Double-blind design](decisions/0099-double-blind-tee-probe-training.md) | [Deterministic software fit](../src/hallmark/probe_training.py) and [rejection tests](../tests/test_probe_training.py). No genuine hardware evidence. |
+| 3 | [#204](https://github.com/ai-verification-observatory/hallmark/issues/204) | #199, #200 | [Held-out proof audit](decisions/0101-zk-audited-probe-training.md) | [Scaling results](../research/evidence/zkprobe-2026-12-12.json) for 30 readouts. Software supplied the held-out roots. |
+| 3 | [#205](https://github.com/ai-verification-observatory/hallmark/issues/205) | #198, #200, #202 | [Composition](decisions/0107-composed-controls.md) | [Six-control result](../research/evidence/controls-2026-12-12.json), [substitution tests](../tests/test_controls_e2e.py) and [costs](PERFORMANCE.md#verifying-all-controls-on-one-request). |
 
-Paid GPU runs and genuine TEE hosts remain gated on owner-approved budgets in [research/AUTHORITY.json](../research/AUTHORITY.json).
+The [run authority](../research/AUTHORITY.json) limits this campaign to
+the local Mac and the existing GPU allocation at USD 0 incremental cost.
+There is no approval for paid jobs or genuine TEE experiments in this epic.

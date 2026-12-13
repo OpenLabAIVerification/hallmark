@@ -69,6 +69,22 @@ It never imports cached binaries or scores. Keep these local. See the
 the [composition](ZKPROBE.md) for the join and the
 [worker instructions](SLURM.md) for staging.
 
+For a model-free arithmetic check, use a local copy of the
+[pinned FlashProve archive](../research/probes/flashprove/source.json)
+and a C++20 compiler with the undefined-behavior sanitizer.
+
+```sh
+FLASHPROVE_SOURCE_ARCHIVE="$ARCHIVE" uv run --locked --extra train \
+  pytest -q tests/test_flashprove_laya.py
+```
+
+The [native fixture](../tests/hly1_arithmetic.cpp) checks signed rounding,
+wide variance, local and full attention at window boundaries, and a
+matrix equation near the binary64 integer limit. Two altered rows with
+opposite errors must fail verification even though their sum is unchanged.
+Without the archive the native fixture skips. These checks do not replace
+the independent decision proof.
+
 ## Verify stored proofs
 
 ```sh

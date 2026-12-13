@@ -1,5 +1,19 @@
 # Run and resume guide
 
+For [the AI R&D controls](ZKPROBE.md#verify-all-controls-on-one-request)
+on Apple Silicon, start with `make e2e-controls`. This path verifies
+the public SASH grid locally and proves the residual readout and two
+paired classifiers. It needs no paid job. The [issue and evidence map](ZKPROBE.md#epic-tracker-and-roadmap)
+points to the individual checks and limits.
+
+The [literal instruction](decisions/0109-training-pause-example.md#reproduction)
+requires its own signed caller and proof grid. To resume, check the
+caller's six-hour validity window and retain the original independent
+caller directory. With the new results on the Mac, run
+`make e2e-pause-controls SASH_CALLER="$CALLER" SASH_RESULTS="$RESULTS"`.
+Do not take caller keys from the GPU output, extend a signature in place
+or substitute the France proofs.
+
 For both proof relations over one opened request, use the
 [composed LLM/classifier workflow](COMPOSED-DEMO.md): `make e2e-composed`.
 Supplying caller-owned `LLM_RUN` and `CLASSIFIER_RUN` preparation avoids new cloud

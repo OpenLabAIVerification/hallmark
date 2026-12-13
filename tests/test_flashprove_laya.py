@@ -2,6 +2,7 @@
 
 import importlib.util
 import json
+import os
 import struct
 import subprocess
 import sys
@@ -15,6 +16,37 @@ from hallmark.errors import HallmarkError
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import flashprove_laya as hly
+
+
+@pytest.mark.skipif(
+    not os.getenv("FLASHPROVE_SOURCE_ARCHIVE"),
+    reason="requires the local pinned FlashProve archive",
+)
+def test_native_integer_boundaries_masks_and_products(tmp_path):
+    tree = hly.fp.source_tree(tmp_path)
+    assert hly.fp.source_digest(tree) == hly.fp.PIN["verifier_source_digest"]
+    binary = tmp_path / "arithmetic"
+    subprocess.run(
+        [
+            "c++",
+            "-std=c++20",
+            "-O2",
+            "-DBLK_FIELD=2",
+            "-fsanitize=undefined",
+            "-fno-sanitize-recover=all",
+            "-I",
+            tree / "blocks",
+            "-I",
+            hly.PROFILE,
+            Path(__file__).with_name("hly1_arithmetic.cpp"),
+            "-o",
+            binary,
+        ],
+        check=True,
+        cwd=tmp_path,
+        timeout=90,
+    )
+    subprocess.run([binary], check=True, cwd=tmp_path, timeout=30)
 
 
 def test_sequence_has_two_ordered_markers_no_truncation_or_boolean_tokens():
