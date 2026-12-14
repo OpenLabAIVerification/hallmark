@@ -84,6 +84,7 @@ def main():
     explorer = (root / "docs/learn/read-a-proof/index.html").read_text()
     assert 'id="a-score-from-internal-activations"' in explorer
     assert 'data-proof-choice="zkprobe" aria-pressed="true"' in explorer
+    assert 'select("llm")' not in (root / "assets/site.js").read_text()
     assert 'id="a-complete-short-llm-response"' in explorer
     assert 'id="an-exact-classifier-verdict"' in explorer
     assert "### A complete short LLM response" not in explorer

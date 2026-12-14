@@ -19,7 +19,10 @@ function enhanceHallmark() {
       panels.forEach((panel) => { panel.hidden = panel.dataset.proofPanel !== choice; });
     }
     buttons.forEach((button) => button.addEventListener("click", () => select(button.dataset.proofChoice)));
-    select("llm");
+    const initial =
+      explorer.querySelector('[data-proof-choice][aria-pressed="true"]')?.dataset.proofChoice ??
+      buttons[0]?.dataset.proofChoice;
+    if (initial) select(initial);
     function selectAnchor() {
       const target = document.getElementById(location.hash.slice(1));
       const panel = target?.closest("[data-proof-panel]");

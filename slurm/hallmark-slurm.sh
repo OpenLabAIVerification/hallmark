@@ -22,7 +22,7 @@ Submit CPU options:
   --partition NAME    Slurm partition (required)
   --container PATH    Path to container image (required)
   --work-dir PATH     Work directory (default: /data/\$USER/hallmark)
-  --source PATH       Path to Hallmark source (default: current directory)
+  --source PATH       Path to Hallmark source (default: repository root)
   --reservation NAME  Slurm reservation (optional)
   --constraint VALUE  Slurm constraint (optional)
 

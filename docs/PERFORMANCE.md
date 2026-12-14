@@ -319,7 +319,7 @@ A single public case on an Apple M4 Max, macOS 26.6.2 arm64. Times are fresh chi
 | Standalone byte MLP | 3.979 | 0.031 | 1,899,772 | 11,841,028,096 | 8,454,144 |
 | Standalone contextual CNN | 9.465 | 0.025 | 2,129,472 | 23,725,834,240 | 10,010,624 |
 
-The probe adds about 0.20% to serialized SASH bytes. Reconstructing the boundary locally is separate, 0.413 s for this window after setup. The audit fixture, builds and malformed proof checks bring the complete `make e2e-zkprobe` run to 350.8 s. The [audit scaling table](decisions/0101-zk-audited-probe-training.md) reports N and width effects. No tail latency or throughput inference follows from these individual runs.
+The probe adds about 0.20% to serialized SASH bytes. Reconstructing the boundary locally is separate, 0.413 s for this window after setup. The audit fixture, builds and malformed proof checks brought the archived `make e2e-zkprobe` run (at `03de0ea`) to 350.8 s. The [audit scaling table](decisions/0101-zk-audited-probe-training.md) reports N and width effects. No tail latency or throughput inference follows from these individual runs.
 
 ## Read a number in three questions
 
@@ -472,8 +472,9 @@ also contain host work, such as base and interaction trace generation.
 
 ## FlashProve beside SASH
 
-FlashProve, the second LLM prover, proves a different statement about a
-different model, so its timings are not another row of L1. Its H200 run proved
+In the earlier comparison beside SASH, FlashProve's unmodified upstream MoE
+example proved a different statement about a different model, so its timings are
+not another row of L1. Its H200 run proved
 48 tokens of a synthetic MoE in a 22.28 s example, which also commits and
 verifies; the proof is 4,145,980 bytes. On the M4 Max, `cp_verify` takes 0.63 s
 on it and 7.88 s on upstream's stored 1,000-token Maverick-shaped proof.

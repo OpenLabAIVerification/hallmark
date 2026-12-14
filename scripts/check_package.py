@@ -319,8 +319,9 @@ def main() -> None:
         ],
         cwd=directory,
         check=True,
+        timeout=60,
     )
-    subprocess.run([str(env / "bin/hallmark"), "--help"], cwd=directory, check=True)
+    subprocess.run([str(env / "bin/hallmark"), "--help"], cwd=directory, check=True, timeout=60)
     # The installed core statement encoder must match the public native proof inputs.
     subprocess.run(
         [str(python), "-I", "-", str(root)],
@@ -358,6 +359,7 @@ for row in record["results"]:
         ],
         cwd=directory,
         check=True,
+        timeout=60,
     )
     subprocess.run(
         [
@@ -375,6 +377,7 @@ for row in record["results"]:
         ],
         cwd=directory,
         check=True,
+        timeout=60,
     )
     subprocess.run(
         [
@@ -394,6 +397,7 @@ for row in record["results"]:
         ],
         cwd=directory,
         check=True,
+        timeout=60,
     )
     subprocess.run(
         [
@@ -416,6 +420,7 @@ for row in record["results"]:
         ],
         cwd=directory,
         check=True,
+        timeout=60,
     )
     subprocess.run(
         [
@@ -438,6 +443,7 @@ for row in record["results"]:
         ],
         cwd=directory,
         check=True,
+        timeout=60,
     )
     subprocess.run(
         [
@@ -471,6 +477,7 @@ for row in record["results"]:
         ],
         cwd=directory,
         check=True,
+        timeout=60,
     )
     subprocess.run(
         [
@@ -494,6 +501,7 @@ for row in record["results"]:
         ],
         cwd=directory,
         check=True,
+        timeout=60,
     )
     subprocess.run(
         [
@@ -518,6 +526,7 @@ for row in record["results"]:
         ],
         cwd=directory,
         check=True,
+        timeout=60,
     )
     subprocess.run(
         [
@@ -527,11 +536,13 @@ for row in record["results"]:
         ],
         cwd=directory,
         check=True,
+        timeout=60,
     )
     subprocess.run(
         [str(env / "bin/hallmark"), "validate-data", str(root / "fixtures/smoke.jsonl")],
         cwd=directory,
         check=True,
+        timeout=60,
     )
     subprocess.run(
         [str(python), str(root / "scripts/check_event_storage.py")],
@@ -660,6 +671,7 @@ for row in record["results"]:
         capture_output=True,
         text=True,
         check=False,
+        timeout=60,
     )
     assert failed.returncode == 2 and not failed.stdout
     assert "PRIVATE_ERROR_SENTINEL" not in failed.stderr

@@ -153,7 +153,7 @@ prover. No upstream binaries are redistributed.
 ## Optional demo apps
 
 The terminal/browser workbench is separately locked under `apps/`. It uses
-Textual (MIT), psutil (BSD-3-Clause) and the pinned uv tool (MIT/Apache-2.0).
+Textual (MIT), Rich (MIT), psutil (BSD-3-Clause) and the pinned uv tool (MIT/Apache-2.0).
 Development tests use Playwright (Apache-2.0) with an isolated browser; this is
 not a runtime dependency of the core library or proof workers. Exact versions,
 PyPI artifact hashes and installed licence-file hashes are recorded in
