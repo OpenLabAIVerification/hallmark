@@ -1,6 +1,7 @@
 """Fast orchestration helper failure checks; real proofs are exercised by make e2e."""
 
 import os
+import signal
 import sys
 import time
 from pathlib import Path
@@ -50,7 +51,8 @@ def test_training_screen_and_export_failure(tmp_path, monkeypatch):
         e2e.check_training(tmp_path)
 
 
-def test_timeout_allows_controller_to_reap_separate_worker(tmp_path):
+@pytest.mark.parametrize("ignored", [False, True])
+def test_timeout_allows_controller_to_reap_separate_worker(tmp_path, ignored):
     marker = tmp_path / "reaped"
     controller = """
 import os, signal, subprocess, sys
@@ -65,13 +67,19 @@ except KeyboardInterrupt:
     Path(sys.argv[1]).write_text('reaped')
     raise
 """
-    with pytest.raises(e2e.subprocess.TimeoutExpired):
-        e2e.command(
-            [sys.executable, "-c", controller, marker],
-            tmp_path / "controller.log",
-            os.environ,
-            time.monotonic() + 2,
-        )
+    # A background job of a non-interactive shell starts with SIGINT ignored.
+    previous = signal.signal(signal.SIGINT, signal.SIG_IGN) if ignored else None
+    try:
+        with pytest.raises(e2e.subprocess.TimeoutExpired):
+            e2e.command(
+                [sys.executable, "-c", controller, marker],
+                tmp_path / "controller.log",
+                os.environ,
+                time.monotonic() + 2,
+            )
+    finally:
+        if ignored:
+            signal.signal(signal.SIGINT, previous)
     assert marker.read_text() == "reaped"
 
 

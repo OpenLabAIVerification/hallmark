@@ -56,6 +56,11 @@ def source_pins():
     return {p: sha(ROOT / p) for p in paths if p}
 
 
+def default_interrupt():
+    # A caller that ignores SIGINT passes that on; the stage must still see the one sent below.
+    signal.signal(signal.SIGINT, signal.SIG_DFL)
+
+
 def command(args, log, env, deadline, cwd=ROOT):
     """Keep child output local and terminate the entire stage on timeout/interruption."""
     remaining = deadline - time.monotonic()
@@ -70,6 +75,7 @@ def command(args, log, env, deadline, cwd=ROOT):
             stdout=stream,
             stderr=subprocess.STDOUT,
             start_new_session=True,
+            preexec_fn=default_interrupt,
         ) as process:
             try:
                 code = process.wait(timeout=remaining)
