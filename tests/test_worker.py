@@ -120,6 +120,8 @@ def test_stream_copy_bounds_memory_and_keeps_exclusive_private_output(tmp_path):
 def test_stream_copy_retains_rejected_output(tmp_path, monkeypatch, fault):
     source, target = tmp_path / "source", tmp_path / "copy"
     source.write_bytes(b"data")
+    # A same-size rewrite within one timestamp step of the first write would leave fstat unchanged.
+    os.utime(source, (1_000_000_000, 1_000_000_000))
     if fault in {"modified", "replaced"}:
         original = probe.os.fstat
         calls = 0

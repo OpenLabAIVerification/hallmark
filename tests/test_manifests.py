@@ -351,6 +351,8 @@ def test_file_changed_during_read(
 ) -> None:
     path = tmp_path / "weights.bin"
     path.write_bytes(b"abc")
+    # A same-size rewrite within one timestamp step of the first write would leave fstat unchanged.
+    os.utime(path, (1_000_000_000, 1_000_000_000))
     read = os.read
     changed = False
 
