@@ -31,7 +31,7 @@ extraction and training outside those proofs.
 ## Earlier integrity results
 
 As of 2026-10-25, the [owner-selected LLM integrity MVP](MVP.md) is complete.
-The fixed TinyLlama response has a complete specialized proof, including EOS;
+The fixed TinyLlama response had a complete specialized proof, including EOS.
 The previous `make e2e-llm` target reproduced it. The original private/hardware v1 roadmap remains
 future work, with no hiding or operational qualification claimed.
 
@@ -40,15 +40,15 @@ training → integer export → dedicated-circuit proofs → separate verificati
 all-pass composition. It has no accepted hardware attestation or operational
 hybrid verifier. [Reproduce the demo](DEMO.md) or read [what is proved](PROOFS.md).
 
-A separate [TinyLlama experiment](LLM-PROOF.md) verifies a complete eight-token
-response with 23 SASH proof segments and 22 residual links. Its quantization,
+A separate archived [TinyLlama experiment](https://github.com/ai-verification-observatory/hallmark/blob/03de0ea856408f632b91e6a4f957d9879ffee157/docs/LLM-PROOF.md)
+verified a complete eight-token response with 23 SASH proof segments and 22 residual links. Its quantization,
 measurements and failure history are documented separately from the classifier
 results below. The previous `make e2e-llm` [reproduced that result](../research/evidence/llm-e2e-reproduction-2026-10-23.json)
 from fresh preparation, build and proofs in 31 minutes 15 seconds, with two fresh
 verifications and all 14 changed-claim rejections.
 
-The optional [native proof-only command](LLM-PROOF.md#verify-retained-proofs-on-your-mac)
-checks that fixed LLM case in **3.33–4.00 seconds per honest verification** across
+The archived [native proof-only command](https://github.com/ai-verification-observatory/hallmark/blob/03de0ea856408f632b91e6a4f957d9879ffee157/docs/LLM-PROOF.md#verify-retained-proofs-on-your-mac)
+checked that fixed LLM case in **3.33–4.00 seconds per honest verification** across
 four recorded processes. Two fresh workflows, including compilation and all 36
 mutation checks, finished in 214.45 and 203.98 seconds. This variant compiles the
 caller-enrolled shape parameters; it does not repeat their derivation or establish

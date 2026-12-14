@@ -102,7 +102,12 @@ def evaluate(
 def source_record(config_path: Path) -> dict[str, Any]:
     def git(*args: str) -> str | None:
         result = subprocess.run(
-            ["git", *args], cwd=config_path.parent, capture_output=True, text=True, check=False
+            ["git", *args],
+            cwd=config_path.parent,
+            capture_output=True,
+            text=True,
+            check=False,
+            timeout=15,
         )
         return result.stdout.strip() if result.returncode == 0 else None
 

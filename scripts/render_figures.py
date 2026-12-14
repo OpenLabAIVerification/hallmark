@@ -659,25 +659,26 @@ def trust_boundary() -> Fig:
         960,
         474,
         "Where the proof ends",
-        "Three columns. Proved by the STARK: the quantized TinyLlama computation and links, and "
-        "each classifier's input coverage, commitment, arithmetic and verdict. Checked by the "
-        "caller: enrollment, tokenization, request binding, rosters and the all-pass policy. "
-        "Not claimed: float equivalence, hiding, hardware provenance, input authenticity, "
-        "training history, policy quality, independent review and arbitrary models.",
+        "Three columns. Proved by the prover: the quantized TinyLlama FlashProve computation "
+        "and HZ21/H821 outputs, and each standalone Circle classifier's input coverage, "
+        "commitment, arithmetic and verdict. Checked by the caller: enrollment, tokenization, "
+        "challenges, request binding, rosters and policy thresholds. Not claimed: float "
+        "equivalence, hiding, hardware provenance, input authenticity, training history, "
+        "policy quality, independent review and arbitrary models.",
     )
     header(f, "Where the proof ends", "What is proved, what the caller checks, what is not claimed")
     cols: list[tuple[str, str, str, list[str]]] = [
         (
-            "PROVED BY THE STARK",
+            "PROVED CRYPTOGRAPHICALLY",
             "f-proved_soft k-proved",
             "check",
             [
-                "#TinyLlama, quantized",
-                "Embedding, 22 layers, final norm",
-                "Output argmax at positions 24–31",
-                "22 residual links between segments",
-                "7 outputs equal the next inputs",
-                "#Each classifier",
+                "#TinyLlama · FlashProve",
+                "Committed weights, 22 layers, norm",
+                "Greedy next-token / H821 outputs",
+                "HZ21 layer-12 linear probe score",
+                "Prompt digest, challenge, weights",
+                "#Each Circle classifier",
                 "Every byte of the ≤ 96-byte prompt",
                 "Salted SHA-256 input commitment",
                 "Every integer operation",
@@ -689,13 +690,13 @@ def trust_boundary() -> Fig:
             "f-caller_soft k-caller",
             "diamond",
             [
-                "Enroll roots, programs and",
+                "Enroll commitments, programs and",
                 "  parameters before proving",
                 "Tokenizer and chat template",
-                "Last output token is EOS",
+                "Fresh challenge & threshold decision",
                 "Rebuild context, salts, classifier IDs",
                 "Exactly one proof per classifier",
-                "Both proofs name one request",
+                "Composed proofs name one request",
                 "Combine verdicts with all-pass",
             ],
         ),

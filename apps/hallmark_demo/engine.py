@@ -22,6 +22,7 @@ from .records import read_json
 from .results import summarize
 
 LOCAL_CANCEL_GRACE = 15
+MAX_LOG_BYTES = 32 * 1024**2
 
 ACTIVE = {"starting", "running", "cancelling", "detached"}
 OUTPUT = re.compile(r"^(?:Evidence|Outputs|Composed evidence): (.+)$")
@@ -411,7 +412,7 @@ class RunManager:
 
     def _tail(self, run, final=False):
         path = self.directory / run["id"] / "driver.log"
-        if path.stat().st_size > 32 * 1024**2:
+        if path.stat().st_size > MAX_LOG_BYTES:
             raise MonitoringLimitError("Driver log exceeded the 32 MiB monitoring limit")
         with path.open("rb") as stream:
             stream.seek(run["log_offset"])
@@ -585,7 +586,8 @@ class RunManager:
         run.update(jobs=jobs, cleanup_required=cleanup_required)
 
     def _finish(self, run, code):
-        self._tail(run, final=True)
+        if not run.get("log_limit_exceeded"):
+            self._tail(run, final=True)
         self._inspect_output(run)
         run.update(ended_at=now(), ended_unix=time.time(), exit_code=code)
         if run["cancel_requested"]:
@@ -656,7 +658,8 @@ class RunManager:
                     process is not None or alive(run["pid"], run["process_created"]) is not False
                 )
                 try:
-                    self._tail(run)
+                    if not run.get("log_limit_exceeded"):
+                        self._tail(run)
                     self._tail_stage_logs(run)
                     self._inspect_output(run)
                     if (
@@ -677,8 +680,11 @@ class RunManager:
                         return
                 except Exception as error:  # Any escape would end monitoring with the run active.
                     self._event(run, "error", str(error))
-                    if isinstance(error, MonitoringLimitError) and live:
-                        self.cancel(key)
+                    if isinstance(error, MonitoringLimitError):
+                        run["log_limit_exceeded"] = True
+                        if live:
+                            self.cancel(key)
+                            self._signal_stop(run)
                     if not live:
                         run.update(
                             status="failed",

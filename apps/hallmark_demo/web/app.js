@@ -361,35 +361,6 @@ function results(run) {
         ]),
       ),
     );
-  if (summary.measurements.length) {
-    root.append(
-      resultTable(
-        [
-          "Backend",
-          "Proving stages",
-          "Full commands",
-          "Host peak RSS",
-          "GPU peak memory",
-          "Proof bytes",
-        ],
-        summary.measurements.map((m) => [
-          m.backend.toUpperCase(),
-          `${m.prove_seconds.toFixed(2)} s`,
-          `${m.commands_seconds.toFixed(2)} s`,
-          bytes(m.sampled_peak_rss_bytes),
-          bytes(m.gpu_peak_memory_mib * 1024 ** 2),
-          bytes(m.serialized_proof_bytes),
-        ]),
-      ),
-    );
-    root.append(
-      el(
-        "p",
-        "One matched pair. Proving-stage timings exclude preparation, transfers and verification.",
-        "fine",
-      ),
-    );
-  }
   if (run.result_sha256)
     root.append(el("p", `Result SHA-256: ${run.result_sha256}`, "fine"));
   const details = el("details");

@@ -42,8 +42,9 @@ questions they leave unanswered. No cryptography background is assumed.
 ## Reading a benchmark {#a-reading-habit-worth-keeping}
 
 For each timing, check which computation and inputs were used, which verifier
-ran, and which stages the measurement includes. Hallmark's 53.94 s GPU figure
-covers summed proving sessions; preparation and verification take additional
-time. The [performance guide](../PERFORMANCE.md) shows how every timer nests.
+ran, and which stages the measurement includes. Hallmark's 7.95 s H100 zkProbe
+median covers native proving only; CPU scoring brings it to 9.62 s, and the
+cold four-request allocation (including compilation and setup) took 18 min 57 s.
+The [performance guide](../PERFORMANCE.md) shows how every timer nests.
 
 Continue with [from inference to a claim](computation-and-claims.md).

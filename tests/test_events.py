@@ -523,19 +523,34 @@ for action in (EventLog, inspect_events):
 
 def test_fork_cannot_reuse_writer(tmp_path):
     path = tmp_path / "log"
-    with EventLog(path, max_bytes=CAP) as log:
-        pid = os.fork()
-        if pid == 0:
-            try:
-                with log.attempt():
-                    pass
-            except HallmarkError:
-                os._exit(0)
-            os._exit(1)
-        _, status = os.waitpid(pid, 0)
-        assert status == 0
-        with log.attempt(), log.stage("execute"):
-            pass
+    code = f"""
+import os, sys
+from pathlib import Path
+from hallmark.errors import HallmarkError
+from hallmark.events import EventLog
+
+path = Path(sys.argv[1])
+with EventLog(path, max_bytes={CAP}) as log:
+    pid = os.fork()
+    if pid == 0:
+        try:
+            with log.attempt():
+                pass
+        except HallmarkError:
+            os._exit(0)
+        os._exit(1)
+    _, status = os.waitpid(pid, 0)
+    assert status == 0
+    with log.attempt(), log.stage("execute"):
+        pass
+"""
+    child = subprocess.run(
+        [sys.executable, "-W", "error::DeprecationWarning", "-c", code, str(path)],
+        capture_output=True,
+        text=True,
+        timeout=15,
+    )
+    assert child.returncode == 0, child.stderr
     assert report(path).status == "complete"
 
 

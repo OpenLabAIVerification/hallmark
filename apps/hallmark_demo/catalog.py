@@ -53,7 +53,6 @@ class Workflow:
     docs: str
     mac_only: bool = True
     example: Example | None = None
-    local_when: str | None = None
 
     def public(self):
         return asdict(self)

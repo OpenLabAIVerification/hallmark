@@ -122,18 +122,22 @@ def inputs(prepared, pin, destination):
         "bad-witness.json": [0, 1, 3, 4, 7, 8, 0],
     }.items():
         (fixture / file).write_bytes(encode(value))
-    subprocess.run(
-        [
-            ROOT / "research/probes/circle/target/release/circle-prove",
-            "enroll",
-            fixture / "program.json",
-            fixture / "enrollment.json",
-        ],
-        check=True,
-        timeout=60,
-        stdout=(destination / "fixture-enroll.stdout").open("xb"),
-        stderr=(destination / "fixture-enroll.stderr").open("xb"),
-    )
+    with (
+        (destination / "fixture-enroll.stdout").open("xb") as stdout,
+        (destination / "fixture-enroll.stderr").open("xb") as stderr,
+    ):
+        subprocess.run(
+            [
+                ROOT / "research/probes/circle/target/release/circle-prove",
+                "enroll",
+                fixture / "program.json",
+                fixture / "enrollment.json",
+            ],
+            check=True,
+            timeout=60,
+            stdout=stdout,
+            stderr=stderr,
+        )
     files |= {"fixture/" + p.name: p for p in fixture.iterdir()}
     inventory = cloud.archive(files, destination / "inputs.tar.gz")
     write_json(destination / "inputs-inventory.json", inventory)

@@ -47,10 +47,11 @@ Floating-point library calls leave many choices implicit: rounding, clipping,
 accumulation, quantization and padding. The proof relation needs a fixed answer
 to those questions.
 
-Hallmark's LLM case names a disclosed mixed-quantization profile,
-`y-attnout-w12`. The classifier exports specify integer graphs and thresholds.
-The proofs bind those exact arithmetic choices. They do not prove that every
-input would receive the same answer from the original floating-point network.
+Hallmark's LLM workflows pin a disclosed FlashProve integer kit (`kit.json`,
+fixed quantization scales and five-limb residuals for TinyLlama-1.1B). The
+classifier exports specify integer graphs and thresholds. The proofs bind those
+exact arithmetic choices. They do not prove that every input would receive the
+same answer from the original floating-point network.
 
 ## Integrity and hiding are separate
 

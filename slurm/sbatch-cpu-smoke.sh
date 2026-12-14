@@ -37,6 +37,8 @@ apptainer exec \
     --env RAYON_NUM_THREADS=4 \
     --env CARGO_BUILD_JOBS=4 \
     --env CARGO_TARGET_DIR=/work/output/target \
+    --env UV_PROJECT_ENVIRONMENT=/work/output/.venv \
+    --env UV_CACHE_DIR=/work/output/.uv-cache \
     "${CONTAINER_IMAGE}" \
     bash -c '
         set -euo pipefail

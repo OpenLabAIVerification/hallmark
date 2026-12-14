@@ -390,3 +390,24 @@ def test_initial_identity_read_failure_keeps_the_owned_child(runner, monkeypatch
     assert done["status"] == "succeeded" and not done["cancel_requested"]
     assert done["process_created"] is not None
     assert calls == [done["pid"]] and len(manager.list()) == 1
+
+
+def test_log_limit_cancels_once_and_force_stops_ignoring_driver(runner, monkeypatch):
+    from hallmark_demo import engine
+
+    manager, script = runner
+    monkeypatch.setattr(engine, "MAX_LOG_BYTES", 256)
+    monkeypatch.setattr(engine, "LOCAL_CANCEL_GRACE", 0.6)
+    script.write_text(
+        "import signal, time\n"
+        "signal.signal(signal.SIGINT, signal.SIG_IGN)\n"
+        "print('x' * 512, flush=True)\n"
+        "time.sleep(30)\n"
+    )
+    run = manager.start("fixture", {})
+    done = wait(manager, run["id"], timeout=10)
+    assert done["status"] == "cancelled"
+    assert done["log_limit_exceeded"] is True
+    events = (manager.directory / run["id"] / "events.jsonl").read_text().splitlines()
+    errors = [line for line in events if '"kind": "error"' in line]
+    assert len(errors) == 1

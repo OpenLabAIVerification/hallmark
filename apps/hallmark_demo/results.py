@@ -235,6 +235,5 @@ def summarize(workflow, report, command=()):
         cases=rows,
         decisions=decisions,
         response=report.get("response"),
-        measurements=report.get("measurements", []),
         note=note,
     )

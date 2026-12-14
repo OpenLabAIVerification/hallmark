@@ -447,17 +447,6 @@ class Workbench(App):
                         ),
                         "RELEASE" if case["release"] else "BLOCK",
                     )
-            elif summary["measurements"]:
-                for title in ("Backend", "Proving", "Commands", "Host RSS", "GPU peak"):
-                    table.add_column(title)
-                for row in summary["measurements"]:
-                    table.add_row(
-                        row["backend"].upper(),
-                        f"{row['prove_seconds']:.2f}s",
-                        f"{row['commands_seconds']:.2f}s",
-                        memory(row["sampled_peak_rss_bytes"]),
-                        memory(row["gpu_peak_memory_mib"] * 1024**2),
-                    )
             self.query_one("#case-verdicts", Static).update(table if table.columns else "")
             self.query_one("#result", Static).update(json.dumps(run["result"], indent=2))
         else:
