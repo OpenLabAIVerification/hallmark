@@ -60,6 +60,8 @@ echo "Manifest hash: $MANIFEST_HASH"
 echo "$MANIFEST_HASH" > "$OUTPUT_DIR/manifest-hash.txt"
 
 # Generate example attestation commands
+ESCAPED_MANIFEST_HASH=$(printf '%q' "$MANIFEST_HASH")
+ESCAPED_OUTPUT_DIR=$(printf '%q' "$OUTPUT_DIR")
 cat > "$OUTPUT_DIR/attest-commands.sh" <<EOF
 #!/bin/bash
 # Example attestation commands - DO NOT EXECUTE WITHOUT REVIEW
@@ -73,8 +75,8 @@ cat > "$OUTPUT_DIR/attest-commands.sh" <<EOF
 
 set -euo pipefail
 
-MANIFEST_HASH="$MANIFEST_HASH"
-OUTPUT_DIR="$OUTPUT_DIR"
+MANIFEST_HASH=${ESCAPED_MANIFEST_HASH}
+OUTPUT_DIR=${ESCAPED_OUTPUT_DIR}
 
 echo "=== Attestation Commands (MANUAL EXECUTION REQUIRED) ==="
 echo ""

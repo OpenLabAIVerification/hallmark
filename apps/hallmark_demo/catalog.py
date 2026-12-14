@@ -146,7 +146,7 @@ WORKFLOWS = (
         paid_ceiling=None,
         fields=(LLM_RUN, CLASSIFIER_RUN),
         stages=(
-            Stage("verify", "Check dense response proof", ("FlashProve",)),
+            Stage("verify", "Check dense response proof", ("Composed evidence:",)),
             *CIRCLE_STAGES,
         ),
         schema="hallmark.circle-composed-flashprove-request-result/1",
@@ -227,7 +227,9 @@ def plan(root, workflow, parameters, uv):
     if workflow.id == "zkprobe":
         proofs = retained_path(root, parameters["proofs"], required=True)
         caller, pin = DEMO, DEMO_SHA256
-        if proofs.parent == root / "runs" and re.fullmatch(r"hz21-run-[a-z0-9_]{8}", proofs.name):
+        if proofs.parent == (root / "runs").resolve() and re.fullmatch(
+            r"hz21-run-[a-z0-9_]{8}", proofs.name
+        ):
             receipt = read_json(proofs / "stage.json", 4096)
             pin = receipt.get("caller_sha256")
             if (

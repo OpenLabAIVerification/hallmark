@@ -46,7 +46,6 @@ before using a command or relying on a capability.
 | [Evaluation](EVALUATION.md) | Data lineage, split isolation, calibration, metrics and claim boundaries |
 | [Implementation tracker](roadmap/IMPLEMENTATION.md) | Work-item dependencies and links to live issues |
 | [Reference proofs and timings](REFERENCE-RUN.md) | Download actual LLM/classifier proofs, verify them and audit every stage, machine and job |
-| [zkProbe and AI R&D controls](ZKPROBE.md) | [Epic #196](https://github.com/ai-verification-observatory/hallmark/issues/196) experiments with signed token positions, a residual probe, two prompt and response classifiers, held-out readouts and a separate hardware proposal |
 | [Circle STARK classifiers](CIRCLE-CLASSIFIERS.md) | Rule/MLP/CNN proofs, circuit/caller boundary and STWO source ownership |
 | [Specification checks](SPEC-CHECK.md) | Local links, requirement coverage and explicit live tracker audit |
 | [Dependency notices](DEPENDENCIES.md) | Reviewed software versions, licences and redistribution limits |

@@ -150,7 +150,11 @@ def test_circle_composed_requires_all_links_and_distinct_binding_checks():
         policy_release=False,
         binding_rejections=[str(i) for i in range(16)],
     )
-    assert summarize(CATALOG["composed-circle"], report)["cases"][0]["release"] is False
+    summary = summarize(CATALOG["composed-circle"], report)
+    assert summary["cases"][0]["release"] is False
+    labels = {item["label"]: item["value"] for item in summary["metrics"]}
+    assert labels["Fresh LLM checks"] == 1
+    assert labels["Altered LLM copies rejected"] == 8
     for change in (
         {"llm_proofs_verified": 0},
         {"classifier_proofs_verified": 2},

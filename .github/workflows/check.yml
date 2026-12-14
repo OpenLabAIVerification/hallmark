@@ -2,6 +2,9 @@ name: research-checks
 on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
+concurrency:
+  group: research-checks-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   circle-fixture:
     runs-on: ubuntu-24.04
@@ -80,6 +83,11 @@ jobs:
       - run: uv sync --locked --python ${{ matrix.python }}
       - run: make check
       - run: make package-check
+      - name: Check shell scripts and JS opening vectors
+        if: runner.os == 'Linux' && matrix.python == '3.12'
+        run: |
+          bash -n slurm/*.sh research/probes/flashprove/*.sh research/probes/flashprove/*/*.sh research/probes/flashprove/*/*/*.sh
+          node scripts/check_opening_vectors.mjs
   train-fixture:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 10

@@ -317,10 +317,10 @@ Optional parameters:
 - `--constraint VALUE`: Add node constraint (e.g., `--constraint tdx`)
 
 This job:
-- Runs `make validate-data`
+- Runs `make smoke`
 - Runs `make check-conformance`
 - Runs `make circle-build` (CPU prover)
-- Copies built binaries to output directory
+- Writes built binaries to the output target directory
 - Generates: `cpu-smoke.log`, `job-info.txt`, target directory
 
 Expected runtime: ~30-60 minutes

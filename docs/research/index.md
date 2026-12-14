@@ -1,33 +1,44 @@
 # Research evidence map
 
-Start with the [public Circle reference collection](../REFERENCE-RUN.md): actual
-proof bytes, stage-by-stage timings, raw logs, machine/job records, external
-manifest pins and a proof-only verification command. Its L1/C1/J1 runs are kept
-separate from repeated performance studies.
-
-
 Use the records below to check model and input identities, measurements and
 failed attempts behind the reported results.
 
 ## Current scope
 
-The fixed-case LLM integrity MVP proves a short quantized TinyLlama response
-and composes exact classifier relations over the same request. It does not
-claim witness hiding, hardware
-provenance, arbitrary-model support or independent security qualification.
+Hallmark's current **FlashProve zkProbe** (`HZ21`, [decision 0112](../decisions/0112-flashprove-zkprobe.md)
+and [0113](../decisions/0113-flashprove-only.md)) proves a learned prompt
+safety score and one greedy successor on quantized TinyLlama-1.1B activations
+in a single FlashProve proof. Separate workflows cover the fixed eight-token
+FlashProve response (`H821`) and standalone Circle STARK (STWO) classifiers.
+None of these claim witness hiding, hardware provenance, arbitrary-model
+support or independent security qualification.
 
-[MVP acceptance matrix](../MVP.md) · [Current state](../../research/STATE.md) ·
-[Chronological ledger](../../research/LEDGER.md)
+[zkProbe guide](../ZKPROBE.md) · [Current state](../../research/STATE.md) ·
+[Chronological ledger](../../research/LEDGER.md) · [Archived MVP matrix](../MVP.md)
 
 ## Follow a result to its source
 
 | Claim | Evidence | Scope and limits |
 |---|---|---|
-| Generated-constraint CUDA proves the complete fixed case | [GPU JSON](../../research/evidence/llm-gpu-generated-constraints-2026-10-26.json), [protocol and measurements](../GPU-BENCHMARK.md#generated-constraint-result) | One same-H200 SIMD/CUDA pair; CPU witness generation; retained failed telemetry attempt |
-| Earlier CUDA configuration was slower | [Fallback-baseline JSON](../../research/evidence/llm-gpu-benchmark-2026-10-26.json) | Real proofs, but 1,710 CPU constraint fallback calls |
-| Fresh CPU-only LLM workflow reproduces the response | [Reproduction JSON](../../research/evidence/llm-e2e-reproduction-2026-10-23.json), [LLM guide](../LLM-PROOF.md) | Fixed model/quantization/token case, not arbitrary prompts |
-| Dedicated classifier proofs bind one request | [Circle acceptance JSON](../../research/evidence/circle-default-2026-10-28.json), [results](../RESULTS.md#real-proof-composition) | Synthetic task, caller-enrolled mapping |
+| FlashProve zkProbe proves four example prompt decisions | [Proofs JSON](../../research/evidence/flashprove-zkprobe-proofs-2026-12-13.json), [boundary cases](../../research/evidence/flashprove-zkprobe-boundary-2026-12-13.json), [zkProbe guide](../ZKPROBE.md) | Public synthetic prompts, H100 prover and Mac CPU verifier; one false block on the four examples |
+| All 30 frozen primary test prompts verify independently | [Test proofs JSON](../../research/evidence/flashprove-zkprobe-test-2026-12-13.json), [study JSON](../../research/evidence/flashprove-zkprobe-study-2026-12-13.json) | 10/10 positives blocked, 1/20 benign blocked (5% FPR, missed 1% target); no population claim |
+| Dense TinyLlama eight-token response reproduces on FlashProve (`H821`) | [Reproduction JSON](../../research/evidence/flashprove-tinyllama-reproduction-2026-12-12.json), [LLM guide](../LLM-PROOF.md) | Fixed model/quantization/token case, not arbitrary prompts |
+| Dedicated Circle classifier proofs bind one request | [Circle acceptance JSON](../../research/evidence/circle-default-2026-10-28.json), [results](../RESULTS.md#real-proof-composition) | Synthetic task, caller-enrolled mapping |
 | Released weights match the proved models | [Publication receipt](../../research/evidence/hub-model-publication-2026-10-27.json), [model releases](../MODELS.md) | No new training or quality evaluation; native inference is not proof generation |
+
+## Historical SASH reference records {#historical-sash-records}
+
+Before [decision 0113](../decisions/0113-flashprove-only.md) retired SASH, the
+[public Circle reference collection](../REFERENCE-RUN.md) recorded actual proof
+bytes, stage-by-stage timings, raw logs and external manifest pins for the
+23-segment SASH LLM prover (`L1`), fresh Mac Circle classifiers (`C1`) and
+host composition (`J1`).
+
+| Historical record | Evidence | Scope and limits |
+|---|---|---|
+| Generated-constraint CUDA proved the 23-segment SASH case | [GPU JSON](../../research/evidence/llm-gpu-generated-constraints-2026-10-26.json), [protocol and measurements](../GPU-BENCHMARK.md#generated-constraint-result) | One same-H200 SIMD/CUDA pair; CPU witness generation; retired backend |
+| Earlier CUDA configuration was slower | [Fallback-baseline JSON](../../research/evidence/llm-gpu-benchmark-2026-10-26.json) | Real proofs, but 1,710 CPU constraint fallback calls |
+| Fresh CPU-only SASH workflow reproduced the response | [Reproduction JSON](../../research/evidence/llm-e2e-reproduction-2026-10-23.json), [archived MVP](../MVP.md) | Fixed model/quantization/token case on the retired 23-segment backend |
 
 ## H200 timing boundaries {#read-the-h200-result-correctly}
 
