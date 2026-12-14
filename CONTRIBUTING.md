@@ -26,6 +26,15 @@ make check-train
 make package-check-train
 ```
 
+For changes to FlashProve/zkProbe/enrollment, guard/comparison extras, or the `apps/` workbench:
+
+```sh
+make check-llm
+make check-guard
+make check-comparison
+make check-demo
+```
+
 Training uses only the harmless local fixture with one BLAS/OpenMP thread. A core
 environment may skip optional training; the required train gate fails on a skip.
 The [package guide](docs/PACKAGING.md) explains retained build outputs and limits.

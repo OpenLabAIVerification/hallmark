@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "Local terminal and web workbench for Hallmark proof workflows"
 requires-python = ">=3.12,<3.15"
 license = "MIT"
-dependencies = ["textual==8.2.8", "psutil==7.2.2", "uv==0.9.18"]
+dependencies = ["textual==8.2.8", "rich==15.0.0", "psutil==7.2.2", "uv==0.9.18"]
 
 [project.scripts]
 hallmark-demo = "hallmark_demo.__main__:main"

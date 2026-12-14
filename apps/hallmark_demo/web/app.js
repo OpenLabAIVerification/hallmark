@@ -137,22 +137,11 @@ async function choose(workflow) {
     input.inputMode = spec.kind === "money" ? "decimal" : "text";
   }
   $("duration").textContent = workflow.duration;
-  const updateCost = () => {
-    const paid =
-      workflow.paid_ceiling &&
-      !(workflow.local_when && $(`param-${workflow.local_when}`)?.value);
-    $("cost").textContent = paid
-      ? `Paid HF execution · $${$("param-max_cost")?.value || workflow.paid_ceiling} ceiling`
-      : "Local execution · no cloud charge";
-    $("start").textContent = paid
-      ? "Start paid workflow →"
-      : "Start workflow →";
-    $("launch-note").textContent = paid
-      ? "The driver checks live prices and existing jobs. HF_TOKEN stays in the server environment or ignored .env."
-      : "The controller retains logs, reports and failed attempts in runs/.";
-  };
-  $("parameters").oninput = updateCost;
-  updateCost();
+  $("cost").textContent = "Local execution · no cloud charge";
+  $("start").textContent = "Start workflow →";
+  $("launch-note").textContent =
+    "The controller retains logs, reports and failed attempts in runs/.";
+  $("parameters").oninput = null;
   $("workflow-docs").href =
     `https://ai-verification-observatory.github.io/hallmark/${workflow.docs.replace(/\.md(?=#|$)/, "/").replace(/\.md$/, "/")}`;
   $("checks").textContent = "Checking prerequisites…";

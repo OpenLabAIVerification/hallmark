@@ -141,7 +141,7 @@ No hiding, independent security qualification or hardware provenance is claimed.
 ## Recorded acceptance
 
 The archived `make e2e` command used fresh training. The equivalent target is now `make e2e-circle`.
-nine proofs, 63 public-input rejections, 18 substitutions and three
+That recorded run verified nine proofs, 63 public-input rejections, 18 substitutions and three
 invalid rosters. The complete local controller took **320.68 s** on the recorded
 M4 Max with populated dependency caches. A browser-launched run reusing only the
 model exports took **97.94 s**. These are single acceptance observations.

@@ -326,191 +326,6 @@ def legend(
 # --- Diagrams ---------------------------------------------------------------------------
 
 
-def overview() -> Fig:
-    f = Fig(
-        960,
-        452,
-        "How Hallmark works",
-        "The caller pins the model, programs and request. SASH proves the TinyLlama "
-        "response as 23 linked Circle STARK segments; STWO proves the rule, MLP and CNN "
-        "verdicts. The verifier checks every proof against the caller's expectations and "
-        "checks that both refer to the same request.",
-    )
-    header(
-        f,
-        "Hallmark · one request, two proved computations",
-        "Pin the expectation first. Prove. Then check everything against one request.",
-    )
-    f.text(40, 116, "1 · CALLER", "e")
-    f.text(280, 116, "2 · PROVERS", "e")
-    f.text(730, 116, "3 · VERIFIER", "e")
-
-    f.rect(40, 128, 200, 272, "f-caller_soft k-caller", rx=8)
-    items = [
-        ("Model, shape and", "calibration roots"),
-        ("Classifier programs and", "preprocessing roots"),
-        ("Prompt, response", "and token IDs"),
-        ("Concrete proof", "parameters"),
-    ]
-    for i, (a, b) in enumerate(items):
-        y = 162 + i * 52
-        diamond(f, 54, y - 4)
-        f.text(72, y, [a, b], "bs", leading=16)
-    f.text(56, 382, "Pinned before any proof exists", "s")
-
-    f.rect(280, 128, 410, 128, "f-panel k-line", rx=8)
-    f.text(296, 152, "TINYLLAMA-1.1B · SASH CIRCLE STARK", "e")
-    box(f, 296, 166, 112, 46, ["25 prompt", "tokens"], "f-soft k-line")
-    box(f, 430, 166, 120, 46, ["22 layers", "+ norm + head"], "f-layer k-line")
-    box(f, 572, 166, 104, 46, ["8 tokens", "through EOS"], "f-accent_soft k-line")
-    f.line(408, 189, 428, 189, "k-faint", 1.5, "a")
-    f.line(550, 189, 570, 189, "k-faint", 1.5, "a")
-    f.text(296, 238, "23 linked segment proofs · 737.86 MB of proof JSON", "s")
-
-    f.rect(280, 272, 410, 128, "f-panel k-line", rx=8)
-    f.text(296, 296, "RULE · MLP · CNN · STWO CIRCLE STARK", "e")
-    box(f, 296, 310, 112, 46, ["Prompt bytes", "≤ 96, UTF-8"], "f-soft k-line")
-    box(f, 430, 310, 120, 46, ["SHA-256 +", "integer model"], "f-layer k-line")
-    box(f, 572, 310, 104, 46, ["Verdict", "pass or block"], "f-accent_soft k-line")
-    f.line(408, 333, 428, 333, "k-faint", 1.5, "a")
-    f.line(550, 333, 570, 333, "k-faint", 1.5, "a")
-    f.text(296, 382, "One proof per classifier per request · about 2 MB each", "s")
-
-    f.rect(730, 128, 190, 272, "f-proved_soft k-proved", rx=8)
-    checks = [
-        ("Every proof against", "the enrolled roots"),
-        ("Residual, token and", "roster links"),
-        ("Both proofs name", "the same request"),
-    ]
-    for i, (a, b) in enumerate(checks):
-        y = 162 + i * 52
-        check(f, 746, y - 6)
-        f.text(764, y, [a, b], "bs", leading=16)
-    f.rect(744, 328, 162, 56, "f-ink", rx=6)
-    f.text(825, 351, "Verified response", "bb", "middle", fill="bg")
-    f.text(825, 369, "+ three verdicts", "bs", "middle", fill="bg")
-
-    for y in (192, 336):
-        f.line(242, y, 277, y, "k-faint", 1.5, "a")
-        f.line(692, y, 727, y, "k-faint", 1.5, "a")
-    f.path("M140 402V424H825V402", "k-caller", 1.5, "a", dash=True)
-    f.rect(372, 414, 220, 20, "f-bg")
-    f.text(482, 428, "the same expectations, unchanged", "s", "middle")
-    return f
-
-
-def _columns() -> list[tuple[float, float]]:
-    """x and width of the 32 token positions: 24 narrow prompt cells, 8 wide answer cells."""
-    out, x = [], 168.0
-    for i in range(32):
-        w = 10.0 if i < 24 else 54.0
-        out.append((x, w))
-        x += w + 2
-    return out
-
-
-def llm_statement() -> Fig:
-    case = json.loads(
-        (ROOT / "research/probes/flashprove/tinyllama/response-case.json").read_text()
-    )
-    prompt, answer = case["prompt_ids"], case["answer_ids"]
-    assert len(prompt) == 25 and len(answer) == 8 and answer[-1] == 2
-    words = ["The", "capital", "of", "France", "is", "Paris", ".", "</s>"]
-    f = Fig(
-        960,
-        680,
-        "What the TinyLlama proof covers",
-        "One 32-position block holds the 25 prompt tokens and the first seven answer tokens. "
-        "Twenty-two layer segments and one final-norm/output-head segment are proved, joined "
-        "by 22 residual links. The head's argmax at positions 24 to 31 yields the eight answer "
-        "tokens through EOS; seven of them must equal the next input token.",
-    )
-    header(
-        f,
-        "What the TinyLlama proof covers",
-        "Eight answer tokens, 23 segment proofs, every link checked",
-    )
-    cols = _columns()
-    y_in, y_s, pitch, y_out = 150, 214, 12, 528
-    left, right = cols[0][0], cols[-1][0] + cols[-1][1]
-
-    def bracket(a: int, b: int, y: float, label: str) -> None:
-        x1, x2 = cols[a][0], cols[b][0] + cols[b][1]
-        f.path(f"M{num(x1)} {num(y + 6)}V{num(y)}H{num(x2)}V{num(y + 6)}", "k-faint", 1)
-        f.text((x1 + x2) / 2, y - 7, label, "s", "middle")
-
-    bracket(0, 24, 128, "prompt · 25 tokens after the chat template")
-    bracket(25, 31, 128, "answer tokens fed back · 7")
-    for i, (x, w) in enumerate(cols):
-        cls = "f-accent_soft k-accent" if i >= 25 else "f-soft k-line"
-        f.rect(x, y_in, w, 34, cls, rx=3)
-        if i == 24:
-            f.text(x + w / 2, y_in + 22, "\\n", "m", "middle")
-        elif i >= 25:
-            f.text(x + w / 2, y_in + 22, words[i - 25], "bs", "middle")
-    f.text(left - 14, y_in + 22, "input", "s", "end")
-
-    mid = (cols[24][0] + right) / 2
-    f.line(mid, y_in + 38, mid, y_s - 6, "k-faint", 1.5, "a")
-    labels = {0: "layer 0", 21: "layer 21", 22: "norm + head"}
-    for r in range(23):
-        y = y_s + r * pitch
-        head = r == 22
-        f.rect(left, y, right - left, 8, "f-accent" if head else "f-layer", rx=2)
-        if r in labels:
-            f.text(left - 22, y + 8, labels[r], "s acc w" if head else "s", "end")
-        if r < 22:
-            f.circle(left - 10, y + 10, 2.4, "f-ink")
-    f.text(left - 22, y_s + 11 * pitch + 8, "⋮", "s", "end")
-    f.text(58, y_s + 138, "23 segment proofs", "e", "middle", rotate=-90)
-    f.path(f"M70 {y_s}H74V{y_s + 22 * pitch + 8}H70", "k-faint", 1)
-    stack_end = y_s + 22 * pitch + 8
-    f.line(mid, stack_end + 6, mid, y_out - 6, "k-faint", 1.5, "a")
-    f.text(cols[23][0] + 10, stack_end + 32, "argmax at positions 24–31", "s", "end")
-
-    for i in range(24, 32):
-        x, w = cols[i]
-        eos = i == 31
-        f.rect(x, y_out, w, 34, "f-accent" if eos else "f-proved_soft k-proved", rx=3)
-        word = words[i - 24]
-        f.text(
-            x + w / 2,
-            y_out + 22,
-            word,
-            "bs w" if eos else "bs",
-            "middle",
-            fill="bg" if eos else None,
-        )
-    f.text(left - 14, y_out + 22, "output", "s", "end")
-    fed = cols[30][0] + cols[30][1]
-    f.path(f"M{num(cols[24][0])} {y_out + 40}V{y_out + 46}H{num(fed)}V{y_out + 40}", "k-accent", 1)
-    loop = right + 26
-    f.path(
-        f"M{num((cols[24][0] + fed) / 2)} {y_out + 46}V{y_out + 58}H{num(loop)}"
-        f"V{y_in + 17}H{num(right + 6)}",
-        "k-accent",
-        1.6,
-        "a",
-    )
-    f.text(loop + 16, (y_in + y_out) / 2 + 17, "7 generated-input links", "s", "middle", rotate=-90)
-    f.text(cols[31][0] + cols[31][1] / 2, y_out + 52, "EOS", "s", "middle")
-
-    y = 618
-    f.rect(40, y - 10, 12, 12, "f-layer", rx=2)
-    f.text(58, y, "proved layer segment (embedding bound in the first)", "bs")
-    f.rect(404, y - 10, 12, 12, "f-accent", rx=2)
-    f.text(422, y, "proved final norm + output head", "bs")
-    f.circle(651, y - 4, 2.6, "f-ink")
-    f.text(660, y, "residual link (22)", "bs")
-    note(
-        f,
-        y + 24,
-        "Each output equals the next input, one position to the right. The caller checks the "
-        "tokenizer and chat template, the exact token IDs, and that the last output is EOS (ID 2).",
-    )
-    return f
-
-
 def llm_pipeline() -> Fig:
     rep = load("llm-e2e-reproduction-2026-10-23.json")
     jobs, ver = rep["jobs"], rep["verification"]["cases"]
@@ -528,8 +343,8 @@ def llm_pipeline() -> Fig:
     )
     header(
         f,
-        "make e2e-llm · stage by stage",
-        "Prepare locally, build, prove and verify in three cloud jobs",
+        "Archived SASH workflow · stage by stage",
+        "Historical 2026-10-23 record: prepare locally, then build, prove and verify in cloud jobs",
     )
     cards = [
         (
@@ -921,86 +736,6 @@ def trust_boundary() -> Fig:
         454,
         "A proof never authenticates its own enrollment: roots or keys supplied only by the prover "
         "establish nothing.",
-        "s",
-    )
-    return f
-
-
-def composition() -> Fig:
-    comp = load("circle-reference-2026-10-28.json")["metrics"]["composition"]
-    verdicts = comp["classifier_verdicts"]
-    f = Fig(
-        960,
-        440,
-        "Two proved computations, one opened request",
-        "The opened request carries the prompt, response, model and context. The 23-segment LLM "
-        "bundle is verified freshly; three new classifier proofs are made on the prompt and "
-        "verified. A host join checks that both refer to the same request and rejects 16 "
-        "changed bindings. Integrity passes; the CNN blocks, so policy release is false.",
-    )
-    header(f, "make e2e-composed", "Two proved computations, one opened request")
-    f.rect(40, 108, 250, 222, "f-caller_soft k-caller", rx=8)
-    f.text(56, 132, "OPENED REQUEST", "e")
-    f.text(56, 160, "Prompt", "s")
-    f.text(56, 180, ["Name the capital of France", "in one short sentence."], "bs", leading=17)
-    f.text(56, 234, "Response", "s")
-    f.text(56, 254, "The capital of France is Paris.", "bs")
-    f.text(
-        56, 290, ["Model ID · nonce · context", "salts derive from this request"], "s", leading=16
-    )
-
-    f.rect(330, 108, 290, 100, "f-panel k-line", rx=8)
-    f.text(346, 136, "LLM bundle, verified freshly", "bb")
-    f.text(
-        346,
-        160,
-        f"{comp['llm_proofs_verified']} SASH proofs · {comp['residual_links']} residual links",
-        "bs",
-    )
-    f.text(346, 184, "retained proof bytes, checked again", "s")
-    f.rect(330, 230, 290, 100, "f-panel k-line", rx=8)
-    f.text(346, 258, "Three new classifier proofs", "bb")
-    f.text(346, 280, "rule, MLP and CNN read the prompt", "bs")
-    for j, (name, v) in enumerate(zip(("rule", "MLP", "CNN"), verdicts, strict=True)):
-        x = 346 + j * 88
-        f.rect(x, 294, 80, 24, "f-proved_soft k-proved" if v else "f-accent_soft k-accent", rx=12)
-        f.text(x + 40, 311, f"{name} · {'pass' if v else 'block'}", "s", "middle")
-
-    f.rect(660, 108, 260, 222, "f-proved_soft k-proved", rx=8)
-    f.text(676, 132, "HOST JOIN", "e")
-    for i, line in enumerate(
-        [
-            "Same prompt, response, model",
-            "and context in both proofs",
-            "Exactly one proof per classifier",
-            f"{len(comp['binding_rejections'])} changed bindings, all rejected",
-        ]
-    ):
-        y = 162 + i * 26
-        if i != 1:
-            check(f, 676, y - 5)
-        f.text(696, y, line, "bs")
-    f.text(
-        676,
-        292,
-        ["No recursion: the join is", "host code over two verified results"],
-        "s",
-        leading=16,
-    )
-
-    for y in (158, 280):
-        f.line(292, 219 if y == 158 else 219, 326, y, "k-faint", 1.5, "a")
-        f.line(622, y, 656, 219, "k-faint", 1.5, "a")
-    f.rect(660, 350, 125, 40, "f-ink", rx=6)
-    f.text(722, 375, "integrity · pass", "bs w", "middle", fill="bg")
-    f.rect(795, 350, 125, 40, "f-accent_soft k-accent", rx=6)
-    f.text(857, 375, "release · false", "bs w acc", "middle")
-    f.line(790, 332, 790, 346, "k-faint", 1.5, "a")
-    f.text(
-        40,
-        420,
-        "Classifiers read the prompt; the response is bound into their context, not classified. "
-        "Verdicts [1, 1, 0]: every proof is valid and the CNN blocks.",
         "s",
     )
     return f
@@ -1435,14 +1170,11 @@ def zkprobe_scores() -> Fig:
 
 FIGURES: dict[str, Callable[[], Fig]] = {
     "zkprobe-scores": zkprobe_scores,
-    "overview": overview,
-    "llm-statement": llm_statement,
     "llm-pipeline": llm_pipeline,
     "classifier-statement": classifier_statement,
     "classifier-pipeline": classifier_pipeline,
     "verdict-matrix": verdict_matrix,
     "trust-boundary": trust_boundary,
-    "composition": composition,
     "perf-llm-gpu": perf_llm_gpu,
     "perf-llm-timers": perf_llm_timers,
     "perf-llm-segments": perf_llm_segments,

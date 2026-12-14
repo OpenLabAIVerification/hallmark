@@ -29,19 +29,21 @@ echo "Started: $(date -Iseconds)"
 
 exec > >(tee -a cpu-smoke.log) 2>&1
 
+EXIT_CODE=0
 apptainer exec \
     --pwd /work \
     --bind "${HALLMARK_SOURCE}:/work/hallmark:ro" \
     --bind "${OUTPUT_DIR}:/work/output" \
     --env RAYON_NUM_THREADS=4 \
     --env CARGO_BUILD_JOBS=4 \
+    --env CARGO_TARGET_DIR=/work/output/target \
     "${CONTAINER_IMAGE}" \
     bash -c '
         set -euo pipefail
         cd /work/hallmark
         
-        echo "=== Validate Data ==="
-        make validate-data || { echo "validate-data failed"; exit 1; }
+        echo "=== Smoke Data Check ==="
+        make smoke || { echo "smoke failed"; exit 1; }
         
         echo "=== Check Conformance ==="
         make check-conformance || { echo "check-conformance failed"; exit 1; }
@@ -49,13 +51,9 @@ apptainer exec \
         echo "=== Circle Build (CPU) ==="
         make circle-build || { echo "circle-build failed"; exit 1; }
         
-        cp -r research/probes/circle/target /work/output/
-        
         echo "=== CPU Smoke Test Complete ==="
         date -Iseconds
-    '
-
-EXIT_CODE=$?
+    ' || EXIT_CODE=$?
 
 echo "Completed: $(date -Iseconds)"
 echo "Exit code: ${EXIT_CODE}"

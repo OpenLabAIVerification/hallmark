@@ -54,6 +54,7 @@ nav:
       - Prove a safety decision: docs/ZKPROBE.md
       - Prove a TinyLlama response: docs/LLM-PROOF.md
       - Historical GPU benchmark: docs/GPU-BENCHMARK.md
+      - Classifier GPU benchmark: docs/CLASSIFIER-GPU-BENCHMARK.md
       - Verify FlashProve proofs: docs/FLASHPROVE.md
       - Run on Slurm clusters: docs/SLURM.md
       - Compose the proofs: docs/COMPOSED-DEMO.md
@@ -66,6 +67,7 @@ nav:
   - Research:
       - Evidence map: docs/research/index.md
       - Results and limitations: docs/RESULTS.md
+      - ML plan: docs/ML-PLAN.md
       - Evaluation contract: docs/EVALUATION.md
       - MVP acceptance: docs/MVP.md
       - Current state: research/STATE.md
@@ -80,6 +82,8 @@ nav:
       - Supported API: docs/spec/02-public-api.md
       - Original software contract: docs/SPEC.md
       - Proposed private / hardware v1: SPEC.md
+      - Specification checks: docs/SPEC-CHECK.md
+      - Packaging and distribution: docs/PACKAGING.md
       - Dependencies and licences: docs/DEPENDENCIES.md
   - Contribute:
       - Contributing: CONTRIBUTING.md

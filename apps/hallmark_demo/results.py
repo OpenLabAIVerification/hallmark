@@ -27,18 +27,15 @@ METRICS = {
     "proofs_verified": "Proofs verified",
     "altered_copies_rejected": "Altered copies rejected",
     "llm_proofs_verified": "LLM proofs verified",
+    "fresh_llm_verifications": "Fresh LLM checks",
+    "llm_altered_copies_rejected": "Altered LLM copies rejected",
     "classifier_proofs_verified": "Classifier proofs verified",
     "cross_request_rejections": "Substitution rejections",
     "mutations_rejected": "Mutations rejected",
     "fresh_verifications": "Fresh honest checks",
     "direct_public_mutations_rejected": "Public-input rejections",
     "roster_rejections": "Roster rejections",
-    "residual_links": "Residual links",
     "matched": "Software cases",
-    "baseline_mutations_rejected": "Baseline mutations rejected",
-    "native_enrollment_mutations_rejected": "Enrollment mutations rejected",
-    "native_boundary_mutations_rejected": "Boundary mutations rejected",
-    "native_statement_mutations_rejected": "Statement mutations rejected",
 }
 
 

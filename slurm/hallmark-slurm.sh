@@ -121,7 +121,14 @@ submit_cpu() {
         exit 1
     fi
     
-    local sbatch_file=$(mktemp)
+    if [[ ! "$partition" =~ ^[A-Za-z0-9._-]+$ ]]; then
+        echo "Error: invalid --partition value: $partition" >&2
+        exit 1
+    fi
+
+    local sbatch_file
+    sbatch_file=$(mktemp)
+    trap 'rm -f -- "$sbatch_file"' RETURN
     sed "s|__PARTITION__|${partition}|g" "${SCRIPT_DIR}/sbatch-cpu-smoke.sh" > "$sbatch_file"
     
     local sbatch_args=()
@@ -132,8 +139,6 @@ submit_cpu() {
     WORK_DIR="$work_dir" \
     HALLMARK_SOURCE="$source" \
     sbatch "${sbatch_args[@]}" "$sbatch_file"
-    
-    rm "$sbatch_file"
 }
 
 submit_classifier() {
@@ -170,7 +175,14 @@ submit_classifier() {
         exit 1
     fi
     
-    local sbatch_file=$(mktemp)
+    if [[ ! "$partition" =~ ^[A-Za-z0-9._-]+$ ]]; then
+        echo "Error: invalid --partition value: $partition" >&2
+        exit 1
+    fi
+
+    local sbatch_file
+    sbatch_file=$(mktemp)
+    trap 'rm -f -- "$sbatch_file"' RETURN
     sed "s|__PARTITION__|${partition}|g" "${SCRIPT_DIR}/sbatch-classifier-gpu.sh" > "$sbatch_file"
     
     local sbatch_args=()
@@ -185,8 +197,6 @@ submit_classifier() {
     SOURCE_DIR="$source_dir" \
     CPU_BUILD_DIR="$build_dir" \
     sbatch "${sbatch_args[@]}" "$sbatch_file"
-    
-    rm "$sbatch_file"
 }
 
 if [ $# -eq 0 ]; then

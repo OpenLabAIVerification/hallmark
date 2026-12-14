@@ -2,15 +2,15 @@ name: documentation
 on:
   push:
     branches: [main]
-    paths: ['docs/**', 'research/**', 'website/**', '*.md', 'mkdocs.yml', 'pyproject.toml', 'uv.lock', 'Makefile', 'scripts/build_docs.py', 'scripts/check_site.py', 'tests/test_docs_site.py', '.github/workflows/pages.yml']
+    paths: ['docs/**', 'research/**', 'website/**', '*.md', 'mkdocs.yml', 'pyproject.toml', 'uv.lock', 'Makefile', 'scripts/build_docs.py', 'scripts/check_site.py', 'scripts/render_figures.py', 'tests/test_docs_site.py', '.github/workflows/pages.yml']
   pull_request:
-    paths: ['docs/**', 'research/**', 'website/**', '*.md', 'mkdocs.yml', 'pyproject.toml', 'uv.lock', 'Makefile', 'scripts/build_docs.py', 'scripts/check_site.py', 'tests/test_docs_site.py', '.github/workflows/pages.yml']
+    paths: ['docs/**', 'research/**', 'website/**', '*.md', 'mkdocs.yml', 'pyproject.toml', 'uv.lock', 'Makefile', 'scripts/build_docs.py', 'scripts/check_site.py', 'scripts/render_figures.py', 'tests/test_docs_site.py', '.github/workflows/pages.yml']
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
   group: documentation-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   build:
     runs-on: ubuntu-24.04
@@ -25,6 +25,7 @@ jobs:
       - run: uv sync --locked --python 3.12.12
       - run: uv run --locked pytest tests/test_docs_site.py
       - run: uv sync --locked --project website --python 3.12.12
+      - run: node --check website/assets/site.js
       - run: make docs
       - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
         with:

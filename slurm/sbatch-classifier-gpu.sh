@@ -49,42 +49,50 @@ DRIVER_VERSION=$(nvidia-smi --query-gpu=driver_version --format=csv,noheader | h
 echo "CUDA version: ${CUDA_VERSION}"
 echo "Driver version: ${DRIVER_VERSION}"
 
-BUILD_ARGS=""
+BIND_ARGS=()
+USE_CPU_BUILD=""
 if [ -n "${CPU_BUILD_DIR}" ]; then
-    BUILD_ARGS="--build-run ${CPU_BUILD_DIR}"
+    BIND_ARGS=(--bind "${CPU_BUILD_DIR}:/work/cpu-build:ro")
+    USE_CPU_BUILD="/work/cpu-build"
 fi
 
+EXIT_CODE=0
 apptainer exec --nv \
     --pwd /work \
     --bind "${HALLMARK_SOURCE}:/work/hallmark:ro" \
     --bind "${PREPARED_DIR}:/work/prepared:ro" \
     --bind "${SOURCE_DIR}:/work/source:ro" \
     --bind "${OUTPUT_DIR}:/work/output" \
-    ${CPU_BUILD_DIR:+--bind "${CPU_BUILD_DIR}:/work/cpu-build:ro"} \
+    ${BIND_ARGS[@]+"${BIND_ARGS[@]}"} \
     --env RAYON_NUM_THREADS=4 \
     --env OMP_NUM_THREADS=1 \
     --env OPENBLAS_NUM_THREADS=1 \
     --env VECLIB_MAXIMUM_THREADS=1 \
     --env HALLMARK_EXPECTED_GPU=H100 \
+    --env NATIVE_PIN="${NATIVE_PIN}" \
+    --env CPU_BUILD_MOUNT="${USE_CPU_BUILD}" \
     "${CONTAINER_IMAGE}" \
-    bash -c "
+    bash -c '
         set -euo pipefail
         cd /work/hallmark
         
-        echo '=== Run Classifier GPU Benchmark ==='
-        python3 scripts/run_classifier_gpu.py \
-            --prepared /work/prepared \
-            --native-preparation-pin '${NATIVE_PIN}' \
-            --source /work/source \
-            --credit-balance-usd 10.00 \
-            --gpu-flavor h200 \
-            ${BUILD_ARGS} || { echo 'Classifier GPU benchmark failed'; exit 1; }
+        echo "=== Run Classifier GPU Benchmark ==="
+        cmd=(
+            python3 scripts/run_classifier_gpu.py
+            --prepared /work/prepared
+            --native-preparation-pin "${NATIVE_PIN}"
+            --source /work/source
+            --credit-balance-usd 10.00
+            --gpu-flavor h200
+        )
+        if [ -n "${CPU_BUILD_MOUNT}" ]; then
+            cmd+=(--build-run "${CPU_BUILD_MOUNT}")
+        fi
+        "${cmd[@]}" || { echo "Classifier GPU benchmark failed"; exit 1; }
         
-        echo '=== Classifier GPU Benchmark Complete ==='
+        echo "=== Classifier GPU Benchmark Complete ==="
         date -Iseconds
-    "
-
-EXIT_CODE=$?
+    ' || EXIT_CODE=$?
 
 END_TIME=$(date +%s)
 ELAPSED=$((END_TIME - START_TIME))
