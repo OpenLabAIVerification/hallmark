@@ -66,14 +66,13 @@ jobs:
       - run: uv sync --locked --extra llm --extra zkprobe
       - run: make check-llm
   core:
-    runs-on: ${{ matrix.os }}
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     env:
       UV_PYTHON: ${{ matrix.python }}
     strategy:
       matrix:
         python: ['3.12', '3.13', '3.14']
-        os: ['ubuntu-24.04', 'macos-15']
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -88,12 +87,12 @@ jobs:
       - run: make check
       - run: make package-check
       - name: Check shell scripts and JS opening vectors
-        if: runner.os == 'Linux' && matrix.python == '3.12'
+        if: matrix.python == '3.12'
         run: |
           bash -n slurm/*.sh research/probes/flashprove/*.sh research/probes/flashprove/*/*.sh research/probes/flashprove/*/*/*.sh
           node scripts/check_opening_vectors.mjs
   train-fixture:
-    runs-on: ${{ matrix.os }}
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     env:
       UV_PYTHON: ${{ matrix.python }}
@@ -103,7 +102,6 @@ jobs:
     strategy:
       matrix:
         python: ['3.12', '3.13', '3.14']
-        os: ['ubuntu-24.04', 'macos-15']
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -117,7 +115,7 @@ jobs:
       - run: make check-train
       - run: make package-check-train
   guard-fixture:
-    runs-on: ${{ matrix.os }}
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     env:
       UV_PYTHON: '3.12'
@@ -126,9 +124,6 @@ jobs:
       HF_HUB_OFFLINE: '1'
       HF_HUB_DISABLE_TELEMETRY: '1'
       TOKENIZERS_PARALLELISM: 'false'
-    strategy:
-      matrix:
-        os: ['ubuntu-24.04', 'macos-15']
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -142,6 +137,55 @@ jobs:
       - run: make check-guard
       - run: make check-comparison
       - run: make package-check-comparison
+  macos:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: |
+            3.12
+            3.13
+            3.14
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e
+        with:
+          version: '0.9.18'
+      - name: Core and package checks (3.12, 3.13, 3.14)
+        run: |
+          for py in 3.12 3.13 3.14; do
+            echo "::group::core ($py)"
+            UV_PYTHON="$py" uv sync --locked --python "$py"
+            UV_PYTHON="$py" make check
+            UV_PYTHON="$py" make package-check
+            echo "::endgroup::"
+          done
+      - name: Train fixture and package checks (3.12, 3.13, 3.14)
+        env:
+          OMP_NUM_THREADS: '1'
+          OPENBLAS_NUM_THREADS: '1'
+          MKL_NUM_THREADS: '1'
+        run: |
+          for py in 3.12 3.13 3.14; do
+            echo "::group::train-fixture ($py)"
+            UV_PYTHON="$py" make check-train
+            UV_PYTHON="$py" make package-check-train
+            echo "::endgroup::"
+          done
+      - name: Guard and comparison checks (3.12)
+        env:
+          UV_PYTHON: '3.12'
+          OMP_NUM_THREADS: '1'
+          OPENBLAS_NUM_THREADS: '1'
+          HF_HUB_OFFLINE: '1'
+          HF_HUB_DISABLE_TELEMETRY: '1'
+          TOKENIZERS_PARALLELISM: 'false'
+        run: |
+          make check-guard
+          make check-comparison
+          make package-check-comparison
 
   demo-apps:
     runs-on: ubuntu-24.04
