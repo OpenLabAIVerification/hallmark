@@ -27,7 +27,7 @@ jobs:
       - run: uv sync --locked --project website --python 3.12.12
       - run: node --check website/assets/site.js
       - run: make docs
-      - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9
         with:
           path: site
   deploy:
