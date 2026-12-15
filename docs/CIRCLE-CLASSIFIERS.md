@@ -134,7 +134,7 @@ rational rounding; four tests include exhaustive small-domain cases. It is a
 conservative bound, not a tight optimization result, test-set evaluation or
 cryptographic proof. Do not fabricate an MLP block case or retune the frozen
 threshold. The combined workflow has actual allow/block controls through the
-rule and CNN. [Follow-up #131](https://github.com/ai-verification-observatory/hallmark/issues/131)
+rule and CNN. [Follow-up #131](https://github.com/OpenLabAIVerification/hallmark/issues/131)
 keeps new model training separate from this backend work.
 
 The STARK still constrains every MLP operation and its input commitment. A

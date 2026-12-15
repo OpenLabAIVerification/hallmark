@@ -328,7 +328,7 @@ Expected memory: ~32 GB
 
 ### 2. Classifier GPU Job
 
-The historical [classifier wrapper](https://github.com/ai-verification-observatory/hallmark/blob/461f605e5f7ef6aefd309052df67aa17373348cf/slurm/sbatch-classifier-gpu.sh)
+The historical [classifier wrapper](https://github.com/OpenLabAIVerification/hallmark/blob/461f605e5f7ef6aefd309052df67aa17373348cf/slurm/sbatch-classifier-gpu.sh)
 invokes [the HF Jobs driver](../scripts/run_classifier_gpu.py) and hardcodes
 a USD 10 balance. This is not a live credit check. Do not use this wrapper
 for a measurement. See the [classifier results](PERFORMANCE.md) for the

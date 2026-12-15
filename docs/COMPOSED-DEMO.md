@@ -67,6 +67,6 @@ TinyLlama activations. The [HZ21 readout](ZKPROBE.md) does.
 
 ## Recorded Circle acceptance
 
-The [old composition](https://github.com/ai-verification-observatory/hallmark/blob/03de0ea856408f632b91e6a4f957d9879ffee157/docs/COMPOSED-DEMO.md)
+The [old composition](https://github.com/OpenLabAIVerification/hallmark/blob/03de0ea856408f632b91e6a4f957d9879ffee157/docs/COMPOSED-DEMO.md)
 used a different LLM verifier by default. Keep its benchmark and proof
 identities separate.

@@ -38,6 +38,6 @@ def test_archived_headlines_match_frozen_reference_rows():
         assert exact_row in reference
     discussion_url = evidence["discussion_url"].replace(
         "https://github.com/AbdelStark/hallmark/",
-        "https://github.com/ai-verification-observatory/hallmark/",
+        "https://github.com/OpenLabAIVerification/hallmark/",
     )
     assert discussion_url in reference

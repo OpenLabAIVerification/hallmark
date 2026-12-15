@@ -300,6 +300,6 @@ no confidentiality. There is no independent security qualification,
 hardware attestation, policy adoption or proof of service enforcement.
 This classifier does not screen a full answer, check a tool action,
 prove a signed reminder schedule or guarantee that a model obeys it.
-The [earlier controls and issue map](https://github.com/ai-verification-observatory/hallmark/blob/03de0ea856408f632b91e6a4f957d9879ffee157/docs/ZKPROBE.md)
+The [earlier controls and issue map](https://github.com/OpenLabAIVerification/hallmark/blob/03de0ea856408f632b91e6a4f957d9879ffee157/docs/ZKPROBE.md)
 describe a different, retired proof relation. The fixed eight-token
 response remains available with [H821](LLM-PROOF.md).

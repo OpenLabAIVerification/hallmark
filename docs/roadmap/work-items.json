@@ -27,7 +27,7 @@
       "out_of_scope": "Changing old research encodings or adding algorithm negotiation",
       "issue": {
         "number": 2,
-        "url": "https://github.com/ai-verification-observatory/hallmark/issues/2"
+        "url": "https://github.com/OpenLabAIVerification/hallmark/issues/2"
       }
     },
     {
@@ -59,7 +59,7 @@
       "out_of_scope": "B3 tokenization circuits or converting old runs to receipts",
       "issue": {
         "number": 3,
-        "url": "https://github.com/ai-verification-observatory/hallmark/issues/3"
+        "url": "https://github.com/OpenLabAIVerification/hallmark/issues/3"
       }
     },
     {
@@ -90,7 +90,7 @@
       "out_of_scope": "Loading a real model or downloading weights",
       "issue": {
         "number": 4,
-        "url": "https://github.com/ai-verification-observatory/hallmark/issues/4"
+        "url": "https://github.com/OpenLabAIVerification/hallmark/issues/4"
       }
     },
     {
@@ -123,7 +123,7 @@
       "out_of_scope": "Claiming graph/backend qualification from schema validity",
       "issue": {
         "number": 5,
-        "url": "https://github.com/ai-verification-observatory/hallmark/issues/5"
+        "url": "https://github.com/OpenLabAIVerification/hallmark/issues/5"
       }
     },
     {
@@ -155,7 +155,7 @@
       "out_of_scope": "Cascades, multi-turn inputs or deployment approval",
       "issue": {
         "number": 6,
-        "url": "https://github.com/ai-verification-observatory/hallmark/issues/6"
+        "url": "https://github.com/OpenLabAIVerification/hallmark/issues/6"
       }
     },
     {
@@ -189,7 +189,7 @@
       "out_of_scope": "Accepting mock signatures as hardware or mock artifacts as proofs",
       "issue": {
         "number": 7,
-        "url": "https://github.com/ai-verification-observatory/hallmark/issues/7"
+        "url": "https://github.com/OpenLabAIVerification/hallmark/issues/7"
       }
     },
     {
@@ -222,7 +222,7 @@
       "out_of_scope": "Network retrieval, archive extraction or partial bundle acceptance",
       "issue": {
         "number": 8,
-        "url": "https://github.com/ai-verification-observatory/hallmark/issues/8"
+        "url": "https://github.com/OpenLabAIVerification/hallmark/issues/8"
       }
     },
     {
@@ -255,7 +255,7 @@
       "out_of_scope": "Global transparency or automatic root discovery",
       "issue": {
         "number": 9,
-        "url": "https://github.com/ai-verification-observatory/hallmark/issues/9"
+        "url": "https://github.com/OpenLabAIVerification/hallmark/issues/9"
       }
     },
     {
@@ -285,7 +285,7 @@
       "out_of_scope": "Creating operational signing keys without owner custody approval",
       "issue": {
         "number": 10,
-        "url": "https://github.com/ai-verification-observatory/hallmark/issues/10"
+        "url": "https://github.com/OpenLabAIVerification/hallmark/issues/10"
       }
     },
     {
@@ -317,7 +317,7 @@
       "out_of_scope": "Calling a literal rule a general injection detector",
       "issue": {
         "number": 11,
-        "url": "https://github.com/ai-verification-observatory/hallmark/issues/11"
+        "url": "https://github.com/OpenLabAIVerification/hallmark/issues/11"
       }
     },
     {
@@ -348,7 +348,7 @@
       "out_of_scope": "Unproved external embeddings or hidden weights",
       "issue": {
         "number": 12,
-        "url": "https://github.com/ai-verification-observatory/hallmark/issues/12"
+        "url": "https://github.com/OpenLabAIVerification/hallmark/issues/12"
       }
     },
     {
@@ -380,7 +380,7 @@
       "out_of_scope": "Inferring full encoder support from a tiny operator test",
       "issue": {
         "number": 13,
-        "url": "https://github.com/ai-verification-observatory/hallmark/issues/13"
+        "url": "https://github.com/OpenLabAIVerification/hallmark/issues/13"
       }
     },
     {
@@ -410,7 +410,7 @@
       "out_of_scope": "Approving policy adoption, accepting gated terms or spending resources by writing a proposal",
       "issue": {
         "number": 14,
-        "url": "https://github.com/ai-verification-observatory/hallmark/issues/14"
+        "url": "https://github.com/OpenLabAIVerification/hallmark/issues/14"
       }
     },
     {
@@ -440,7 +440,7 @@
       "out_of_scope": "Unapproved dataset downloads or legal approval inferred from config",
       "issue": {
         "number": 15,
-        "url": "https://github.com/ai-verification-observatory/hallmark/issues/15"
+        "url": "https://github.com/OpenLabAIVerification/hallmark/issues/15"
       }
     },
     {
@@ -472,7 +472,7 @@
       "out_of_scope": "Teacher distillation or tuning on test",
       "issue": {
         "number": 16,
-        "url": "https://github.com/ai-verification-observatory/hallmark/issues/16"
+        "url": "https://github.com/OpenLabAIVerification/hallmark/issues/16"
       }
     },
     {
@@ -505,7 +505,7 @@
       "out_of_scope": "Unbounded sweeps, teacher inference or silently switching architecture",
       "issue": {
         "number": 17,
-        "url": "https://github.com/ai-verification-observatory/hallmark/issues/17"
+        "url": "https://github.com/OpenLabAIVerification/hallmark/issues/17"
       }
     },
     {
@@ -536,7 +536,7 @@
       "out_of_scope": "Population safety claims or treating descendants as independent",
       "issue": {
         "number": 18,
-        "url": "https://github.com/ai-verification-observatory/hallmark/issues/18"
+        "url": "https://github.com/OpenLabAIVerification/hallmark/issues/18"
       }
     },
     {
@@ -567,7 +567,7 @@
       "out_of_scope": "Proving campaigns without approved host/budget or mock success",
       "issue": {
         "number": 19,
-        "url": "https://github.com/ai-verification-observatory/hallmark/issues/19"
+        "url": "https://github.com/OpenLabAIVerification/hallmark/issues/19"
       }
     },
     {
@@ -599,7 +599,7 @@
       "out_of_scope": "ZK claims based only on witness simulation",
       "issue": {
         "number": 20,
-        "url": "https://github.com/ai-verification-observatory/hallmark/issues/20"
+        "url": "https://github.com/OpenLabAIVerification/hallmark/issues/20"
       }
     },
     {
@@ -631,7 +631,7 @@
       "out_of_scope": "Proving only a head over unbound embeddings",
       "issue": {
         "number": 21,
-        "url": "https://github.com/ai-verification-observatory/hallmark/issues/21"
+        "url": "https://github.com/OpenLabAIVerification/hallmark/issues/21"
       }
     },
     {
@@ -664,7 +664,7 @@
       "out_of_scope": "Claiming encoder completion from a layer import or tiny graph",
       "issue": {
         "number": 22,
-        "url": "https://github.com/ai-verification-observatory/hallmark/issues/22"
+        "url": "https://github.com/OpenLabAIVerification/hallmark/issues/22"
       }
     },
     {
@@ -697,7 +697,7 @@
       "out_of_scope": "Purchasing host access or replacing hardware evidence with signatures",
       "issue": {
         "number": 23,
-        "url": "https://github.com/ai-verification-observatory/hallmark/issues/23"
+        "url": "https://github.com/OpenLabAIVerification/hallmark/issues/23"
       }
     },
     {
@@ -728,7 +728,7 @@
       "out_of_scope": "Multi-node serving, stochastic generation or remote model code",
       "issue": {
         "number": 24,
-        "url": "https://github.com/ai-verification-observatory/hallmark/issues/24"
+        "url": "https://github.com/OpenLabAIVerification/hallmark/issues/24"
       }
     },
     {
@@ -764,7 +764,7 @@
       "out_of_scope": "Streaming partial responses or treating native pass as proven",
       "issue": {
         "number": 25,
-        "url": "https://github.com/ai-verification-observatory/hallmark/issues/25"
+        "url": "https://github.com/OpenLabAIVerification/hallmark/issues/25"
       }
     },
     {
@@ -796,7 +796,7 @@
       "out_of_scope": "Background schedulers, infinite retries or physical-erasure claims",
       "issue": {
         "number": 26,
-        "url": "https://github.com/ai-verification-observatory/hallmark/issues/26"
+        "url": "https://github.com/OpenLabAIVerification/hallmark/issues/26"
       }
     },
     {
@@ -832,7 +832,7 @@
       "out_of_scope": "Recursive aggregation, sampled-out status or network fetching",
       "issue": {
         "number": 27,
-        "url": "https://github.com/ai-verification-observatory/hallmark/issues/27"
+        "url": "https://github.com/OpenLabAIVerification/hallmark/issues/27"
       }
     },
     {
@@ -867,7 +867,7 @@
       "out_of_scope": "Inferring all-traffic coverage or trusting bundle-provided roots",
       "issue": {
         "number": 28,
-        "url": "https://github.com/ai-verification-observatory/hallmark/issues/28"
+        "url": "https://github.com/OpenLabAIVerification/hallmark/issues/28"
       }
     },
     {
@@ -903,7 +903,7 @@
       "out_of_scope": "B3 private tokenization or partial proof acceptance",
       "issue": {
         "number": 29,
-        "url": "https://github.com/ai-verification-observatory/hallmark/issues/29"
+        "url": "https://github.com/OpenLabAIVerification/hallmark/issues/29"
       }
     },
     {
@@ -936,7 +936,7 @@
       "out_of_scope": "Hosted API service or implicit credential/network discovery",
       "issue": {
         "number": 30,
-        "url": "https://github.com/ai-verification-observatory/hallmark/issues/30"
+        "url": "https://github.com/OpenLabAIVerification/hallmark/issues/30"
       }
     },
     {
@@ -964,7 +964,7 @@
       "out_of_scope": "Silently sanitizing or rehashing old research bundles",
       "issue": {
         "number": 31,
-        "url": "https://github.com/ai-verification-observatory/hallmark/issues/31"
+        "url": "https://github.com/OpenLabAIVerification/hallmark/issues/31"
       }
     },
     {
@@ -994,7 +994,7 @@
       "out_of_scope": "Hosted logging or per-user trace analytics",
       "issue": {
         "number": 32,
-        "url": "https://github.com/ai-verification-observatory/hallmark/issues/32"
+        "url": "https://github.com/OpenLabAIVerification/hallmark/issues/32"
       }
     },
     {
@@ -1027,7 +1027,7 @@
       "out_of_scope": "Claiming measured performance from estimates or omitting failures",
       "issue": {
         "number": 33,
-        "url": "https://github.com/ai-verification-observatory/hallmark/issues/33"
+        "url": "https://github.com/OpenLabAIVerification/hallmark/issues/33"
       }
     },
     {
@@ -1067,7 +1067,7 @@
       "out_of_scope": "Committing private transcripts or treating software fixtures as genuine evidence",
       "issue": {
         "number": 34,
-        "url": "https://github.com/ai-verification-observatory/hallmark/issues/34"
+        "url": "https://github.com/OpenLabAIVerification/hallmark/issues/34"
       }
     },
     {
@@ -1098,7 +1098,7 @@
       "out_of_scope": "Adding collaborators without authority or wrapping the primary verifier",
       "issue": {
         "number": 35,
-        "url": "https://github.com/ai-verification-observatory/hallmark/issues/35"
+        "url": "https://github.com/OpenLabAIVerification/hallmark/issues/35"
       }
     },
     {
@@ -1134,7 +1134,7 @@
       "out_of_scope": "Claiming exhaustive security or changing the corpus to rescue failures",
       "issue": {
         "number": 36,
-        "url": "https://github.com/ai-verification-observatory/hallmark/issues/36"
+        "url": "https://github.com/OpenLabAIVerification/hallmark/issues/36"
       }
     },
     {
@@ -1162,7 +1162,7 @@
       "out_of_scope": "Changing billing settings or enabling ongoing runners without authority",
       "issue": {
         "number": 37,
-        "url": "https://github.com/ai-verification-observatory/hallmark/issues/37"
+        "url": "https://github.com/OpenLabAIVerification/hallmark/issues/37"
       }
     },
     {
@@ -1190,7 +1190,7 @@
       "out_of_scope": "Publishing packages or redistributing model/data assets",
       "issue": {
         "number": 38,
-        "url": "https://github.com/ai-verification-observatory/hallmark/issues/38"
+        "url": "https://github.com/OpenLabAIVerification/hallmark/issues/38"
       }
     },
     {
@@ -1218,7 +1218,7 @@
       "out_of_scope": "Generic documentation unrelated to the v1 spec",
       "issue": {
         "number": 39,
-        "url": "https://github.com/ai-verification-observatory/hallmark/issues/39"
+        "url": "https://github.com/OpenLabAIVerification/hallmark/issues/39"
       }
     },
     {
@@ -1254,7 +1254,7 @@
       "out_of_scope": "Tagging/public publishing without explicit owner authority",
       "issue": {
         "number": 40,
-        "url": "https://github.com/ai-verification-observatory/hallmark/issues/40"
+        "url": "https://github.com/OpenLabAIVerification/hallmark/issues/40"
       }
     },
     {
@@ -1286,52 +1286,52 @@
       "out_of_scope": "Public marketing, outreach or adding reviewers merely to close an issue",
       "issue": {
         "number": 41,
-        "url": "https://github.com/ai-verification-observatory/hallmark/issues/41"
+        "url": "https://github.com/OpenLabAIVerification/hallmark/issues/41"
       }
     }
   ],
   "spec_commit": "ad058ad74a6dc23ae95cc523d7bf468a06d4c4ce",
-  "spec_pr": "https://github.com/ai-verification-observatory/hallmark/pull/1",
+  "spec_pr": "https://github.com/OpenLabAIVerification/hallmark/pull/1",
   "tracking": {
     "0001": {
       "number": 42,
-      "url": "https://github.com/ai-verification-observatory/hallmark/issues/42"
+      "url": "https://github.com/OpenLabAIVerification/hallmark/issues/42"
     },
     "0002": {
       "number": 43,
-      "url": "https://github.com/ai-verification-observatory/hallmark/issues/43"
+      "url": "https://github.com/OpenLabAIVerification/hallmark/issues/43"
     },
     "0003": {
       "number": 44,
-      "url": "https://github.com/ai-verification-observatory/hallmark/issues/44"
+      "url": "https://github.com/OpenLabAIVerification/hallmark/issues/44"
     },
     "0004": {
       "number": 45,
-      "url": "https://github.com/ai-verification-observatory/hallmark/issues/45"
+      "url": "https://github.com/OpenLabAIVerification/hallmark/issues/45"
     },
     "0005": {
       "number": 46,
-      "url": "https://github.com/ai-verification-observatory/hallmark/issues/46"
+      "url": "https://github.com/OpenLabAIVerification/hallmark/issues/46"
     },
     "0006": {
       "number": 47,
-      "url": "https://github.com/ai-verification-observatory/hallmark/issues/47"
+      "url": "https://github.com/OpenLabAIVerification/hallmark/issues/47"
     },
     "0007": {
       "number": 48,
-      "url": "https://github.com/ai-verification-observatory/hallmark/issues/48"
+      "url": "https://github.com/OpenLabAIVerification/hallmark/issues/48"
     },
     "0008": {
       "number": 49,
-      "url": "https://github.com/ai-verification-observatory/hallmark/issues/49"
+      "url": "https://github.com/OpenLabAIVerification/hallmark/issues/49"
     },
     "0009": {
       "number": 50,
-      "url": "https://github.com/ai-verification-observatory/hallmark/issues/50"
+      "url": "https://github.com/OpenLabAIVerification/hallmark/issues/50"
     },
     "0010": {
       "number": 51,
-      "url": "https://github.com/ai-verification-observatory/hallmark/issues/51"
+      "url": "https://github.com/OpenLabAIVerification/hallmark/issues/51"
     }
   }
 }

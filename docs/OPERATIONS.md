@@ -25,7 +25,7 @@ Public examples are for replay only.
 For the fixed full response use [H821](LLM-PROOF.md). For three independent
 classifiers use [the Circle demo](DEMO.md) and `make e2e-circle`.
 [Composition](COMPOSED-DEMO.md) accepts an enrolled H821 public directory.
-The [archived operations](https://github.com/ai-verification-observatory/hallmark/blob/03de0ea856408f632b91e6a4f957d9879ffee157/docs/OPERATIONS.md)
+The [archived operations](https://github.com/OpenLabAIVerification/hallmark/blob/03de0ea856408f632b91e6a4f957d9879ffee157/docs/OPERATIONS.md)
 apply only to the earlier segmented proofs.
 
 Read `AGENTS.md`, `research/STATE.md`, this guide, then the task's spec. Inspect branch, remote and `git status --short` before edits. Preserve other work. Do not use an old agent summary as evidence that a run passed.

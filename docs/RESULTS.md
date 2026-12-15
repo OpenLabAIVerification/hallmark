@@ -17,9 +17,9 @@ This is a proof pipeline demonstration, with no safety qualification.
 ## AI R&D controls, 2026-12-12
 
 The remaining sections report earlier experiments. Use their
-[original checkout](https://github.com/ai-verification-observatory/hallmark/blob/03de0ea856408f632b91e6a4f957d9879ffee157/docs/RESULTS.md) for old commands.
+[original checkout](https://github.com/OpenLabAIVerification/hallmark/blob/03de0ea856408f632b91e6a4f957d9879ffee157/docs/RESULTS.md) for old commands.
 
-The [archived controls workflow](https://github.com/ai-verification-observatory/hallmark/blob/03de0ea856408f632b91e6a4f957d9879ffee157/docs/ZKPROBE.md) verifies token positions, a SASH
+The [archived controls workflow](https://github.com/OpenLabAIVerification/hallmark/blob/03de0ea856408f632b91e6a4f957d9879ffee157/docs/ZKPROBE.md) verifies token positions, a SASH
 residual readout and two decisions over both sides of one public request.
 The [screening study](decisions/0108-screening-results.md) measured
 17/18 and 9/18 test positives detected, with 2/12 benign groups blocked
@@ -40,14 +40,14 @@ training → integer export → dedicated-circuit proofs → separate verificati
 all-pass composition. It has no accepted hardware attestation or operational
 hybrid verifier. [Reproduce the demo](DEMO.md) or read [what is proved](PROOFS.md).
 
-A separate archived [TinyLlama experiment](https://github.com/ai-verification-observatory/hallmark/blob/03de0ea856408f632b91e6a4f957d9879ffee157/docs/LLM-PROOF.md)
+A separate archived [TinyLlama experiment](https://github.com/OpenLabAIVerification/hallmark/blob/03de0ea856408f632b91e6a4f957d9879ffee157/docs/LLM-PROOF.md)
 verified a complete eight-token response with 23 SASH proof segments and 22 residual links. Its quantization,
 measurements and failure history are documented separately from the classifier
 results below. The previous `make e2e-llm` [reproduced that result](../research/evidence/llm-e2e-reproduction-2026-10-23.json)
 from fresh preparation, build and proofs in 31 minutes 15 seconds, with two fresh
 verifications and all 14 changed-claim rejections.
 
-The archived [native proof-only command](https://github.com/ai-verification-observatory/hallmark/blob/03de0ea856408f632b91e6a4f957d9879ffee157/docs/LLM-PROOF.md#verify-retained-proofs-on-your-mac)
+The archived [native proof-only command](https://github.com/OpenLabAIVerification/hallmark/blob/03de0ea856408f632b91e6a4f957d9879ffee157/docs/LLM-PROOF.md#verify-retained-proofs-on-your-mac)
 checked that fixed LLM case in **3.33–4.00 seconds per honest verification** across
 four recorded processes. Two fresh workflows, including compilation and all 36
 mutation checks, finished in 214.45 and 203.98 seconds. This variant compiles the

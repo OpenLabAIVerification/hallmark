@@ -1,7 +1,7 @@
 # SASH and FlashProve compared
 
 **Historical record.** This page preserves measurements and commands
-from the [previous proof system](https://github.com/ai-verification-observatory/hallmark/blob/03de0ea856408f632b91e6a4f957d9879ffee157/docs/PROVER-COMPARISON.md).
+from the [previous proof system](https://github.com/OpenLabAIVerification/hallmark/blob/03de0ea856408f632b91e6a4f957d9879ffee157/docs/PROVER-COMPARISON.md).
 Use the recorded source revision for that experiment. The current
 checkout uses FlashProve for [zkProbe](ZKPROBE.md) and
 [the dense response](LLM-PROOF.md). Old proof files and verifier pins

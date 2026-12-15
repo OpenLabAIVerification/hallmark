@@ -11,7 +11,7 @@ explains the statement, evaluation and remaining gaps.
 Use Git, Make, uv 0.9.18, Python 3.12.12 and a C++17 compiler.
 
 ```sh
-git clone https://github.com/ai-verification-observatory/hallmark.git
+git clone https://github.com/OpenLabAIVerification/hallmark.git
 cd hallmark
 uv sync --locked --python 3.12.12 --extra zkprobe
 ```

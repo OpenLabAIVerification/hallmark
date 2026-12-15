@@ -326,7 +326,7 @@ class Workbench(App):
     @on(Button.Pressed, "#guide")
     def guide(self):
         webbrowser.open(
-            "https://github.com/ai-verification-observatory/hallmark/blob/main/"
+            "https://github.com/OpenLabAIVerification/hallmark/blob/main/"
             + self.workflow["docs"]
         )
 

@@ -10,7 +10,7 @@ from pathlib import Path
 
 from check_docs import ROOT, headings, missing_links, prose
 
-REPO = "ai-verification-observatory/hallmark"
+REPO = "OpenLabAIVerification/hallmark"
 ISSUES = f"https://github.com/{REPO}/issues/"
 SECTIONS = [
     "Summary",

@@ -1,8 +1,8 @@
 site_name: Hallmark
 site_description: Verify a TinyLlama safety score with one FlashProve inference proof.
-site_url: https://ai-verification-observatory.github.io/hallmark/
-repo_url: https://github.com/ai-verification-observatory/hallmark
-repo_name: ai-verification-observatory/hallmark
+site_url: https://openlabaiverification.github.io/hallmark/
+repo_url: https://github.com/OpenLabAIVerification/hallmark
+repo_name: OpenLabAIVerification/hallmark
 edit_uri: edit/main/
 docs_dir: runs/docs-source
 site_dir: site
@@ -123,7 +123,7 @@ extra_javascript:
 extra:
   social:
     - icon: fontawesome/brands/github
-      link: https://github.com/ai-verification-observatory/hallmark
+      link: https://github.com/OpenLabAIVerification/hallmark
     - icon: material/brain
       link: https://huggingface.co/abdelstark/hallmark-contextual-byte-cnn
 validation:

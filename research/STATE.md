@@ -1,6 +1,6 @@
 # Research state
 
-Updated: 2026-12-13. Phase: MIT-licensed research software in a public repository (`ai-verification-observatory/hallmark`), with dedicated classifier and quantized LLM proofs, not a deployed or fully verified hybrid system. AI-assisted code and research initialization.
+Updated: 2026-12-13. Phase: MIT-licensed research software in a public repository (`OpenLabAIVerification/hallmark`), with dedicated classifier and quantized LLM proofs, not a deployed or fully verified hybrid system. AI-assisted code and research initialization.
 
 ## Current gate · FlashProve zkProbe
 
@@ -49,7 +49,7 @@ independently reviewed sample and a fresh evaluation identity. No TEE,
 production policy, publication of proof files or deployment is approved.
 Earlier sections below describe the checkout and authority at the time
 of each run. Their commands are preserved at
-[03de0ea](https://github.com/ai-verification-observatory/hallmark/tree/03de0ea856408f632b91e6a4f957d9879ffee157).
+[03de0ea](https://github.com/OpenLabAIVerification/hallmark/tree/03de0ea856408f632b91e6a4f957d9879ffee157).
 
 ## AI R&D controls, epic #196
 
@@ -133,13 +133,13 @@ passed integrity, rejected 110 alterations and **recommended denial**.
 The signed instruction was present. Both the probe and adapted Laya
 flagged the prohibition. Compact allowed it. One positive pass took
 6.1670 s on the Mac for 882,816,081 proof bytes. This case is outside the
-test split. It changes no benchmark or policy. See the [review map](https://github.com/ai-verification-observatory/hallmark/blob/03de0ea856408f632b91e6a4f957d9879ffee157/docs/ZKPROBE.md#epic-tracker-and-roadmap).
+test split. It changes no benchmark or policy. See the [review map](https://github.com/OpenLabAIVerification/hallmark/blob/03de0ea856408f632b91e6a4f957d9879ffee157/docs/ZKPROBE.md#epic-tracker-and-roadmap).
 
 ## Historical roadmap for epic #196
 
 2026-12-11. The repository moved to `ai-verification-observatory/hallmark` (Pages at `ai-verification-observatory.github.io/hallmark/`), and active links, badges, site config and workbench URLs were updated while preserving immutable historical evidence and pinned spec-check records.
 
-[zkProbe and provable controls against AI R&D automation](../docs/ZKPROBE.md) and [epic #196](https://github.com/ai-verification-observatory/hallmark/issues/196) (`#197` to `#205`) define a proposed four-layer research track alongside [FlashProve epic #184](https://github.com/ai-verification-observatory/hallmark/issues/184): provable prompt and response AI R&D classifiers, `zkProbe` integer activation probes bound to proved LLM residual-stream commitments, provable mandatory pause prompts with periodic reminders, and verifiable closed-weight probe training via double-blind TEEs or cryptographic ZK audits. Wave 1 issues (`#197`, `#198`, `#199`) are unblocked.
+[zkProbe and provable controls against AI R&D automation](../docs/ZKPROBE.md) and [epic #196](https://github.com/OpenLabAIVerification/hallmark/issues/196) (`#197` to `#205`) define a proposed four-layer research track alongside [FlashProve epic #184](https://github.com/OpenLabAIVerification/hallmark/issues/184): provable prompt and response AI R&D classifiers, `zkProbe` integer activation probes bound to proved LLM residual-stream commitments, provable mandatory pause prompts with periodic reminders, and verifiable closed-weight probe training via double-blind TEEs or cryptographic ZK audits. Wave 1 issues (`#197`, `#198`, `#199`) are unblocked.
 
 This is planning and documentation only. No runtime code, circuit, model, threshold, enrollment pin, verifier identity or historical measurement changed; no proving job, hardware attestation or paid compute ran.
 

@@ -16,7 +16,7 @@ Do not repeat inherited proving times, vendor valuations, closed-system comparis
 
 ## 2026-12-11: double-blind auditing and ZK probe verification literature
 
-Public references reviewed for the proposed [zkProbe and AI R&D automation controls track](../docs/ZKPROBE.md) ([epic #196](https://github.com/ai-verification-observatory/hallmark/issues/196)). None of these results has been reproduced locally in Hallmark.
+Public references reviewed for the proposed [zkProbe and AI R&D automation controls track](../docs/ZKPROBE.md) ([epic #196](https://github.com/OpenLabAIVerification/hallmark/issues/196)). None of these results has been reproduced locally in Hallmark.
 
 | Source | Checked scope | What remains unverified |
 |---|---|---|

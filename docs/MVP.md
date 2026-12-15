@@ -1,7 +1,7 @@
 # LLM integrity MVP
 
 **Historical record.** This page preserves measurements and commands
-from the [previous proof system](https://github.com/ai-verification-observatory/hallmark/blob/03de0ea856408f632b91e6a4f957d9879ffee157/docs/MVP.md).
+from the [previous proof system](https://github.com/OpenLabAIVerification/hallmark/blob/03de0ea856408f632b91e6a4f957d9879ffee157/docs/MVP.md).
 Use the recorded source revision for that experiment. The current
 checkout uses FlashProve for [zkProbe](ZKPROBE.md) and
 [the dense response](LLM-PROOF.md). Old proof files and verifier pins
@@ -69,7 +69,7 @@ failures. Raw checkpoints, keys and run directories stay out of Git.
 
 | Requirement | Verified result | Evidence |
 |---|---|---|
-| Real pretrained LLM and disclosed quantization | Pinned Apache-2.0 TinyLlama checkpoint; all eight model files rehashed; `y-attnout-w12` | [Case](https://github.com/ai-verification-observatory/hallmark/blob/03de0ea856408f632b91e6a4f957d9879ffee157/research/probes/sash/response-case.json) |
+| Real pretrained LLM and disclosed quantization | Pinned Apache-2.0 TinyLlama checkpoint; all eight model files rehashed; `y-attnout-w12` | [Case](https://github.com/OpenLabAIVerification/hallmark/blob/03de0ea856408f632b91e6a4f957d9879ffee157/research/probes/sash/response-case.json) |
 | Complete short response | Eight answer tokens through EOS, 23 real proof segments and 22 links | [LLM result and failure history](../research/evidence/llm-response-composition-2026-10-23.json) |
 | Specialized integrity proof | SASH Circle STARK/GKR inference relation; no general-purpose zkVM | [Proof statement](LLM-PROOF.md#the-statement) |
 | Caller-owned expectations and negative checks | Original verifier: two honest checks and 14 rejections; native: two and 36 | [Fresh run](decisions/0074-fresh-composed-reproduction.md), [native boundary tests](../research/evidence/native-proof-boundaries-2026-10-23.json) |

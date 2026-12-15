@@ -25,7 +25,7 @@ and decisions are public.
 ### Earlier work in this development cycle
 
 The entries below record earlier defaults and experiments. For those
-commands use the [archived checkout](https://github.com/ai-verification-observatory/hallmark/tree/03de0ea856408f632b91e6a4f957d9879ffee157).
+commands use the [archived checkout](https://github.com/OpenLabAIVerification/hallmark/tree/03de0ea856408f632b91e6a4f957d9879ffee157).
 
 Propose dense TinyLlama-1.1B on pinned FlashProve
 ([decision 0094](docs/decisions/0094-flashprove-tinyllama.md), proposed): four pinned patches

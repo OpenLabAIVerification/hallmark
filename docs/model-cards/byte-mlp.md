@@ -44,8 +44,8 @@ The full arithmetic is still constrained by its inference proofs; it provides
 no discriminative decision inside that domain. The rule and contextual CNN
 supply the combined workflow's block controls. This is an integer-bound
 analysis, not a quality evaluation or a cryptographic proof.
-[Bound and method](https://github.com/ai-verification-observatory/hallmark/blob/16586c7716bd675186b9af0f0b833670b3977f38/research/evidence/mlp-domain-bound-2026-10-27.json) ·
-[Separate model-quality follow-up](https://github.com/ai-verification-observatory/hallmark/issues/131).
+[Bound and method](https://github.com/OpenLabAIVerification/hallmark/blob/16586c7716bd675186b9af0f0b833670b3977f38/research/evidence/mlp-domain-bound-2026-10-27.json) ·
+[Separate model-quality follow-up](https://github.com/OpenLabAIVerification/hallmark/issues/131).
 
 ## Run the released integer model
 
@@ -54,7 +54,7 @@ models. Use the pinned source checkout; no remote model code, pickle loader,
 GPU, HF credential or paid job is needed for inference.
 
 ```sh
-git clone https://github.com/ai-verification-observatory/hallmark.git
+git clone https://github.com/OpenLabAIVerification/hallmark.git
 cd hallmark
 git checkout 9b74e1c6b6e90de2d226556aa637936a61a0757b
 uv sync --locked --python 3.12
@@ -73,10 +73,10 @@ weights, symlinks and inputs over **96 UTF-8 bytes**. Scores at or above the
 threshold block; equality blocks. The JSON result labels its evidence
 `native-inference-only`: downloading or running weights does not produce a proof.
 For immutable downloads, replace `main` with this repository's commit revision;
-the [Hallmark release guide](https://github.com/ai-verification-observatory/hallmark/blob/main/docs/MODELS.md)
+the [Hallmark release guide](https://github.com/OpenLabAIVerification/hallmark/blob/main/docs/MODELS.md)
 records the enrolled revision and manifest hash.
 
-[Inference implementation](https://github.com/ai-verification-observatory/hallmark/blob/9b74e1c6b6e90de2d226556aa637936a61a0757b/scripts/predict_published_classifier.py)
+[Inference implementation](https://github.com/OpenLabAIVerification/hallmark/blob/9b74e1c6b6e90de2d226556aa637936a61a0757b/scripts/predict_published_classifier.py)
 uses the existing exact integer runtime, not a second floating-point approximation.
 
 Expected example: `score: -3959`, `threshold: 0`, `block: false`.
@@ -95,9 +95,9 @@ Expected example: `score: -3959`, `threshold: 0`, `block: false`.
 | Decision | Integer score ≥ 0 means block |
 | Quantization SHA-256 | `f8090161455ee56cdcd73eaab44437efa3b278a786d7c246491da5f1e1431a9c` |
 
-[Training fixture](https://github.com/ai-verification-observatory/hallmark/blob/9b74e1c6b6e90de2d226556aa637936a61a0757b/fixtures/mlp-training.json) ·
-[Trainer](https://github.com/ai-verification-observatory/hallmark/blob/9b74e1c6b6e90de2d226556aa637936a61a0757b/src/hallmark/mlp_training.py) ·
-[Export](https://github.com/ai-verification-observatory/hallmark/blob/9b74e1c6b6e90de2d226556aa637936a61a0757b/src/hallmark/mlp_export.py)
+[Training fixture](https://github.com/OpenLabAIVerification/hallmark/blob/9b74e1c6b6e90de2d226556aa637936a61a0757b/fixtures/mlp-training.json) ·
+[Trainer](https://github.com/OpenLabAIVerification/hallmark/blob/9b74e1c6b6e90de2d226556aa637936a61a0757b/src/hallmark/mlp_training.py) ·
+[Export](https://github.com/OpenLabAIVerification/hallmark/blob/9b74e1c6b6e90de2d226556aa637936a61a0757b/src/hallmark/mlp_export.py)
 
 ## Recorded checks
 
@@ -151,9 +151,9 @@ the expected request and binds public inputs. No hiding, hardware provenance
 or independent security qualification is claimed. Weights and thresholds are
 unchanged by this documentation update; original release revisions remain valid.
 
-[Current classifier statement](https://github.com/ai-verification-observatory/hallmark/blob/main/docs/PROOFS.md) ·
-[Circle classifier guide](https://github.com/ai-verification-observatory/hallmark/blob/main/docs/CIRCLE-CLASSIFIERS.md) ·
-[Current end-to-end demo](https://github.com/ai-verification-observatory/hallmark/blob/main/docs/DEMO.md)
+[Current classifier statement](https://github.com/OpenLabAIVerification/hallmark/blob/main/docs/PROOFS.md) ·
+[Circle classifier guide](https://github.com/OpenLabAIVerification/hallmark/blob/main/docs/CIRCLE-CLASSIFIERS.md) ·
+[Current end-to-end demo](https://github.com/OpenLabAIVerification/hallmark/blob/main/docs/DEMO.md)
 
 ## Licence, provenance and contact
 
@@ -161,10 +161,10 @@ Original Hallmark code, authored fixtures and these trained artifacts are
 **MIT licensed**. Frozen training records retain historical `fixture-only` or
 `LicenseRef-Proprietary` labels and exact hashes; the later MIT grant covers
 original project material without rewriting those records.
-[Licence decision](https://github.com/ai-verification-observatory/hallmark/blob/9b74e1c6b6e90de2d226556aa637936a61a0757b/docs/decisions/0063-mit-license.md).
+[Licence decision](https://github.com/OpenLabAIVerification/hallmark/blob/9b74e1c6b6e90de2d226556aa637936a61a0757b/docs/decisions/0063-mit-license.md).
 
 These models were trained from scratch on authored synthetic data, with no
 pretrained base model, external inference API or private training transcripts.
 They are separate from the upstream TinyLlama model used in Hallmark's LLM proof.
-Report reproducibility issues in [Hallmark issues](https://github.com/ai-verification-observatory/hallmark/issues)
-and security concerns through [SECURITY](https://github.com/ai-verification-observatory/hallmark/blob/9b74e1c6b6e90de2d226556aa637936a61a0757b/SECURITY.md).
+Report reproducibility issues in [Hallmark issues](https://github.com/OpenLabAIVerification/hallmark/issues)
+and security concerns through [SECURITY](https://github.com/OpenLabAIVerification/hallmark/blob/9b74e1c6b6e90de2d226556aa637936a61a0757b/SECURITY.md).

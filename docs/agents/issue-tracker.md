@@ -1,6 +1,6 @@
 # Issue tracker: GitHub
 
-Issues and specs live in ai-verification-observatory/hallmark GitHub Issues.
+Issues and specs live in OpenLabAIVerification/hallmark GitHub Issues.
 Use the gh CLI from this clone.
 
 - Read: gh issue view <number> --json number,title,body,labels,comments

@@ -57,7 +57,7 @@ def test_staging_uses_tracked_allowlist_and_preserves_canonical_sources(tmp_path
     text = (out / "docs/guide.md").read_text()
     assert "../project.md#project" in text
     assert (
-        "https://github.com/ai-verification-observatory/hallmark/blob/main/src/runtime.py" in text
+        "https://github.com/OpenLabAIVerification/hallmark/blob/main/src/runtime.py" in text
     )
     assert (out / "assets/styles.css").is_file()
     assert (root / "docs/guide.md").read_text().startswith("[Overview](../README.md")
@@ -88,7 +88,7 @@ def test_link_rewriting_preserves_code_and_external_urls():
     text = "[R](../src/a.py)\n```md\n[R](../src/a.py)\n```\n[E](https://example.com)\n"
     actual = rewrite(text, Path("docs/a.md"), Path("docs/a.md"), {})
     assert (
-        actual.count("https://github.com/ai-verification-observatory/hallmark/blob/main/src/a.py")
+        actual.count("https://github.com/OpenLabAIVerification/hallmark/blob/main/src/a.py")
         == 1
     )
     assert "```md\n[R](../src/a.py)\n```" in actual

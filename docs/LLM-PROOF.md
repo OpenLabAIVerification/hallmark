@@ -80,5 +80,5 @@ and [historical comparison](PROVER-COMPARISON.md) retain their original
 inputs and software identities. For a learned score see the
 [separate classifier experiment](ZKPROBE.md). The previous segmented
 LLM backend and its signed position checks remain available at the
-[archived revision](https://github.com/ai-verification-observatory/hallmark/blob/03de0ea856408f632b91e6a4f957d9879ffee157/docs/LLM-PROOF.md).
+[archived revision](https://github.com/OpenLabAIVerification/hallmark/blob/03de0ea856408f632b91e6a4f957d9879ffee157/docs/LLM-PROOF.md).
 Its proofs and keys are incompatible with FlashProve.

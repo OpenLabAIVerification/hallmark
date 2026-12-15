@@ -1,6 +1,6 @@
 # Hallmark documentation
 
-**[Read the documentation site](https://ai-verification-observatory.github.io/hallmark/)** ·
+**[Read the documentation site](https://openlabaiverification.github.io/hallmark/)** ·
 [Learn verifiable inference](learn/index.md) · [Choose a workflow](START.md) ·
 [Inspect the evidence](research/index.md)
 

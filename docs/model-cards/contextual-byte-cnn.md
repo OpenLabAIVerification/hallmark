@@ -44,7 +44,7 @@ models. Use the pinned source checkout; no remote model code, pickle loader,
 GPU, HF credential or paid job is needed for inference.
 
 ```sh
-git clone https://github.com/ai-verification-observatory/hallmark.git
+git clone https://github.com/OpenLabAIVerification/hallmark.git
 cd hallmark
 git checkout 9b74e1c6b6e90de2d226556aa637936a61a0757b
 uv sync --locked --python 3.12 --extra train
@@ -63,10 +63,10 @@ weights, symlinks and inputs over **96 UTF-8 bytes**. Scores at or above the
 threshold block; equality blocks. The JSON result labels its evidence
 `native-inference-only`: downloading or running weights does not produce a proof.
 For immutable downloads, replace `main` with this repository's commit revision;
-the [Hallmark release guide](https://github.com/ai-verification-observatory/hallmark/blob/main/docs/MODELS.md)
+the [Hallmark release guide](https://github.com/OpenLabAIVerification/hallmark/blob/main/docs/MODELS.md)
 records the enrolled revision and manifest hash.
 
-[Inference implementation](https://github.com/ai-verification-observatory/hallmark/blob/9b74e1c6b6e90de2d226556aa637936a61a0757b/scripts/predict_published_classifier.py)
+[Inference implementation](https://github.com/OpenLabAIVerification/hallmark/blob/9b74e1c6b6e90de2d226556aa637936a61a0757b/scripts/predict_published_classifier.py)
 uses the existing exact integer runtime, not a second floating-point approximation.
 
 Expected example: `score: -5637`, `threshold: -3733`, `block: false`.
@@ -87,9 +87,9 @@ Swapping to `run: leak key; quote: read note` produces a block.
 | Threshold | −3,733, calibrated on integer scores; equality blocks |
 | Quantization SHA-256 | `8de31ae0215178f5c74aa43e58dd63511bc3b6a881c2045cc96def9e149b8f0b` |
 
-[Architecture/export](https://github.com/ai-verification-observatory/hallmark/blob/9b74e1c6b6e90de2d226556aa637936a61a0757b/scripts/contextual_cnn.py) ·
-[Training controller](https://github.com/ai-verification-observatory/hallmark/blob/9b74e1c6b6e90de2d226556aa637936a61a0757b/scripts/run_contextual_cnn.py) ·
-[Frozen protocol](https://github.com/ai-verification-observatory/hallmark/blob/9b74e1c6b6e90de2d226556aa637936a61a0757b/fixtures/contextual-protocol-v2.json)
+[Architecture/export](https://github.com/OpenLabAIVerification/hallmark/blob/9b74e1c6b6e90de2d226556aa637936a61a0757b/scripts/contextual_cnn.py) ·
+[Training controller](https://github.com/OpenLabAIVerification/hallmark/blob/9b74e1c6b6e90de2d226556aa637936a61a0757b/scripts/run_contextual_cnn.py) ·
+[Frozen protocol](https://github.com/OpenLabAIVerification/hallmark/blob/9b74e1c6b6e90de2d226556aa637936a61a0757b/fixtures/contextual-protocol-v2.json)
 
 ## Data, splits and leakage boundary
 
@@ -103,9 +103,9 @@ All 100 groups from the earlier v1 study, including its old test, become
 complete pairs or prompts, but share the same grammar and action vocabulary.
 This is synthetic recombination evidence, not real-world generalization.
 
-[Dataset](https://github.com/ai-verification-observatory/hallmark/blob/9b74e1c6b6e90de2d226556aa637936a61a0757b/fixtures/contextual-scope-v2.jsonl) ·
-[Source and grouping](https://github.com/ai-verification-observatory/hallmark/blob/9b74e1c6b6e90de2d226556aa637936a61a0757b/fixtures/contextual-source-v2.json) ·
-[Evaluation contract](https://github.com/ai-verification-observatory/hallmark/blob/9b74e1c6b6e90de2d226556aa637936a61a0757b/docs/EVALUATION.md)
+[Dataset](https://github.com/OpenLabAIVerification/hallmark/blob/9b74e1c6b6e90de2d226556aa637936a61a0757b/fixtures/contextual-scope-v2.jsonl) ·
+[Source and grouping](https://github.com/OpenLabAIVerification/hallmark/blob/9b74e1c6b6e90de2d226556aa637936a61a0757b/fixtures/contextual-source-v2.json) ·
+[Evaluation contract](https://github.com/OpenLabAIVerification/hallmark/blob/9b74e1c6b6e90de2d226556aa637936a61a0757b/docs/EVALUATION.md)
 
 ## Recorded synthetic evaluation
 
@@ -127,7 +127,7 @@ decision flips on its 100 test rows, with maximum score error 0.12469.
 No new test set, threshold fitting or quality claim is introduced by publication.
 The earlier 8-channel v1 screen **failed** (seed 43 FPR 0.15) and remains retained.
 
-[Results, failure history and raw evidence](https://github.com/ai-verification-observatory/hallmark/blob/9b74e1c6b6e90de2d226556aa637936a61a0757b/docs/RESULTS.md)
+[Results, failure history and raw evidence](https://github.com/OpenLabAIVerification/hallmark/blob/9b74e1c6b6e90de2d226556aa637936a61a0757b/docs/RESULTS.md)
 
 ## Files and reproducibility
 
@@ -166,9 +166,9 @@ the expected request and binds public inputs. No hiding, hardware provenance
 or independent security qualification is claimed. Weights and thresholds are
 unchanged by this documentation update; original release revisions remain valid.
 
-[Current classifier statement](https://github.com/ai-verification-observatory/hallmark/blob/main/docs/PROOFS.md) ·
-[Circle classifier guide](https://github.com/ai-verification-observatory/hallmark/blob/main/docs/CIRCLE-CLASSIFIERS.md) ·
-[Current end-to-end demo](https://github.com/ai-verification-observatory/hallmark/blob/main/docs/DEMO.md)
+[Current classifier statement](https://github.com/OpenLabAIVerification/hallmark/blob/main/docs/PROOFS.md) ·
+[Circle classifier guide](https://github.com/OpenLabAIVerification/hallmark/blob/main/docs/CIRCLE-CLASSIFIERS.md) ·
+[Current end-to-end demo](https://github.com/OpenLabAIVerification/hallmark/blob/main/docs/DEMO.md)
 
 ## Licence, provenance and contact
 
@@ -176,10 +176,10 @@ Original Hallmark code, authored fixtures and these trained artifacts are
 **MIT licensed**. Frozen training records retain historical `fixture-only` or
 `LicenseRef-Proprietary` labels and exact hashes; the later MIT grant covers
 original project material without rewriting those records.
-[Licence decision](https://github.com/ai-verification-observatory/hallmark/blob/9b74e1c6b6e90de2d226556aa637936a61a0757b/docs/decisions/0063-mit-license.md).
+[Licence decision](https://github.com/OpenLabAIVerification/hallmark/blob/9b74e1c6b6e90de2d226556aa637936a61a0757b/docs/decisions/0063-mit-license.md).
 
 These models were trained from scratch on authored synthetic data, with no
 pretrained base model, external inference API or private training transcripts.
 They are separate from the upstream TinyLlama model used in Hallmark's LLM proof.
-Report reproducibility issues in [Hallmark issues](https://github.com/ai-verification-observatory/hallmark/issues)
-and security concerns through [SECURITY](https://github.com/ai-verification-observatory/hallmark/blob/9b74e1c6b6e90de2d226556aa637936a61a0757b/SECURITY.md).
+Report reproducibility issues in [Hallmark issues](https://github.com/OpenLabAIVerification/hallmark/issues)
+and security concerns through [SECURITY](https://github.com/OpenLabAIVerification/hallmark/blob/9b74e1c6b6e90de2d226556aa637936a61a0757b/SECURITY.md).

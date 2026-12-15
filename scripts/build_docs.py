@@ -12,7 +12,7 @@ from pathlib import Path
 from urllib.parse import quote, unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-REPOSITORY = "https://github.com/ai-verification-observatory/hallmark/blob/main/"
+REPOSITORY = "https://github.com/OpenLabAIVerification/hallmark/blob/main/"
 ROOT_PAGES = {"index.md", "README.md", "SPEC.md", "CONTRIBUTING.md", "SECURITY.md", "LICENSE.md"}
 TARGET = re.compile(r"""(?P<prefix>\]\(|^ {0,3}\[[^\]]+\]:\s*)(?P<url><[^>\n]+>|[^\s)"']+)""")
 

@@ -1,7 +1,7 @@
 # Historical H200 prover benchmark
 
 **Historical record.** This page preserves measurements and commands
-from the [previous proof system](https://github.com/ai-verification-observatory/hallmark/blob/03de0ea856408f632b91e6a4f957d9879ffee157/docs/GPU-BENCHMARK.md).
+from the [previous proof system](https://github.com/OpenLabAIVerification/hallmark/blob/03de0ea856408f632b91e6a4f957d9879ffee157/docs/GPU-BENCHMARK.md).
 Use the recorded source revision for that experiment. The current
 checkout uses FlashProve for [zkProbe](ZKPROBE.md) and
 [the dense response](LLM-PROOF.md). Old proof files and verifier pins
@@ -84,7 +84,7 @@ generated/modified files, profiler counters and failure are pinned in the JSON.
 
 One CPU-then-CUDA pair on an HF H200, four Rayon threads, 2026-10-26:
 
-Measured source: [`a81c10a`](https://github.com/ai-verification-observatory/hallmark/commit/a81c10a324fe7e849a40cf1f0caa9338e1a0cc3d).
+Measured source: [`a81c10a`](https://github.com/OpenLabAIVerification/hallmark/commit/a81c10a324fe7e849a40cf1f0caa9338e1a0cc3d).
 The later controller prerequisite check rejects unsupported hosts or missing Rust
 before paid work; it changes no prover, evaluator, input or recorded measurement.
 

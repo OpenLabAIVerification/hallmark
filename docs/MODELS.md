@@ -32,7 +32,7 @@ The frozen MLP always allows within the 96-byte proof-demo domain: a
 places every admitted score in [−5600, −2338], below threshold 0. Its complete
 arithmetic remains a proof-pipeline baseline; it is not a useful filter at this
 length limit. The rule and CNN provide block controls.
-[Follow-up #131](https://github.com/ai-verification-observatory/hallmark/issues/131) tracks a new
+[Follow-up #131](https://github.com/OpenLabAIVerification/hallmark/issues/131) tracks a new
 model-quality experiment without changing the frozen comparison or release.
 
 ## Download and run

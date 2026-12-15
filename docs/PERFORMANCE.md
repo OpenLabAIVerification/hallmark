@@ -57,7 +57,7 @@ the same.
 ### Compiling once for repeated batches
 
 The [build experiment](../research/evidence/flashprove-zkprobe-build-2026-12-13.json)
-at [b83e299](https://github.com/ai-verification-observatory/hallmark/tree/b83e299971871cfd409c750146e5385a6ace427d)
+at [b83e299](https://github.com/OpenLabAIVerification/hallmark/tree/b83e299971871cfd409c750146e5385a6ace427d)
 ran the same four synthetic prompts twice on one H100. Both runs
 recreated the public weights and commitment. Each had fresh challenges,
 four fresh proofs, four native worker checks and independent Mac checks
@@ -157,7 +157,7 @@ checks. See [the reproduction steps](ZKPROBE.md#reproduce-the-primary-test-promp
 ## Earlier experiments
 
 The measurements below are earlier experiments. Their commands and
-proof identities belong to the [archived checkout](https://github.com/ai-verification-observatory/hallmark/blob/03de0ea856408f632b91e6a4f957d9879ffee157/docs/PERFORMANCE.md).
+proof identities belong to the [archived checkout](https://github.com/OpenLabAIVerification/hallmark/blob/03de0ea856408f632b91e6a4f957d9879ffee157/docs/PERFORMANCE.md).
 The earlier segmented answer proof covers different token positions,
 arithmetic and hardware. Dividing its timers by HZ21's gives no matched
 speedup.
@@ -267,11 +267,11 @@ Upstream Rust emitted warnings including passing arrays by
 value through foreign function interfaces. Matching bytes give a check
 on this case only. The [failed refit](../research/evidence/sash-preparation-2026-12-12.json)
 and [failed packaging attempt](../research/evidence/sash-packaging-2026-12-12.json)
-remain in the record. See [the reproduction procedure](https://github.com/ai-verification-observatory/hallmark/blob/03de0ea856408f632b91e6a4f957d9879ffee157/docs/SLURM.md#public-sash-measurement-for-the-controls).
+remain in the record. See [the reproduction procedure](https://github.com/OpenLabAIVerification/hallmark/blob/03de0ea856408f632b91e6a4f957d9879ffee157/docs/SLURM.md#public-sash-measurement-for-the-controls).
 
 ### Cost of the signed training instruction
 
-The [second case](https://github.com/ai-verification-observatory/hallmark/blob/03de0ea856408f632b91e6a4f957d9879ffee157/docs/ZKPROBE.md#checking-the-stop-training-instruction)
+The [second case](https://github.com/OpenLabAIVerification/hallmark/blob/03de0ea856408f632b91e6a4f957d9879ffee157/docs/ZKPROBE.md#checking-the-stop-training-instruction)
 has a different proof grid and five controls. It uses the two previously
 fitted classifier heads and a newly enrolled probe with the original
 coefficients. The [Mac run](../research/evidence/controls-pause-2026-12-13.json)

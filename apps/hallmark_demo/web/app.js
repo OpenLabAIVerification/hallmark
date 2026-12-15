@@ -143,7 +143,7 @@ async function choose(workflow) {
     "The controller retains logs, reports and failed attempts in runs/.";
   $("parameters").oninput = null;
   $("workflow-docs").href =
-    `https://ai-verification-observatory.github.io/hallmark/${workflow.docs.replace(/\.md(?=#|$)/, "/").replace(/\.md$/, "/")}`;
+    `https://openlabaiverification.github.io/hallmark/${workflow.docs.replace(/\.md(?=#|$)/, "/").replace(/\.md$/, "/")}`;
   $("checks").textContent = "Checking prerequisites…";
   $("start").disabled = true;
   try {

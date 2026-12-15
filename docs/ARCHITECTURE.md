@@ -104,7 +104,7 @@ aggregation. This comparison does not expose a learned residual score.
 
 ## Mandatory prompt and response-aware controls
 
-The [earlier controls](https://github.com/ai-verification-observatory/hallmark/blob/03de0ea856408f632b91e6a4f957d9879ffee157/docs/ZKPROBE.md)
+The [earlier controls](https://github.com/OpenLabAIVerification/hallmark/blob/03de0ea856408f632b91e6a4f957d9879ffee157/docs/ZKPROBE.md)
 checked a signed schedule and paired prompt/response classifiers against
 a different proof relation. HZ21 classifies prompt positions only.
 It makes no claim about a complete answer, tool actions, mandatory

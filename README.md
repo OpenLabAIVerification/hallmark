@@ -2,12 +2,12 @@
 
 **Prove a safety decision on the same activations that a language model used.**
 
-[![Documentation](https://img.shields.io/badge/Docs-GitHub%20Pages-203c35?style=for-the-badge&logo=readthedocs&logoColor=white)](https://ai-verification-observatory.github.io/hallmark/)
-[![Research checks](https://img.shields.io/github/actions/workflow/status/ai-verification-observatory/hallmark/check.yml?branch=main&style=for-the-badge&label=checks&logo=githubactions&logoColor=white)](https://github.com/ai-verification-observatory/hallmark/actions/workflows/check.yml)
+[![Documentation](https://img.shields.io/badge/Docs-GitHub%20Pages-203c35?style=for-the-badge&logo=readthedocs&logoColor=white)](https://openlabaiverification.github.io/hallmark/)
+[![Research checks](https://img.shields.io/github/actions/workflow/status/OpenLabAIVerification/hallmark/check.yml?branch=main&style=for-the-badge&label=checks&logo=githubactions&logoColor=white)](https://github.com/OpenLabAIVerification/hallmark/actions/workflows/check.yml)
 [![LLM prover: FlashProve](https://img.shields.io/badge/LLM_Prover-FlashProve-203c35?style=for-the-badge)](docs/FLASHPROVE.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-566b55?style=for-the-badge&logo=opensourceinitiative&logoColor=white)](LICENSE.md)
 
-[Quickstart](#quickstart) · [Proof statement](docs/ZKPROBE.md) · [Measurements](#performance) · [Limits](#limits) · [Docs](https://ai-verification-observatory.github.io/hallmark/)
+[Quickstart](#quickstart) · [Proof statement](docs/ZKPROBE.md) · [Measurements](#performance) · [Limits](#limits) · [Docs](https://openlabaiverification.github.io/hallmark/)
 
 ## What works today
 
@@ -47,7 +47,7 @@ blocked a question about a meeting agenda.
 Use Git, Make, uv 0.9.18, Python 3.12.12 and a C++17 compiler.
 
 ```sh
-git clone https://github.com/ai-verification-observatory/hallmark.git
+git clone https://github.com/OpenLabAIVerification/hallmark.git
 cd hallmark
 uv sync --locked --python 3.12.12 --extra zkprobe
 make stage-zkprobe
@@ -167,7 +167,7 @@ evaluations. Keep the existing test cases out of model selection.
 | `make e2e-circle` | Train, prove and verify [three standalone classifiers](docs/DEMO.md) |
 | `make e2e-composed FLASHPROVE_TINYLLAMA_CASE=…` | Join the dense response and independent classifier proofs |
 
-The [previous segmented backend and issue #196 records](https://github.com/ai-verification-observatory/hallmark/tree/03de0ea856408f632b91e6a4f957d9879ffee157)
+The [previous segmented backend and issue #196 records](https://github.com/OpenLabAIVerification/hallmark/tree/03de0ea856408f632b91e6a4f957d9879ffee157)
 remain in history. Old proofs and parameter authorizations do not carry
 over to this protocol.
 
@@ -190,8 +190,8 @@ Both are MIT-licensed synthetic research models exported in Hallmark's own integ
 
 | Topic | Document |
 |---|---|
-| zkProbe and AI R&D automation controls | [docs/ZKPROBE.md](docs/ZKPROBE.md) · [epic #196](https://github.com/ai-verification-observatory/hallmark/issues/196) |
-| FlashProve backend and historical comparison | [FlashProve](docs/FLASHPROVE.md) · [Prover comparison](docs/PROVER-COMPARISON.md) · [epic #184](https://github.com/ai-verification-observatory/hallmark/issues/184) |
+| zkProbe and AI R&D automation controls | [docs/ZKPROBE.md](docs/ZKPROBE.md) · [epic #196](https://github.com/OpenLabAIVerification/hallmark/issues/196) |
+| FlashProve backend and historical comparison | [FlashProve](docs/FLASHPROVE.md) · [Prover comparison](docs/PROVER-COMPARISON.md) · [epic #184](https://github.com/OpenLabAIVerification/hallmark/issues/184) |
 | Systematization paper (`S` vs `S'` trust sets) | [Proofs, Attestation and Logs](docs/paper/README.md) |
 | Learning path from scratch | [Learning path](docs/learn/index.md) |
 | Architecture, commands and source ownership | [Architecture](docs/ARCHITECTURE.md) |
@@ -203,7 +203,7 @@ Both are MIT-licensed synthetic research models exported in Hallmark's own integ
 
 ## Development
 
-Build the [documentation site](https://ai-verification-observatory.github.io/hallmark/) with `make docs` or preview it locally with `make docs-serve` ([site maintenance](docs/DOCUMENTATION.md)). Rebuild the SVG figures from the frozen evidence records with `python scripts/render_figures.py`.
+Build the [documentation site](https://openlabaiverification.github.io/hallmark/) with `make docs` or preview it locally with `make docs-serve` ([site maintenance](docs/DOCUMENTATION.md)). Rebuild the SVG figures from the frozen evidence records with `python scripts/render_figures.py`.
 
 ```sh
 uv sync --locked --python 3.12
@@ -229,6 +229,6 @@ Start with [CONTRIBUTING.md](CONTRIBUTING.md). Arithmetic or binding changes nee
 
 ## Security and licence
 
-Read [SECURITY.md](SECURITY.md) for trust assumptions and private vulnerability reporting. [Open an issue](https://github.com/ai-verification-observatory/hallmark/issues) for reproducibility bugs or scoped work, with the command, commit SHA and a sanitized failure log.
+Read [SECURITY.md](SECURITY.md) for trust assumptions and private vulnerability reporting. [Open an issue](https://github.com/OpenLabAIVerification/hallmark/issues) for reproducibility bugs or scoped work, with the command, commit SHA and a sanitized failure log.
 
 Hallmark is [MIT licensed](LICENSE.md). Third-party software, data and model weights keep their own terms ([dependency notices](docs/DEPENDENCIES.md)). Historical evidence keeps its original licence labels and hashes ([decision 0063](docs/decisions/0063-mit-license.md)).

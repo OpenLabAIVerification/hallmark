@@ -6,7 +6,7 @@ Read [AGENTS.md](AGENTS.md). It is the single cross-harness operating contract; 
 
 ### Issue tracker
 
-Use GitHub Issues in ai-verification-observatory/hallmark. See `docs/agents/issue-tracker.md`.
+Use GitHub Issues in OpenLabAIVerification/hallmark. See `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 

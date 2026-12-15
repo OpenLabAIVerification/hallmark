@@ -1,7 +1,7 @@
 # Maintain the documentation site
 
 The public site is deployed at
-[ai-verification-observatory.github.io/hallmark](https://ai-verification-observatory.github.io/hallmark/).
+[openlabaiverification.github.io/hallmark](https://openlabaiverification.github.io/hallmark/).
 It uses **Zensical 0.0.73**, pinned in a separate `website/` project and lockfile.
 
 Canonical guides and research records stay in their existing Markdown files.

@@ -109,7 +109,7 @@ def test_requirement_and_tracker_rows(checker, docs_copy, work, mutation):
         text = text.replace("## Milestone: v0.2", "## Milestone: v1.0", 1)
     elif mutation == "merged-evidence":
         text = text.replace(
-            "https://github.com/ai-verification-observatory/hallmark/pull/52", "absent", 1
+            "https://github.com/OpenLabAIVerification/hallmark/pull/52", "absent", 1
         )
     else:
         text = text.replace("| W01 |", "| W99 |", 1)
@@ -215,7 +215,7 @@ def live_records(checker, work):
 
 def test_live_identity_uses_current_repository(checker, work, live_records):
     assert work["items"][0]["issue"]["url"] == (
-        "https://github.com/ai-verification-observatory/hallmark/issues/2"
+        "https://github.com/OpenLabAIVerification/hallmark/issues/2"
     )
     live_records[0]["html_url"] = "https://github.com/other/hallmark/issues/2"
     with pytest.raises(ValueError, match="identity/title mismatch"):

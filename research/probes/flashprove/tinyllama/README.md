@@ -5,7 +5,7 @@
 > for the eight-token case and [zkProbe](../../../../docs/ZKPROBE.md) for the HZ21
 > safety classifier. Both now use FlashProve exclusively.
 
-Status: **proposed** ([#186](https://github.com/ai-verification-observatory/hallmark/issues/186),
+Status: **proposed** ([#186](https://github.com/OpenLabAIVerification/hallmark/issues/186),
 option 3; decision draft [0094](../../../../docs/decisions/0094-flashprove-tinyllama.md)). One dense
 commitment and four proofs of SASH's request have been made with these patches on a rented H100, on
 the contributor's own account and at the contributor's cost, with no owner-approved budget
